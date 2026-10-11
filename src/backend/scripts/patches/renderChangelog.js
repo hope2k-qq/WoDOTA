@@ -1,4 +1,4 @@
-const { replacementsHeroes, reversedHeroes } = require('../../config/replacements_heroes2');
+const { replacementsHeroes, replacementsBosses, reversedHeroes } = require('../../config/replacements_heroes2');
 const { formatParameterNote, DROP_NOTE, stripAbilityTypePrefix } = require('./parameterFormatters');
 const { deepDiff } = require('./diffSnapshots');
 
@@ -1178,7 +1178,7 @@ const isBossAbility = (abilityKV) =>
 
 const bossIdFromAbility = (abilityId, abilityKV) => {
     const script = typeof abilityKV?.ScriptFile === 'string' ? abilityKV.ScriptFile.match(/^neutrals\/(.+)$/) : null;
-    if (script) return script[1];
+    if (script) return script[1].split('/').pop();
     const byName = abilityId.match(/^(.+?_boss)/);
     return byName ? byName[1] : abilityId;
 };
@@ -1904,12 +1904,22 @@ function friendlyHeroPrefix(value) {
     return s;
 }
 
+const ICON_FOLDERS = [
+    (name) => `abilities/${name}.webp`,
+    (name) => `images/heroes/talents/spellicons/${name}.webp`,
+    (name) => `images/heroes/talents/other/${name}.webp`,
+];
+
 function abilityImageCandidates(id, texture, altId) {
     const clean = (s) => String(s).replace(/_custom$/, '');
     const cands = [];
     const push = (s) => {
-        const key = `abilities/${clean(s)}.webp`;
-        if (!cands.includes(key)) cands.push(key);
+        const name = clean(s);
+
+        for (const folder of ICON_FOLDERS) {
+            const key = folder(name);
+            if (!cands.includes(key)) cands.push(key);
+        }
     };
     if (texture) push(friendlyHeroPrefix(texture));
     push(friendlyHeroPrefix(id));
@@ -3187,18 +3197,28 @@ function buildChangelogData(diff, options = {}) {
         .filter((hero) => activeHeroIds.size === 0 || activeHeroIds.has(hero.hero_id))
         .sort((a, b) => Number(!!b.is_new) - Number(!!a.is_new) || a.hero_id.localeCompare(b.hero_id));
 
-    const bossResult = [...bosses.values()]
-        .map((boss) => {
+    const bossPortraitHero = (bossId) =>
+        replacementsBosses[bossId] || bossId.replace(/^boss_/, '').replace(/_boss.*$/, '');
+
+    const oldBossIds = new Set(
+        Object.entries(oldAbilities)
+            .filter(([, kv]) => isBossAbility(kv))
+            .map(([abilityId, kv]) => bossIdFromAbility(abilityId, kv))
+    );
+
+    const bossResult = [...bosses.entries()]
+        .map(([bossId, boss]) => {
             const bossName = readableEntityName(boss.boss_id);
             return {
                 boss_id: boss.boss_id,
                 name: bossName,
-                image: resolveImage(assetKeys, heroImagePath(boss.boss_id.replace(/^boss_/, '').replace(/_boss.*$/, '')), STD_IMAGE.hero),
+                image: resolveImage(assetKeys, heroImagePath(bossPortraitHero(boss.boss_id)), STD_IMAGE.hero),
+                ...(oldBossIds.has(bossId) ? {} : { is_new: true }),
                 abilities: dedupeAbilities([...boss.abilities.values()]).map((ab) => orderAbilityFields(ab, bossName)),
             };
         })
         .filter((boss) => boss.abilities.length)
-        .sort((a, b) => a.boss_id.localeCompare(b.boss_id));
+        .sort((a, b) => Number(!!b.is_new) - Number(!!a.is_new) || a.boss_id.localeCompare(b.boss_id));
     
     const newCreepAdded = (creepId) => !(creepId in oldUnits) && creepId in newUnits;
     const hasCreepName = (name) => !!(name && (name.ru || name.en || name.uk));

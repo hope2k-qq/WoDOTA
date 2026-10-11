@@ -82,6 +82,7 @@ export interface PatchBoss {
     boss_id: string;
     name?: string;
     image?: string;
+    is_new?: boolean;
     abilities: PatchAbility[];
 }
 

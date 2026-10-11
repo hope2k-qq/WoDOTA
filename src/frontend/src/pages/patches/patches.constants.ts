@@ -9,7 +9,7 @@ export const copy = {
         bosses: 'Изменения боссов', neutralCreeps: 'Нейтральные крипы',
         baseItems: 'Основные предметы', upgradeItems: 'Улучшения',
         neutralItems: 'Нейтральные предметы', neutralArtifacts: 'Изменения артефактов', neutralEnhancements: 'Изменения чар',
-        newBadge: 'Новый', newHeroBadge: 'Новый герой',
+        newBadge: 'Новый', newHeroBadge: 'Новый герой', newBossBadge: 'Новый босс',
         empty: 'Для этого патча изменений нет',
     },
     en: {
@@ -21,7 +21,7 @@ export const copy = {
         bosses: 'Boss changes', neutralCreeps: 'Neutral creeps',
         baseItems: 'Basic items', upgradeItems: 'Upgrades',
         neutralItems: 'Neutral items', neutralArtifacts: 'Artifact changes', neutralEnhancements: 'Enhancement changes',
-        newBadge: 'New', newHeroBadge: 'New hero',
+        newBadge: 'New', newHeroBadge: 'New hero', newBossBadge: 'New boss',
         empty: 'No changes for this patch',
     },
     uk: {
@@ -33,7 +33,7 @@ export const copy = {
         bosses: 'Зміни босів', neutralCreeps: 'Нейтральні кріпи',
         baseItems: 'Основні предмети', upgradeItems: 'Покращення',
         neutralItems: 'Нейтральні предмети', neutralArtifacts: 'Зміни артефактів', neutralEnhancements: 'Зміни чар',
-        newBadge: 'Новий', newHeroBadge: 'Новий герой',
+        newBadge: 'Новий', newHeroBadge: 'Новий герой', newBossBadge: 'Новий бос',
         empty: 'Для цього патчу змін немає',
     },
     cs: {
@@ -45,7 +45,7 @@ export const copy = {
         bosses: 'Změny bossů', neutralCreeps: 'Neutrální jednotky',
         baseItems: 'Základní předměty', upgradeItems: 'Vylepšení předmětů',
         neutralItems: 'Neutrální předměty', neutralArtifacts: 'Změny artefaktů', neutralEnhancements: 'Změny vylepšení',
-        newBadge: 'Nový', newHeroBadge: 'Nový hrdina',
+        newBadge: 'Nový', newHeroBadge: 'Nový hrdina', newBossBadge: 'Nový boss',
         empty: 'Pro tento patch nejsou žádné změny',
     },
 };

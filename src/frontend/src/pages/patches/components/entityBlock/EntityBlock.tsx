@@ -49,6 +49,7 @@ export const EntityBlock = (props: EntityBlockProps) => {
         const boss = props.boss;
         portraitSrc = imgSrc(boss.image);
         name = boss.name ?? '';
+        if (boss.is_new) badge = { text: t.newBossBadge, cls: styles.tag };
         abilities = boss.abilities || [];
     } else {
         const creep = props.creep;
