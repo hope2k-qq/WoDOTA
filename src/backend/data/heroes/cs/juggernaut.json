@@ -754,7 +754,9 @@
         "agi_bonus_pct_per_stack_hero_levelup": "0.03",
         "agi_bonus_pct_per_stack": "1.5",
         "movement_speed_pct_per_stack": "1",
-        "linger_duration": "2"
+        "linger_duration": "2",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_innate_ui",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -795,6 +797,10 @@
         "blade_fury_aspd_multiplier": "1.7",
         "blade_fury_damage_tick": "0.2",
         "immunity_resist": "80",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate dota_ability_behavior_ignore_channel",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "30 26 22 18",
         "abilitymanacost": "120"
       },
@@ -831,6 +837,8 @@
         "duration": "18",
         "healing_ward_hits_to_kill_tooltip": "1",
         "healing_ward_movespeed_tooltip": "325",
+        "abilitybehavior": "dota_ability_behavior_aoe | dota_ability_behavior_point",
+        "spellimmunitytype": "spell_immunity_allies_yes",
         "abilitycastrange": "350",
         "abilitycooldown": "60",
         "abilitymanacost": "120"
@@ -856,7 +864,8 @@
       "blade_dance_crit_chance": "%CRITICAL CHANCE:",
       "values": {
         "blade_dance_crit_chance": "35",
-        "blade_dance_crit_mult": "130 145 160 175"
+        "blade_dance_crit_mult": "130 145 160 175",
+        "abilitybehavior": "dota_ability_behavior_passive"
       },
       "valuesInfo": {
         "descriptions": {
@@ -886,6 +895,12 @@
         "bonus_attack_speed": "40",
         "duration": "2.5 2.75 3",
         "omni_slash_radius": "425",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_dont_resume_attack",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "120",
         "abilitymanacost": "200 275 350",
         "abilitycastrange": "450"
@@ -910,6 +925,199 @@
       }
     }
   },
+  "talent_abilities": {
+    "juggernaut_fire_ward": {
+      "name": "Fire Ward",
+      "description": "Summons a Fire Ward that deals magic damage to nearby enemies and moves at %healing_ward_movespeed_tooltip%. Explodes when destroyed. Lasts %duration% seconds.",
+      "lore": "Of the rituals learned at the Isle of Masks, creating wards with a bit of voodoo magic has proven to be quite useful.",
+      "healing_ward_aura_radius": "RADIUS:",
+      "healing_ward_hits_to_kill_tooltip": "HITS TO DESTROY:",
+      "damage_base": "DAMAGE PER SECOND:",
+      "damage_perc": "%DAMAGE PER SECOND ON STRENGTH:",
+      "death_damage": "DESTROY DAMAGE:",
+      "death_damage_perc": "%DESTROY DAMAGE ON STRENGTH:",
+      "values": {
+        "damage_base": "80",
+        "damage_perc": "40 60 80",
+        "death_damage": "160",
+        "death_damage_perc": "160 240 320",
+        "healing_ward_aura_radius": "400",
+        "duration": "25",
+        "healing_ward_hits_to_kill_tooltip": "1",
+        "healing_ward_movespeed_tooltip": "325",
+        "abilitybehavior": "dota_ability_behavior_aoe | dota_ability_behavior_point dota_ability_behavior_not_learnable dota_ability_behavior_hidden",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilitycastrange": "350",
+        "abilitycooldown": "30",
+        "abilitymanacost": "140 130 120 110"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage_base": "DAMAGE PER SECOND:",
+          "damage_perc": "%DAMAGE PER SECOND ON STRENGTH:",
+          "death_damage": "DESTROY DAMAGE:",
+          "death_damage_perc": "%DESTROY DAMAGE ON STRENGTH:",
+          "healing_ward_aura_radius": "RADIUS:",
+          "healing_ward_hits_to_kill_tooltip": "HITS TO DESTROY:"
+        },
+        "values": {
+          "damage_base": "80",
+          "damage_perc": "40 / 60 / 80",
+          "death_damage": "160",
+          "death_damage_perc": "160 / 240 / 320",
+          "healing_ward_aura_radius": "400",
+          "healing_ward_hits_to_kill_tooltip": "1"
+        }
+      },
+      "talentIcon": "juggernaut/2"
+    },
+    "juggernaut_wind_ward": {
+      "name": "Wind Ward",
+      "description": "Summons a Wind Ward that increases the attack speed of allies and decreases the attack speed of enemies. Moves at the speed of %healing_ward_movespeed_tooltip%. When destroyed, grants an increased effect for %death_effect_duration% seconds. Lasts %duration% seconds.",
+      "lore": "Of the rituals learned at the Isle of Masks, creating wards with a bit of voodoo magic has proven to be quite useful.",
+      "healing_ward_aura_radius": "RADIUS:",
+      "healing_ward_hits_to_kill_tooltip": "HITS TO DESTROY:",
+      "bonus_attack_speed": "ATTACK SPEED CHANGE:",
+      "bonus_attack_speed_death": "ATTACK SPEED CHANGE WHEN DESTROYED:",
+      "values": {
+        "death_effect_duration": "2",
+        "bonus_attack_speed": "40 80",
+        "bonus_attack_speed_death": "160 320",
+        "healing_ward_aura_radius": "400",
+        "duration": "25",
+        "healing_ward_hits_to_kill_tooltip": "1",
+        "healing_ward_movespeed_tooltip": "325",
+        "abilitybehavior": "dota_ability_behavior_aoe | dota_ability_behavior_point dota_ability_behavior_not_learnable dota_ability_behavior_hidden",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilitycastrange": "350",
+        "abilitycooldown": "30",
+        "abilitymanacost": "140 130 120 110"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "bonus_attack_speed": "ATTACK SPEED CHANGE:",
+          "bonus_attack_speed_death": "ATTACK SPEED CHANGE WHEN DESTROYED:",
+          "healing_ward_aura_radius": "RADIUS:",
+          "healing_ward_hits_to_kill_tooltip": "HITS TO DESTROY:"
+        },
+        "values": {
+          "bonus_attack_speed": "40 / 80",
+          "bonus_attack_speed_death": "160 / 320",
+          "healing_ward_aura_radius": "400",
+          "healing_ward_hits_to_kill_tooltip": "1"
+        }
+      },
+      "talentIcon": "juggernaut/4"
+    },
+    "juggernaut_ice_ward": {
+      "name": "Ice Ward",
+      "description": "Summons a totem that roots enemies every %rooted_delay% seconds and moves at %healing_ward_movespeed_tooltip%. Stuns enemies when destroyed. Lasts %duration% seconds.",
+      "lore": "Of the rituals learned at the Isle of Masks, creating wards with a bit of voodoo magic has proven to be quite useful.",
+      "healing_ward_aura_radius": "RADIUS:",
+      "healing_ward_hits_to_kill_tooltip": "HITS TO DESTROY:",
+      "rooted_duration": "ROOT DURATION:",
+      "stun_duration": "STUN DURATION:",
+      "values": {
+        "rooted_delay": "5",
+        "rooted_duration": "0.75 1.5",
+        "stun_duration": "1.5 3",
+        "healing_ward_aura_radius": "400",
+        "duration": "25",
+        "healing_ward_hits_to_kill_tooltip": "1",
+        "healing_ward_movespeed_tooltip": "325",
+        "abilitybehavior": "dota_ability_behavior_aoe | dota_ability_behavior_point dota_ability_behavior_not_learnable dota_ability_behavior_hidden",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilitycastrange": "350",
+        "abilitycooldown": "30",
+        "abilitymanacost": "140 130 120 110"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "rooted_duration": "ROOT DURATION:",
+          "stun_duration": "STUN DURATION:",
+          "healing_ward_aura_radius": "RADIUS:",
+          "healing_ward_hits_to_kill_tooltip": "HITS TO DESTROY:"
+        },
+        "values": {
+          "rooted_duration": "0.75 / 1.5",
+          "stun_duration": "1.5 / 3",
+          "healing_ward_aura_radius": "400",
+          "healing_ward_hits_to_kill_tooltip": "1"
+        }
+      },
+      "talentIcon": "juggernaut/6"
+    },
+    "juggernaut_swift_slash": {
+      "name": "Swiftslash",
+      "description": "Performs a short Omnislash for %duration% seconds.",
+      "lore": "A briefer onslaught for those less deserving of the honor.",
+      "duration": "DURATION:",
+      "abilitycastrange": "CAST RANGE:",
+      "values": {
+        "duration": "1",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_dont_resume_attack dota_ability_behavior_hidden",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitycastrange": "450",
+        "abilitycooldown": "25",
+        "abilitymanacost": "150"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "DURATION:",
+          "abilitycastrange": "CAST RANGE:"
+        },
+        "values": {
+          "duration": "1",
+          "abilitycastrange": "450"
+        }
+      },
+      "talentIcon": "juggernaut/14"
+    }
+  },
+  "talent_affects": {
+    "juggernaut_blade_dance": {
+      "blade_dance_crit_mult": [
+        12
+      ]
+    },
+    "juggernaut_blade_fury": {
+      "blade_fury_damage": [
+        18
+      ],
+      "blade_fury_radius": [
+        19
+      ]
+    },
+    "juggernaut_fire_ward": {
+      "healing_ward_hits_to_kill_tooltip": [
+        1
+      ]
+    },
+    "juggernaut_healing_ward": {
+      "healing_ward_hits_to_kill_tooltip": [
+        1
+      ]
+    },
+    "juggernaut_ice_ward": {
+      "healing_ward_hits_to_kill_tooltip": [
+        1
+      ]
+    },
+    "juggernaut_omni_slash": {
+      "duration": [
+        11
+      ]
+    },
+    "juggernaut_wind_ward": {
+      "healing_ward_hits_to_kill_tooltip": [
+        1
+      ]
+    }
+  },
   "characteristics": {
     "attackrange": "150",
     "attributeprimary": "DOTA_ATTRIBUTE_AGILITY",
@@ -929,5 +1137,6 @@
     "armorphysical": "4.2",
     "baseattackspeed": "135",
     "attackrate": "1.4"
-  }
+  },
+  "description": "Kritickými zásahy se prosekává zástupy nepřátel"
 }

@@ -744,7 +744,9 @@
       "description": "Ursa gains bonus damage equal to a percentage of his Current HP.",
       "health_as_damage_pct": "%HEALTH AS DAMAGE:",
       "values": {
-        "health_as_damage_pct": "1.25"
+        "health_as_damage_pct": "1.25",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_not_learnable",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -775,6 +777,10 @@
         "hop_duration": "0.25",
         "hop_height": "83",
         "damage": "75 125 175 225",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate dota_ability_behavior_ignore_backswing",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycooldown": "15 13 11 9",
         "abilitymanacost": "95"
       },
@@ -786,7 +792,7 @@
         },
         "values": {
           "shock_radius": "385",
-          "movement_slow": "-22 / -28 / -34 / -40",
+          "movement_slow": "22 / 28 / 34 / 40",
           "damage": "75 / 125 / 175 / 225"
         }
       }
@@ -807,6 +813,8 @@
         "attack_speed_bonus_pct": "400",
         "slow_resist": "25",
         "duration": "20",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_ignore_backswing",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "0",
         "abilitycooldown": "12 11 10 9",
         "abilitymanacost": "45 50 55 60"
@@ -838,7 +846,12 @@
       "values": {
         "bonus_reset_time": "4 6 8 10",
         "damage_per_stack": "6 10 14 18",
-        "max_stacks": "25"
+        "max_stacks": "25",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -867,6 +880,9 @@
         "damage_reduction": "-80",
         "status_resistance": "50",
         "duration": "3 3.5 4",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "60 45 30"
       },
       "valuesInfo": {
@@ -877,12 +893,41 @@
           "abilitycooldown": "COOLDOWN:"
         },
         "values": {
-          "damage_reduction": "-80",
+          "damage_reduction": "80",
           "status_resistance": "50",
           "duration": "3 / 3.5 / 4",
           "abilitycooldown": "60 / 45 / 30"
         }
       }
+    }
+  },
+  "talent_abilities": {},
+  "talent_affects": {
+    "ursa_earthshock": {
+      "hop_distance": [
+        17
+      ],
+      "shock_radius": [
+        13
+      ],
+      "damage": [
+        19
+      ]
+    },
+    "ursa_enrage": {
+      "duration": [
+        7
+      ]
+    },
+    "ursa_fury_swipes": {
+      "damage_per_stack": [
+        9
+      ]
+    },
+    "ursa_maul": {
+      "health_as_damage_pct": [
+        2
+      ]
     }
   },
   "characteristics": {
@@ -904,5 +949,6 @@
     "armorphysical": "5.2",
     "baseattackspeed": "125",
     "attackrate": "1.7"
-  }
+  },
+  "description": "S každým dalším zásahem jedné oběti jí uděluje vyšší poškození"
 }

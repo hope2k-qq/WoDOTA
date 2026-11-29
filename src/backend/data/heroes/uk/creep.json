@@ -713,8 +713,8 @@
     }
   },
   "talents_description": {
-    "modifier_creep_1_0": "<b><font color='#ff0000'>Цей ланцюг талантів не працює, якщо ви вже вивчили Шлях Анти-Кріпа або Шлях Дальнього Кріпа.</font></b> \n\n Базова Шкода: 16 \n\n Відновлення Здоров’я: 4 \n\n\n Нова Пасивна Здібність: Шлях Мега-Кріпа \n\n Змінює зовнішній вигляд, отримує бонуси, що збільшуються з часом. Перезарядка фіксована. \n\n Інтервал: 42 сек. \n Сила за Інтервал: 1",
-    "modifier_creep_1_1": "<b><font color='#ff0000'>Цей ланцюг талантів не працює, якщо ви вже вивчили Шлях Анти-Кріпа або Шлях Дальнього Кріпа.</font></b> \n\n Базова Шкода: <b><font color='#eabe10'>16</font></b> \n\n Відновлення Здоров’я: <b><font color='#eabe10'>4</font></b> \n\n\n Нова Пасивна Здібність: <b><font color='#eabe10'>Шлях Мега-Кріпа</font></b> \n\n Змінює зовнішній вигляд, отримує бонуси, що збільшуються з часом. Перезарядка фіксована. \n\n Інтервал: 42 сек. \n Сила за Інтервал: <b><font color='#eabe10'>1</font></b>",
+    "modifier_creep_1_0": "<b><font color='#ff0000'>Цей ланцюг талантів не працює, якщо ви вже вивчили Шлях Анти-Кріпа або Шлях Дальнього Кріпа.</font></b> \n\n Базова Шкода: 16 \n\n Відновлення Здоров’я: 4 \n\n\n Нова Пасивна Здібність: Шлях Мега-Кріпа \n\n Змінює зовнішній вигляд, отримує бонуси, що збільшуються з часом. Перезарядка фіксована. \n\n Інтервал: 42 сек. \n Сила за Інтервал: 1 \n\n У режимі Arena сила нараховується за кожен пройдений раунд, а не за інтервалом.",
+    "modifier_creep_1_1": "<b><font color='#ff0000'>Цей ланцюг талантів не працює, якщо ви вже вивчили Шлях Анти-Кріпа або Шлях Дальнього Кріпа.</font></b> \n\n Базова Шкода: <b><font color='#eabe10'>16</font></b> \n\n Відновлення Здоров’я: <b><font color='#eabe10'>4</font></b> \n\n\n Нова Пасивна Здібність: <b><font color='#eabe10'>Шлях Мега-Кріпа</font></b> \n\n Змінює зовнішній вигляд, отримує бонуси, що збільшуються з часом. Перезарядка фіксована. \n\n Інтервал: 42 сек. \n Сила за Інтервал: <b><font color='#eabe10'>1</font></b> \n\n У режимі Arena сила нараховується за кожен пройдений раунд, а не за інтервалом.",
     "modifier_creep_2_0": "Збільшення Тривалості Негативних Ефектів: 10%/20% \n\n Опір Ефектам: 10%/20%",
     "modifier_creep_2_1": "Збільшення Тривалості Негативних Ефектів: <b><font color='#eabe10'>10%</font></b>/20% \n\n Опір Ефектам: <b><font color='#eabe10'>10%</font></b>/20%",
     "modifier_creep_2_2": "Збільшення Тривалості Негативних Ефектів: 10%/<b><font color='#eabe10'>20%</font></b> \n\n Опір Ефектам: 10%/<b><font color='#eabe10'>20%</font></b>",
@@ -785,7 +785,10 @@
       "damage_outgoing": "%ЗБІЛЬШЕННЯ ВСІЄЇ ШКОДИ ПО НЕГЕРОЯХ:",
       "values": {
         "damage_incoming": "-8",
-        "damage_outgoing": "8"
+        "damage_outgoing": "8",
+        "abilitybehavior": "dota_ability_behavior_hidden | dota_ability_behavior_passive dota_ability_behavior_force_no_innate_ui",
+        "spelldispellabletype": "spell_dispellable_no",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -793,13 +796,304 @@
           "damage_outgoing": "%ЗБІЛЬШЕННЯ ВСІЄЇ ШКОДИ ПО НЕГЕРОЯХ:"
         },
         "values": {
-          "damage_incoming": "-8",
+          "damage_incoming": "8",
           "damage_outgoing": "8"
         }
       }
     }
   },
   "abilities": {},
+  "talent_abilities": {
+    "creep_creep_visual_mega": {
+      "name": "Path of Mega Creep",
+      "description": "Змінює вигляд, отримує бонуси, що збільшуються з часом. Час перезаряджання фіксовано. У режимі Arena бонуси нараховуються за кожен пройдений раунд, а не за інтервалом.",
+      "strength": "СИЛА ЗА ІНТЕРВАЛ:",
+      "values": {
+        "interval": "40",
+        "strength": "1",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden dota_ability_behavior_not_learnable"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "strength": "СИЛА ЗА ІНТЕРВАЛ:"
+        },
+        "values": {
+          "strength": "1"
+        }
+      },
+      "talentIcon": "creep/1"
+    },
+    "creep_creep_counterspell": {
+      "name": "Counterspell",
+      "description": "Пасивно збільшує опір магічній шкоді. Можна застосувати, щоб створити навколо себе протимагічний щит, який повністю блокує і відображає всі спрямовані заклинання назад у ворога.",
+      "magic_resistance": "%Опір МАГІЇ:",
+      "duration": "ТРИВАЛЬНІСТЬ:",
+      "values": {
+        "magic_resistance": "15 20 25",
+        "duration": "2",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycooldown": "14",
+        "abilitymanacost": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "magic_resistance": "%Опір МАГІЇ:",
+          "duration": "ТРИВАЛЬНІСТЬ:"
+        },
+        "values": {
+          "magic_resistance": "15 / 20 / 25",
+          "duration": "2"
+        }
+      },
+      "talentIcon": "creep/10"
+    },
+    "creep_creep_manta_style": {
+      "name": "Manta Style",
+      "description": "Створює 2 ілюзії вашого героя.",
+      "illusion_damage": "%УРОН ІЛЮЗІЇ:",
+      "illusion_incoming_damage": "%ВЕРЕМНИЙ УРОН ІЛЮЗІЇ:",
+      "duration": "ТРИВАЛЬНІСТЬ ІЛЮЗІЇ:",
+      "values": {
+        "illusion_count": "2",
+        "illusion_damage": "40",
+        "illusion_incoming_damage": "200",
+        "duration": "20",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycooldown": "45",
+        "abilitymanacost": "125"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "illusion_damage": "%УРОН ІЛЮЗІЇ:",
+          "illusion_incoming_damage": "%ВЕРЕМНИЙ УРОН ІЛЮЗІЇ:",
+          "duration": "ТРИВАЛЬНІСТЬ ІЛЮЗІЇ:"
+        },
+        "values": {
+          "illusion_damage": "40",
+          "illusion_incoming_damage": "200",
+          "duration": "20"
+        }
+      },
+      "talentIcon": "creep/11"
+    },
+    "creep_creep_shockwave": {
+      "name": "Shockwave",
+      "description": "Створює непостійний розлом у потойбічний світ, викликаючи шокову хвилю, яка переміщається по прямій і завдає магічної шкоди всім зачепленим ворогам.",
+      "damage": "УРОН:",
+      "damage_intellect": "%УРОН ВІД ІНТЕЛЕКТУ:",
+      "range": "ДАЛЬНІСТЬ ПОЛЬОТУ:",
+      "radius": "РАДІУС:",
+      "values": {
+        "damage": "100 200",
+        "damage_intellect": "200",
+        "range": "1200",
+        "radius": "200",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunitdamagetype": "damage_type_magical",
+        "abilitycooldown": "8",
+        "abilitycastrange": "900",
+        "abilitymanacost": "100"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage": "УРОН:",
+          "damage_intellect": "%УРОН ВІД ІНТЕЛЕКТУ:",
+          "range": "ДАЛЬНІСТЬ ПОЛЬОТУ:",
+          "radius": "РАДІУС:"
+        },
+        "values": {
+          "damage": "100 / 200",
+          "damage_intellect": "200",
+          "range": "1200",
+          "radius": "200"
+        }
+      },
+      "talentIcon": "creep/15"
+    },
+    "creep_creep_visual_ranged": {
+      "name": "Path of Ranged Creep",
+      "description": "Змінює вигляд і тип атаки героя на Далекий.",
+      "range": "ДОДАТКОВІ ДАЛЬНІСТЬ АТАКИ:",
+      "range_speed": "ШВИДКІСТЬ СНАРЯДІВ АТАК:",
+      "values": {
+        "range": "450",
+        "range_speed": "1200",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden dota_ability_behavior_not_learnable"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "range": "ДОДАТКОВІ ДАЛЬНІСТЬ АТАКИ:",
+          "range_speed": "ШВИДКІСТЬ СНАРЯДІВ АТАК:"
+        },
+        "values": {
+          "range": "450",
+          "range_speed": "1200"
+        }
+      },
+      "talentIcon": "creep/15"
+    },
+    "creep_creep_purge": {
+      "name": "Purge",
+      "description": "Крип здатний зняти негативні ефекти з союзника або позитивні ефекти з ворога. Уповільнює рух ворожої мети.",
+      "duration": "ТРИВАЛЬНІСТЬ:",
+      "slow": "%ЗАУВАГА ПЕРЕДВИЖЕННЯ:",
+      "damage": "УРОН:",
+      "values": {
+        "duration": "2 4",
+        "slow": "-40",
+        "damage": "50",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_both",
+        "abilityunitdamagetype": "damage_type_magical",
+        "abilitycooldown": "14",
+        "abilitycastrange": "1200",
+        "abilitymanacost": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "ТРИВАЛЬНІСТЬ:",
+          "slow": "%ЗАУВАГА ПЕРЕДВИЖЕННЯ:",
+          "damage": "УРОН:"
+        },
+        "values": {
+          "duration": "2 / 4",
+          "slow": "40",
+          "damage": "50"
+        }
+      },
+      "talentIcon": "creep/16"
+    },
+    "creep_creep_time_warp": {
+      "name": "Time Warp Aura",
+      "description": "Ця істота, що прийшла з іншої епохи, здатна керувати часом, прискорюючи перезаряджання союзників неподалік.",
+      "cooldown_reduction": "ЗМЕНШЕННЯ ЧАСУ ПЕРЕЗАРЯДКИ:",
+      "radius": "РАДІУС:",
+      "values": {
+        "cooldown_reduction": "4 8 12",
+        "radius": "1200",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "cooldown_reduction": "ЗМЕНШЕННЯ ЧАСУ ПЕРЕЗАРЯДКИ:",
+          "radius": "РАДІУС:"
+        },
+        "values": {
+          "cooldown_reduction": "4 / 8 / 12",
+          "radius": "1200"
+        }
+      },
+      "talentIcon": "creep/17"
+    },
+    "creep_creep_petrify": {
+      "name": "Petrify",
+      "description": "Наступна атака накладе на ворога заціпеніння, яке завдає магічної шкоди кожну секунду.",
+      "damage_intellect": "%УРОН У СЕКУНДУ ВІД ІНТЕЛЕКТУ:",
+      "duration": "ТРИВАЛЬНІСТЬ:",
+      "values": {
+        "damage_intellect": "110",
+        "duration": "2",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_hidden dota_ability_behavior_not_learnable dota_ability_behavior_autocast dota_ability_behavior_attack",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilitycooldown": "8"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage_intellect": "%УРОН У СЕКУНДУ ВІД ІНТЕЛЕКТУ:",
+          "duration": "ТРИВАЛЬНІСТЬ:"
+        },
+        "values": {
+          "damage_intellect": "110",
+          "duration": "2"
+        }
+      },
+      "talentIcon": "creep/18"
+    },
+    "creep_creep_mana_break": {
+      "name": "Mana Break",
+      "description": "Кожна атака спалює ману мети і завдає їй шкоди, що дорівнює долі від спаленої мани.",
+      "percent_damage_per_burn": "%УРОН ВІД СПАЛЕНОЇ МАНИ:",
+      "mana_per_hit": "СПАЛЕННЯ МАНИ ЗА АТАКУ:",
+      "illusion_percentage": "%СИЛА ЗДАТНОСТІ У ІЛЮЗІЙ:",
+      "values": {
+        "percent_damage_per_burn": "50",
+        "mana_per_hit": "20 40 60",
+        "illusion_percentage": "30",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_no"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "percent_damage_per_burn": "%УРОН ВІД СПАЛЕНОЇ МАНИ:",
+          "mana_per_hit": "СПАЛЕННЯ МАНИ ЗА АТАКУ:",
+          "illusion_percentage": "%СИЛА ЗДАТНОСТІ У ІЛЮЗІЙ:"
+        },
+        "values": {
+          "percent_damage_per_burn": "50",
+          "mana_per_hit": "20 / 40 / 60",
+          "illusion_percentage": "30 / 30 / 30"
+        }
+      },
+      "talentIcon": "creep/8"
+    },
+    "creep_creep_visual_antimage": {
+      "name": "Path of Anti-Creep",
+      "description": "Родичі надихають і мотивують вас, атаки вражають відразу кілька цілей.",
+      "cleave": "%ПРОРУБНИЙ УРОН:",
+      "values": {
+        "cleave": "25",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden dota_ability_behavior_not_learnable"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "cleave": "%ПРОРУБНИЙ УРОН:"
+        },
+        "values": {
+          "cleave": "25"
+        }
+      },
+      "talentIcon": "creep/8"
+    },
+    "creep_creep_blink": {
+      "name": "Blink",
+      "description": "Переміщення на коротку дистанцію, що дозволяє вдертися в бій або швидко втекти.",
+      "blink_range": "ДАЛЬНІСТЬ ЗАСТОСУВАННЯ:",
+      "values": {
+        "blink_range": "1200",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_root_disables dota_ability_behavior_overshoot dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilitymanacost": "50",
+        "abilitycooldown": "15 10",
+        "abilitycastrange": "1200"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "blink_range": "ДАЛЬНІСТЬ ЗАСТОСУВАННЯ:"
+        },
+        "values": {
+          "blink_range": "1200"
+        }
+      },
+      "talentIcon": "creep/9"
+    }
+  },
+  "talent_affects": null,
   "characteristics": {
     "attackrange": "150",
     "attributeprimary": "DOTA_ATTRIBUTE_AGILITY",
@@ -819,5 +1113,6 @@
     "armorphysical": "3.2",
     "baseattackspeed": "125",
     "attackrate": "1.5"
-  }
+  },
+  "description": "Привертає до себе кріпів, створюючи таким чином власну армію"
 }

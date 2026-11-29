@@ -756,9 +756,12 @@
       "values": {
         "stack_duration": "25",
         "bonus_intelligence": "0",
+        "damage_barrier_damage_type": "damage_type_magical",
         "damage_barrier_hero_levelup": "0.5",
         "damage_barrier": "13.5",
-        "barrier_duration": "12"
+        "barrier_duration": "12",
+        "abilitybehavior": "dota_ability_behavior_hidden | dota_ability_behavior_passive dota_ability_behavior_force_no_innate_ui",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -794,6 +797,11 @@
         "lifesteal_duration": "0",
         "lifesteal_amt": "0",
         "scepter_radius": "700",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitycastrange": "875",
         "abilitycooldown": "5 4 3 2",
         "abilitymanacost": "70"
@@ -836,6 +844,10 @@
         "shot_vision": "300",
         "vision_duration": "3.34",
         "creep_damage_pct": "75",
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "1600",
         "abilitycooldown": "15 14 13 12",
         "abilitymanacost": "80 85 90 95"
@@ -870,6 +882,11 @@
       "values": {
         "resist_debuff": "-20 -25 -30 -35",
         "seal_duration": "2.25 3 3.75 4.5",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "700 750 800 850",
         "abilitycooldown": "14",
         "abilitymanacost": "80 90 100 110"
@@ -881,7 +898,7 @@
           "abilitycastrange": "ДАЛЬНІСТЬ ЗАСТОСУВАННЯ:"
         },
         "values": {
-          "resist_debuff": "-20 / -25 / -30 / -35",
+          "resist_debuff": "20 / 25 / 30 / 35",
           "seal_duration": "2.25 / 3 / 3.75 / 4.5",
           "abilitycastrange": "700 / 750 / 800 / 850"
         }
@@ -904,6 +921,10 @@
         "duration": "2",
         "damage": "800 1200 1600",
         "damage_interval": "0.1",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_ignore_backswing",
+        "abilityunitdamagetype": "damage_type_magical",
+        "abilityunittargettype": "dota_unit_target_hero",
+        "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitycastrange": "1200",
         "abilitycooldown": "55 35 15",
         "abilitymanacost": "300 550 800"
@@ -920,6 +941,57 @@
           "damage": "800 / 1200 / 1600"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "skywrath_mage_sky_dome": {
+      "name": "Sky Dome",
+      "description": "Створює кругле магнітне поле, що дає героям усередині нього ухилення від усіх атак, скоєних ззовні. Створення поля виштовхує ворогів з його області дії.",
+      "radius": "РАДІУС ПОЛЯ:",
+      "duration": "ТРИВАЛЬНІСТЬ:",
+      "lore": "Час і простір не важливі.",
+      "values": {
+        "radius": "300",
+        "duration": "10",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden",
+        "abilitycooldown": "20",
+        "abilitymanacost": "80"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "РАДІУС ПОЛЯ:",
+          "duration": "ТРИВАЛЬНІСТЬ:"
+        },
+        "values": {
+          "radius": "300",
+          "duration": "10"
+        }
+      },
+      "talentIcon": "skywrath_mage/10"
+    }
+  },
+  "talent_affects": {
+    "skywrath_mage_arcane_bolt": {
+      "bolt_speed": [
+        8
+      ],
+      "bolt_damage": [
+        4
+      ],
+      "scepter_radius": [
+        2
+      ]
+    },
+    "skywrath_mage_mystic_flare": {
+      "duration": [
+        20,
+        21
+      ]
+    },
+    "skywrath_mage_shield_of_the_scion": {
+      "damage_barrier": [
+        15
+      ]
     }
   },
   "characteristics": {
@@ -941,5 +1013,6 @@
     "armorphysical": "1.3",
     "baseattackspeed": "110",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Застосовує чари із великою шкодою на одну ціль"
 }

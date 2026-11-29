@@ -1,0 +1,70 @@
+.switcher {
+  position: absolute;
+  top: 60px;
+  right: 20px;
+  z-index: 2;
+  display: flex;
+  align-items: stretch;
+  gap: 1px;
+  padding: 1px;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.arrow,
+.grid {
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: rgba(10, 11, 16, 0.82);
+  color: #c5ccd8;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    background-color: rgba(36, 39, 49, 0.95);
+    color: #ffffff;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #f4bf58;
+    outline-offset: -2px;
+  }
+
+  > svg {
+    display: block;
+  }
+}
+
+.arrow {
+  width: 34px;
+}
+
+.grid {
+  width: 72px;
+}
+
+@media (max-width: 1000px) {
+  .switcher {
+    top: 14px;
+    right: 14px;
+  }
+
+  .arrow,
+  .grid {
+    height: 40px;
+  }
+
+  .arrow {
+    width: 30px;
+  }
+
+  .grid {
+    width: 58px;
+  }
+}

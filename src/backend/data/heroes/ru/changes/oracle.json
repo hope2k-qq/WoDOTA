@@ -1,0 +1,194 @@
+{
+  "hero": "oracle",
+  "patches": [
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "oracle_prognosticate_custom",
+          "name": "Prognosticate",
+          "image": "abilities/innate_icon.png",
+          "innate": true,
+          "description": [
+            "Герой способен видеть и сообщать союзникам расположение всех активных рун на карте."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Новая врождённая способность. Пассивная."
+            }
+          ]
+        },
+        {
+          "ability_id": "oracle_fortunes_end_custom",
+          "name": "Fortune's End",
+          "image": "oracle_fortunes_end.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка изменена с 14/12/10/8 на 18/14/10/6 секунд"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Расход маны уменьшен со 100 до 80"
+            },
+            {
+              "parameter": "minimum_purge_duration",
+              "note": "Минимальная длительность оцепенения увеличена с 0,5 до 0,75 секунды"
+            },
+            {
+              "parameter": "maximum_purge_duration",
+              "note": "Максимальная длительность оцепенения увеличена с 2,5 до 2,75 секунды"
+            }
+          ]
+        },
+        {
+          "ability_id": "oracle_fates_edict_custom",
+          "name": "Fate's Edict",
+          "image": "oracle_fates_edict.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "Теперь обезоруживает цель и даёт ей 100% сопротивления магии независимо от того, союзник это или враг"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка изменена с 20 на 34/28/22/16 секунд"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Расход маны увеличен с 50 до 70"
+            },
+            {
+              "parameter": "duration",
+              "note": "Длительность увеличена с 2/2,5/3/3,5 до 3/3,5/4/4,5 секунды"
+            }
+          ]
+        },
+        {
+          "ability_id": "oracle_purifying_flames_custom",
+          "name": "Purifying Flames",
+          "image": "oracle_purifying_flames.webp",
+          "ability_notes": [
+            {
+              "parameter": "heal_per_second",
+              "note": "Лечение в секунду увеличено с 11/22/33/44 до 15/25/35/45"
+            },
+            {
+              "parameter": "duration",
+              "note": "Длительность увеличена с 9 до 10 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "oracle_false_promise_custom",
+          "name": "False Promise",
+          "image": "oracle_false_promise.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка изменена с 90/80/70 на 110/85/60 секунд"
+            },
+            {
+              "parameter": "duration",
+              "note": "Длительность уменьшена с 4/4,5/5 до 3,5/4,25/5 секунд"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_oracle_5",
+            "image": "oracle_5.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Уменьшение всего получаемого урона под действием False Promise усилено с 10%/20% до 15%/30%"
+              }
+            ],
+            "talent_text": "False Promise Уменьшает Весь Получаемый Урон: 15%/30%"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_oracle_21",
+            "image": "oracle_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "«Новая Пассивная Способность: Looking to the Future. Герой может мгновенно ответить на вражескую атаку контратакой с вероятностью 13%. Шанс Уклониться от Любого Урона: 13%» заменено на «Если False Promise не находится на перезарядке, то способность сработает автоматически на 1 Здоровье. По окончании эффекта False Promise герой не может умереть. Вместо этого у него остаётся 10% от Максимального Здоровья»"
+              }
+            ],
+            "talent_text": "Если False Promise не находится на перезарядке, то способность сработает автоматически на 1 Здоровье.\n\nПо окончании эффекта False Promise герой не может умереть. Вместо этого у него остаётся 10% от Максимального Здоровья."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_oracle_17",
+            "image": "oracle_17.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Урон и лечение Rain of Destiny в секунду увеличены с 15 до 30 плюс 80% от восстановления маны"
+              },
+              {
+                "note": "Радиус Rain of Destiny увеличен с 600 до 650"
+              },
+              {
+                "note": "Перезарядка Rain of Destiny увеличена с 21 до 40 секунд"
+              }
+            ],
+            "talent_text": "Новая Активная Способность: Rain of Destiny\n\nГерой вызывает вокруг себя дождь, который наносит врагам урон и излечивает союзников. Всё лечение, получаемое под дождём, уменьшается для врагов и увеличивается для союзников.\n\nУрон/Лечение в Секунду: 30 + 80% от Восстановления Маны\nИзменение Лечения: 15%\nДлительность: 10 сек.\nРадиус: 650\nВремя Перезарядки: 40 сек.\nЗатраты Маны: 150"
+          },
+          {
+            "talent_id": "modifier_oracle_14",
+            "image": "oracle_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "«Если False Promise не находится на перезарядке, то способность сработает автоматически на 1 Здоровье. По окончании эффекта False Promise герой не может умереть. Вместо этого у него остаётся 10% от Максимального Здоровья» заменено на «Новая Пассивная Способность: Diviner's Deck. При получении этой способности и каждые 90 сек. после этого герой вытягивает случайную карту таро. Он всегда знает, какая карта будет следующей. Одновременно может действовать только одна карта. «Смерть»: 40% к Урону от Заклинаний. «Шут»: 20% к Получаемому Золоту. «Мир»: 40% к Интеллекту. «Влюблённые»: 40% к Усилению Лечения. «Башня»: Барьер от всех типов урона с 400 здоровья (восстанавливается, если не получать урон 7 сек.)»"
+              }
+            ],
+            "talent_text": "Новая Пассивная Способность: Diviner's Deck\n\nПри получении этой способности и каждые 90 сек. после этого герой вытягивает случайную карту таро. Он всегда знает, какая карта будет следующей. Одновременно может действовать только одна карта.\n\n<b>«Смерть»</b>: +40% к Урону от Заклинаний\n<b>«Шут»</b>: +20% к Получаемому Золоту\n<b>«Мир»</b>: +40% к Интеллекту\n<b>«Влюблённые»</b>: +40% к Усилению Лечения\n<b>«Башня»</b>: Барьер от всех типов урона с 400 здоровья (восстанавливается, если не получать урон 7 сек.)"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.03",
+      "patch_number": "1.03",
+      "patch_name": "1.03",
+      "patch_timestamp": 1748174400,
+      "hero_notes": [
+        {
+          "parameter": "AttackRange",
+          "note": "Дальность атаки увеличена с 620 до 625",
+          "icon": "/icon_attack_range.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "oracle_fates_edict_custom",
+          "name": "Fate's Edict",
+          "image": "oracle_fates_edict.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCastRange",
+              "note": "Дальность применения изменена с 500/600/700/800 на 700"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    }
+  ]
+}

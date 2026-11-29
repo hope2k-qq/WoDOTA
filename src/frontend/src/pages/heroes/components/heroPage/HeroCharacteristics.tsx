@@ -14,21 +14,24 @@ export const HeroCharacteristics: React.FC<AbilitiesPropsCharacteristics> = ({ h
                         <div className={styles.attribute_title}>{t('strength').toUpperCase()}</div>
                         <div className={styles.attribute_value}>
                             <img src='/str.png' alt='strength'/>
-                            <div>{characteristics.attributebasestrength} + {characteristics.attributestrengthgain}</div>
+                            <div>{characteristics.attributebasestrength}</div>
+                            <div className={styles.attribute_growth}>+ {characteristics.attributestrengthgain}</div>
                         </div>
                     </div>
                     <div className={styles.attribute_block}>
                         <div className={styles.attribute_title}>{t('agility').toUpperCase()}</div>
                         <div className={styles.attribute_value}>
                             <img src='/agi.png' alt='agility'/>
-                            <div>{characteristics.attributebaseagility} + {characteristics.attributeagilitygain}</div>
+                            <div>{characteristics.attributebaseagility}</div>
+                            <div className={styles.attribute_growth}>+ {characteristics.attributeagilitygain}</div>
                         </div>
                     </div>
                     <div className={styles.attribute_block}>
                         <div className={styles.attribute_title}>{t('intelligence').toUpperCase()}</div>
                         <div className={styles.attribute_value}>
                             <img src='/int.png' alt='intelligence'/>
-                            <div>{characteristics.attributebaseintelligence} + {characteristics.attributeintelligencegain}</div>
+                            <div>{characteristics.attributebaseintelligence}</div>
+                            <div className={styles.attribute_growth}>+ {characteristics.attributeintelligencegain}</div>
                         </div>
                     </div>
                     <div className={styles.info_block_attribute}>

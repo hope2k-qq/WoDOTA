@@ -750,7 +750,9 @@
       "values": {
         "movement_speed_pct_hero_levelup": "0.25",
         "movement_speed_pct": "0.5",
-        "cooldown_reduction_pct_hero_levelup": "0.25"
+        "cooldown_reduction_pct_hero_levelup": "0.25",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_skip_for_keybinds dota_ability_behavior_force_no_innate_ui dota_ability_behavior_hidden",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -781,6 +783,11 @@
         "damage": "100 175 250 325",
         "range": "900",
         "speed": "1100",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_point",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitycastrange": "900",
         "abilitycooldown": "9 8 7 6",
         "abilitymanacost": "80 90 100 110"
@@ -810,6 +817,9 @@
         "radius": "450",
         "duration": "2.625 3 3.375 3.75",
         "projectile_speed": "1400",
+        "abilitybehavior": "dota_ability_behavior_aoe | dota_ability_behavior_point",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "900",
         "abilitycooldown": "15 14 13 12",
         "abilityduration": "2.625 3 3.375 3.75",
@@ -852,16 +862,28 @@
         "damage": "25 50 75 100",
         "haunt_duration": "6",
         "siphon_buffer": "250",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_ignore_backswing",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "500",
         "abilitycooldown": "0",
-        "abilitymanacost": "60"
+        "abilitycharges": "1 2 3 4",
+        "abilitymanacost": "60",
+        "abilitychargerestoretime": "40"
       },
       "valuesInfo": {
         "descriptions": {
+          "abilitycharges": "MAX. POČET NABITÍ:",
+          "abilitychargerestoretime": "ZÁKL. DOBA OBNOVENÍ NABITÍ:",
           "damage": "DAMAGE:",
           "haunt_duration": "DURATION:"
         },
         "values": {
+          "abilitycharges": "1 / 2 / 3 / 4",
+          "abilitychargerestoretime": "40",
           "damage": "25 / 50 / 75 / 100",
           "haunt_duration": "6"
         }
@@ -896,6 +918,12 @@
         "average_damage": "61",
         "ghost_spawn_rate": "0.35",
         "movement_bonus": "0",
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "150",
         "abilitymanacost": "200 300 400"
       },
@@ -917,6 +945,54 @@
       }
     }
   },
+  "talent_abilities": {
+    "death_prophet_mourning_ritual": {
+      "name": "Mourning Ritual",
+      "description": "Death Prophet delays a percentage of incoming damage, taking the damage in even intervals over a short duration.",
+      "note0": "Delayed damage matches the damage type of the initial damage and bypasses armor, magic resistance, and damage block.",
+      "delay_pct": "%DAMAGE DELAYED:",
+      "delay_time": "DELAY DURATION:",
+      "damage_interval": "DAMAGE INTERVAL:",
+      "values": {
+        "delay_pct": "15 30",
+        "delay_time": "5",
+        "damage_interval": "1",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "isbreakable": "1"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "delay_pct": "%DAMAGE DELAYED:",
+          "delay_time": "DELAY DURATION:",
+          "damage_interval": "DAMAGE INTERVAL:"
+        },
+        "values": {
+          "delay_pct": "15 / 30",
+          "delay_time": "5",
+          "damage_interval": "1"
+        }
+      },
+      "talentIcon": "death_prophet/17"
+    }
+  },
+  "talent_affects": {
+    "death_prophet_exorcism": {
+      "max_damage": [
+        12
+      ],
+      "average_damage": [
+        12
+      ],
+      "min_damage": [
+        12
+      ]
+    },
+    "death_prophet_silence": {
+      "radius": [
+        10
+      ]
+    }
+  },
   "characteristics": {
     "attackrange": "600",
     "attributeprimary": "DOTA_ATTRIBUTE_ALL",
@@ -936,5 +1012,6 @@
     "armorphysical": "4.7",
     "baseattackspeed": "122",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Může si na pomoc přivolat hejno zlých duchů"
 }

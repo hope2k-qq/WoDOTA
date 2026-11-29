@@ -5,6 +5,7 @@ import { ReactComponent as SearchIcon } from "../../assets/icons/SearchIcon.svg"
 import {useTranslation} from "react-i18next";
 import {getImageUrl} from "../../utils/r2Storage";
 import {useMyData} from "../../context/HeroesDataContext";
+import {ATTRIBUTE_ORDER} from "./heroes.constants";
 
 interface Hero {
     name: string;
@@ -78,10 +79,8 @@ export const HeroesPage: React.FC = () => {
         return groups;
     }, {} as { [key: string]: Hero[] });
 
-    const attributeOrder = ['str', 'agi', 'int', 'uni'];
-
     const sortedGroupedHeroes = Object.keys(groupedHeroes)
-        .sort((a, b) => attributeOrder.indexOf(a) - attributeOrder.indexOf(b))
+        .sort((a, b) => ATTRIBUTE_ORDER.indexOf(a) - ATTRIBUTE_ORDER.indexOf(b))
         .reduce((sorted, key) => {
             sorted[key] = groupedHeroes[key];
             return sorted;

@@ -767,7 +767,9 @@
         "heal_reduction_pct": "12.5",
         "duration": "5",
         "cooldown_reduction_creeps": "0",
-        "cooldown_reduction_heroes": "0"
+        "cooldown_reduction_heroes": "0",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_not_learnable dota_ability_behavior_hidden dota_ability_behavior_force_no_innate_ui",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -793,10 +795,16 @@
       "target_damage": "DAMAGE/HEAL:",
       "abilitycastrange": "CAST RANGE:",
       "values": {
+        "self_damage_damage_type": "damage_type_pure",
         "self_damage": "40",
         "missile_speed": "1300",
         "target_damage": "95 170 245 320",
         "heal_amount": "95 170 245 320",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_both",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_allies_yes_enemies_no",
+        "abilityunitdamagetype": "damage_type_magical",
         "abilitycastrange": "600 625 650 675",
         "abilitycooldown": "8 7 6 5",
         "abilitymanacost": "50 55 60 65"
@@ -829,7 +837,14 @@
       "values": {
         "duration": "12",
         "radius": "675",
+        "damage_absorb_damage_type": "damage_type_none",
         "damage_absorb": "120 150 180 210",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_allies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunitdamagetype": "damage_type_magical",
         "abilitycastrange": "550",
         "abilitycooldown": "12 10 8 6",
         "abilitymanacost": "110 120 130 140"
@@ -864,7 +879,11 @@
         "curse_attack_speed": "10 20 30 40",
         "curse_dps": "15 25 35 45",
         "tower_dps_pct": "100",
-        "curse_interval": "0.495"
+        "curse_interval": "0.495",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunitdamagetype": "damage_type_magical"
       },
       "valuesInfo": {
         "descriptions": {
@@ -875,7 +894,7 @@
         },
         "values": {
           "curse_duration": "2",
-          "curse_slow": "-10 / -15 / -20 / -25",
+          "curse_slow": "10 / 15 / 20 / 25",
           "curse_attack_speed": "10 / 20 / 30 / 40",
           "curse_dps": "15 / 25 / 35 / 45"
         }
@@ -896,6 +915,8 @@
       "values": {
         "hp_threshold": "400",
         "duration": "3 3.75 4.5",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate dota_ability_behavior_ignore_pseudo_queue",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "85 75 65"
       },
       "valuesInfo": {
@@ -908,6 +929,94 @@
           "duration": "3 / 3.75 / 4.5"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "abaddon_jousting": {
+      "name": "Jousting",
+      "description": "After a short delay, the hero makes a raid in the chosen direction, dealing Pure Damage to all enemies in his path. Removes the limit on maximum movement speed during a raid. Ignores obstacles in its path.",
+      "damage_from_speed": "%DAMAGE FROM MOVEMENT SPEED:",
+      "max_distance": "MAX DISTANCE:",
+      "width": "DAMAGE WIDTH:",
+      "values": {
+        "width": "250",
+        "max_distance": "1400",
+        "damage_from_speed": "100",
+        "chargeup_time": "0.6",
+        "turn_rate": "70",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_ignore_backswing dota_ability_behavior_root_disables dota_ability_behavior_hidden",
+        "abilityunitdamagetype": "damage_type_pure",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "abilitycooldown": "15"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "width": "DAMAGE WIDTH:",
+          "max_distance": "MAX DISTANCE:",
+          "damage_from_speed": "%DAMAGE FROM MOVEMENT SPEED:"
+        },
+        "values": {
+          "width": "250",
+          "max_distance": "1400",
+          "damage_from_speed": "100"
+        }
+      },
+      "talentIcon": "abaddon/8"
+    },
+    "abaddon_rain_of_coil": {
+      "name": "Rain of Coil",
+      "description": "Hits random nearby enemies with Mist Coil.",
+      "radius": "RADIUS:",
+      "count": "NUMBER OF MIST COIL:",
+      "interval": "INTERVAL:",
+      "values": {
+        "radius": "750",
+        "count": "6",
+        "interval": "0.5",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden",
+        "abilitycooldown": "25"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "RADIUS:",
+          "count": "NUMBER OF MIST COIL:",
+          "interval": "INTERVAL:"
+        },
+        "values": {
+          "radius": "750",
+          "count": "6",
+          "interval": "0.5"
+        }
+      },
+      "talentIcon": "abaddon/21"
+    }
+  },
+  "talent_affects": {
+    "abaddon_aphotic_shield": {
+      "damage_absorb": [
+        20
+      ]
+    },
+    "abaddon_death_coil": {
+      "self_damage": [
+        15
+      ],
+      "heal_amount": [
+        18
+      ],
+      "target_damage": [
+        18
+      ]
+    },
+    "abaddon_frostmourne": {
+      "curse_dps": [
+        3
+      ]
+    },
+    "abaddon_rain_of_coil": {
+      "radius": [
+        16
+      ]
     }
   },
   "characteristics": {
@@ -929,5 +1038,6 @@
     "armorphysical": "2.7",
     "baseattackspeed": "122",
     "attackrate": "1.5"
-  }
+  },
+  "description": "Chrání sebe nebo své spojence před útoky"
 }

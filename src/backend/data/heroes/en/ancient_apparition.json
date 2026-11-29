@@ -758,7 +758,10 @@
         "str_reduction": "0.2",
         "tooltip_scepter_bonus": "0.8",
         "str_reduction_duration": "4",
-        "movement_slow_pct": "2"
+        "movement_slow_pct": "2",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden dota_ability_behavior_force_no_innate_ui",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no"
       },
       "valuesInfo": {
         "descriptions": {
@@ -794,6 +797,12 @@
         "damage": "20 40 60 80",
         "break_distance": "725 750 775 800",
         "stun_duration": "1.5 1.9 2.3 2.7",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_ignore_backswing",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "700 800 900 1000",
         "abilitycooldown": "15 13 11 9",
         "abilitymanacost": "110 115 120 125"
@@ -831,8 +840,12 @@
         "movement_speed_pct": "-8",
         "spell_resist_pct": "-8 -9.5 -11 -12.5",
         "vision_aoe": "200 220 240 260",
+        "shard_dps_damage_type": "damage_type_magical",
         "shard_dps": "10 20 30 40",
         "vortex_duration": "6 8 10 12",
+        "abilitybehavior": "dota_ability_behavior_aoe | dota_ability_behavior_point dota_ability_behavior_ignore_backswing",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "1200",
         "abilitymanacost": "40 55 70 85"
       },
@@ -846,8 +859,8 @@
         },
         "values": {
           "radius": "275",
-          "movement_speed_pct": "-8",
-          "spell_resist_pct": "-8 / -9.5 / -11 / -12.5",
+          "movement_speed_pct": "8",
+          "spell_resist_pct": "8 / 9.5 / 11 / 12.5",
           "shard_dps": "10 / 20 / 30 / 40",
           "vortex_duration": "6 / 8 / 10 / 12"
         }
@@ -869,7 +882,13 @@
         "duration": "0.7 0.8 0.9 1",
         "attack_range_bonus": "60 90 120 150",
         "abilitymanacost": "35",
-        "abilitycooldown": "12 9 6 3"
+        "abilitycooldown": "12 9 6 3",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_autocast dota_ability_behavior_attack",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes"
       },
       "valuesInfo": {
         "descriptions": {
@@ -880,7 +899,7 @@
         },
         "values": {
           "damage": "30 / 60 / 90 / 120",
-          "slow": "-100",
+          "slow": "100",
           "duration": "0.7 / 0.8 / 0.9 / 1",
           "attack_range_bonus": "60 / 90 / 120 / 150"
         }
@@ -915,9 +934,14 @@
         "speed": "1500",
         "kill_pct": "12 13 14",
         "target_sight_radius": "500",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "0",
         "abilitycooldown": "60 50 40",
-        "abilitymanacost": "175"
+        "abilitymanacost": "175",
+        "abilitydamage": "250 325 400"
       },
       "valuesInfo": {
         "descriptions": {
@@ -933,6 +957,30 @@
           "kill_pct": "12 / 13 / 14"
         }
       }
+    }
+  },
+  "talent_abilities": {},
+  "talent_affects": {
+    "ancient_apparition_chilling_touch": {
+      "damage": [
+        9
+      ]
+    },
+    "ancient_apparition_cold_feet": {
+      "damage": [
+        15
+      ]
+    },
+    "ancient_apparition_ice_blast": {
+      "frostbite_duration": [
+        19
+      ]
+    },
+    "ancient_apparition_ice_vortex": {
+      "shard_dps": [
+        1,
+        3
+      ]
     }
   },
   "characteristics": {
@@ -954,5 +1002,6 @@
     "armorphysical": "2.3",
     "baseattackspeed": "120",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Launches a powerful icy blast from anywhere on the map"
 }

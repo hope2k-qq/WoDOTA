@@ -790,7 +790,9 @@
         "sai_swap_bonus_movement_speed": "12",
         "sai_swap_duration": "2",
         "katana_swap_bonus_damage": "12",
-        "katana_agility_bonus_base_damage": "16"
+        "katana_agility_bonus_base_damage_damage_type": "damage_type_physical",
+        "katana_agility_bonus_base_damage": "16",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_ignore_backswing dota_ability_behavior_immediate dota_ability_behavior_ignore_invisible dota_ability_behavior_ignore_silence"
       },
       "valuesInfo": {
         "descriptions": {
@@ -831,7 +833,9 @@
       "katana_strikes": "КІЛЬКІСТЬ ВИПАДІВ:",
       "katana_radius": "ШИРИНА ВИПАДІВ:",
       "values": {
+        "katana_echo_damage_damage_type": "damage_type_physical",
         "katana_echo_damage": "70 80 90 100",
+        "echo_hero_damage_damage_type": "damage_type_physical",
         "echo_hero_damage": "20 40 60 80",
         "katana_strikes": "2",
         "strike_interval": "1.2",
@@ -840,6 +844,10 @@
         "travel_distance": "250",
         "tag_slow": "-100",
         "tag_slow_duration": "0.25",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_ignore_backswing dota_ability_behavior_dont_resume_movement",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_physical",
         "abilitycastrange": "800",
         "abilitycooldown": "21 18 15 12",
         "abilitymanacost": "75 90 105 120"
@@ -877,6 +885,10 @@
         "creep_lifesteal_reduction_pct": "40",
         "debuff_duration": "0.7 0.8 0.9 1",
         "katana_ms_slow_pct": "-70 -80 -90 -100",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_ignore_backswing dota_ability_behavior_root_disables dota_ability_behavior_dont_resume_movement",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic dota_unit_target_tree",
+        "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitymanacost": "40",
         "abilitycooldown": "13 11 9 7",
         "abilitycastrange": "700 800 900 1000"
@@ -888,7 +900,7 @@
         },
         "values": {
           "debuff_duration": "0.7 / 0.8 / 0.9 / 1",
-          "katana_ms_slow_pct": "-70 / -80 / -90 / -100"
+          "katana_ms_slow_pct": "70 / 80 / 90 / 100"
         }
       }
     },
@@ -904,11 +916,19 @@
       "shard_description": "Боривітер отримує %lifesteal_pct%%% вампіризму під час проштрикування, а якщо така атака здійснюється ззаду, то ціль приголомшується. Збільшує максимальну кількість зарядів для вибуху.",
       "values": {
         "katana_bleed_duration": "7",
+        "katana_bleed_attack_damage_pct_damage_type": "damage_type_physical",
         "katana_bleed_attack_damage_pct": "3 6 9 12",
         "heal_reduction_pct": "0",
         "impale_duration": "0.5",
+        "bleed_as_rupture_pct_damage_type": "damage_type_physical",
         "bleed_as_rupture_pct": "50",
         "max_stacks": "500",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunitdamagetype": "damage_type_physical",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "200",
         "abilitymanacost": "40",
         "abilitycooldown": "20 15 10 5"
@@ -944,12 +964,19 @@
         "strike_interval": "0.25",
         "strikes": "4",
         "radius": "450",
+        "base_damage_damage_type": "damage_type_pure",
         "base_damage": "40 70 100",
+        "max_health_damage_pct_damage_type": "damage_type_pure",
         "max_health_damage_pct": "2.5",
         "lifesteal_pct": "100",
         "magic_resist": "100",
         "hard_dispel": "1",
         "invuln_period": "0.2",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_aoe dota_ability_behavior_ignore_backswing",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunitdamagetype": "damage_type_pure",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
         "abilitymanacost": "100 125 150",
         "abilitycooldown": "40 35 30"
       },
@@ -970,61 +997,6 @@
         }
       }
     },
-    "kez_switch_weapons": {
-      "name": "Зміна дисципліни",
-      "lore": "Колишні послідовники Шодо, очільники ордену казураїв, можуть без зусиль обирати з-поміж двох дисциплін бойової майстерності — між саями та клинком.",
-      "description": "Англійською: <b><font color='#F2A93E'>Switch Discipline</font></b>\\nБоривітер перемикається між своїми казурайською катаною і саями ордену Шодо.\n\nЗалежно від спорядженої зброї він здобуває різні можливості та здібності. Рівень здібностей підвищується разом, а якщо здібність застосувати, то альтернативна збройова здібність теж починає заряджатися.\n\nБоривітер завдає додаткової шкоди під час першого влучання катаною чи здібністю після перемикання на катану та здобуває додаткову швидкість після перемикання на саї.",
-      "katana_base_attack_time": "БАЗОВИЙ ІНТЕРВАЛ АТАКИ (КАТАНА):",
-      "katana_attack_range": "ДАЛЬНІСТЬ АТАКИ (КАТАНА):",
-      "katana_agility_bonus_base_damage": "%ДОД. УРОН ВІД СПРИТНОСТІ (КАТАНА):",
-      "katana_base_ms": "ШВИДКІСТЬ ПЕРЕСУВАННЯ З КАТАНОЮ:",
-      "sai_base_ms": "ШВИДКІСТЬ ПЕРЕСУВАННЯ З САЯМИ:",
-      "sai_base_attack_time": "БАЗОВИЙ ІНТЕРВАЛ АТАКИ (САЇ):",
-      "sai_attack_range": "ДАЛЬНІСТЬ АТАКИ (САЇ):",
-      "scepter_description": "Зарядка альтернативної збройової здібності після застосування поточної не починається, якщо остання використовується вперше в межах %scepter_cooldown_timer% с після Зміни дисципліни або вже заряджається.<br><br>Застосування будь-якої збройової здібності оновлює зарядку Зміни дисципліни.",
-      "katana_swap_bonus_damage": "%ДОД. УРОН ПРИ ПЕРЕМИКАННІ НА КАТАНУ:",
-      "sai_swap_bonus_movement_speed": "%ДОД. ШВИДКІСТЬ ПЕРЕСУВАННЯ ПРИ ПЕРЕМИКАННІ НА САЇ:",
-      "sai_swap_duration": "ТРИВАЛІСТЬ ПРИСКОРЕННЯ ПРИ ПЕРЕМИКАННІ НА САЇ:",
-      "abilitycooldown": "ПЕРЕЗАРЯДКА:",
-      "values": {
-        "katana_attack_range": "225",
-        "katana_base_attack_time": "1.9",
-        "sai_attack_range": "150",
-        "sai_base_attack_time": "1.5",
-        "scepter_cooldown_timer": "3",
-        "abilitycooldown_hero_levelup": "-0.25",
-        "abilitycooldown": "8",
-        "sai_swap_bonus_movement_speed": "12",
-        "sai_swap_duration": "2",
-        "katana_swap_bonus_damage": "12",
-        "katana_agility_bonus_base_damage": "16"
-      },
-      "valuesInfo": {
-        "descriptions": {
-          "katana_attack_range": "ДАЛЬНІСТЬ АТАКИ (КАТАНА):",
-          "katana_base_attack_time": "БАЗОВИЙ ІНТЕРВАЛ АТАКИ (КАТАНА):",
-          "sai_attack_range": "ДАЛЬНІСТЬ АТАКИ (САЇ):",
-          "sai_base_attack_time": "БАЗОВИЙ ІНТЕРВАЛ АТАКИ (САЇ):",
-          "abilitycooldown": "ПЕРЕЗАРЯДКА:",
-          "sai_swap_bonus_movement_speed": "%ДОД. ШВИДКІСТЬ ПЕРЕСУВАННЯ ПРИ ПЕРЕМИКАННІ НА САЇ:",
-          "sai_swap_duration": "ТРИВАЛІСТЬ ПРИСКОРЕННЯ ПРИ ПЕРЕМИКАННІ НА САЇ:",
-          "katana_swap_bonus_damage": "%ДОД. УРОН ПРИ ПЕРЕМИКАННІ НА КАТАНУ:",
-          "katana_agility_bonus_base_damage": "%ДОД. УРОН ВІД СПРИТНОСТІ (КАТАНА):"
-        },
-        "values": {
-          "katana_attack_range": "225",
-          "katana_base_attack_time": "1.9",
-          "sai_attack_range": "150",
-          "sai_base_attack_time": "1.5",
-          "abilitycooldown": "8",
-          "abilitycooldown_hero_levelup": "-0.25",
-          "sai_swap_bonus_movement_speed": "12",
-          "sai_swap_duration": "2",
-          "katana_swap_bonus_damage": "12",
-          "katana_agility_bonus_base_damage": "16"
-        }
-      }
-    },
     "kez_falcon_rush": {
       "name": "Falcon Rush",
       "lore": "Стародавня бойова техніка Шодо використовувалася для полювання на швидших літаючих ворогів. Вона полягає в здобутті переваги та завданні численних атак упродовж одного панічного помаху крил жертви.",
@@ -1039,11 +1011,16 @@
       "values": {
         "rush_range": "525",
         "rush_speed": "850",
+        "base_echo_damage_damage_type": "damage_type_physical",
         "base_echo_damage": "30 35 40 45",
         "slow_resist": "15 30 45 60",
         "duration": "3.75 4.5 5.25 6",
         "break_range": "825",
         "echo_proc_chance_reduction": "50",
+        "abilitybehavior": "dota_ability_behavior_hidden | dota_ability_behavior_no_target dota_ability_behavior_immediate dota_ability_behavior_ignore_backswing dota_ability_behavior_show_in_guides",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycooldown": "21 18 15 12",
         "abilitymanacost": "85 90 95 100"
       },
@@ -1076,9 +1053,15 @@
       "silence_duration": "ТРИВАЛЬНІСТЬ БЕЗМОВИ:",
       "values": {
         "radius": "275",
+        "damage_damage_type": "damage_type_physical",
         "damage": "60 120 180 240",
         "speed": "2000",
         "silence_duration": "2 2.25 2.5 2.75",
+        "abilitybehavior": "dota_ability_behavior_hidden | dota_ability_behavior_unit_target dota_ability_behavior_ignore_backswing dota_ability_behavior_show_in_guides",
+        "abilityunitdamagetype": "damage_type_physical",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitycastrange": "1200",
         "abilitymanacost": "60 65 70 75",
         "abilitycooldown": "13 11 9 7"
@@ -1120,6 +1103,9 @@
         "base_crit_pct": "118.75 137.5 156.25 175",
         "parry_bonus_crit": "0",
         "parry_stun_duration": "0.4",
+        "abilitybehavior": "dota_ability_behavior_hidden | dota_ability_behavior_point dota_ability_behavior_immediate dota_ability_behavior_ignore_backswing dota_ability_behavior_dont_cancel_movement dota_ability_behavior_show_in_guides",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
         "abilitymanacost": "30 20 10 0",
         "abilitycooldown": "20 15 10 5"
       },
@@ -1160,6 +1146,11 @@
         "basic_dispel": "1",
         "fade_delay": "0",
         "apply_parry_bonus": "1",
+        "abilitybehavior": "dota_ability_behavior_hidden | dota_ability_behavior_no_target dota_ability_behavior_ignore_backswing dota_ability_behavior_show_in_guides",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
         "abilitycastrange": "0",
         "abilitymanacost": "100 125 150",
         "abilitycooldown": "40 35 30"
@@ -1182,6 +1173,67 @@
       }
     }
   },
+  "talent_abilities": {},
+  "talent_affects": {
+    "kez_echo_slash": {
+      "strike_interval": [
+        2
+      ],
+      "katana_strikes": [
+        7
+      ],
+      "echo_hero_damage": [
+        17
+      ],
+      "katana_echo_damage": [
+        3
+      ]
+    },
+    "kez_falcon_rush": {
+      "rush_range": [
+        10
+      ]
+    },
+    "kez_grappling_claw": {
+      "debuff_duration": [
+        19
+      ]
+    },
+    "kez_kazurai_katana": {
+      "katana_bleed_attack_damage_pct": [
+        5
+      ],
+      "bleed_as_rupture_pct": [
+        7
+      ],
+      "max_stacks": [
+        7
+      ]
+    },
+    "kez_raptor_dance": {
+      "strikes": [
+        6
+      ]
+    },
+    "kez_shodo_sai": {
+      "sai_proc_vuln_chance": [
+        8
+      ],
+      "base_crit_pct": [
+        12
+      ]
+    },
+    "kez_switch_weapons": {
+      "katana_agility_bonus_base_damage": [
+        1
+      ]
+    },
+    "kez_talon_toss": {
+      "damage": [
+        15
+      ]
+    }
+  },
   "characteristics": {
     "attackrange": "225",
     "attributeprimary": "DOTA_ATTRIBUTE_AGILITY",
@@ -1196,10 +1248,11 @@
     "mana": "315",
     "manaregen": "1.3",
     "healthregen": "3.5",
-    "attackdamagemin": "48",
-    "attackdamagemax": "54",
+    "attackdamagemin": "47",
+    "attackdamagemax": "53",
     "armorphysical": "5.2",
     "baseattackspeed": "125",
     "attackrate": "1.9"
-  }
+  },
+  "description": "Гнучкий майстер ближнього бою із двома наборами зброї та здібностей"
 }

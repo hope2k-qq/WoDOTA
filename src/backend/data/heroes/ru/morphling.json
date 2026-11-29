@@ -779,7 +779,9 @@
         "cast_range_per_str": "20",
         "slow_resist_per_str": "10",
         "model_scale_min": "-20",
-        "model_scale_max": "40"
+        "model_scale_max": "40",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_not_learnable dota_ability_behavior_force_no_innate_ui dota_ability_behavior_hidden",
+        "spelldispellabletype": "spell_dispellable_no"
       },
       "valuesInfo": {
         "descriptions": {
@@ -811,6 +813,9 @@
         "speed": "1250",
         "width": "200",
         "damage": "75 150 225 300",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_ignore_backswing dota_ability_behavior_root_disables",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitymanacost": "115",
         "abilitycastrange": "700 800 900 1000",
         "abilitycooldown": "21 18 15 12"
@@ -849,6 +854,11 @@
         "knockback_max": "350",
         "projectile_speed": "1150",
         "shared_cooldown": "3",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitycastrange": "600 700 800 900",
         "abilitycooldown": "10",
         "abilitymanacost": "40 50 60 70"
@@ -889,6 +899,7 @@
         "morph_cooldown": "0.25 0.12 0.08 0.06",
         "morph_rate": "4 8 12 16",
         "mana_cost": "10",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_toggle",
         "abilitycooldown": "0"
       },
       "valuesInfo": {
@@ -915,6 +926,7 @@
         "morph_cooldown": "0.25 0.12 0.08 0.06",
         "morph_rate": "4 8 12 16",
         "mana_cost": "10",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_toggle",
         "abilitycooldown": "0"
       },
       "valuesInfo": {
@@ -940,6 +952,11 @@
       "abilitycastrange": "ДАЛЬНОСТЬ ПРИМЕНЕНИЯ:",
       "values": {
         "duration": "24",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_both",
+        "abilityunittargettype": "dota_unit_target_hero",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "700 850 1000",
         "abilitycooldown": "140 100 60",
         "abilitymanacost": "50"
@@ -954,6 +971,188 @@
           "abilitycastrange": "700 / 850 / 1000"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "morphling_waterraze1": {
+      "name": "Waterraze",
+      "description": "Герой создаёт гейзер прямо перед собой, нанося урон всем врагам в зоне действия. Накладывает на жертву складывающийся эффект, увеличивающий урон от этой способности с каждым её попаданием, а также уменьшающий скорость передвижения и поворота. Максимум эффектов: 9",
+      "shadowraze_damage": "БАЗОВЫЙ УРОН:",
+      "shadowraze_radius": "РАДИУС:",
+      "shadowraze_range": "ДАЛЬНОСТЬ ПРИМЕНЕНИЯ:",
+      "bonus_damage_mana": "%ДОП. УРОН ЗА ПОПАДАНИЕ ОТ МАНЫ:",
+      "duration": "ДЛИТЕЛЬНОСТЬ ЭФФЕКТА:",
+      "movement_speed_pct": "%ЗАМЕДЛЕНИЕ ПЕРЕДВИЖЕНИЯ:",
+      "turn_rate_pct": "%ЗАМЕДЛЕНИЕ ПОВОРОТА:",
+      "lore": "Фирменный метод полива воды.",
+      "note0": "Длительность эффекта обновляется при каждом наложении.",
+      "values": {
+        "shadowraze_damage": "80 160 240",
+        "bonus_damage_mana": "2",
+        "shadowraze_radius": "250",
+        "shadowraze_range": "250",
+        "duration": "8",
+        "movement_speed_pct": "-12",
+        "turn_rate_pct": "-30",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_ignore_backswing dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitymanacost": "60",
+        "abilitycooldown": "11"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "shadowraze_damage": "БАЗОВЫЙ УРОН:",
+          "bonus_damage_mana": "%ДОП. УРОН ЗА ПОПАДАНИЕ ОТ МАНЫ:",
+          "shadowraze_radius": "РАДИУС:",
+          "shadowraze_range": "ДАЛЬНОСТЬ ПРИМЕНЕНИЯ:",
+          "duration": "ДЛИТЕЛЬНОСТЬ ЭФФЕКТА:",
+          "movement_speed_pct": "%ЗАМЕДЛЕНИЕ ПЕРЕДВИЖЕНИЯ:",
+          "turn_rate_pct": "%ЗАМЕДЛЕНИЕ ПОВОРОТА:"
+        },
+        "values": {
+          "shadowraze_damage": "80 / 160 / 240",
+          "bonus_damage_mana": "2",
+          "shadowraze_radius": "250",
+          "shadowraze_range": "250",
+          "duration": "8",
+          "movement_speed_pct": "12",
+          "turn_rate_pct": "30"
+        }
+      },
+      "talentIcon": "morphling/15"
+    },
+    "morphling_waterraze2": {
+      "name": "Waterraze",
+      "description": "Герой создаёт гейзер прямо перед собой, нанося урон всем врагам в зоне действия. Накладывает на жертву складывающийся эффект, увеличивающий урон от этой способности с каждым её попаданием, а также уменьшающий скорость передвижения и поворота. Максимум эффектов: 9",
+      "shadowraze_damage": "БАЗОВЫЙ УРОН:",
+      "shadowraze_radius": "РАДИУС:",
+      "shadowraze_range": "ДАЛЬНОСТЬ ПРИМЕНЕНИЯ:",
+      "bonus_damage_mana": "%ДОП. УРОН ЗА ПОПАДАНИЕ ОТ МАНЫ:",
+      "duration": "ДЛИТЕЛЬНОСТЬ ЭФФЕКТА:",
+      "movement_speed_pct": "%ЗАМЕДЛЕНИЕ ПЕРЕДВИЖЕНИЯ:",
+      "turn_rate_pct": "%ЗАМЕДЛЕНИЕ ПОВОРОТА:",
+      "lore": "Фирменный метод полива воды.",
+      "note0": "Длительность эффекта обновляется при каждом наложении.",
+      "values": {
+        "shadowraze_damage": "80 160 240",
+        "bonus_damage_mana": "2",
+        "shadowraze_radius": "250",
+        "shadowraze_range": "450",
+        "duration": "8",
+        "movement_speed_pct": "-12",
+        "turn_rate_pct": "-30",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_ignore_backswing dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilitymanacost": "60",
+        "abilitycooldown": "11"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "shadowraze_damage": "БАЗОВЫЙ УРОН:",
+          "bonus_damage_mana": "%ДОП. УРОН ЗА ПОПАДАНИЕ ОТ МАНЫ:",
+          "shadowraze_radius": "РАДИУС:",
+          "shadowraze_range": "ДАЛЬНОСТЬ ПРИМЕНЕНИЯ:",
+          "duration": "ДЛИТЕЛЬНОСТЬ ЭФФЕКТА:",
+          "movement_speed_pct": "%ЗАМЕДЛЕНИЕ ПЕРЕДВИЖЕНИЯ:",
+          "turn_rate_pct": "%ЗАМЕДЛЕНИЕ ПОВОРОТА:"
+        },
+        "values": {
+          "shadowraze_damage": "80 / 160 / 240",
+          "bonus_damage_mana": "2",
+          "shadowraze_radius": "250",
+          "shadowraze_range": "450",
+          "duration": "8",
+          "movement_speed_pct": "12",
+          "turn_rate_pct": "30"
+        }
+      },
+      "talentIcon": "morphling/15"
+    },
+    "morphling_waterraze3": {
+      "name": "Waterraze",
+      "description": "Герой создаёт гейзер прямо перед собой, нанося урон всем врагам в зоне действия. Накладывает на жертву складывающийся эффект, увеличивающий урон от этой способности с каждым её попаданием, а также уменьшающий скорость передвижения и поворота. Максимум эффектов: 9",
+      "shadowraze_damage": "БАЗОВЫЙ УРОН:",
+      "shadowraze_radius": "РАДИУС:",
+      "shadowraze_range": "ДАЛЬНОСТЬ ПРИМЕНЕНИЯ:",
+      "bonus_damage_mana": "%ДОП. УРОН ЗА ПОПАДАНИЕ ОТ МАНЫ:",
+      "duration": "ДЛИТЕЛЬНОСТЬ ЭФФЕКТА:",
+      "movement_speed_pct": "%ЗАМЕДЛЕНИЕ ПЕРЕДВИЖЕНИЯ:",
+      "turn_rate_pct": "%ЗАМЕДЛЕНИЕ ПОВОРОТА:",
+      "lore": "Фирменный метод полива воды.",
+      "note0": "Длительность эффекта обновляется при каждом наложении.",
+      "values": {
+        "shadowraze_damage": "80 160 240",
+        "bonus_damage_mana": "2",
+        "shadowraze_radius": "250",
+        "shadowraze_range": "700",
+        "duration": "8",
+        "movement_speed_pct": "-12",
+        "turn_rate_pct": "-30",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_ignore_backswing dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitymanacost": "60",
+        "abilitycooldown": "11"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "shadowraze_damage": "БАЗОВЫЙ УРОН:",
+          "bonus_damage_mana": "%ДОП. УРОН ЗА ПОПАДАНИЕ ОТ МАНЫ:",
+          "shadowraze_radius": "РАДИУС:",
+          "shadowraze_range": "ДАЛЬНОСТЬ ПРИМЕНЕНИЯ:",
+          "duration": "ДЛИТЕЛЬНОСТЬ ЭФФЕКТА:",
+          "movement_speed_pct": "%ЗАМЕДЛЕНИЕ ПЕРЕДВИЖЕНИЯ:",
+          "turn_rate_pct": "%ЗАМЕДЛЕНИЕ ПОВОРОТА:"
+        },
+        "values": {
+          "shadowraze_damage": "80 / 160 / 240",
+          "bonus_damage_mana": "2",
+          "shadowraze_radius": "250",
+          "shadowraze_range": "700",
+          "duration": "8",
+          "movement_speed_pct": "12",
+          "turn_rate_pct": "30"
+        }
+      },
+      "talentIcon": "morphling/15"
+    }
+  },
+  "talent_affects": {
+    "morphling_adaptive_strike_agi": {
+      "damage_max": [
+        4
+      ],
+      "damage_min": [
+        4
+      ],
+      "damage_base": [
+        2
+      ]
+    },
+    "morphling_adaptive_strike_str": {
+      "shared_cooldown": [
+        7
+      ]
+    },
+    "morphling_morph_agi": {
+      "mana_cost": [
+        1
+      ]
+    },
+    "morphling_morph_str": {
+      "mana_cost": [
+        1
+      ]
+    },
+    "morphling_replicate": {
+      "duration": [
+        19
+      ]
     }
   },
   "characteristics": {
@@ -975,5 +1174,6 @@
     "armorphysical": "3.2",
     "baseattackspeed": "125",
     "attackrate": "1.5"
-  }
+  },
+  "description": "Обходит врагов, превращаясь в волну"
 }

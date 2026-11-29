@@ -748,7 +748,9 @@
     "oracle_prognosticate": {
       "name": "Пророкування",
       "description": "Герой здатний бачити та повідомляти союзникам розташування всіх активних рун на карті.",
-      "values": {},
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_skip_for_keybinds dota_ability_behavior_innate_ui"
+      },
       "valuesInfo": {
         "descriptions": {},
         "values": {}
@@ -773,6 +775,12 @@
         "minimum_purge_duration": "0.75",
         "maximum_purge_duration": "2.75",
         "radius": "350",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_aoe dota_ability_behavior_channelled dota_ability_behavior_dont_cancel_channel",
+        "abilityunittargetteam": "dota_unit_target_team_both",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "850",
         "abilitycooldown": "18 14 10 6",
         "abilitymanacost": "80"
@@ -803,6 +811,11 @@
       "values": {
         "duration": "3 3.5 4 4.5",
         "magic_damage_resistance_pct_tooltip": "100",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy | dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_allies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "700",
         "abilitycooldown": "34 28 22 16",
         "abilitymanacost": "70"
@@ -834,6 +847,12 @@
         "total_heal_tooltip": "150 250 350 450",
         "duration": "10",
         "tick_rate": "1",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_friendly | dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "850",
         "abilitycooldown": "2.5",
         "abilitymanacost": "75"
@@ -866,6 +885,11 @@
         "duration": "3.5 4.25 5",
         "radius": "400",
         "heal_amp_pct": "100",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero",
+        "spellimmunitytype": "spell_immunity_allies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "700 850 1000",
         "abilitymanacost": "100 150 200",
         "abilitycooldown": "110 85 60"
@@ -882,6 +906,122 @@
           "abilitycastrange": "700 / 850 / 1000"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "oracle_change_of_fate": {
+      "name": "Change of Fate's",
+      "description": "Спотворює долю вибраної мети, під час дії ефекту все одержуване лікування - наносить чисту шкоду, а всю одержувану шкоду - зцілює.",
+      "lore": "Повертаючись зі своїх вселенських мандрівок, пророки віщають вогняні слова мовами плоті.",
+      "abilitycastrange": "ДАЛЬНІСТЬ ЗАСТОСУВАННЯ:",
+      "duration": "ТРИВАЛЬНІСТЬ:",
+      "values": {
+        "duration": "5",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_hidden",
+        "abilityunittargetteam": "dota_unit_target_team_enemy | dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitycastrange": "500 600 700 800",
+        "abilitycooldown": "18",
+        "abilitymanacost": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "ТРИВАЛЬНІСТЬ:",
+          "abilitycastrange": "ДАЛЬНІСТЬ ЗАСТОСУВАННЯ:"
+        },
+        "values": {
+          "duration": "5",
+          "abilitycastrange": "500 / 600 / 700 / 800"
+        }
+      },
+      "talentIcon": "oracle/7"
+    },
+    "oracle_rain_of_destiny": {
+      "name": "Rain of Destiny",
+      "description": "Герой викликає навколо себе дощ, який завдає ворогам шкоди і виліковує союзників. Все лікування, що отримується під дощем, зменшується для ворогів і збільшується для союзників.",
+      "lore": "Поєднуючи астральні та атмосферні сили, Нериф спотворює єдину реальність у парадоксальному союзі.",
+      "radius": "РАДІУС:",
+      "duration": "ТРИВАЛЬНІСТЬ:",
+      "damage": "ШКОДИ/ЛІКУВАННЯ ЗА СЕКУНДУ:",
+      "heal_amp": "%ЗМІНА ЛІКУВАННЯ:",
+      "base": "УРОН/ЛІКУВАННЯ В СЕКУНДУ:",
+      "percent": "%УРОН/ЛІКУВАННЯ В СЕКУНДУ ВІД ВІДНОВЛЕННЯ МАНИ:",
+      "values": {
+        "radius": "650",
+        "duration": "10",
+        "heal_amp": "15",
+        "base": "30",
+        "percent": "80",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden dota_ability_behavior_immediate",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilitycastrange": "650",
+        "abilitycooldown": "40",
+        "abilitymanacost": "150"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "РАДІУС:",
+          "duration": "ТРИВАЛЬНІСТЬ:",
+          "heal_amp": "%ЗМІНА ЛІКУВАННЯ:",
+          "base": "УРОН/ЛІКУВАННЯ В СЕКУНДУ:",
+          "percent": "%УРОН/ЛІКУВАННЯ В СЕКУНДУ ВІД ВІДНОВЛЕННЯ МАНИ:"
+        },
+        "values": {
+          "radius": "650",
+          "duration": "10",
+          "heal_amp": "15",
+          "base": "30",
+          "percent": "80"
+        }
+      },
+      "talentIcon": "oracle/17"
+    },
+    "oracle_diviners_deck": {
+      "name": "Колода віщуна",
+      "description": "Англійською: <b><font color='#F2A93E'>Diviner's Deck</font></b>\\nОракул одразу витягує випадкову карту Таро і продовжує їх витягувати кожні %duration% с для отримання картових ефектів на %duration% с. Оракул завжди знає, яку карту Таро витягне наступною.<br><br><b>Смерть</b>: %spell_amplification%%% до посилення чарів<br><b>Блазень</b>: %gold_bonus_pct%%% до приросту золота<br><b>Світ</b>: %int_bonus_pct%%% до збільшення інтелекту<br><b>Закохані</b>: %heal_amplification%%% до посилення лікування<br><b>Вежа</b>: %barrier_amount% до бар’єру від усієї шкоди (регенерується через %barrier_restore_time% с після останньої зазнаної шкоди)",
+      "values": {
+        "enabled": "0",
+        "duration": "90",
+        "spell_amplification": "40",
+        "gold_bonus_pct": "20",
+        "int_bonus_pct": "40",
+        "heal_amplification": "40",
+        "barrier_amount": "400",
+        "barrier_restore_time": "7",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden",
+        "spelldispellabletype": "spell_dispellable_no"
+      },
+      "valuesInfo": {
+        "descriptions": {},
+        "values": {}
+      },
+      "talentIcon": "oracle/14"
+    }
+  },
+  "talent_affects": {
+    "oracle_fates_edict": {
+      "duration": [
+        12
+      ]
+    },
+    "oracle_fortunes_end": {
+      "channel_time": [
+        10
+      ],
+      "damage": [
+        11
+      ]
+    },
+    "oracle_purifying_flames": {
+      "damage": [
+        20
+      ],
+      "heal_per_second": [
+        6
+      ]
     }
   },
   "characteristics": {
@@ -903,5 +1043,6 @@
     "armorphysical": "4.3",
     "baseattackspeed": "120",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Видозмінює долі героїв за допомогою своїх здібностей"
 }

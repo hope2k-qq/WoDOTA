@@ -217,7 +217,10 @@
           "talentInfo": "#modifier_night_stalker_7",
           "level": "1",
           "imagePath": "night_stalker/7",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_night_stalker_14"
+          ]
         },
         {
           "id": "empty_20"
@@ -447,7 +450,10 @@
           "talentInfo": "#modifier_night_stalker_14",
           "level": "1",
           "imagePath": "night_stalker/14",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_night_stalker_7"
+          ]
         },
         {
           "id": "empty_20"
@@ -768,7 +774,11 @@
         "bonus_movement_speed_pct_night_custom_levelup_interval": "3",
         "bonus_movement_speed_pct_night_custom": "12",
         "bonus_attack_speed_night_custom_hero_levelup": "2",
-        "bonus_attack_speed_night_custom": "18"
+        "bonus_attack_speed_night_custom": "18",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_force_no_innate_ui dota_ability_behavior_hidden",
+        "isbreakable": "1",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_basic"
       },
       "valuesInfo": {
         "descriptions": {
@@ -808,6 +818,12 @@
         "duration_night": "1.6 2.2 2.8 3.4",
         "movespeed_slow": "-50",
         "attackspeed_slow": "-50",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "525",
         "abilitycooldown": "11 10 9 8",
         "abilitymanacost": "90 95 100 105"
@@ -824,8 +840,8 @@
           "damage": "80 / 160 / 240 / 320",
           "duration_day": "1.25",
           "duration_night": "1.6 / 2.2 / 2.8 / 3.4",
-          "movespeed_slow": "-50",
-          "attackspeed_slow": "-50"
+          "movespeed_slow": "50",
+          "attackspeed_slow": "50"
         }
       }
     },
@@ -844,6 +860,10 @@
         "radius": "375",
         "dps": "25 30 35 40",
         "tick_rate": "0.4",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunitdamagetype": "damage_type_magical",
         "abilitycooldown": "30 25 20 15",
         "abilitymanacost": "50"
       },
@@ -862,39 +882,40 @@
         }
       }
     },
-    "night_stalker_hunter_in_the_night": {
-      "name": "Hunter in the Night",
-      "description": "Night Stalker is in his element at night, attacking and moving with great swiftness.",
-      "scepter_description": "Increases bonus movement speed by %bonus_bonus_movement_speed_pct_night%%% and attack speed by %bonus_bonus_attack_speed_night%. Killing an enemy hero resets all basic ability cooldowns.",
-      "shard_description": "Hunter in the Night may be cast on a creep, instantly killing it and restoring some of Night Stalker's maximum health and mana. Cannot target ancients during the daytime.",
-      "facet_night_stalker_dayswap": "Increases the max level of Hunter in the Night to %max_level_tooltip%. Night Stalker starts with a bonus level of Hunter in the Night.",
-      "lore": "The hunting prowess of Balanar improves as the night beckons.",
-      "bonus_movement_speed_pct_night": "%MOVE SPEED:",
-      "bonus_attack_speed_night": "ATTACK SPEED:",
-      "shard_hp_restore_pct": "%MAX HEALTH RESTORE:",
-      "shard_mana_restore_pct": "%MAX MANA RESTORE:",
-      "shard_cooldown": "COOLDOWN:",
-      "shard_cast_range": "CAST RANGE:",
-      "bonus_movement_speed_pct_night_custom": "%MOVE SPEED:",
-      "bonus_attack_speed_night_custom": "ATTACK SPEED:",
+    "night_stalker_midnight_feast": {
+      "1": "Breakfeast",
+      "2": "Afternoon Feast",
+      "3": "Evening Feast",
+      "name": "Midnight Feast",
+      "description": "Night Stalker heals himself when attacking enemy units. At night, the ability can be activated to instantly destroy a non-ancient creep and restore a percentage of Night Stalker's maximum health and mana.",
+      "note0": "Amount of health gained from attacking is affecting by Health Restoration and is decreased when attacking non-hero targets.",
+      "attack_heal": "LIFESTEAL:",
+      "hp_restore": "%MAX HEALTH RESTORE:",
+      "mp_restore": "%MAX MANA RESTORE:",
+      "heal_duration": "DURATION:",
       "values": {
-        "bonus_movement_speed_pct_night_custom_hero_levelup": "2",
-        "bonus_movement_speed_pct_night_custom_levelup_interval": "3",
-        "bonus_movement_speed_pct_night_custom": "12",
-        "bonus_attack_speed_night_custom_hero_levelup": "2",
-        "bonus_attack_speed_night_custom": "18"
+        "attack_heal": "12 16 20 24",
+        "hp_restore": "10 15 20 25",
+        "mp_restore": "10 12 14 16",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilitymanacost": "0",
+        "abilitycooldown": "39 36 33 30",
+        "abilitycastrange": "125"
       },
       "valuesInfo": {
         "descriptions": {
-          "bonus_movement_speed_pct_night_custom": "%MOVE SPEED:",
-          "bonus_attack_speed_night_custom": "ATTACK SPEED:"
+          "attack_heal": "LIFESTEAL:",
+          "hp_restore": "%MAX HEALTH RESTORE:",
+          "mp_restore": "%MAX MANA RESTORE:"
         },
         "values": {
-          "bonus_movement_speed_pct_night_custom": "12",
-          "bonus_movement_speed_pct_night_custom_hero_levelup": "2",
-          "bonus_movement_speed_pct_night_custom_levelup_interval": "3",
-          "bonus_attack_speed_night_custom": "18",
-          "bonus_attack_speed_night_custom_hero_levelup": "2"
+          "attack_heal": "12 / 16 / 20 / 24",
+          "hp_restore": "10 / 15 / 20 / 25",
+          "mp_restore": "10 / 12 / 14 / 16"
         }
       }
     },
@@ -907,6 +928,9 @@
       "values": {
         "duration": "30",
         "bonus_damage": "50 100 150",
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "140 135 130",
         "abilitymanacost": "125 175 225"
       },
@@ -920,6 +944,155 @@
           "bonus_damage": "50 / 100 / 150"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "night_stalker_hunter_in_the_day": {
+      "name": "Hunter In The Day",
+      "description": "During the day, the hero finds himself in his element: he attacks stronger and moves at increased speed.",
+      "movement_speed": "MOVE SPEED:",
+      "cleave_damage": "%CLEAVE DAMAGE:",
+      "values": {
+        "movement_speed": "40 80 120",
+        "cleave_damage": "30 40 50",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_not_learnable dota_ability_behavior_force_no_innate_ui",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_basic"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "movement_speed": "MOVE SPEED:",
+          "cleave_damage": "%CLEAVE DAMAGE:"
+        },
+        "values": {
+          "movement_speed": "40 / 80 / 120",
+          "cleave_damage": "30 / 40 / 50"
+        }
+      },
+      "talentIcon": "night_stalker/8"
+    },
+    "night_stalker_revelation": {
+      "name": "Revelation",
+      "description": "Creates a shining light that speeds up the hero and heals. During the day, it also cancels all slowdowns, and the ability lasts longer.",
+      "heal": "HEALING:",
+      "duration_night": "NIGHT DURATION:",
+      "duration_day": "DAY DURATION:",
+      "movement_speed": "%MOVE SPEED:",
+      "attack_speed": "ATTACK SPEED:",
+      "values": {
+        "heal": "400",
+        "duration_night": "2",
+        "duration_day": "3",
+        "movement_speed": "20",
+        "attack_speed": "50",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilitycooldown": "12 8",
+        "abilitymanacost": "55"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "heal": "HEALING:",
+          "duration_night": "NIGHT DURATION:",
+          "duration_day": "DAY DURATION:",
+          "movement_speed": "%MOVE SPEED:",
+          "attack_speed": "ATTACK SPEED:"
+        },
+        "values": {
+          "heal": "400",
+          "duration_night": "2",
+          "duration_day": "3",
+          "movement_speed": "20",
+          "attack_speed": "50"
+        }
+      },
+      "talentIcon": "night_stalker/9"
+    },
+    "night_stalker_creaping_smile": {
+      "name": "Crippling Smile",
+      "description": "The hero makes enemies near him laugh, disarming them and dealing periodic damage to them. During the day the effect lasts longer.",
+      "duration_day": "DAY DURATION:",
+      "duration_night": "NIGHT DURATION:",
+      "radius": "RADIUS:",
+      "damage_per_second": "DAMAGE PER SECOND:",
+      "values": {
+        "duration_day": "4",
+        "duration_night": "2",
+        "radius": "375",
+        "damage_per_second": "60",
+        "tick_rate": "0.4",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilitycooldown": "15",
+        "abilitymanacost": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration_day": "DAY DURATION:",
+          "duration_night": "NIGHT DURATION:",
+          "radius": "RADIUS:",
+          "damage_per_second": "DAMAGE PER SECOND:"
+        },
+        "values": {
+          "duration_day": "4",
+          "duration_night": "2",
+          "radius": "375",
+          "damage_per_second": "60"
+        }
+      },
+      "talentIcon": "night_stalker/11"
+    },
+    "night_stalker_day_walker": {
+      "name": "Day Walker",
+      "description": "Suppresses darkness, emits bright light, revealing the hero's strength to the fullest. He gets unobstructed night range vision, flight, and his pistol burns a lot and deals an equal amount of physical damage. Resets the cooldowns of all other abilities.",
+      "duration": "DURATION:",
+      "mana_purge": "MANA BURN:",
+      "values": {
+        "duration": "30",
+        "mana_purge": "80",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilitycooldown": "95",
+        "abilitymanacost": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "DURATION:",
+          "mana_purge": "MANA BURN:"
+        },
+        "values": {
+          "duration": "30",
+          "mana_purge": "80"
+        }
+      },
+      "talentIcon": "night_stalker/12"
+    }
+  },
+  "talent_affects": {
+    "night_stalker_creaping_smile": {
+      "duration_day": [
+        14
+      ],
+      "damage_per_second": [
+        15,
+        19
+      ]
+    },
+    "night_stalker_crippling_fear": {
+      "duration_night": [
+        7
+      ],
+      "dps": [
+        15,
+        19
+      ]
+    },
+    "night_stalker_revelation": {
+      "duration_day": [
+        14
+      ]
+    },
+    "night_stalker_void": {
+      "duration_night": [
+        7
+      ]
     }
   },
   "characteristics": {
@@ -941,5 +1114,6 @@
     "armorphysical": "5.3",
     "baseattackspeed": "120",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Enpowered by the shadows of nightfall"
 }

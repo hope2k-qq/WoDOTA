@@ -765,7 +765,8 @@
         "intelligence_per_speed": "3",
         "movement_per_vision": "300",
         "vision_radius": "400",
-        "vision_duration": "3"
+        "vision_duration": "3",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_skip_for_keybinds"
       },
       "valuesInfo": {
         "descriptions": {
@@ -804,6 +805,9 @@
         "channel_vision_interval": "0.5",
         "channel_vision_duration": "10.34",
         "channel_vision_step": "150 180 210 240",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_channelled",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitycastrange": "1800",
         "abilitychanneltime": "3",
         "abilitymanacost": "100 125 150 175"
@@ -841,6 +845,10 @@
         "damage": "90 140 190 240",
         "abilitycooldown": "24 21 18 15",
         "knockback_distance_tooltip": "175",
+        "abilitybehavior": "dota_ability_behavior_aoe | dota_ability_behavior_point",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "400 500 600 700",
         "abilitymanacost": "120 130 140 150"
       },
@@ -873,6 +881,10 @@
         "duration": "5",
         "abilitycooldown": "19 16 13 10",
         "self_bonus": "30",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_allies_yes",
         "abilitycastrange": "900",
         "abilitymanacost": "0"
       },
@@ -903,6 +915,8 @@
         "movement_speed": "50",
         "cast_range": "100 175 250",
         "illuminate_heal": "70",
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "85 80 75",
         "abilitymanacost": "75 125 175"
       },
@@ -922,6 +936,273 @@
       }
     }
   },
+  "talent_abilities": {
+    "keeper_of_the_light_dark_magic": {
+      "name": "Dark Magic",
+      "description": "Отнимает ману и увеличивает перезарядку всех основных способностей противника.",
+      "mana_reduce": "ОТНИМАЕТ МАНЫ:",
+      "cooldown_increased": "УВЕЛИЧЕНИЕ ПЕРЕЗАРЯДОК:",
+      "values": {
+        "mana_reduce": "100 200",
+        "cooldown_increased": "2 4",
+        "abilitycooldown": "15",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilitycastrange": "900",
+        "abilitymanacost": "0"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "mana_reduce": "ОТНИМАЕТ МАНЫ:",
+          "cooldown_increased": "УВЕЛИЧЕНИЕ ПЕРЕЗАРЯДОК:"
+        },
+        "values": {
+          "mana_reduce": "100 / 200",
+          "cooldown_increased": "2 / 4"
+        }
+      },
+      "talentIcon": "keeper_of_the_light/3"
+    },
+    "keeper_of_the_light_blinding_dark": {
+      "name": "Blinding Dark",
+      "description": "Создаёт вспышку тьмы в указанной области, оглушая всех врагов.",
+      "duration": "ДЛИТЕЛЬНОСТЬ ОГЛУШЕНИЯ:",
+      "radius": "РАДИУС:",
+      "values": {
+        "duration": "1.3 2.6",
+        "radius": "500",
+        "abilitycooldown": "15",
+        "abilitybehavior": "dota_ability_behavior_aoe | dota_ability_behavior_point dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycastrange": "700",
+        "abilitymanacost": "150"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "ДЛИТЕЛЬНОСТЬ ОГЛУШЕНИЯ:",
+          "radius": "РАДИУС:"
+        },
+        "values": {
+          "duration": "1.3 / 2.6",
+          "radius": "500"
+        }
+      },
+      "talentIcon": "keeper_of_the_light/6"
+    },
+    "keeper_of_the_light_obscure": {
+      "name": "Obscure",
+      "description": "Создаёт за собой волну тёмной энергии, постепенно набирающую силу. Выпущенная волна наносит чистый урон и временно раскрывает туман войны. Чем дольше волна создавалась, тем больше урона она нанесёт. Перемещает героя вместе с волной.",
+      "total_damage": "МАКС. УРОН:",
+      "max_channel_time": "МАКС. ДЛИТЕЛЬНОСТЬ:",
+      "radius": "ШИРИНА:",
+      "range": "РАССТОЯНИЕ:",
+      "values": {
+        "total_damage": "800",
+        "max_channel_time": "2",
+        "radius": "400",
+        "range": "1550",
+        "speed": "900",
+        "vision_radius": "800",
+        "vision_duration": "3.34",
+        "abilitycooldown": "8",
+        "channel_vision_radius": "400",
+        "channel_vision_interval": "0.5",
+        "channel_vision_duration": "10.34",
+        "channel_vision_step": "150 180 210 240",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_hidden dota_ability_behavior_not_learnable dota_ability_behavior_channelled",
+        "abilityunitdamagetype": "damage_type_pure",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilitycastrange": "1800",
+        "abilitychanneltime": "2",
+        "abilitymanacost": "150"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "total_damage": "МАКС. УРОН:",
+          "max_channel_time": "МАКС. ДЛИТЕЛЬНОСТЬ:",
+          "radius": "ШИРИНА:",
+          "range": "РАССТОЯНИЕ:"
+        },
+        "values": {
+          "total_damage": "800",
+          "max_channel_time": "2",
+          "radius": "400",
+          "range": "1550"
+        }
+      },
+      "talentIcon": "keeper_of_the_light/7"
+    },
+    "keeper_of_the_light_dark_form": {
+      "name": "Dark Form",
+      "description": "Все способности и предметы расходуют здоровье, а не ману. Противники рядом замедляются, а их дальность заклинаний уменьшается.",
+      "radius": "РАДИУС:",
+      "slow": "%ЗАМЕДЛЕНИЕ ПЕРЕДВИЖЕНИЯ:",
+      "cast_range": "УМЕНЬШЕНИЕ ДАЛЬНОСТИ ЗАКЛИНАНИЙ:",
+      "values": {
+        "radius": "900",
+        "slow": "-10 -15 -20",
+        "cast_range": "-100 -200 -300",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "spelldispellabletype": "spell_dispellable_no"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "РАДИУС:",
+          "slow": "%ЗАМЕДЛЕНИЕ ПЕРЕДВИЖЕНИЯ:",
+          "cast_range": "УМЕНЬШЕНИЕ ДАЛЬНОСТИ ЗАКЛИНАНИЙ:"
+        },
+        "values": {
+          "radius": "900",
+          "slow": "10 / 15 / 20",
+          "cast_range": "100 / 200 / 300"
+        }
+      },
+      "talentIcon": "keeper_of_the_light/2"
+    },
+    "keeper_of_the_light_light_illusion": {
+      "name": "Light Illusion",
+      "description": "Призывает неуязную иллюзию которая совершает Атаки Героя с тем же радиусом. Герой не может атаковать, пока дух жив. В первую очередь атакует героев.",
+      "duration": "ДЛИТЕЛЬНОСТЬ ИЛЛЮЗИИ:",
+      "point": "Light Illusion",
+      "point_description": "Дух совершает рывок в точку применения, взрывается и наносит магический урон.",
+      "point_damage": "%УРОН ОТ ЛОВКОСТИ:",
+      "point_radius": "РАДИУС:",
+      "values": {
+        "duration": "10",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilitycooldown": "12",
+        "abilitymanacost": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "ДЛИТЕЛЬНОСТЬ ИЛЛЮЗИИ:"
+        },
+        "values": {
+          "duration": "10"
+        }
+      },
+      "talentIcon": "keeper_of_the_light/8"
+    },
+    "keeper_of_the_light_will_o_wisp": {
+      "name": "Will-O-Wisp",
+      "description": "Призывает в указанную область блуждающий огонёк, который мерцает с определённым интервалом. В активном состоянии он гипнотизирует всех врагов поблизости и заставляет их идти к нему.",
+      "lore": "Эзалор имеет пугающее влияние на многих могущественных существ, которые всегда готовы ему помочь, хоть он и не признаёт, что они ему известны.",
+      "radius": "РАДИУС:",
+      "wisp_duration": "ДЛИТЕЛЬНОСТЬ:",
+      "hit_count": "АТАК ДЛЯ УНИЧТОЖЕНИЯ:",
+      "interval": "ИНТЕРВАЛ:",
+      "wisp_damage": "УРОН:",
+      "note0": "Гипноз огонька притягивает врагов, не прерывая их действия.",
+      "values": {
+        "on_count": "5",
+        "radius": "725",
+        "hit_count": "7",
+        "wisp_damage": "85",
+        "off_duration": "1.85",
+        "on_duration": "1",
+        "off_duration_initial": "1",
+        "fixed_movement_speed": "60",
+        "bounty": "100",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_hidden dota_ability_behavior_show_in_guides",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycooldown": "60",
+        "abilitymanacost": "150",
+        "abilitycastrange": "800"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "РАДИУС:",
+          "hit_count": "АТАК ДЛЯ УНИЧТОЖЕНИЯ:",
+          "wisp_damage": "УРОН:"
+        },
+        "values": {
+          "radius": "725",
+          "hit_count": "7",
+          "wisp_damage": "85"
+        }
+      },
+      "talentIcon": "keeper_of_the_light/11"
+    },
+    "keeper_of_the_light_radiant_bind": {
+      "name": "Solar Bind",
+      "description": "Уменьшает сопротивление магии выбранного врага и замедляет его тем сильнее, чем больше он передвигается.",
+      "lore": "Даже мимолётного взгляда на первородный свет достаточно, чтобы враги лишились рассудка.",
+      "shard_description": "Заменяет перезарядку %AbilityCharges% зарядами.",
+      "duration": "ДЛИТЕЛЬНОСТЬ:",
+      "slow": "%ЗАМЕДЛЕНИЕ ЗА 100 ЕДИНИЦ:",
+      "magic_resistance": "%УМЕНЬШЕНИЕ СОПРОТИВЛЕНИЯ МАГИИ:",
+      "values": {
+        "duration": "6",
+        "slow": "10",
+        "magic_resistance": "10 15 20 25",
+        "stun_duration": "0",
+        "abilitycooldown": "20",
+        "abilitychargerestoretime": "0",
+        "abilitycharges": "0",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitymanacost": "150",
+        "abilitycastrange": "850"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "ДЛИТЕЛЬНОСТЬ:",
+          "slow": "%ЗАМЕДЛЕНИЕ ЗА 100 ЕДИНИЦ:",
+          "magic_resistance": "%УМЕНЬШЕНИЕ СОПРОТИВЛЕНИЯ МАГИИ:"
+        },
+        "values": {
+          "duration": "6",
+          "slow": "10",
+          "magic_resistance": "10 / 15 / 20 / 25"
+        }
+      },
+      "talentIcon": "keeper_of_the_light/16"
+    }
+  },
+  "talent_affects": {
+    "keeper_of_the_light_blinding_light": {
+      "damage": [
+        1,
+        18
+      ],
+      "miss_rate": [
+        18
+      ]
+    },
+    "keeper_of_the_light_illuminate": {
+      "max_channel_time": [
+        21
+      ],
+      "total_damage": [
+        15
+      ]
+    },
+    "keeper_of_the_light_obscure": {
+      "max_channel_time": [
+        21
+      ]
+    },
+    "keeper_of_the_light_spirit_form": {
+      "duration": [
+        14
+      ]
+    },
+    "keeper_of_the_light_will_o_wisp": {
+      "hit_count": [
+        13
+      ]
+    }
+  },
   "characteristics": {
     "attackrange": "600",
     "attributeprimary": "DOTA_ATTRIBUTE_INTELLECT",
@@ -939,7 +1220,8 @@
     "attackdamagemin": "45",
     "attackdamagemax": "52",
     "armorphysical": "3.3",
-    "baseattackspeed": "120",
+    "baseattackspeed": "110",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Мгновенно восполняет ману союзников"
 }

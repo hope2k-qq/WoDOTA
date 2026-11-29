@@ -770,7 +770,11 @@
       "abilitydraft_note": "Static Field is associated to this ability and doesn't affect abilities other than Zeus'.",
       "values": {
         "damage_health_pct_hero_levelup": "0.05",
-        "damage_health_pct": "0.45"
+        "damage_health_pct": "0.45",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden dota_ability_behavior_show_in_guides dota_ability_behavior_force_no_innate_ui",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -796,6 +800,11 @@
         "radius": "450",
         "jump_count": "5 7 9 11",
         "jump_delay": "0.25",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitycastrange": "800",
         "abilitycooldown": "1.6",
         "abilitymanacost": "85 90 95 100"
@@ -831,6 +840,11 @@
         "ministun_duration": "0.35",
         "creep_damage_bonus_pct": "0",
         "damage": "140 220 300 380",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_point",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitycastrange": "700 750 800 850",
         "abilitycooldown": "6",
         "abilitymanacost": "120 125 130 135"
@@ -873,6 +887,10 @@
         "aspd_slow": "-100",
         "targets": "1",
         "vision_duration": "3",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate dota_ability_behavior_root_disables",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitymanacost": "50 60 70 80",
         "abilitycooldown": "26 22 18 14"
       },
@@ -893,8 +911,8 @@
           "vision_radius": "900",
           "range": "700 / 800 / 900 / 1000",
           "duration": "1.4",
-          "move_slow": "-80",
-          "aspd_slow": "-100",
+          "move_slow": "80",
+          "aspd_slow": "100",
           "targets": "1"
         }
       }
@@ -913,6 +931,9 @@
         "damage": "300 475 650",
         "max_radius": "1800",
         "radius": "1800",
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitycooldown": "130",
         "abilitymanacost": "250 375 500"
       },
@@ -928,6 +949,137 @@
           "max_radius": "1800"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "zeus_cloud_self": {
+      "name": "Self Nimbus",
+      "description": "Creates a thundercloud above the hero that automatically strikes nearby enemies with lightning from the Lightning Bolt ability.",
+      "cloud_radius": "RADIUS:",
+      "cloud_bolt_interval": "LIGHTNING BOLT BASE COOLDOWN:",
+      "values": {
+        "cloud_duration": "15",
+        "cloud_bolt_interval": "3.5",
+        "cloud_radius": "450",
+        "hits_to_kill_tooltip": "6",
+        "creep_hits_to_kill_tooltip": "12",
+        "cloud_bounty_tooltip": "125",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "cloud_bolt_interval": "LIGHTNING BOLT BASE COOLDOWN:",
+          "cloud_radius": "RADIUS:"
+        },
+        "values": {
+          "cloud_bolt_interval": "3.5",
+          "cloud_radius": "450"
+        }
+      },
+      "talentIcon": "zeus/19"
+    },
+    "zeus_cloud": {
+      "name": "Nimbus",
+      "description": "Creates a thundercloud anywhere on the map that automatically strikes nearby enemies with lightning from the Lightning Bolt ability.",
+      "cloud_duration": "DURATION:",
+      "cloud_bolt_interval": "LIGHTNING BOLT BASE COOLDOWN:",
+      "hits_to_kill_tooltip": "HITS TO DESTROY:",
+      "creep_hits_to_kill_tooltip": "CREEP HITS TO DESTROY:",
+      "cloud_radius": "RADIUS:",
+      "note0": "Grants %cloud_bounty_tooltip% gold if destroyed by an enemy hero.",
+      "note1": "Affects the closest enemy unit with strikes from Zeus's current level of Lightning Bolt.",
+      "note2": "Towers and creeps do half damage to the Nimbus.",
+      "lore": "Where the thunder god's ire grows, storm clouds quickly gather.",
+      "self_custom": "Self Nimbus",
+      "self_custom_description": "Creates a thundercloud above the hero that automatically strikes nearby enemies with lightning from the Lightning Bolt ability.",
+      "self_custom_cloud_radius": "RADIUS:",
+      "self_custom_cloud_bolt_interval": "LIGHTNING BOLT BASE COOLDOWN:",
+      "values": {
+        "cloud_duration": "15",
+        "cloud_bolt_interval": "3.5",
+        "cloud_radius": "450",
+        "hits_to_kill_tooltip": "6",
+        "creep_hits_to_kill_tooltip": "12",
+        "cloud_bounty_tooltip": "125",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilitycastrange": "0",
+        "abilitycooldown": "60 45 30",
+        "abilitymanacost": "275"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "cloud_duration": "DURATION:",
+          "cloud_bolt_interval": "LIGHTNING BOLT BASE COOLDOWN:",
+          "cloud_radius": "RADIUS:",
+          "hits_to_kill_tooltip": "HITS TO DESTROY:",
+          "creep_hits_to_kill_tooltip": "CREEP HITS TO DESTROY:"
+        },
+        "values": {
+          "cloud_duration": "15",
+          "cloud_bolt_interval": "3.5",
+          "cloud_radius": "450",
+          "hits_to_kill_tooltip": "6",
+          "creep_hits_to_kill_tooltip": "12"
+        }
+      },
+      "talentIcon": "zeus/20"
+    },
+    "zeus_lightning_hands": {
+      "name": "Lightning Hands",
+      "description": "Zeus attacks create Arc Lightnings that deal a percentage of its damage. Can be toggled off to stop this effect.",
+      "damage_percent": "%ARC LIGHTNING DAMAGE:",
+      "values": {
+        "damage_percent": "10 20 30",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_autocast dota_ability_behavior_attack dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage_percent": "%ARC LIGHTNING DAMAGE:"
+        },
+        "values": {
+          "damage_percent": "10 / 20 / 30"
+        }
+      },
+      "talentIcon": "zeus/9"
+    }
+  },
+  "talent_affects": {
+    "zeus_arc_lightning": {
+      "arc_damage": [
+        10
+      ]
+    },
+    "zeus_heavenly_jump": {
+      "targets": [
+        1
+      ],
+      "damage": [
+        10
+      ]
+    },
+    "zeus_lightning_bolt": {
+      "damage": [
+        16
+      ]
+    },
+    "zeus_static_field": {
+      "damage_health_pct": [
+        21
+      ]
+    },
+    "zeus_thundergods_wrath": {
+      "damage": [
+        18
+      ]
     }
   },
   "characteristics": {
@@ -949,5 +1101,6 @@
     "armorphysical": "4.3",
     "baseattackspeed": "120",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Strikes enemies near and far with lightning"
 }

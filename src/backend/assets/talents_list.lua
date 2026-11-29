@@ -1,4 +1,5 @@
-local basictalents = {
+_G.basictalents = 
+{
 	"modifier_woda_talent_hp1", 
 	"modifier_woda_talent_regenhp1",
 	"modifier_woda_talent_attack1",
@@ -163,9 +164,127 @@ _G.LockedTalents =
             "modifier_phantom_assassin_2",
         },
     },
+    ["npc_dota_hero_dragon_knight"] =
+    {
+        ["modifier_dragon_knight_7"] =
+        {
+            "modifier_dragon_knight_14",
+            "modifier_dragon_knight_21",
+        },
+        ["modifier_dragon_knight_14"] =
+        {
+            "modifier_dragon_knight_7",
+            "modifier_dragon_knight_21",
+        },
+        ["modifier_dragon_knight_21"] =
+        {
+            "modifier_dragon_knight_7",
+            "modifier_dragon_knight_14",
+        },
+    },
+    ["npc_dota_hero_doom_bringer"] =
+    {
+        ["modifier_doom_bringer_7"] =
+        {
+            "modifier_doom_bringer_14",
+        },
+        ["modifier_doom_bringer_14"] =
+        {
+            "modifier_doom_bringer_7",
+        },
+    },
+    ["npc_dota_hero_chaos_knight"] =
+    {
+        ["modifier_chaos_knight_7"] =
+        {
+            "modifier_chaos_knight_21",
+        },
+        ["modifier_chaos_knight_21"] =
+        {
+            "modifier_chaos_knight_7",
+        },
+    },
+    ["npc_dota_hero_bristleback"] =
+    {
+        ["modifier_bristleback_7"] =
+        {
+            "modifier_bristleback_21",
+        },
+        ["modifier_bristleback_21"] =
+        {
+            "modifier_bristleback_7",
+        },
+    },
+    ["npc_dota_hero_monkey_king"] =
+    {
+        ["modifier_monkey_king_13"] =
+        {
+            "modifier_monkey_king_21",
+        },
+        ["modifier_monkey_king_21"] =
+        {
+            "modifier_monkey_king_13",
+        },
+    },
+    ["npc_dota_hero_pudge"] =
+    {
+        ["modifier_pudge_13"] =
+        {
+            "modifier_pudge_20",
+        },
+        ["modifier_pudge_20"] =
+        {
+            "modifier_pudge_13",
+        },
+    },
+    ["npc_dota_hero_night_stalker"] =
+    {
+        ["modifier_night_stalker_7"] =
+        {
+            "modifier_night_stalker_14",
+        },
+        ["modifier_night_stalker_14"] =
+        {
+            "modifier_night_stalker_7",
+        },
+    },
+    ["npc_dota_hero_marci"] =
+    {
+        ["modifier_marci_7"] =
+        {
+            "modifier_marci_14",
+        },
+        ["modifier_marci_14"] =
+        {
+            "modifier_marci_7",
+        },
+    },
+    ["npc_dota_hero_slark"] =
+    {
+        ["modifier_slark_7"] =
+        {
+            "modifier_slark_12",
+        },
+        ["modifier_slark_12"] =
+        {
+            "modifier_slark_7",
+        },
+    },
+    ["npc_dota_hero_dazzle"] =
+    {
+        ["modifier_dazzle_1"] =
+        {
+            "modifier_dazzle_21",
+        },
+        ["modifier_dazzle_21"] =
+        {
+            "modifier_dazzle_1",
+        },
+    },
 }
 
-local herotalents = {
+_G.herotalents = 
+{
 	["npc_dota_hero_crystal_maiden"] = {
 		[1] = {
 			[1] = {

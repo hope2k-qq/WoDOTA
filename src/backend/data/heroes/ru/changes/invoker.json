@@ -1,0 +1,1002 @@
+{
+  "hero": "invoker",
+  "patches": [
+    {
+      "version": "2.01a",
+      "patch_number": "2.01a",
+      "patch_name": "2.01a",
+      "patch_timestamp": 1788784572,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_invoker_6",
+            "image": "invoker_6.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Неуязвимость Forge Spirit теперь действует только в радиусе 600 вокруг героя"
+              }
+            ],
+            "talent_text": "Forge Spirit всегда Неуязвимы в радиусе 600 вокруг героя."
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [
+        {
+          "parameter": "MovementSpeed",
+          "note": "Скорость передвижения уменьшена с 285 до 280",
+          "icon": "/icon_movement_speed.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "invoker_invoke_custom",
+          "name": "Invoke",
+          "image": "invoker_invoke.webp",
+          "innate": true,
+          "ability_notes": [
+            {
+              "parameter": "first_ability_level",
+              "note": "Теперь даёт по дополнительному очку для изучения способностей на 6, 12 и 18 уровнях"
+            }
+          ]
+        },
+        {
+          "ability_id": "invoker_quas_custom",
+          "name": "Quas",
+          "image": "invoker_quas.webp",
+          "ability_notes": [
+            {
+              "parameter": "MaxLevel",
+              "note": "Максимальный уровень увеличен с 7 до 8"
+            }
+          ]
+        },
+        {
+          "ability_id": "invoker_wex_custom",
+          "name": "Wex",
+          "image": "invoker_wex.webp",
+          "ability_notes": [
+            {
+              "parameter": "MaxLevel",
+              "note": "Максимальный уровень увеличен с 7 до 8"
+            },
+            {
+              "parameter": "attack_speed_per_instance",
+              "note": "Теперь даёт 1/2/3/4/5/6/7/8/9/10 к скорости атаки за каждую активную сферу"
+            }
+          ]
+        },
+        {
+          "ability_id": "invoker_exort_custom",
+          "name": "Exort",
+          "image": "invoker_exort.webp",
+          "ability_notes": [
+            {
+              "parameter": "MaxLevel",
+              "note": "Максимальный уровень увеличен с 7 до 8"
+            },
+            {
+              "parameter": "bonus_damage_per_instance",
+              "note": "Урон от атак за сферу увеличен с 1/3/5/7/9/11/13 до 2/4/6/8/10/12/14/16"
+            }
+          ]
+        },
+        {
+          "ability_id": "invoker_cold_snap_custom",
+          "name": "Cold Snap",
+          "image": "invoker_cold_snap.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Расход маны увеличен с 90 до 100"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 20 до 18 секунд"
+            },
+            {
+              "parameter": "duration",
+              "note": "Длительность уменьшена с 3/3,5/4/4,5/5/5,5/6 до 3/3,4/3,8/4,2/4,6/5/5,4/5,8 секунды"
+            },
+            {
+              "parameter": "freeze_damage",
+              "note": "Урон от заморозки увеличен с 8/16/24/32/40/48/56 до 28/36/44/52/60/68/76/84"
+            },
+            {
+              "parameter": "freeze_heal",
+              "note": "Больше не восстанавливает 16/32/48/64/80/96/112 здоровья при заморозке"
+            }
+          ]
+        },
+        {
+          "ability_id": "invoker_ghost_walk_custom",
+          "name": "Ghost Walk",
+          "image": "invoker_ghost_walk.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 35 до 32 секунд"
+            },
+            {
+              "parameter": "enemy_slow",
+              "note": "Замедление врагов изменено с 4%/8%/12%/16%/20%/24%/28% на 10%/12,5%/15%/17,5%/20%/22,5%/25%/27,5%"
+            },
+            {
+              "parameter": "self_slow",
+              "note": "Скорость передвижения владельца изменена с 2%/4%/6%/8%/10%/12%/14% на -20%/-15%/-10%/-5%/0%/5%/10%/15%"
+            },
+            {
+              "parameter": "health_regen",
+              "note": "Восстановление здоровья ослаблено с 3/6/9/12/15/18/21 до 2/4/6/8/10/12/14/16"
+            }
+          ]
+        },
+        {
+          "ability_id": "invoker_tornado_custom",
+          "name": "Tornado",
+          "image": "invoker_tornado.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCastRange",
+              "note": "Дальность применения больше не ограничена значением 2000"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 30 до 27 секунд"
+            },
+            {
+              "parameter": "travel_distance",
+              "note": "Дальность передвижения изменена с 800/1000/1200/1400/1800/2200/2600 на 1125/1350/1575/1800/2025/2250/2475/2700"
+            },
+            {
+              "parameter": "base_damage",
+              "note": "Базовый урон уменьшен с 70 до 50"
+            }
+          ]
+        },
+        {
+          "ability_id": "invoker_emp_custom",
+          "name": "E.M.P.",
+          "image": "invoker_emp.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 30 до 27 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "invoker_alacrity_custom",
+          "name": "Alacrity",
+          "image": "invoker_alacrity.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 17 до 15 секунд"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Расход маны уменьшен с 90 до 75"
+            }
+          ]
+        },
+        {
+          "ability_id": "invoker_chaos_meteor_custom",
+          "name": "Chaos Meteor",
+          "image": "invoker_chaos_meteor.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 55 до 50 секунд"
+            },
+            {
+              "parameter": "main_damage",
+              "note": "Урон от касания увеличен с 52/71/90/109/128/147/166 до 55/80/105/130/155/180/205/220"
+            },
+            {
+              "parameter": "burn_dps",
+              "note": "Урон от огня увеличен с 10/14/18/22/26/30/34 до 10/15/20/25/30/35/40/45"
+            }
+          ]
+        },
+        {
+          "ability_id": "invoker_sun_strike_custom",
+          "name": "Sun Strike",
+          "image": "invoker_sun_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 25 до 23 секунд"
+            },
+            {
+              "parameter": "damage",
+              "note": "Урон уменьшен с 200/250/300/350/400/450/500/550 до 175/225/275/325/375/425/475/525"
+            }
+          ]
+        },
+        {
+          "ability_id": "invoker_forge_spirit_custom",
+          "name": "Forge Spirit",
+          "image": "invoker_forge_spirit.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 30 до 27 секунд"
+            },
+            {
+              "parameter": "spirit_damage",
+              "note": "Урон духа уменьшен с 22/32/42/52/62/72/82 до 20/30/40/50/60/70/80/90"
+            },
+            {
+              "parameter": "spirit_attack_range",
+              "note": "Дальность атаки духа изменена с 300/365/430/495/560/625/690 на 305/360/415/470/525/580/635/690"
+            },
+            {
+              "parameter": "spirit_duration",
+              "note": "Время жизни духа изменено с 20/30/40/50/60/70/80 на 24/30/36/42/48/54/60/66 секунд"
+            },
+            {
+              "parameter": "armor_per_attack",
+              "note": "Снижение брони за атаку ослаблено с 0,8/0,9/1/1,1/1,2/1,3/1,4 до 0,3/0,4/0,5/0,6/0,7/0,8/0,9/1"
+            }
+          ]
+        },
+        {
+          "ability_id": "invoker_ice_wall_custom",
+          "name": "Ice Wall",
+          "image": "invoker_ice_wall.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 25 до 23 секунд"
+            },
+            {
+              "parameter": "duration",
+              "note": "Длительность уменьшена с 3/4,5/6/7,5/9/10,5/12 до 3/4/5/6/7/8/9/10 секунд"
+            },
+            {
+              "parameter": "damage_per_second",
+              "note": "Урон в секунду увеличен с 6/12/18/24/30/36/42 до 30/36/42/48/54/60/66/72"
+            },
+            {
+              "parameter": "wall_place_distance",
+              "note": "Расстояние, на котором стена создаётся перед героем, увеличено с 15 до 200"
+            }
+          ]
+        },
+        {
+          "ability_id": "invoker_deafening_blast_custom",
+          "name": "Deafening Blast",
+          "image": "invoker_deafening_blast.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 40 до 36 секунд"
+            },
+            {
+              "parameter": "damage",
+              "note": "Урон увеличен с 60/100/140/180/220/260/300 до 70/110/150/190/230/270/310/350"
+            },
+            {
+              "parameter": "knockback_duration",
+              "note": "Длительность толчка увеличена с 0,2/0,4/0,6/0,8/1/1,2/1,4 до 1,1/1,2/1,3/1,4/1,5/1,6/1,7/1,8 секунды"
+            },
+            {
+              "parameter": "disarm_duration",
+              "note": "Длительность бессилия изменена с 1,3/1,5/1,7/1,9/2,1/2,3/2,5 на 1,125/1,5/1,875/2,25/2,625/3/3,375/3,75 секунды"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_invoker_3",
+            "image": "invoker_3.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Уменьшение перезарядки Chaos Meteor изменено с 15/30/45 на 20/30/40 секунд"
+              }
+            ],
+            "talent_text": "Chaos Meteor не требует Маны.\n\nУменьшение Времени Перезарядки Chaos Meteor: 20/30/40 сек."
+          },
+          {
+            "talent_id": "modifier_invoker_1",
+            "image": "invoker_1.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Бонус к урону за каждый уровень Exort уменьшен с 5/10/15 до 4/8/12"
+              }
+            ],
+            "talent_text": "Каждый уровень сферы Exort пассивно увеличивает Урон: 4/8/12"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_invoker_8",
+            "image": "invoker_8.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Бонус к скорости атаки за каждый уровень Wex уменьшен с 5/10/15 до 4/8/12"
+              }
+            ],
+            "talent_text": "Каждый уровень сферы Wex пассивно увеличивает Скорость Атаки: 4/8/12"
+          },
+          {
+            "talent_id": "modifier_invoker_14",
+            "image": "invoker_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "«Цели Tornado получают 3 атаки от героя» заменено на «Tornado создаёт вдоль своего пути воронки радиусом 150, которые существуют некоторое время после окончания торнадо и каждую секунду наносят магический урон, равный 100% Ловкости»"
+              }
+            ],
+            "talent_text": "Tornado создаёт воронки радиусом 150 вдоль своего пути. Воронки существуют некоторое время после окончания основного торнадо и каждую секунду наносят противникам Магический Урон: 100% от Ловкости\n\nУменьшение Времени Перезарядки Tornado: 10 сек."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_invoker_17",
+            "image": "invoker_17.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Бонус к урону Cold Snap и лечение за каждое срабатывание уменьшены с 45/60 до 16/32"
+              }
+            ],
+            "talent_text": "Увеличение Урона Cold Snap: 16/32\n\nКаждое срабатывание Cold Snap исцеляет: 16/32"
+          },
+          {
+            "talent_id": "modifier_invoker_16",
+            "image": "invoker_16.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Увеличение урона Ice Wall ослаблено с 30/45/60 до 12/24/36"
+              }
+            ],
+            "talent_text": "Увеличение Урона Ice Wall: 12/24/36\n\nУменьшение Времени Перезарядки Ice Wall: 3/6/9 сек."
+          },
+          {
+            "talent_id": "modifier_invoker_15",
+            "image": "invoker_15.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Магический урон в секунду, добавляемый к атакам за каждый уровень Quas, уменьшен с 10/15/20 до 4/8/12"
+              }
+            ],
+            "talent_text": "Каждый уровень сферы Quas пассивно добавляет к атакам Магический Урон в Секунду: 4/8/12\n\nДлительность: 3 сек."
+          },
+          {
+            "talent_id": "modifier_invoker_20",
+            "image": "invoker_20.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "«Ghost Walk срабатывает на всех союзников в радиусе 600 вокруг героя, увеличение восстановления здоровья и маны: 10» заменено на «Ghost Walk наносит противникам 60 магического урона в секунду»"
+              }
+            ],
+            "talent_text": "Ghost Walk наносит противникам Магический Урон в Секунду: 60"
+          },
+          {
+            "talent_id": "modifier_invoker_21",
+            "image": "invoker_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "«Увеличение толщины и длины Ice Wall: 80. Ice Wall замораживает вражеских героев, пробывших в ней 3 сек., нанося 300 магического урона и 1,5 сек. оцепенения» заменено на «Ice Wall получает векторное применение и после задержки создаёт ледяной поток шириной 1200, который замораживает вражеских героев, пробывших в нём 1,3 сек., нанося 300 магического урона и 1,5 сек. оцепенения»"
+              }
+            ],
+            "talent_text": "Добавляет Ice Wall векторное применение. После задержки создаёт ледяной поток шириной в 1200, который замораживает вражеских героев, пробывших в нём 1.3 сек., отчего они получают оцепенение на 1.5 секунды и 300 Магического Урона."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.10",
+      "patch_number": "1.10",
+      "patch_name": "1.10",
+      "patch_timestamp": 1771675200,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "invoker_ice_wall_custom",
+          "name": "Ice Wall",
+          "image": "invoker_ice_wall.webp",
+          "ability_notes": [
+            {
+              "parameter": "wall_place_distance",
+              "note": "Расстояние, на котором стена создаётся перед героем, уменьшено с 200 до 15"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.04",
+      "patch_number": "1.04",
+      "patch_name": "1.04",
+      "patch_timestamp": 1750680000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_invoker_2",
+            "image": "invoker_2.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "«Каждый уровень сферы Exort пассивно увеличивает Урон: 4/6/8» заменено на «Каждая цель Sun Strike получает полный Урон. Увеличение Радиуса Sun Strike: 75. Sun Strike всегда создаёт Forge Spirit на 7 секунд»"
+              }
+            ],
+            "talent_text": "Каждая цель Sun Strike получает полный Урон.\n\nУвеличение Радиуса Sun Strike: 75\n\nSun Strike всегда создаёт Forge Spirit на 7 секунд."
+          },
+          {
+            "talent_id": "modifier_invoker_4",
+            "image": "invoker_4.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Каждая цель Sun Strike получает полный Урон. Увеличение Радиуса Sun Strike: 75. Sun Strike всегда создаёт Forge Spirit на 7 секунд» заменено на «Увеличение Урона от Огня Chaos Meteor: 10%/15%/20% от Силы»"
+              }
+            ],
+            "talent_text": "Увеличение Урона от Огня Chaos Meteor: 10%/15%/20% от Силы"
+          },
+          {
+            "talent_id": "modifier_invoker_1",
+            "image": "invoker_1.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Увеличение Числа Chaos Meteor: 1/2. Увеличение Всего Наносимого Урона: 4%/8%» заменено на «Каждый уровень сферы Exort пассивно увеличивает Урон: 5/10/15»"
+              }
+            ],
+            "talent_text": "Каждый уровень сферы Exort пассивно увеличивает Урон: 5/10/15"
+          },
+          {
+            "talent_id": "modifier_invoker_5",
+            "image": "invoker_5.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "«Увеличение Урона от Огня Chaos Meteor: 6%/9%/12% от Силы» заменено на «Увеличение Числа Chaos Meteor: 1/2. Увеличение Всего Наносимого Урона: 4%/8%»"
+              }
+            ],
+            "talent_text": "Увеличение Числа Chaos Meteor: 1/2\n\nУвеличение Всего Наносимого Урона: 4%/8%"
+          },
+          {
+            "talent_id": "modifier_invoker_7",
+            "image": "invoker_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Дополнительный дух Forge Spirit теперь даётся за каждые 100 Силы вместо 150"
+              }
+            ],
+            "talent_text": "Увеличение Числа Духов Forge Spirit: 1 за каждые 100 Силы\n\nУменьшение Времени Перезарядки Sun Strike: 10 сек."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_invoker_12",
+            "image": "invoker_12.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "«Каждый уровень сферы Wex пассивно увеличивает Скорость Атаки: 4/6/8» заменено на «Уменьшение Задержки E.M.P.: 1 сек. Увеличение Сжигаемой Маны E.M.P.: 150/300. E.M.P. притягивает к себе противников со скоростью: 150»"
+              }
+            ],
+            "talent_text": "Уменьшение Задержки E.M.P.: 1 сек.\n\nУвеличение Сжигаемой Маны E.M.P.: 150/300\n\nE.M.P. притягивает к себе противников со скоростью: 150"
+          },
+          {
+            "talent_id": "modifier_invoker_8",
+            "image": "invoker_8.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "«Deafening Blast срабатывает во все стороны вокруг героя. Увеличение Длительности Бессилия Deafening Blast: 0,5/1 сек. Ловкость: 10/20» заменено на «Каждый уровень сферы Wex пассивно увеличивает Скорость Атаки: 5/10/15»"
+              }
+            ],
+            "talent_text": "Каждый уровень сферы Wex пассивно увеличивает Скорость Атаки: 5/10/15"
+          },
+          {
+            "talent_id": "modifier_invoker_11",
+            "image": "invoker_11.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Уменьшение Задержки E.M.P.: 1 сек. Увеличение Сжигаемой Маны E.M.P.: 150/300. E.M.P. притягивает к себе противников со скоростью: 150» заменено на «Deafening Blast срабатывает во все стороны вокруг героя. Увеличение Длительности Бессилия Deafening Blast: 0,5/1 сек. Ловкость: 10/20»"
+              }
+            ],
+            "talent_text": "Deafening Blast срабатывает во все стороны вокруг героя.\n\nУвеличение Длительности Бессилия Deafening Blast: 0.5/1 сек.\n\nЛовкость: 10/20"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_invoker_17",
+            "image": "invoker_17.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "«Каждый уровень сферы Quas пассивно добавляет к атакам Магический Урон в Секунду: 4/6/8. Длительность: 3 сек» заменено на «Увеличение Урона Cold Snap: 45/60. Лечение от Заморозки Cold Snap: 45/60»"
+              }
+            ],
+            "talent_text": "Увеличение Урона Cold Snap: 45/60\n\nЛечение от Заморозки Cold Snap: 45/60"
+          },
+          {
+            "talent_id": "modifier_invoker_16",
+            "image": "invoker_16.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Бонус к урону Ice Wall увеличен с 20/40/60 до 30/45/60"
+              }
+            ],
+            "talent_text": "Увеличение Урона Ice Wall: 30/45/60\n\nУменьшение Времени Перезарядки Ice Wall: 3/6/9 сек."
+          },
+          {
+            "talent_id": "modifier_invoker_15",
+            "image": "invoker_15.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "«Увеличение Урона Cold Snap: 30/60. Лечение от Заморозки Cold Snap: 30/60» заменено на «Каждый уровень сферы Quas пассивно добавляет к атакам Магический Урон в Секунду: 10/15/20. Длительность: 3 сек»"
+              }
+            ],
+            "talent_text": "Каждый уровень сферы Quas пассивно добавляет к атакам Магический Урон в Секунду: 10/15/20\n\nДлительность: 3 сек."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.03",
+      "patch_number": "1.03",
+      "patch_name": "1.03",
+      "patch_timestamp": 1748174400,
+      "hero_notes": [
+        {
+          "parameter": "AttackDamageMin",
+          "note": "Базовый урон увеличен на 4",
+          "icon": "/icon_damage.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.01a",
+      "patch_number": "1.01a",
+      "patch_name": "1.01a",
+      "patch_timestamp": 1744632000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_invoker_21",
+            "image": "invoker_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Увеличение толщины и длины Ice Wall ослаблено со 160 до 80"
+              }
+            ],
+            "talent_text": "Увеличение толщины и длины Ice Wall: 80\n\nIce Wall замораживает вражеских героев, пробывших в ней 3 сек., отчего они получают 300 магического урона и 1.5 сек. оцепенения."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "invoker_quas_custom",
+          "name": "Quas",
+          "image": "invoker_quas.webp",
+          "ability_notes": [
+            {
+              "parameter": "hp_regen_per_instance",
+              "note": "Теперь даёт 1/2/3/4/5/6/7 к восстановлению здоровья за каждую активную сферу"
+            }
+          ]
+        },
+        {
+          "ability_id": "invoker_wex_custom",
+          "name": "Wex",
+          "image": "invoker_wex.webp",
+          "ability_notes": [
+            {
+              "parameter": "move_speed_per_instance",
+              "note": "Теперь даёт 0,6%/1,2%/1,8%/2,4%/3%/3,6%/4,2% к скорости передвижения за каждую активную сферу"
+            }
+          ]
+        },
+        {
+          "ability_id": "invoker_exort_custom",
+          "name": "Exort",
+          "image": "invoker_exort.webp",
+          "ability_notes": [
+            {
+              "parameter": "bonus_damage_per_instance",
+              "note": "Теперь даёт 1/3/5/7/9/11/13 к урону от атак за каждую активную сферу"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_invoker_1",
+            "image": "invoker_1.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Пассивный урон за уровень сферы Exort увеличен с 1/2/3 до 4/6/8"
+              },
+              {
+                "parameter": null,
+                "note": "Больше не увеличивает урон от заклинаний за каждую активную сферу Exort"
+              }
+            ],
+            "talent_text": "Каждый уровень сферы Exort пассивно увеличивает Урон: 4/6/8"
+          },
+          {
+            "talent_id": "modifier_invoker_2",
+            "image": "invoker_2.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Увеличение Урона от Огня Chaos Meteor: 6%/9%/12% от Силы» заменено на «Каждая цель Sun Strike получает полный Урон. Увеличение Радиуса Sun Strike: 75. Sun Strike всегда создаёт Forge Spirit на 7 секунд»"
+              }
+            ],
+            "talent_text": "Каждая цель Sun Strike получает полный Урон.\n\nУвеличение Радиуса Sun Strike: 75\n\nSun Strike всегда создаёт Forge Spirit на 7 секунд."
+          },
+          {
+            "talent_id": "modifier_invoker_4",
+            "image": "invoker_4.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "«Каждая цель Sun Strike получает полный Урон. Увеличение Урона Sun Strike: 200. Увеличение Радиуса Sun Strike: 75» заменено на «Увеличение Урона от Огня Chaos Meteor: 6%/9%/12% от Силы»"
+              }
+            ],
+            "talent_text": "Увеличение Урона от Огня Chaos Meteor: 6%/9%/12% от Силы"
+          },
+          {
+            "talent_id": "modifier_invoker_7",
+            "image": "invoker_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Увеличение числа духов Forge Spirit изменено с 2 на 1 за каждые 150 силы"
+              },
+              {
+                "parameter": null,
+                "note": "Теперь также уменьшает перезарядку Sun Strike на 10 секунд"
+              }
+            ],
+            "talent_text": "Увеличение Числа Духов Forge Spirit: 1 за каждые 150 Силы\n\nУменьшение Времени Перезарядки Sun Strike: 10 сек."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_invoker_8",
+            "image": "invoker_8.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Бонус к скорости атаки за уровень сферы Wex увеличен с 1/2/3 до 4/6/8"
+              },
+              {
+                "parameter": null,
+                "note": "Больше не увеличивает скорость передвижения за каждую активную сферу Wex"
+              }
+            ],
+            "talent_text": "Каждый уровень сферы Wex пассивно увеличивает Скорость Атаки: 4/6/8"
+          },
+          {
+            "talent_id": "modifier_invoker_9",
+            "image": "invoker_9.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Уменьшение перезарядки Deafening Blast усилено с 8/16 до 10/20 секунд"
+              },
+              {
+                "parameter": null,
+                "note": "Базовый урон уменьшен с 12/24 до 10/20"
+              }
+            ],
+            "talent_text": "Deafening Blast не требует Маны.\n\nУменьшение Времени Перезарядки Deafening Blast: 10/20 сек.\n\nБазовый Урон: 10/20"
+          },
+          {
+            "talent_id": "modifier_invoker_11",
+            "image": "invoker_11.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "«Уменьшение Задержки E.M.P.: 1/1 сек. Увеличение Сжигаемой Маны E.M.P.: 150/300. E.M.P. притягивает к себе противников со скоростью: 160» заменено на «Deafening Blast срабатывает во все стороны вокруг героя. Увеличение Длительности Бессилия Deafening Blast: 0,5/1 сек. Ловкость: 10/20»"
+              }
+            ],
+            "talent_text": "Deafening Blast срабатывает во все стороны вокруг героя.\n\nУвеличение Длительности Бессилия Deafening Blast: 0.5/1 сек.\n\nЛовкость: 10/20"
+          },
+          {
+            "talent_id": "modifier_invoker_12",
+            "image": "invoker_12.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Увеличение Длительности Бессилия Deafening Blast: 0,5/1 сек. Ловкость: 12/24» заменено на «Уменьшение Задержки E.M.P.: 1 сек. Увеличение Сжигаемой Маны E.M.P.: 150/300. E.M.P. притягивает к себе противников со скоростью: 150»"
+              }
+            ],
+            "talent_text": "Уменьшение Задержки E.M.P.: 1 сек.\n\nУвеличение Сжигаемой Маны E.M.P.: 150/300\n\nE.M.P. притягивает к себе противников со скоростью: 150"
+          },
+          {
+            "talent_id": "modifier_invoker_13",
+            "image": "invoker_13.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Для Alacrity не нужно выбирать Цель. Alacrity срабатывает на Героя 2 случайных союзника в радиусе 600. Увеличение Длительности Alacrity: 2/4 сек» заменено на «Уменьшение Времени Перезарядки E.M.P.: 10/20 сек»"
+              }
+            ],
+            "talent_text": "Уменьшение Времени Перезарядки E.M.P.: 10/20 сек."
+          },
+          {
+            "talent_id": "modifier_invoker_10",
+            "image": "invoker_10.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "«Уменьшение Времени Перезарядки E.M.P. на 1 сек. за каждые 21/14 Ловкости. Время Перезарядки E.M.P. не может быть меньше 4 секунд» заменено на «Alacrity срабатывает на всех союзников в радиусе 600 вокруг героя. Alacrity увеличивает Дальность Атаки: 50/100. Увеличение Длительности Alacrity: 2/4 сек»"
+              }
+            ],
+            "talent_text": "Alacrity срабатывает на всех союзников в радиусе 600 вокруг героя.\n\nAlacrity увеличивает Дальность Атаки: 50/100\n\nУвеличение Длительности Alacrity: 2/4 сек."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_invoker_15",
+            "image": "invoker_15.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Магический урон в секунду, добавляемый к атакам за каждый уровень Quas, увеличен с 1/2/3 до 4/6/8"
+              },
+              {
+                "parameter": null,
+                "note": "Длительность урона увеличена с 2 до 3 секунд"
+              },
+              {
+                "parameter": null,
+                "note": "Больше не восстанавливает 2/4/6 здоровья за атаку за каждую активную сферу Quas"
+              }
+            ],
+            "talent_text": "Каждый уровень сферы Quas пассивно добавляет к атакам Магический Урон в Секунду: 4/6/8\n\nДлительность: 3 сек."
+          },
+          {
+            "talent_id": "modifier_invoker_16",
+            "image": "invoker_16.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Увеличение урона Ice Wall ослаблено с 24/48/72 до 20/40/60"
+              },
+              {
+                "parameter": null,
+                "note": "Теперь также уменьшает перезарядку Ice Wall на 3/6/9 секунд"
+              }
+            ],
+            "talent_text": "Увеличение Урона Ice Wall: 20/40/60\n\nУменьшение Времени Перезарядки Ice Wall: 3/6/9 сек."
+          },
+          {
+            "talent_id": "modifier_invoker_17",
+            "image": "invoker_17.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Увеличение урона Cold Snap ослаблено с 48/96 до 30/60"
+              },
+              {
+                "parameter": null,
+                "note": "Теперь также лечит на 30/60 при срабатывании заморозки Cold Snap"
+              }
+            ],
+            "talent_text": "Увеличение Урона Cold Snap: 30/60\n\nЛечение от Заморозки Cold Snap: 30/60"
+          },
+          {
+            "talent_id": "modifier_invoker_19",
+            "image": "invoker_19.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Противники во время перемещения по Ice Wall получают больше Урона от Ice Wall: 50%/100%» заменено на «Увеличение Длительности Толчка Deafening Blast: 0,8/1,6 сек. Увеличение Урона Deafening Blast: 100/200»"
+              }
+            ],
+            "talent_text": "Увеличение Длительности Толчка Deafening Blast: 0.8/1.6 сек.\n\nУвеличение Урона Deafening Blast: 100/200"
+          },
+          {
+            "talent_id": "modifier_invoker_18",
+            "image": "invoker_18.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Увеличение Длительности Толчка Deafening Blast: 0,8/1,6 сек. Увеличение Урона Deafening Blast: 100/200» заменено на «Противники во время перемещения по Ice Wall получают больше Урона от Ice Wall: 50%/100%»"
+              }
+            ],
+            "talent_text": "Противники во время перемещения по Ice Wall получают больше Урона от Ice Wall: 50%/100%"
+          },
+          {
+            "talent_id": "modifier_invoker_20",
+            "image": "invoker_20.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "«Увеличение Лечения от Заморозки Cold Snap: 48» заменено на «Ghost Walk срабатывает на всех союзников в радиусе 600 вокруг героя. Увеличение Восстановления Здоровья и Маны Ghost Walk: 10»"
+              }
+            ],
+            "talent_text": "Ghost Walk срабатывает на всех союзников в радиусе 600 вокруг героя.\n\nУвеличение Восстановления Здоровья и Маны Ghost Walk: 10"
+          },
+          {
+            "talent_id": "modifier_invoker_21",
+            "image": "invoker_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "«Уменьшение Времени Перезарядки Ice Wall: 10 сек. Ice Wall создаёт Поле вокруг Героя. Радиус: 600» заменено на «Увеличение толщины и длины Ice Wall: 160. Ice Wall замораживает вражеских героев, пробывших в ней 3 сек., отчего они получают 300 магического урона и 1,5 сек. оцепенения»"
+              }
+            ],
+            "talent_text": "Увеличение толщины и длины Ice Wall: 160\n\nIce Wall замораживает вражеских героев, пробывших в ней 3 сек., отчего они получают 300 магического урона и 1.5 сек. оцепенения."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.00",
+      "patch_number": "1.00",
+      "patch_name": "1.00",
+      "patch_timestamp": 1740398400,
+      "hero_notes": [
+        {
+          "parameter": "AttributePrimary",
+          "note": "Теперь является героем интеллекта",
+          "icon": "/int.png"
+        },
+        {
+          "parameter": "AttributeBaseStrength",
+          "note": "Базовая сила уменьшена с 22 до 20",
+          "icon": "/str.png"
+        },
+        {
+          "parameter": "AttributeStrengthGain",
+          "note": "Прирост силы уменьшен с 2,2 до 2",
+          "icon": "/str.png"
+        },
+        {
+          "parameter": "AttributeBaseAgility",
+          "note": "Базовая ловкость уменьшена с 22 до 20",
+          "icon": "/agi.png"
+        },
+        {
+          "parameter": "AttributeAgilityGain",
+          "note": "Прирост ловкости уменьшен с 2,2 до 2",
+          "icon": "/agi.png"
+        },
+        {
+          "parameter": "AttributeBaseIntelligence",
+          "note": "Базовый интеллект увеличен с 22 до 25",
+          "icon": "/int.png"
+        },
+        {
+          "parameter": "AttributeIntelligenceGain",
+          "note": "Прирост интеллекта увеличен с 2,2 до 2,5",
+          "icon": "/int.png"
+        },
+        {
+          "parameter": "AttackDamageMin",
+          "note": "Базовый урон увеличен с 8–16 до 15–21",
+          "icon": "/icon_damage.png"
+        },
+        {
+          "parameter": "StatusHealthRegen",
+          "note": "Базовое восстановление здоровья уменьшено на 0,25",
+          "icon": "/health_regen.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_invoker_9",
+            "image": "invoker_9.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Базовый урон увеличен с 8/16 до 12/24"
+              }
+            ],
+            "talent_text": "Deafening Blast не требует Маны.\n\nУменьшение Времени Перезарядки Deafening Blast: 8/16 сек.\n\nБазовый Урон: 12/24"
+          },
+          {
+            "talent_id": "modifier_invoker_12",
+            "image": "invoker_12.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Уменьшение задержки E.M.P. изменено с 0,8/1,6 на 1 секунду"
+              },
+              {
+                "note": "Сжигание маны E.M.P. увеличено с 100/200 до 150/300"
+              }
+            ],
+            "talent_text": "Уменьшение Задержки E.M.P.: 1/1 сек.\n\nУвеличение Сжигаемой Маны E.M.P.: 150/300\n\nE.M.P. притягивает к себе противников со скоростью: 160"
+          },
+          {
+            "talent_id": "modifier_invoker_11",
+            "image": "invoker_11.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Ловкость увеличена с 8/16 до 12/24"
+              }
+            ],
+            "talent_text": "Увеличение Длительности Бессилия Deafening Blast: 0.5/1 сек.\n\nЛовкость: 12/24"
+          },
+          {
+            "talent_id": "modifier_invoker_13",
+            "image": "invoker_13.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Уменьшение перезарядки E.M.P. теперь за каждые 21/14 ловкости вместо 24/16"
+              }
+            ],
+            "talent_text": "Уменьшение Времени Перезарядки E.M.P. на 1 сек. за каждые 21/14 Ловкости.\n\nВремя Перезарядки E.M.P. не может быть меньше 4 секунд."
+          }
+        ],
+        "intelligence": []
+      }
+    }
+  ]
+}

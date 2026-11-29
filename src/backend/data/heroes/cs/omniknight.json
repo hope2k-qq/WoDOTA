@@ -758,7 +758,11 @@
         "speed_bonus_hero_levelup": "-0.5",
         "speed_bonus": "-11",
         "radius": "325",
-        "abilitycastrange": "325"
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_aura dota_ability_behavior_force_no_innate_ui",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilitycastrange": "325",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -766,7 +770,7 @@
           "radius": "RADIUS:"
         },
         "values": {
-          "speed_bonus": "-11",
+          "speed_bonus": "11",
           "speed_bonus_hero_levelup": "-0.5",
           "radius": "325"
         }
@@ -782,8 +786,14 @@
       "radius": "DAMAGE RADIUS:",
       "shard_description": "After a %recast_delay%s delay, the target is Purified again with %recast_effectiveness_pct%%% effectiveness.",
       "values": {
+        "heal_damage_type": "damage_type_pure",
         "heal": "90 160 230 300",
         "radius": "260",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_aoe",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_pure",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
         "abilitycastrange": "700",
         "abilitycooldown": "15 14 13 12",
         "abilitymanacost": "90 105 120 135"
@@ -813,6 +823,11 @@
         "strength_bonus": "0",
         "duration": "5",
         "magic_res": "60",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargettype": "dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "spellimmunitytype": "spell_immunity_allies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "700",
         "abilitycooldown": "40 35 30 25",
         "abilitymanacost": "90 105 120 135"
@@ -853,6 +868,12 @@
         "movement_slow": "-75",
         "heal_pct": "35",
         "heal_duration": "5",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_autocast dota_ability_behavior_attack",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunitdamagetype": "damage_type_pure",
         "abilitycooldown": "13 10 7 4",
         "abilitymanacost": "0"
       },
@@ -869,7 +890,7 @@
           "bonus_damage": "25 / 45 / 65 / 85",
           "attack_range_bonus": "75",
           "duration": "0.2",
-          "movement_slow": "-75"
+          "movement_slow": "75"
         }
       }
     },
@@ -884,6 +905,9 @@
       "values": {
         "duration": "4 4.75 5.5",
         "radius": "700",
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "spellimmunitytype": "spell_immunity_allies_yes",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycooldown": "100 90 80",
         "abilitymanacost": "125 175 225",
         "abilitycastrange": "600"
@@ -898,6 +922,68 @@
           "radius": "700"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "omniknight_rain_of_purification": {
+      "name": "Rain of Purification",
+      "description": "Spawns multiple debuffed Purifications in a random area around the wearer.",
+      "radius": "RADIUS:",
+      "duration": "DURATION:",
+      "delay_spawn": "INTERVAL PURIFICATION:",
+      "damage_reduce": "%POWER PURIFICATION:",
+      "values": {
+        "damage_reduce": "50",
+        "delay_spawn": "0.25",
+        "duration": "5",
+        "radius": "900",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilitycooldown": "45",
+        "abilitymanacost": "400"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage_reduce": "%POWER PURIFICATION:",
+          "delay_spawn": "INTERVAL PURIFICATION:",
+          "duration": "DURATION:",
+          "radius": "RADIUS:"
+        },
+        "values": {
+          "damage_reduce": "50",
+          "delay_spawn": "0.25",
+          "duration": "5",
+          "radius": "900"
+        }
+      },
+      "talentIcon": "omniknight/7"
+    }
+  },
+  "talent_affects": {
+    "omniknight_hammer_of_purity": {
+      "duration": [
+        10
+      ],
+      "bonus_damage": [
+        12
+      ]
+    },
+    "omniknight_purification": {
+      "radius": [
+        2
+      ],
+      "heal": [
+        4
+      ]
+    },
+    "omniknight_rain_of_purification": {
+      "radius": [
+        2
+      ],
+      "heal": [
+        4
+      ]
     }
   },
   "characteristics": {
@@ -919,5 +1005,6 @@
     "armorphysical": "5.3",
     "baseattackspeed": "120",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Z předních řad chrání a léčí své spojence"
 }

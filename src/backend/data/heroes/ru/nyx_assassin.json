@@ -750,7 +750,10 @@
       "description": "Герой сжигает ману врагов пропорционально урону, который им наносит.",
       "mana_burn_pct": "%СЖИГАЕМАЯ МАНА:",
       "values": {
-        "mana_burn_pct": "10"
+        "mana_burn_pct": "10",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_force_no_innate_ui dota_ability_behavior_hidden",
+        "spelldispellabletype": "spell_dispellable_no",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -777,6 +780,12 @@
         "length": "750",
         "speed": "1600",
         "impale_damage": "100 160 220 280",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_ignore_backswing",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
         "abilitycastrange": "750",
         "abilitycooldown": "17 15 13 11",
         "abilitymanacost": "90 100 110 120"
@@ -805,6 +814,11 @@
         "damage_echo_duration": "15",
         "damage_echo_pct": "15",
         "mana_burn_pct": "4.5 6 7.5 9",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_aoe dota_ability_behavior_ignore_backswing",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
         "abilitycastrange": "800",
         "abilitymanacost": "100 105 110 115",
         "abilitycooldown": "14 12.5 11 9.5"
@@ -837,6 +851,9 @@
         "reflect_duration": "2",
         "stun_duration": "0.7 1 1.3 1.6",
         "damage_reflect_pct": "70",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "20 16 12 8",
         "abilitymanacost": "40"
       },
@@ -873,6 +890,10 @@
         "attack_animation_bonus": "70",
         "attack_range_bonus": "75",
         "break_duration": "4",
+        "abilitybehavior": "dota_ability_behavior_immediate | dota_ability_behavior_no_target dota_ability_behavior_ignore_channel",
+        "abilityunitdamagetype": "damage_type_pure",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "80 70 60",
         "abilitymanacost": "180 240 300"
       },
@@ -890,6 +911,108 @@
           "break_duration": "4"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "nyx_assassin_burrow": {
+      "name": "Burrow",
+      "description": "Герой торопливо закапывается в землю. Там он получает уменьшенный урон и усиливает свои способности: Spiked Carapace действует на всех окружающих врагов в Радиусе 400, Mind Flare и Impale получают увеличенную дальность применения, а также уменьшается перезарядка.",
+      "lore": "Некоторые скарабеи-фанатики залегают в землю и застают жертву врасплох.",
+      "note0": "Применив способность Vendetta, герой выкопается из земли.",
+      "damage_reduction": "%УМЕНЬШЕНИЕ УРОНА:",
+      "cast_range": "ДОП. ДАЛЬНОСТЬ ЗАКЛИНАНИЙ:",
+      "cooldown_reduction": "%УМЕНЬШЕНИЕ ВРЕМЕНИ ПЕРЕЗАРЯДКИ:",
+      "carapace_radius": "РАДИУС ДЕЙСТВИЯ SPIKED CARAPACE:",
+      "health_regen_rate": "%ВОССТАНОВЛЕНИЕ ОТ МАКС. ЗДОРОВЬЯ:",
+      "mana_regen_rate": "%ВОССТАНОВЛЕНИЕ ОТ МАКС. МАНЫ:",
+      "incoming_damage": "%УМЕНЬШЕНИЕ УРОНА:",
+      "bonus_cast_range": "ДОП. ДАЛЬНОСТЬ ЗАКЛИНАНИЙ:",
+      "movespeed": "УМЕНЬШЕНИЕ СКОРОСТИ ПЕРЕДВИЖЕНИЯ:",
+      "carrapase_radius": "РАДИУС ДЕЙСТВИЯ SPIKED CARAPACE:",
+      "health_regen": "%ВОССТАНОВЛЕНИЕ ЗДОРОВЬЯ И МАНЫ:",
+      "values": {
+        "movespeed": "-300",
+        "incoming_damage": "-3",
+        "health_regen": "0.5",
+        "mana_regen": "0.5",
+        "cooldown_reduction": "10",
+        "bonus_cast_range": "100",
+        "carrapase_radius": "400",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden",
+        "spelldispellabletype": "spell_dispellable_no"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "movespeed": "УМЕНЬШЕНИЕ СКОРОСТИ ПЕРЕДВИЖЕНИЯ:",
+          "incoming_damage": "%УМЕНЬШЕНИЕ УРОНА:",
+          "health_regen": "%ВОССТАНОВЛЕНИЕ ЗДОРОВЬЯ И МАНЫ:",
+          "cooldown_reduction": "%УМЕНЬШЕНИЕ ВРЕМЕНИ ПЕРЕЗАРЯДКИ:",
+          "bonus_cast_range": "ДОП. ДАЛЬНОСТЬ ЗАКЛИНАНИЙ:",
+          "carrapase_radius": "РАДИУС ДЕЙСТВИЯ SPIKED CARAPACE:"
+        },
+        "values": {
+          "movespeed": "300",
+          "incoming_damage": "3",
+          "health_regen": "0.5",
+          "cooldown_reduction": "10",
+          "bonus_cast_range": "100",
+          "carrapase_radius": "400"
+        }
+      },
+      "talentIcon": "nyx_assassin/7"
+    },
+    "nyx_assassin_revenge": {
+      "name": "Nyx Revenge",
+      "description": "Герой мгновенно сжирает выбранного крипа и создаёт Иллюзию.",
+      "illusion_damage": "%УРОН ИЛЛЮЗИИ:",
+      "incoming_damage": "%ПОЛУЧАЕМЫЙ УРОН ИЛЛЮЗИИ:",
+      "duration": "ДЛИТЕЛЬНОСТЬ:",
+      "values": {
+        "illusion_damage": "50",
+        "incoming_damage": "200",
+        "duration": "11",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_hidden",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitycooldown": "20",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilitycastrange": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "illusion_damage": "%УРОН ИЛЛЮЗИИ:",
+          "incoming_damage": "%ПОЛУЧАЕМЫЙ УРОН ИЛЛЮЗИИ:",
+          "duration": "ДЛИТЕЛЬНОСТЬ:"
+        },
+        "values": {
+          "illusion_damage": "50",
+          "incoming_damage": "200",
+          "duration": "11"
+        }
+      },
+      "talentIcon": "nyx_assassin/9"
+    }
+  },
+  "talent_affects": {
+    "nyx_assassin_impale": {
+      "impale_damage": [
+        1
+      ]
+    },
+    "nyx_assassin_mana_burn": {
+      "mana_burn_pct": [
+        19
+      ]
+    },
+    "nyx_assassin_revenge": {
+      "duration": [
+        11
+      ]
+    },
+    "nyx_assassin_spiked_carapace": {
+      "damage_reflect_pct": [
+        4
+      ]
     }
   },
   "characteristics": {
@@ -911,5 +1034,6 @@
     "armorphysical": "4.7",
     "baseattackspeed": "122",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Отражает урон и оглушает врагов"
 }

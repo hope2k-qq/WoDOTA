@@ -5,8 +5,101 @@ const textService = require('../services/textService');
 const talentsService = require('../services/talentsService');
 const abilitiesService = require('../services/abilitiesServise');
 const abilitiesDataService = require('../services/abilitiesDataServise');
+const talentAffects = require('../assets/talent_affects.json');
+
+const ABILITY_DAMAGE_LABEL = {
+    ru: 'УРОН:',
+    uk: 'ШКОДА:',
+    en: 'DAMAGE:',
+    cs: 'POŠKOZENÍ:',
+};
+
+const dropLeadingMinus = (parts) => {
+    const numbers = parts.map(part => Number(String(part).replace('%', '')));
+
+    if (numbers.some(num => !Number.isFinite(num) || num > 0)) {
+        return parts;
+    }
+
+    return parts.map(part => String(part).replace('-', ''));
+};
+const CHARGE_LOCALE = { ru: 'dota_russian', uk: 'dota_ukrainian', en: 'dota_english', cs: 'dota_czech' };
+const chargeLabelsCache = {};
+
+const chargeLabels = (lang) => {
+    const file = CHARGE_LOCALE[lang] || CHARGE_LOCALE.en;
+    if (chargeLabelsCache[file]) return chargeLabelsCache[file];
+
+    let parts = [];
+    try {
+        const source = fs.readFileSync(path.join(__dirname, '../assets', `${file}.txt`), 'utf8');
+        const found = source.match(/"DOTA_AbilityTooltip_AbilityCharges"\s+"([^"]*)"/);
+        if (found) {
+            parts = found[1]
+                .split('<br>')
+                .map(piece => piece.replace(/\{s:[^}]*\}/g, '').trim());
+        }
+    } catch (error) {
+        console.warn(`[heroes] не прочитать ${file}.txt для подписей зарядов`);
+    }
+
+    chargeLabelsCache[file] = { max: parts[0] || null, restore: parts[1] || null };
+    return chargeLabelsCache[file];
+};
+
+const levelList = (raw) => {
+    const parts = String(raw ?? '').split(/[\s/]+/).filter(Boolean);
+    if (!parts.length) return null;
+
+    const unique = Array.from(new Set(parts));
+    return (unique.length === 1 ? unique : parts).join(' / ');
+};
+
+const addCharges = (result, abilityData, formattedDetails, lang) => {
+    const field = (key) => formattedDetails?.[key] ?? abilityData?.[key];
+
+    const charges = levelList(field('abilitycharges'));
+    if (!charges || Number(charges.split(' / ')[0]) <= 0) return;
+
+    const labels = chargeLabels(lang);
+    if (!labels.max) return;
+
+    result.descriptions.abilitycharges = labels.max;
+    result.values.abilitycharges = charges;
+
+    const restore = levelList(field('abilitychargerestoretime'));
+    if (restore && Number(restore.split(' / ')[0]) > 0 && labels.restore) {
+        result.descriptions.abilitychargerestoretime = labels.restore;
+        result.values.abilitychargerestoretime = restore;
+    }
+};
+
+const replacements_heroes_affects = require('../config/replacements_heroes');
+
+const affectsForHero = (heroName) => {
+    const original = Object.keys(replacements_heroes_affects)
+        .find(key => replacements_heroes_affects[key] === heroName) || heroName;
+
+    const byAbility = talentAffects.heroes?.[original];
+    if (!byAbility) return null;
+    if (original === heroName) return byAbility;
+
+    const renamed = {};
+    Object.entries(byAbility).forEach(([ability, params]) => {
+        const key = ability.startsWith(`${original}_`)
+            ? `${heroName}_${ability.slice(original.length + 1)}`
+            : ability;
+
+        renamed[key] = params;
+    });
+
+    return renamed;
+};
 const getAllHeroesService = require('../services/getAllHeroesService');
 const { getHeroAttributes } = require('../services/attributesService');
+const heroDescriptionService = require('../services/heroDescriptionService');
+const heroesAbilitiesGenerator = require('../services/heroesAbilitiesGenerator');
+const patchesService = require('../services/patchesService');
 
 exports.getHeroes = (req, res) => {
     try {
@@ -67,6 +160,7 @@ exports.getHeroAttribute = (req, res) => {
 exports.getHeroData = (req, res) => {
     try {
         const heroName = decodeURIComponent(req.params.id);
+        const lang = req.query.lang || req.params.lang || 'ru';
         const abilityNames = abilitiesService.getHeroAbilities()[heroName];
         const heroTalentsInformation = talentsService.loadHeroTalentByName(heroName);
         const heroAttributes = getHeroAttributes(heroName);
@@ -112,6 +206,9 @@ exports.getHeroData = (req, res) => {
                             let value = obj[key];
 
                             if (typeof value === "object" && value !== null && "value" in value) {
+                                if (value.damagetypetooltip) {
+                                    formattedObj[`${key}_damage_type`] = String(value.damagetypetooltip).toLowerCase();
+                                }
                                 value = value.value;
                             }
 
@@ -169,6 +266,18 @@ exports.getHeroData = (req, res) => {
                 function mergeValues(abilityData, formattedDetails) {
                     const result = { descriptions: {}, values: {} };
 
+                    const ownDamage = String(abilityData.abilitydamage ?? '')
+                        .split(/[\s/]+/)
+                        .filter(Boolean);
+
+                    if (ownDamage.some(part => Number(part) > 0)) {
+                        result.descriptions.abilitydamage =
+                            ABILITY_DAMAGE_LABEL[lang] || ABILITY_DAMAGE_LABEL.en;
+                        result.values.abilitydamage = ownDamage.join(' / ');
+                    }
+
+                    addCharges(result, abilityData, formattedDetails, lang);
+
                     Object.entries(formattedDetails).forEach(([key, value]) => {
                         let normalValue = abilityData[key];
                         if (!normalValue && key.endsWith("width")) {
@@ -195,7 +304,7 @@ exports.getHeroData = (req, res) => {
 
                         if (uniqueValues.length > 0) {
                             result.descriptions[key] = normalValue;
-                            result.values[key] = uniqueValues.join(" / ");
+                            result.values[key] = dropLeadingMinus(uniqueValues).join(" / ");
                         }
                     });
 
@@ -214,7 +323,9 @@ exports.getHeroData = (req, res) => {
             talents_information: heroTalentsInformation || null,
             talents_description: heroTalentsDescription || null,
             abilities: abilitiesWithDetails,
+            talent_affects: affectsForHero(heroName),
             characteristics: heroAttributes || null,
+            description: heroDescriptionService.getHeroDescription(heroName, lang),
         });
     } catch (error) {
         console.error('Error loading hero data:', error);
@@ -235,13 +346,16 @@ exports.getAllHeroesData = (req, res, lang) => {
             if (!abilityNames) {
                 return;
             }
+
+            const talentIcons = heroAbilities.talentAbilities || {};
+            const talentAbilityNames = Object.keys(talentIcons);
             const heroTalentsInformation = talentsService.loadHeroTalentByName(heroName);
             const heroAttributes = getHeroAttributes(heroName);
 
             const heroData = textService.getHeroData(
                 heroName,
                 {
-                    abilities: abilityNames,
+                    abilities: [...abilityNames, ...talentAbilityNames],
                     innate: innateAbility
                 },
                 lang
@@ -329,6 +443,9 @@ exports.getAllHeroesData = (req, res, lang) => {
 
                         // обработка объектов
                         if (typeof value === "object" && value !== null) {
+                            if (value.damagetypetooltip) {
+                                formattedObj[`${key}_damage_type`] = String(value.damagetypetooltip).toLowerCase();
+                            }
 
                             // value
                             let baseValue = value.value;
@@ -452,6 +569,19 @@ exports.getAllHeroesData = (req, res, lang) => {
                     descriptions: {},
                     values: {}
                 };
+
+                const ownDamage = String(abilityData.abilitydamage ?? '')
+                    .split(/[\s/]+/)
+                    .filter(Boolean);
+
+                if (ownDamage.some(part => Number(part) > 0)) {
+                    result.descriptions.abilitydamage =
+                        ABILITY_DAMAGE_LABEL[lang] || ABILITY_DAMAGE_LABEL.en;
+                    result.values.abilitydamage = ownDamage.join(' / ');
+                }
+
+                addCharges(result, abilityData, formattedDetails, lang);
+
                 Object.entries(formattedDetails).forEach(([key, value]) => {
                     if (key.endsWith("_hero_levelup")) {
                         return;
@@ -513,8 +643,7 @@ exports.getAllHeroesData = (req, res, lang) => {
                     if (uniqueValues.length > 0) {
                         result.descriptions[key] = normalValue;
 
-                        result.values[key] = uniqueValues[0]
-                            .split(" ")
+                        result.values[key] = dropLeadingMinus(uniqueValues[0].split(" "))
                             .join(" / ");
                     }
 
@@ -609,12 +738,25 @@ exports.getAllHeroesData = (req, res, lang) => {
                 return;
             }
             
+            const talentAbilitiesWithDetails = buildAbilitiesWithDetails(
+                talentAbilityNames,
+                heroAbilitiesData,
+                abilitiesDataService
+            );
+
+            Object.entries(talentAbilitiesWithDetails).forEach(([name, ability]) => {
+                ability.talentIcon = talentIcons[name] ?? null;
+            });
+
             allHeroesData[heroName] = {
                 talents_information: heroTalentsInformation || null,
                 talents_description: heroTalentsDescription || null,
                 innate: innateWithDetails,
                 abilities: abilitiesWithDetails,
-                characteristics: heroAttributes || null
+                talent_abilities: talentAbilitiesWithDetails,
+                talent_affects: affectsForHero(heroName),
+                characteristics: heroAttributes || null,
+                description: heroDescriptionService.getHeroDescription(heroName, lang)
             };
         });
 
@@ -628,6 +770,18 @@ exports.getAllHeroesData = (req, res, lang) => {
             fs.writeFileSync(
                 path.join(heroesDir, `${heroName}.json`),
                 JSON.stringify(heroData, null, 2),
+                'utf8'
+            );
+        });
+
+        const changesDir = path.join(heroesDir, 'changes');
+        fs.mkdirSync(changesDir, { recursive: true });
+
+        const heroChanges = patchesService.collectHeroChanges(lang);
+        Object.keys(allHeroesData).forEach((heroName) => {
+            fs.writeFileSync(
+                path.join(changesDir, `${heroName}.json`),
+                JSON.stringify({ hero: heroName, patches: heroChanges[heroName] || [] }, null, 2),
                 'utf8'
             );
         });
@@ -655,8 +809,20 @@ exports.getHeroDataByLang = (req, res) => {
         return res.status(400).json({ error: 'Invalid language or hero name' });
     }
 
-    const filePath = path.join(__dirname, '../data/heroes', lang, `${name}.json`);
+    sendHeroFile(res, path.join(__dirname, '../data/heroes', lang, `${name}.json`));
+};
 
+exports.getHeroChangesByLang = (req, res) => {
+    const { lang, name } = req.params;
+
+    if (!HERO_DATA_LANGS.includes(lang) || !HERO_NAME_PATTERN.test(name)) {
+        return res.status(400).json({ error: 'Invalid language or hero name' });
+    }
+
+    sendHeroFile(res, path.join(__dirname, '../data/heroes', lang, 'changes', `${name}.json`));
+};
+
+const sendHeroFile = (res, filePath) => {
     res.sendFile(filePath, {
         headers: {
             'Content-Type': 'application/json; charset=utf-8',
@@ -769,14 +935,19 @@ exports.getHeroBuild = (req, res) => {
         });
 };
 
+exports.generateHeroesAbilities = (req, res) => {
+    try {
+        const result = heroesAbilitiesGenerator.writeHeroesAbilities();
 
-
-
-
-
-
-
-
-
-
-
+        res.json({
+            ok: true,
+            heroes: result.heroes,
+            abilities: result.abilities,
+            innates: result.innates,
+            warnings: result.warnings,
+        });
+    } catch (error) {
+        console.error('Error generating heroes abilities:', error);
+        res.status(500).json({ error: 'Failed to generate heroes abilities' });
+    }
+};

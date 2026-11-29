@@ -756,7 +756,9 @@
       "values": {
         "second_attack_delay": "0.2",
         "attack_damage_reduction_hero_levelup": "-0.5",
-        "attack_damage_reduction": "50.5"
+        "attack_damage_reduction": "50.5",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_not_learnable",
+        "spelldispellabletype": "spell_dispellable_no"
       },
       "valuesInfo": {
         "descriptions": {
@@ -794,6 +796,12 @@
         "slow_movement_speed_pct": "-25 -30 -35 -40",
         "slow_attack_speed_pct": "-25 -30 -35 -40",
         "speed_fire": "1050",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitymanacost": "135 150 165 180",
         "abilitycastrange": "850",
         "abilitycooldown": "12 11 10 9"
@@ -812,8 +820,8 @@
           "start_radius": "150",
           "end_radius": "275",
           "burn_damage": "20 / 40 / 60 / 80",
-          "slow_movement_speed_pct": "-25 / -30 / -35 / -40",
-          "slow_attack_speed_pct": "-25 / -30 / -35 / -40"
+          "slow_movement_speed_pct": "25 / 30 / 35 / 40",
+          "slow_attack_speed_pct": "25 / 30 / 35 / 40"
         }
       }
     },
@@ -839,6 +847,12 @@
         "path_duration": "3 3.5 4 4.5",
         "path_radius": "150",
         "damage": "50",
+        "abilitybehavior": "dota_ability_behavior_point",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
         "abilitycastrange": "1100",
         "abilitymanacost": "100",
         "abilitycooldown": "20 17 14 11"
@@ -880,6 +894,12 @@
         "tick_rate": "0.5",
         "building_dmg_pct": "75",
         "duration": "5",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_autocast dota_ability_behavior_attack",
+        "abilityunitdamagetype": "damage_type_magical",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic dota_unit_target_building",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycooldown": "13 10 7 4",
         "abilitycastrange": "600",
         "abilitymanacost": "20"
@@ -893,7 +913,7 @@
           "duration": "ДЛИТЕЛЬНОСТЬ:"
         },
         "values": {
-          "slow_attack_speed_pct": "-30 / -40 / -50 / -60",
+          "slow_attack_speed_pct": "30 / 40 / 50 / 60",
           "radius": "300",
           "damage": "12 / 24 / 36 / 48",
           "building_dmg_pct": "75",
@@ -917,6 +937,12 @@
         "duration": "5",
         "tick_rate": "0.5",
         "damage": "8 16 24 32",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_autocast dota_ability_behavior_attack",
+        "abilityunitdamagetype": "damage_type_magical",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic dota_unit_target_building",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycooldown": "13 10 7 4",
         "abilitycastrange": "600",
         "abilitymanacost": "20"
@@ -929,7 +955,7 @@
           "damage": "ПЕРВИЧНЫЙ УРОН:"
         },
         "values": {
-          "movement_slow": "-15 / -20 / -25 / -30",
+          "movement_slow": "15 / 20 / 25 / 30",
           "bonus_instance_damage_from_other_abilities": "8 / 16 / 24 / 32",
           "duration": "5",
           "damage": "8 / 16 / 24 / 32"
@@ -951,6 +977,12 @@
         "duration": "10",
         "burn_interval": "0.5",
         "linger_duration": "1",
+        "abilitybehavior": "dota_ability_behavior_point",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "90 80 70",
         "abilitymanacost": "225 325 425",
         "abilitycastrange": "1400"
@@ -967,6 +999,113 @@
           "duration": "10"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "jakiro_fire_gush": {
+      "name": "Fire Gush",
+      "description": "Призывает огненный поток, наносящий противникам магический урон и увеличивающий получаемый ими урон. Подействует на всех врагов на своём пути.",
+      "radius": "РАДИУС ВОЛНЫ:",
+      "damage_base": "УРОН:",
+      "damage_strength": "%УРОН ОТ СИЛЫ:",
+      "range": "ДАЛЬНОСТЬ ВОЛНЫ:",
+      "magic_debuff": "%УВЕЛИЧЕНИЕ УРОНА ПО ПРОТИВНИКАМ:",
+      "duration": "ДЛИТЕЛЬНОСТЬ:",
+      "values": {
+        "radius": "260",
+        "speed": "1500",
+        "damage_base": "100",
+        "damage_strength": "100 200",
+        "range": "1200",
+        "magic_debuff": "15",
+        "duration": "4",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycastrange": "1200",
+        "abilitycooldown": "9",
+        "abilitymanacost": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "РАДИУС ВОЛНЫ:",
+          "damage_base": "УРОН:",
+          "damage_strength": "%УРОН ОТ СИЛЫ:",
+          "range": "ДАЛЬНОСТЬ ВОЛНЫ:",
+          "magic_debuff": "%УВЕЛИЧЕНИЕ УРОНА ПО ПРОТИВНИКАМ:",
+          "duration": "ДЛИТЕЛЬНОСТЬ:"
+        },
+        "values": {
+          "radius": "260",
+          "damage_base": "100",
+          "damage_strength": "100 / 200",
+          "range": "1200",
+          "magic_debuff": "15",
+          "duration": "4"
+        }
+      },
+      "talentIcon": "jakiro/2"
+    },
+    "jakiro_ice_embrace": {
+      "name": "Ice Embrace",
+      "description": "Заковывает себя в ледяной кокон, ежесекундно восстанавливая процент от максимального запаса здоровья и маны. Кокон полностью блокирует весь физический урон.",
+      "duration": "ДЛИТЕЛЬНОСТЬ:",
+      "heal": "%ВОССТАНОВЛЕНИЕ ОТ МАКС. ЗДОРОВЬЯ:",
+      "mana": "%ВОССТАНОВЛЕНИЕ ОТ МАКС. МАНЫ:",
+      "values": {
+        "duration": "4",
+        "heal": "2 3",
+        "mana": "2 3",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycooldown": "15"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "ДЛИТЕЛЬНОСТЬ:",
+          "heal": "%ВОССТАНОВЛЕНИЕ ОТ МАКС. ЗДОРОВЬЯ:",
+          "mana": "%ВОССТАНОВЛЕНИЕ ОТ МАКС. МАНЫ:"
+        },
+        "values": {
+          "duration": "4",
+          "heal": "2 / 3",
+          "mana": "2 / 3"
+        }
+      },
+      "talentIcon": "jakiro/16"
+    }
+  },
+  "talent_affects": {
+    "jakiro_dual_breath": {
+      "burn_damage": [
+        20
+      ]
+    },
+    "jakiro_ice_path": {
+      "damage": [
+        15
+      ],
+      "path_duration": [
+        19
+      ]
+    },
+    "jakiro_liquid_fire": {
+      "damage": [
+        8
+      ]
+    },
+    "jakiro_liquid_ice": {
+      "damage": [
+        11
+      ],
+      "bonus_instance_damage_from_other_abilities": [
+        11
+      ]
     }
   },
   "characteristics": {
@@ -988,5 +1127,6 @@
     "armorphysical": "4.3",
     "baseattackspeed": "120",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Замораживает и обжигает врагов своими заклинаниями"
 }

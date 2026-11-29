@@ -793,6 +793,23 @@ function localizedAbilityName(abilityId, localizationSources) {
     return { ru: ru || en, en: en || ru, uk: uk || en || ru, cs: en || ru };
 }
 
+function localizedRuneName(runeId, localizationSources) {
+    const target = String(runeId).toLowerCase();
+    const pick = (lang) => {
+        for (const source of localizationSources || []) {
+            const tokens = source?.[lang] || {};
+            const key = Object.keys(tokens).find((token) => token.toLowerCase() === target);
+            if (key && String(tokens[key]).trim()) return normText(String(tokens[key]).replace(/<[^>]+>/g, ' '));
+        }
+        return null;
+    };
+    const en = pick('en');
+    const ru = pick('ru');
+    if (!en && !ru) return readableEntityName(runeId);
+    const uk = pick('uk');
+    return { ru: ru || en, en: en || ru, uk: uk || en || ru, cs: en || ru };
+}
+
 function recipeIndex(items, localizationSources = []) {
     const recipeByResult = {};
     for (const [, recipe] of Object.entries(items || {})) {
@@ -1930,6 +1947,7 @@ function abilityImageCandidates(id, texture, altId) {
 }
 const heroImagePath = (heroId) => `images/heroes/heroesPreview/${heroId}.webp`;
 const talentImagePath = (heroId, num) => `images/heroes/talents/${heroId}/${num}.webp`;
+const runeImagePath = (runeId) => `runes/${runeId}.webp`;
 
 function talentNumberFromId(heroId, talentId) {
     if (!talentId) return '';
@@ -2193,6 +2211,82 @@ function pushBasicTalentChanges(target, oldMap, newMap) {
         target.push({ subtitle: { ...label } });
         target.push(...group.map((n) => n.note));
     }
+}
+
+const RUNE_PARAM_LABEL = {
+    values: {
+        ru: 'Значения по уровням',
+        en: 'Values per level',
+        uk: 'Значення за рівнями',
+        cs: 'Hodnoty podle úrovně',
+    },
+    values_ranged: {
+        ru: 'Значения для героев дальнего боя',
+        en: 'Values for ranged heroes',
+        uk: 'Значення для героїв дальнього бою',
+        cs: 'Hodnoty pro hrdiny na dálku',
+    },
+    suffix: {
+        ru: 'Единица измерения',
+        en: 'Unit',
+        uk: 'Одиниця виміру',
+        cs: 'Jednotka',
+    },
+};
+
+const runeValueText = (value) => {
+    if (Array.isArray(value)) return value.join('/');
+    return value == null ? null : String(value);
+};
+
+function buildRunes(runeDiff, { assetKeys, localizationSources, present, oldPresent, skip }) {
+    const entries = flattenDiff(runeDiff || {});
+    if (!entries.length) return [];
+    const reason = !present.runes ? 'no-util-js' : (!oldPresent.runes ? 'no-util-js-in-previous' : null);
+    if (reason) {
+        for (const entry of entries) skip('runes', { rune_id: entry.path[0], reason });
+        return [];
+    }
+
+    const blocks = new Map();
+    const blockFor = (runeId) => {
+        if (!blocks.has(runeId)) {
+            blocks.set(runeId, {
+                rune_id: runeId,
+                name: localizedRuneName(runeId, localizationSources),
+                image: resolveImage(assetKeys, runeImagePath(runeId), STD_IMAGE.ability),
+                rune_notes: [],
+            });
+        }
+        return blocks.get(runeId);
+    };
+
+    const noteFor = (type, parameter, oldValue, newValue) => {
+        const raw = rawNote(type, runeValueText(oldValue), runeValueText(newValue));
+        const label = RUNE_PARAM_LABEL[parameter];
+        if (!label) return { parameter, ...raw };
+        const note = {};
+        for (const lang of LANGS) note[lang] = `${label[lang]}: ${raw.note[lang]}`;
+        return { parameter, ...raw, note };
+    };
+
+    for (const entry of entries) {
+        const [runeId, parameter] = entry.path;
+        if (!runeId || runeId.startsWith('_')) continue; // _error от парсера — не руна
+
+        if (!parameter) {
+            const block = blockFor(runeId);
+            if (entry.type === 'added') block.is_new = true;
+            block.rune_notes.push(noteFor(entry.type, 'values', entry.old?.values, entry.new?.values));
+            continue;
+        }
+        if (!RUNE_PARAM_LABEL[parameter]) continue; // поле, которого мы не описываем
+        blockFor(runeId).rune_notes.push(noteFor(entry.type, parameter, entry.old, entry.new));
+    }
+
+    return [...blocks.values()]
+        .filter((block) => block.rune_notes.length)
+        .sort((a, b) => Number(!!b.is_new) - Number(!!a.is_new) || a.rune_id.localeCompare(b.rune_id));
 }
 
 function buildChangelogData(diff, options = {}) {
@@ -3418,6 +3512,14 @@ function buildChangelogData(diff, options = {}) {
     neutralResult.sort((a, b) => Number(!!b.is_new) - Number(!!a.is_new) || a.neutral_item_id.localeCompare(b.neutral_item_id));
     regularResult.sort((a, b) => Number(!!b.is_new) - Number(!!a.is_new) || a.item_id.localeCompare(b.item_id));
 
+    const runeResult = buildRunes(diff.sections.runes, {
+        assetKeys,
+        localizationSources,
+        present,
+        oldPresent: options.oldPresent || {},
+        skip,
+    });
+
     const timestamp = Date.parse(diff.generatedAt);
     const patchNumber = formatPatchNumber(diff.to);
     return {
@@ -3426,6 +3528,9 @@ function buildChangelogData(diff, options = {}) {
         patch_timestamp: Number.isNaN(timestamp) ? Math.floor(Date.now() / 1000) : Math.floor(timestamp / 1000),
         general: {
             global_changes: globalChanges,
+        },
+        arena: {
+            runes: runeResult,
         },
         neutral_creeps: creepResult,
         // разбиение по категориям вложенно (без дублей плоского списка)
@@ -3447,6 +3552,7 @@ function renderMarkdown(data) {
     const lines = [`# Patch ${data.patch_number}`, ''];
     lines.push(`Timestamp: ${data.patch_timestamp}`, '');
     lines.push(`- Global changes: ${data.general.global_changes.length}`);
+    lines.push(`- Arena runes: ${data.arena?.runes?.length || 0}`);
     const neutralCount = (data.neutral_items?.artifacts?.length || 0) + (data.neutral_items?.enhancements?.length || 0);
     const itemCount = (data.items?.base?.length || 0) + (data.items?.upgrade?.length || 0);
     lines.push(`- Neutral items: ${neutralCount}`);

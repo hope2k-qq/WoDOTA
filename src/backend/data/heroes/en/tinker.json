@@ -758,7 +758,9 @@
       "values": {
         "int_per_one_cdr": "3",
         "one_percent_tooltip": "0.25",
-        "max_cdr": "15"
+        "max_cdr": "15",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -784,6 +786,12 @@
         "miss_rate": "100",
         "duration": "3 3.5 4 4.5",
         "laser_damage": "75 150 225 300",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_pure",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "600",
         "abilitycooldown": "19 18 17 16",
         "abilitymanacost": "95 105 115 125"
@@ -822,8 +830,12 @@
         "machines_per_sec": "24",
         "distance": "1800",
         "damage": "13 22 31 40",
+        "abilitybehavior": "dota_ability_behavior_aoe | dota_ability_behavior_point",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitycastrange": "300",
         "abilitycooldown": "35 33 31 29",
+        "abilitydamage": "0",
         "abilitymanacost": "100 120 140 160"
       },
       "valuesInfo": {
@@ -884,6 +896,11 @@
         "radius_explosion": "200",
         "splash_pct": "50",
         "activation_time": "0",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitycastrange": "600",
         "abilitymanacost": "100 120 140 160"
       },
@@ -930,6 +947,7 @@
       "abilitychanneltime": "CHANNEL TIME:",
       "magic_resistance": "%BONUS MAGIC RESISTANCE:",
       "values": {
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_channelled",
         "abilitychanneltime": "2.75 2 1.25",
         "abilitycooldown": "5.5 5 4.5",
         "abilitymanacost": "100 150 200"
@@ -942,6 +960,206 @@
           "abilitychanneltime": "2.75 / 2 / 1.25"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "tinker_keen_teleport": {
+      "name": "Keen Conveyance",
+      "lore": "As Boush likes to say: There is no magical achievement a curious mind cannot replicate. It merely requires time. And funding, of course.",
+      "description": "Reduces item cooldowns by %cooldown_item% seconds. Teleports the hero up to %cast_range% units in the chosen direction.",
+      "channel_time_tooltip": "CHANNEL TIME:",
+      "cast_range": "TELEPORT RANGE:",
+      "cooldown_item": "COOLDOWN REDUCTION:",
+      "values": {
+        "cast_range": "600 900",
+        "cooldown_item": "-1",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilitycooldown": "15",
+        "abilitymanacost": "250"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "cast_range": "TELEPORT RANGE:",
+          "cooldown_item": "COOLDOWN REDUCTION:"
+        },
+        "values": {
+          "cast_range": "600 / 900",
+          "cooldown_item": "1"
+        }
+      },
+      "talentIcon": "tinker/7"
+    },
+    "tinker_heat_seeking_missile": {
+      "name": "Heat-Seeking Missile",
+      "description": "Launches two missiles at the nearest visible enemies, dealing magical damage. Prioritizes heroes.",
+      "damage": "DAMAGE:",
+      "radius": "SEARCH RADIUS:",
+      "targets": "NUMBER OF TARGETS:",
+      "values": {
+        "damage": "100 200 300",
+        "radius": "1500",
+        "targets": "2",
+        "speed": "700",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilitycastrange": "1500",
+        "abilitycooldown": "15",
+        "abilitymanacost": "125"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage": "DAMAGE:",
+          "radius": "SEARCH RADIUS:",
+          "targets": "NUMBER OF TARGETS:"
+        },
+        "values": {
+          "damage": "100 / 200 / 300",
+          "radius": "1500",
+          "targets": "2"
+        }
+      },
+      "talentIcon": "tinker/15"
+    },
+    "tinker_defense_matrix": {
+      "name": "Defense Matrix",
+      "damage_absorb": "BARRIER HEALTH:",
+      "status_resistance": "%STATUS RESISTANCE:",
+      "barrier_duration": "DURATION:",
+      "flicker_range": "DISPLACEMENT RANGE:",
+      "description": "Targets an allied unit, applying an all damage barrier to them that also provides Status Resistance.",
+      "lore": "A brilliant mind unburdened by moral or ethical restraint inevitably attracts adversaries.",
+      "facet_tinker_translocator": "When a Self-Defense Matrix barrier on Tinker is fully absorbed, he blinks in a random forward direction.<br><br>DISPEL TYPE: Basic Dispel",
+      "note0": "The Translocator aspect will not move the owner if they are stunned or rooted after the dispel.",
+      "values": {
+        "damage_absorb": "200 300 400",
+        "status_resistance": "10 20 30",
+        "barrier_duration": "15",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycastrange": "700",
+        "abilitycooldown": "20",
+        "abilitymanacost": "120"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage_absorb": "BARRIER HEALTH:",
+          "status_resistance": "%STATUS RESISTANCE:",
+          "barrier_duration": "DURATION:"
+        },
+        "values": {
+          "damage_absorb": "200 / 300 / 400",
+          "status_resistance": "10 / 20 / 30",
+          "barrier_duration": "15"
+        }
+      },
+      "talentIcon": "tinker/18"
+    },
+    "tinker_warp_grenade": {
+      "name": "Warp Flare",
+      "description": "Fires a projectile at an enemy that deals damage, knocks the target away from the caster, stuns it, and reduces its attack and spell cast range for %debuff_duration% seconds.\n\nThe knockback distance is measured from the cast point and is always equal to the ability's current cast range plus %bonus_distance%.",
+      "lore": "Boush’s deadliest weapon instantly reduces enemies to cosmic dust. Removing the inconvenient side effect of perfect duplication has proven... difficult.",
+      "note0": "Does not knock back enemies farther than %max_distance%.",
+      "damage": "DAMAGE:",
+      "range_reduction": "%ATTACK AND SPELL RANGE REDUCTION:",
+      "values": {
+        "damage": "300",
+        "bonus_distance": "100",
+        "max_distance": "2000",
+        "range_reduction": "40",
+        "debuff_duration": "2",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_dont_alert_target dota_ability_behavior_hidden dota_ability_behavior_show_in_guides",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycastrange": "700",
+        "abilitycooldown": "15",
+        "abilitymanacost": "80"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage": "DAMAGE:",
+          "range_reduction": "%ATTACK AND SPELL RANGE REDUCTION:"
+        },
+        "values": {
+          "damage": "300",
+          "range_reduction": "40"
+        }
+      },
+      "talentIcon": "tinker/14"
+    }
+  },
+  "talent_affects": {
+    "tinker_defense_matrix": {
+      "damage_absorb": [
+        17
+      ]
+    },
+    "tinker_deploy_turrets": {
+      "missile_damage": [
+        8,
+        21
+      ],
+      "drop_delay": [
+        12
+      ],
+      "drop_damage": [
+        8
+      ],
+      "missile_target_range": [
+        10
+      ],
+      "missile_range": [
+        10
+      ],
+      "turret_duration": [
+        11
+      ]
+    },
+    "tinker_eureka": {
+      "one_percent_tooltip": [
+        1
+      ],
+      "max_cdr": [
+        1
+      ]
+    },
+    "tinker_heat_seeking_missile": {
+      "damage": [
+        16
+      ]
+    },
+    "tinker_laser": {
+      "laser_damage": [
+        19
+      ]
+    },
+    "tinker_march_of_the_machines": {
+      "duration": [
+        2
+      ],
+      "damage": [
+        3,
+        4
+      ],
+      "speed": [
+        4
+      ],
+      "splash_radius": [
+        4
+      ],
+      "collision_radius": [
+        4
+      ],
+      "radius": [
+        4
+      ]
     }
   },
   "characteristics": {
@@ -963,5 +1181,6 @@
     "armorphysical": "5.3",
     "baseattackspeed": "120",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Demolishes his enemies with swarms of machines"
 }

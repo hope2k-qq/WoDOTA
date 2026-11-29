@@ -1,0 +1,527 @@
+{
+  "hero": "shadow_fiend",
+  "patches": [
+    {
+      "version": "2.01",
+      "patch_number": "2.01",
+      "patch_name": "2.01",
+      "patch_timestamp": 1788823633,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_shadow_fiend_18",
+            "image": "shadow_fiend_18.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Necromastery max souls is now per 30 Intelligence instead of 20"
+              }
+            ],
+            "talent_text": "Necromastery Maximum Souls Increase by 1 for every 30 Intelligence.\n\n<b><font color='#ff0000'> Maximum bonus is reached at 600 Intelligence. </font></b>"
+          },
+          {
+            "talent_id": "modifier_shadow_fiend_12",
+            "image": "shadow_fiend_12.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Now also removes the maximum soul limit for Requiem of Souls"
+              },
+              {
+                "note": "Returning Requiem of Souls souls damage decreased from 100% to 50%"
+              }
+            ],
+            "talent_text": "Removes the maximum Soul limit for Requiem of Souls.\n\nRequiem of Souls' Souls return, dealing 50% of their Damage.\n\nThe Hero does not lose Necromastery Souls upon death."
+          }
+        ]
+      }
+    },
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "shadow_fiend_necromastery_custom",
+          "name": "Necromastery",
+          "image": "shadow_fiend_necromastery.webp",
+          "innate": true,
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "The ability can now be disabled by Break"
+            },
+            {
+              "parameter": "DependentOnAbility",
+              "note": "No longer upgrades with Requiem of Souls"
+            },
+            {
+              "parameter": "necromastery_damage_per_soul",
+              "note": "Damage per soul changed from 1/2/3/4 to 1.35 + 0.075 per hero level"
+            }
+          ]
+        },
+        {
+          "ability_id": "shadow_fiend_shadowraze1_custom",
+          "name": "Shadowraze",
+          "image": "shadow_fiend_shadowraze1.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana cost decreased from 75/80/85/90 to 75"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown decreased from 13s to 9s"
+            },
+            {
+              "parameter": "damage_per_soul",
+              "note": "Now deals 3 extra damage per Necromastery soul"
+            },
+            {
+              "parameter": "shadowraze_damage",
+              "note": "Base damage changed from 90/140/190/240 to 85/150/215/280"
+            },
+            {
+              "parameter": "stack_bonus_damage",
+              "note": "Bonus damage per hit decreased from 50/60/70/80 to 35/50/65/80"
+            },
+            {
+              "parameter": "duration",
+              "note": "Effect duration increased from 5s to 7s"
+            }
+          ]
+        },
+        {
+          "ability_id": "shadow_fiend_shadowraze2_custom",
+          "name": "Shadowraze",
+          "image": "shadow_fiend_shadowraze2.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana cost decreased from 75/80/85/90 to 75"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown decreased from 13s to 9s"
+            },
+            {
+              "parameter": "damage_per_soul",
+              "note": "Now deals 3 extra damage per Necromastery soul"
+            },
+            {
+              "parameter": "shadowraze_damage",
+              "note": "Base damage changed from 90/140/190/240 to 85/150/215/280"
+            },
+            {
+              "parameter": "stack_bonus_damage",
+              "note": "Bonus damage per hit decreased from 50/60/70/80 to 35/50/65/80"
+            },
+            {
+              "parameter": "duration",
+              "note": "Effect duration increased from 5s to 7s"
+            }
+          ]
+        },
+        {
+          "ability_id": "shadow_fiend_shadowraze3_custom",
+          "name": "Shadowraze",
+          "image": "shadow_fiend_shadowraze3.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana cost decreased from 75/80/85/90 to 75"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown decreased from 13s to 9s"
+            },
+            {
+              "parameter": "damage_per_soul",
+              "note": "Now deals 3 extra damage per Necromastery soul"
+            },
+            {
+              "parameter": "shadowraze_damage",
+              "note": "Base damage changed from 90/140/190/240 to 85/150/215/280"
+            },
+            {
+              "parameter": "stack_bonus_damage",
+              "note": "Bonus damage per hit decreased from 50/60/70/80 to 35/50/65/80"
+            },
+            {
+              "parameter": "duration",
+              "note": "Effect duration increased from 5s to 7s"
+            }
+          ]
+        },
+        {
+          "ability_id": "shadow_fiend_frenzy_custom",
+          "name": "Feast of Souls",
+          "image": "shadow_fiend_frenzy.webp",
+          "ability_notes": [
+            {
+              "parameter": "max_collection_count",
+              "note": "Now collects at most 4/6/8/10 souls per cast"
+            },
+            {
+              "parameter": "soul_collection_per_interval",
+              "note": "Now collects souls from 2 enemies within a 600 radius every 0.5s"
+            },
+            {
+              "parameter": "soul_collection_per_hero",
+              "note": "Now collects 3 souls from each enemy hero and 1 from each creep"
+            },
+            {
+              "parameter": "linger_duration",
+              "note": "Collected souls now linger for 8s after the effect ends"
+            },
+            {
+              "parameter": "soul_cost",
+              "note": "No longer costs 5 souls"
+            },
+            {
+              "parameter": "bonus_attack_speed",
+              "note": "Attack speed bonus changed from 40/50/60/70 to 35/50/65/80"
+            },
+            {
+              "parameter": "bonus_move_speed",
+              "note": "Bonus movement speed decreased from 5%/7%/9%/11% to 4%/6%/8%/10%"
+            }
+          ]
+        },
+        {
+          "ability_id": "shadow_fiend_dark_lord_custom",
+          "name": "Presence of the Dark Lord",
+          "image": "shadow_fiend_dark_lord.webp",
+          "ability_notes": [
+            {
+              "parameter": "bonus_armor_per_stack",
+              "note": "No longer reduces armor by an extra 2 per enemy hero dying nearby"
+            },
+            {
+              "parameter": "presence_armor_reduction",
+              "note": "Armor reduction increased from 2/3/4/5 to 2.5/4/5.5/7"
+            }
+          ]
+        },
+        {
+          "ability_id": "shadow_fiend_requiem_custom",
+          "name": "Requiem of Souls",
+          "image": "shadow_fiend_requiem.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown increased from 100/90/80s to 120/110/100s"
+            },
+            {
+              "parameter": "requiem_slow_duration",
+              "note": "Fear duration per wave decreased from 0.7s to 0.6s"
+            },
+            {
+              "parameter": "max_soul_release",
+              "note": "Now releases at most 20 souls"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_shadow_fiend_9",
+            "image": "shadow_fiend_9.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "The effect now triggers automatically every 6s instead of toggling Necromastery"
+              }
+            ],
+            "talent_text": "Every 6 seconds, the hero's attack consumes 1 Soul, causing the next attack to deal critical damage and fear the target.\n\nCritical Damage: 120%\nFear Duration: 0.5 sec."
+          },
+          {
+            "talent_id": "modifier_shadow_fiend_11",
+            "image": "shadow_fiend_11.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "Necromastery damage per soul bonus decreased from 1/2/3 to 0.5/1/1.5"
+              }
+            ],
+            "talent_text": "Increases Damage per Soul for Necromastery: 0.5/1/1.5"
+          },
+          {
+            "talent_id": "modifier_shadow_fiend_14",
+            "image": "shadow_fiend_14.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Effect duration increased from 2s to 3s"
+              }
+            ],
+            "talent_text": "Each attack increases the current and maximum number of Necromastery Souls by 1.\n\nDuration: 3 sec."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_shadow_fiend_17",
+            "image": "shadow_fiend_17.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Shadowraze cooldown reduction decreased from 2.5/5/7.5s to 1/3/5s, and its stacking effect now lasts 1/2/3s less"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Reduces duration of Shadowraze stacking effect: 1/2/3 sec. </font></b>\n\nShadowraze stacking effect cannot be dispelled.\n\nShadowraze Cooldown Reduction: 1/3/5 sec."
+          },
+          {
+            "talent_id": "modifier_shadow_fiend_18",
+            "image": "shadow_fiend_18.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Necromastery maximum souls now increase by 1 per 20 Intelligence instead of 25"
+              }
+            ],
+            "talent_text": "Necromastery Maximum Souls Increase by 1 for every 20 Intelligence.\n\n<b><font color='#ff0000'> Maximum bonus is reached at 600 Intelligence. </font></b>"
+          },
+          {
+            "talent_id": "modifier_shadow_fiend_20",
+            "image": "shadow_fiend_20.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "Requiem of Souls cooldown reduction changed from 25/35/45s to 20/40/60s"
+              }
+            ],
+            "talent_text": "Requiem of Souls Cooldown Reduction: 20/40/60 sec."
+          },
+          {
+            "talent_id": "modifier_shadow_fiend_19",
+            "image": "shadow_fiend_19.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "Ability cast point reduction during Feast of Souls decreased from 60% to 40%"
+              }
+            ],
+            "talent_text": "Reduces Total Damage Taken during Feast of Souls: 10%\n\nReduces ability cast delay during Feast of Souls: 40%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.07",
+      "patch_number": "1.07",
+      "patch_name": "1.07",
+      "patch_timestamp": 1758974400,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "shadow_fiend_requiem_custom",
+          "name": "Requiem of Souls",
+          "image": "shadow_fiend_requiem.webp",
+          "ability_notes": [
+            {
+              "parameter": "requiem_line_width_end",
+              "note": "Maximum wave width decreased from 350 to 300"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.05b",
+      "patch_number": "1.05b",
+      "patch_name": "1.05b",
+      "patch_timestamp": 1754654400,
+      "hero_notes": [
+        {
+          "parameter": "ArmorPhysical",
+          "note": "Base armor decreased by 1",
+          "icon": "/icon_armor.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.05",
+      "patch_number": "1.05",
+      "patch_name": "1.05",
+      "patch_timestamp": 1753963200,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_shadow_fiend_3",
+            "image": "shadow_fiend_3.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "Health regen increased from 0.25%/0.5%/0.75% to 0.3%/0.6%/0.9%"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Removes Feast of Souls.</font></b>\n\nHealth Regeneration: 0.3%/0.6%/0.9%"
+          },
+          {
+            "talent_id": "modifier_shadow_fiend_5",
+            "image": "shadow_fiend_5.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Spell damage penalty decreased from 45%/40%/35% to 40%/35%/30%"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Removes Presence Of The Dark Lord.</font></b>\n\n<b><font color='#ff0000'>Spell Damage: -40%/-35%/-30%</font></b>\n\nRighteous Lord deals Pure Damage to enemies."
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.03b",
+      "patch_number": "1.03b",
+      "patch_name": "1.03b",
+      "patch_timestamp": 1750420800,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "shadow_fiend_shadowraze1_custom",
+          "name": "Shadowraze",
+          "image": "shadow_fiend_shadowraze1.webp",
+          "ability_notes": [
+            {
+              "parameter": "movement_speed_pct",
+              "note": "No longer slows movement by 12%/13%/14%/15%"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_shadow_fiend_16",
+            "image": "shadow_fiend_16.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "Now also slows enemies hit by Shadowraze by 6%/12% for 5 seconds"
+              }
+            ],
+            "talent_text": "Shadowraze Bonus Damage Increase: 30/60\n\nShadowraze reduces Enemy Movement Speed: 6%/12%\n\nDuration: 5 sec."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.03",
+      "patch_number": "1.03",
+      "patch_name": "1.03",
+      "patch_timestamp": 1748174400,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "shadow_fiend_frenzy_custom",
+          "name": "Feast of Souls",
+          "image": "shadow_fiend_frenzy.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown increased from 16s to 21s"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana cost decreased from 75 to 60/65/70/75"
+            },
+            {
+              "parameter": "bonus_move_speed",
+              "note": "Now also increases movement speed by 5%/7%/9%/11%"
+            }
+          ]
+        },
+        {
+          "ability_id": "shadow_fiend_necromastery_custom",
+          "name": "Necromastery",
+          "image": "shadow_fiend_necromastery.webp",
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Now upgrades along with Requiem of Souls"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_shadow_fiend_10",
+            "image": "shadow_fiend_10.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "«Necromastery Soul Damage Increase: 1/2/3» replaced with «Necromastery Maximum Soul Increase: 2/4/6»"
+              }
+            ],
+            "talent_text": "Necromastery Maximum Soul Increase: 2/4/6"
+          },
+          {
+            "talent_id": "modifier_shadow_fiend_13",
+            "image": "shadow_fiend_13.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "«Necromastery Maximum Soul Increase: 2/4/6» replaced with «Increase Attack Speed per Necromastery Soul: 1/1.5/2»"
+              }
+            ],
+            "talent_text": "Increase Attack Speed per Necromastery Soul: 1/1.5/2"
+          },
+          {
+            "talent_id": "modifier_shadow_fiend_11",
+            "image": "shadow_fiend_11.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "«Increase Attack Speed per Necromastery Soul: 1/2/3» replaced with «Necromastery Soul Damage Increase: 1/2/3»"
+              }
+            ],
+            "talent_text": "Necromastery Soul Damage Increase: 1/2/3"
+          }
+        ],
+        "intelligence": []
+      }
+    }
+  ]
+}

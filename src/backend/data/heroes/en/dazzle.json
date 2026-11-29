@@ -21,7 +21,10 @@
           "talentInfo": "#modifier_dazzle_1",
           "level": "3",
           "imagePath": "dazzle/1",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_dazzle_21"
+          ]
         },
         {
           "id": "modifier_woda_talent_attack1",
@@ -677,7 +680,10 @@
           "talentInfo": "#modifier_dazzle_21",
           "level": "1",
           "imagePath": "dazzle/21",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_dazzle_1"
+          ]
         },
         {
           "id": "empty_20"
@@ -772,7 +778,8 @@
         "heal_amplification_pct": "0",
         "ultimate_always_applies": "0",
         "ally_multiplier": "0",
-        "enemy_multiplier": "0"
+        "enemy_multiplier": "0",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_not_learnable dota_ability_behavior_force_no_innate_ui dota_ability_behavior_hidden"
       },
       "valuesInfo": {
         "descriptions": {
@@ -814,6 +821,12 @@
         "bonus_slow": "-2 -2.5 -3 -3.5",
         "hex_duration": "0",
         "attack_range_bonus": "0",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "500 600 700 800",
         "abilitycooldown": "24 21 18 15",
         "abilitymanacost": "125 130 135 140"
@@ -830,9 +843,9 @@
         "values": {
           "targets": "2 / 4 / 6 / 8",
           "damage": "16 / 28 / 40 / 52",
-          "slow": "-13 / -16 / -19 / -22",
+          "slow": "13 / 16 / 19 / 22",
           "duration": "3.5 / 5 / 6.5 / 8",
-          "bonus_slow": "-2 / -2.5 / -3 / -3.5",
+          "bonus_slow": "2 / 2.5 / 3 / 3.5",
           "abilitycastrange": "500 / 600 / 700 / 800"
         }
       }
@@ -849,6 +862,11 @@
         "duration": "4 4.5 5 5.5",
         "fx_halo_height": "190 240 300 350",
         "heal_amplify": "3 5 7 9",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_dont_resume_attack dota_ability_behavior_ignore_backswing",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero",
+        "spellimmunitytype": "spell_immunity_allies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "900",
         "abilitycooldown": "45 39 33 27",
         "abilitymanacost": "90 100 110 120"
@@ -886,6 +904,11 @@
         "damage": "85 105 125 145",
         "scepter_heal_pct": "150",
         "scepter_cd_increase": "2",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_dont_resume_attack",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
         "abilitycooldown": "10 9 8 7",
         "abilitymanacost": "90"
       },
@@ -931,6 +954,8 @@
         "poison_touch_hex": "1.4 1.6 1.8",
         "shallow_grave_heal": "225 300 375",
         "shadow_wave_cdr": "30 40 50",
+        "abilitybehavior": "dota_ability_behavior_point",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "70 60 50",
         "abilitymanacost": "100 150 200",
         "abilitycastrange": "450"
@@ -955,6 +980,120 @@
       }
     }
   },
+  "talent_abilities": {
+    "dazzle_good_juju": {
+      "name": "Good Juju",
+      "description": "Using Items after 0.5 seconds creates an area under the hero within which enemies receive Pure Damage. Cannot be disabled.",
+      "damage": "DAMAGE PER SECOND:",
+      "damage_percent": "%DAMAGE PER SECOND OF MAX HEALTH:",
+      "radius": "RADIUS:",
+      "duration": "DURATION:",
+      "values": {
+        "delay": "0.5",
+        "damage": "50",
+        "damage_percent": "1.5 2.5 3.5",
+        "radius": "300",
+        "duration": "4",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_not_learnable dota_ability_behavior_hidden",
+        "abilityunitdamagetype": "damage_type_pure",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage": "DAMAGE PER SECOND:",
+          "damage_percent": "%DAMAGE PER SECOND OF MAX HEALTH:",
+          "radius": "RADIUS:",
+          "duration": "DURATION:"
+        },
+        "values": {
+          "damage": "50",
+          "damage_percent": "1.5 / 2.5 / 3.5",
+          "radius": "300",
+          "duration": "4"
+        }
+      },
+      "talentIcon": "dazzle/1"
+    },
+    "dazzle_healing_step": {
+      "name": "Healing Step",
+      "description": "The hero teleports to the specified point using the Shadow Wave ability.",
+      "abilitycastrange": "CAST RANGE:",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_not_learnable dota_ability_behavior_hidden dota_ability_behavior_root_disables",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitymanacost": "75",
+        "abilitycastrange": "450",
+        "abilitycooldown": "18"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "abilitycastrange": "CAST RANGE:"
+        },
+        "values": {
+          "abilitycastrange": "450"
+        }
+      },
+      "talentIcon": "dazzle/16"
+    },
+    "dazzle_bad_juju": {
+      "name": "Bad Juju",
+      "description": "This ability can be cast to reduce the cooldowns of other abilities at the cost of Health. Casting this ability temporarily increases its Health cost.",
+      "lore": "With every call, the world of Nothl seeps further into our reality.",
+      "duration": "DURATION:",
+      "cooldown_reduction": "ABILITY COOLDOWN REDUCTION:",
+      "mana_cost_increase_pct": "%HEALTH COST INCREASE PER CAST:",
+      "mana_cost_increase_duration": "HEALTH COST INCREASE DURATION:",
+      "values": {
+        "armor_reduction": "3",
+        "duration": "10",
+        "cooldown_reduction": "2",
+        "cooldown_reduction_items": "0",
+        "mana_cost_increase_pct": "30",
+        "mana_cost_increase_duration": "20",
+        "max_stacks": "15",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitycooldown": "3"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "DURATION:",
+          "cooldown_reduction": "ABILITY COOLDOWN REDUCTION:",
+          "mana_cost_increase_pct": "%HEALTH COST INCREASE PER CAST:",
+          "mana_cost_increase_duration": "HEALTH COST INCREASE DURATION:"
+        },
+        "values": {
+          "duration": "10",
+          "cooldown_reduction": "2",
+          "mana_cost_increase_pct": "30",
+          "mana_cost_increase_duration": "20"
+        }
+      },
+      "talentIcon": "dazzle/21"
+    }
+  },
+  "talent_affects": {
+    "dazzle_good_juju": {
+      "radius": [
+        4
+      ]
+    },
+    "dazzle_poison_touch": {
+      "damage": [
+        9
+      ]
+    },
+    "dazzle_shadow_wave": {
+      "damage": [
+        15
+      ]
+    }
+  },
   "characteristics": {
     "attackrange": "575",
     "attributeprimary": "DOTA_ATTRIBUTE_ALL",
@@ -974,5 +1113,6 @@
     "armorphysical": "3.7",
     "baseattackspeed": "122",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Powerful healer who can briefly prevent death"
 }

@@ -1,0 +1,410 @@
+{
+  "hero": "rubick",
+  "patches": [
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [
+        {
+          "parameter": "AttackDamageMin",
+          "note": "Базовый урон уменьшен на 1",
+          "icon": "/icon_damage.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "rubick_curiosity",
+          "name": "Curiosity",
+          "image": "rubick_curiosity.webp",
+          "innate": true,
+          "description": [
+            "С каждым своим уровнем герой получает 1 эффект любознательности, дарующий +1 к базовому урону, +2 к радиусам заклинаний и +0,3% к длительности положительных и отрицательных эффектов. Если увидеть, как вражеский герой в радиусе 1200 применяет способность, даётся ещё 2 любознательности на 20 сек. Если же вражеский герой, от которого получена любознательность, умрёт в течение 3 сек. после получения урона от владельца способности, 1 любознательности даётся навсегда."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Новая врождённая способность. Пассивная."
+            }
+          ]
+        },
+        {
+          "ability_id": "rubick_telekinesis_custom",
+          "name": "Telekinesis",
+          "image": "rubick_telekinesis.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 23/20/17/14 до 22/19/16/13 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "rubick_fade_bolt_custom",
+          "name": "Fade Bolt",
+          "image": "rubick_fade_bolt.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "Теперь также снижает урон жертв от заклинаний"
+            },
+            {
+              "parameter": "attack_damage_reduction",
+              "note": "Снижение урона жертв изменено с 5%/15%/25%/35% на 6%/12%/18%/24%"
+            }
+          ]
+        },
+        {
+          "ability_id": "rubick_spell_steal_custom",
+          "name": "Spell Steal",
+          "image": "rubick_spell_steal.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 40/35/30 до 32/20/8 секунд"
+            },
+            {
+              "parameter": "stolen_spell_cooldown_percent",
+              "note": "Теперь уменьшает перезарядку украденных способностей на 10%/20%/30%"
+            },
+            {
+              "parameter": "stolen_debuff_amp",
+              "note": "Больше не увеличивает длительность отрицательных эффектов украденных способностей на 10%/20%/30%"
+            },
+            {
+              "parameter": "Description",
+              "note": "В режиме Arena больше нельзя красть способности у союзников"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_rubick_2",
+            "image": "rubick_2.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Перезарядка Fade Lightning увеличена с 9 до 12 секунд"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Убирает Spell Steal. </font></b>\n\nНовая Пассивная Способность: Fade Lightning\n\nБьёт током 1/2 случайных врагов в радиусе 700 ослабленной способностью Fade Bolt, которая не накладывает отрицательный эффект и не отскакивает.\n\nВремя Перезарядки: 12 сек.\nУрон: 50% от Урона Fade Bolt"
+          }
+        ],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_rubick_15",
+            "image": "rubick_15.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Больше не позволяет Spell Steal иметь две украденные способности при 300 ловкости или интеллекта"
+              }
+            ],
+            "talent_text": "Ловкость, Интеллект: 5/10"
+          },
+          {
+            "talent_id": "modifier_rubick_19",
+            "image": "rubick_19.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Уменьшение времени перезарядки у способностей Spell Steal: 8%/16%/24%» заменено на «Увеличение урона украденных способностей Spell Steal: 10%/20%/30%»"
+              }
+            ],
+            "talent_text": "Увеличение Урона украденных способностей Spell Steal: 10%/20%/30%"
+          },
+          {
+            "talent_id": "modifier_rubick_20",
+            "image": "rubick_20.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Уменьшение перезарядки Spell Steal ослаблено с 15 до 4 секунд"
+              }
+            ],
+            "talent_text": "Украденные способности Spell Steal не имеют ограничения по времени.\n\nУменьшение Времени Перезарядки Spell Steal: 4 сек."
+          },
+          {
+            "talent_id": "modifier_rubick_21",
+            "image": "rubick_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Теперь позволяет иметь 2 украденные способности Spell Steal вместо увеличения их урона на 50%, а урон от заклинаний увеличен с 15% до 25%"
+              }
+            ],
+            "talent_text": "Spell Steal позволяет иметь 2 украденные способности.\n\nУрон от Заклинаний: 25%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.09",
+      "patch_number": "1.09",
+      "patch_name": "1.09",
+      "patch_timestamp": 1767528000,
+      "hero_notes": [
+        {
+          "parameter": "AttackDamageMin",
+          "note": "Базовый урон увеличен на 1",
+          "icon": "/icon_damage.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.07",
+      "patch_number": "1.07",
+      "patch_name": "1.07",
+      "patch_timestamp": 1758974400,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_rubick_19",
+            "image": "rubick_19.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Уменьшение перезарядки способностей Spell Steal ослаблено с 10%/20%/30% до 8%/16%/24%"
+              }
+            ],
+            "talent_text": "Уменьшение Времени Перезарядки у способностей Spell Steal: 8%/16%/24%"
+          },
+          {
+            "talent_id": "modifier_rubick_21",
+            "image": "rubick_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Увеличение всего наносимого урона способностями Spell Steal ослаблено с 65% до 50%"
+              }
+            ],
+            "talent_text": "Увеличение Всего Наносимого Урона у способностей Spell Steal: 50%\n\nУрон от Заклинаний: 15%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.06",
+      "patch_number": "1.06",
+      "patch_name": "1.06",
+      "patch_timestamp": 1756382400,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_rubick_6",
+            "image": "rubick_6.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Теперь уменьшает интервал ударов Fade Lightning, а не его перезарядку"
+              }
+            ],
+            "talent_text": "Уменьшение Интервала Ударов Fade Lightning: 1/2/3 сек."
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.04",
+      "patch_number": "1.04",
+      "patch_name": "1.04",
+      "patch_timestamp": 1750680000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_rubick_16",
+            "image": "rubick_16.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "1/2 к базовому урону теперь даётся за каждые 3% урона от заклинаний вместо 2%"
+              }
+            ],
+            "talent_text": "Увеличение Базового Урона на 1/2 за каждые 3% Урона от Заклинаний."
+          },
+          {
+            "talent_id": "modifier_rubick_21",
+            "image": "rubick_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Увеличение всего наносимого урона способностей Spell Steal усилено с 50% до 65%"
+              },
+              {
+                "note": "Урон от заклинаний уменьшен с 30% до 15%"
+              }
+            ],
+            "talent_text": "Увеличение Всего Наносимого Урона у способностей Spell Steal: 65%\n\nУрон от Заклинаний: 15%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.03",
+      "patch_number": "1.03",
+      "patch_name": "1.03",
+      "patch_timestamp": 1748174400,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "rubick_telekinesis_custom",
+          "name": "Telekinesis",
+          "image": "rubick_telekinesis.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 24/21/18/15 до 23/20/17/14 секунд"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.01a",
+      "patch_number": "1.01a",
+      "patch_name": "1.01a",
+      "patch_timestamp": 1744632000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_rubick_21",
+            "image": "rubick_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Урон от заклинаний уменьшен с 50% до 30%"
+              }
+            ],
+            "talent_text": "Увеличение Всего Наносимого Урона у способностей Spell Steal: 50%\n\nУрон от Заклинаний: 30%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_rubick_4",
+            "image": "rubick_4.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Увеличение урона Fade Bolt усилено с 50% до 60% от силы"
+              }
+            ],
+            "talent_text": "Увеличение Урона Fade Bolt: 60% от Силы"
+          },
+          {
+            "talent_id": "modifier_rubick_7",
+            "image": "rubick_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Урон Flash Bolt увеличен с 100% до 120% от урона Fade Bolt"
+              },
+              {
+                "parameter": null,
+                "note": "Перезарядка Flash Bolt уменьшена с 10 до 9 секунд"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Убирает Spell Steal. </font></b>\n\nНовая Активная Способность: Flash Bolt\n\nГерой совершает рывок в точку применения, поражая всех противников вокруг себя в радиусе 700 ослабленной способностью Fade Bolt, которая не накладывает отрицательный эффект и не отскакивает.\n\nУрон: 120% от Урона Fade Bolt\nДальность Применения: 400\nВремя Перезарядки: 9 сек.\nЗатраты Маны: 50"
+          }
+        ],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_rubick_17",
+            "image": "rubick_17.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Урон от приземления Telekinesis увеличен с 50 + 50%/100%/150% до 50 + 50%/150%/250% от интеллекта"
+              }
+            ],
+            "talent_text": "Приземление от Telekinesis наносит Магический Урон: 50 + 50%/150%/250% от Интеллекта"
+          },
+          {
+            "talent_id": "modifier_rubick_18",
+            "image": "rubick_18.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Уменьшение длительности эффекта Fade Bolt ослаблено с 8/6 до 5/0 секунд"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Уменьшение Длительности Эффекта Fade Bolt: 5/0 сек. </font></b>\n\nЭффект Fade Bolt нельзя развеять.\n\nЭффект Fade Bolt работает сквозь Невосприимчивость к Магии.\n\nБроня: 4/8"
+          },
+          {
+            "talent_id": "modifier_rubick_20",
+            "image": "rubick_20.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Теперь также уменьшает перезарядку Spell Steal на 15 секунд"
+              }
+            ],
+            "talent_text": "Способности Spell Steal не имеют ограничения по времени.\n\nУменьшение Времени Перезарядки Spell Steal: 15 сек."
+          },
+          {
+            "talent_id": "modifier_rubick_21",
+            "image": "rubick_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Увеличение всего наносимого урона украденных способностей ослаблено с 100% до 50%"
+              },
+              {
+                "parameter": null,
+                "note": "Теперь также даёт 50% к урону от заклинаний"
+              }
+            ],
+            "talent_text": "Увеличение Всего Наносимого Урона у способностей Spell Steal: 50%\n\nУрон от Заклинаний: 50%"
+          }
+        ]
+      }
+    }
+  ]
+}

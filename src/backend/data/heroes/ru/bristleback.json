@@ -214,7 +214,10 @@
           "talentInfo": "#modifier_bristleback_7",
           "level": "1",
           "imagePath": "bristleback/7",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_bristleback_21"
+          ]
         },
         {
           "id": "empty_20"
@@ -671,7 +674,10 @@
           "talentInfo": "#modifier_bristleback_21",
           "level": "1",
           "imagePath": "bristleback/21",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_bristleback_7"
+          ]
         },
         {
           "id": "empty_20"
@@ -755,7 +761,12 @@
       "values": {
         "amp_pct_hero_levelup": "0.25",
         "amp_pct": "4.5",
-        "angle": "110"
+        "angle": "110",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_innate_ui",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -790,6 +801,11 @@
         "move_slow_per_stack": "1.5 3 4.5 6",
         "stack_limit": "4",
         "goo_duration_creep": "5",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_ignore_backswing",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycooldown": "1.75",
         "abilitymanacost": "12 16 20 24",
         "abilitycastrange": "650"
@@ -833,6 +849,10 @@
         "quill_stack_duration": "14",
         "max_damage": "500",
         "projectile_speed": "2400",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate dota_ability_behavior_autocast",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "3",
         "abilitymanacost": "35"
       },
@@ -886,6 +906,7 @@
         "activation_disable_turning": "1",
         "activation_ignore_cast_angle": "1",
         "activation_turn_rate": "500",
+        "abilitybehavior": "dota_ability_behavior_passive",
         "abilitycooldown": "0.5"
       },
       "valuesInfo": {
@@ -922,7 +943,9 @@
         "damage_per_stack": "12 16 20",
         "move_speed_per_stack": "2 2.5 3",
         "stack_duration": "16 18 20",
-        "max_stacks": "4 5 6"
+        "max_stacks": "4 5 6",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "spelldispellabletype": "spell_dispellable_no"
       },
       "valuesInfo": {
         "descriptions": {
@@ -938,6 +961,99 @@
           "max_stacks": "4 / 5 / 6"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "bristleback_sneezing": {
+      "name": "Sneezing",
+      "description": "Применяет Viscous Nasal Goo на всех противников вокруг в радиусе %radius%, а так же отталкивает героя.",
+      "knockback": "ДАЛЬНОСТЬ ОТСКОКА:",
+      "lore": "Извините, я заболел.",
+      "values": {
+        "radius": "700",
+        "knockback": "400",
+        "knockback_duration": "0.2",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycooldown": "15",
+        "abilitycastrange": "650"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "knockback": "ДАЛЬНОСТЬ ОТСКОКА:"
+        },
+        "values": {
+          "knockback": "400"
+        }
+      },
+      "talentIcon": "bristleback/12"
+    },
+    "bristleback_hairball": {
+      "name": "Hairball",
+      "description": "Отхаркивает в указанную область комок игл. Приземлившись, он лопается и применяет на всех врагов вокруг один эффект Viscous Nasal Goo и два эффекта Quill Spray.",
+      "lore": "Иглогрив использует в качестве оружия все части своего тела — даже те, которые случайно проглотил.",
+      "radius": "РАДИУС:",
+      "quill_stacks": "ЧИСЛО ЭФФЕКТОВ QUILL SPRAY:",
+      "goo_stacks": "ЧИСЛО ЭФФЕКТОВ VISCOUS NASAL GOO:",
+      "values": {
+        "projectile_speed": "1200",
+        "radius": "700",
+        "quill_stacks": "2",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_hidden dota_ability_behavior_show_in_guides",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_allies_yes",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycastrange": "750",
+        "abilitycooldown": "20",
+        "abilitymanacost": "60"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "РАДИУС:",
+          "quill_stacks": "ЧИСЛО ЭФФЕКТОВ QUILL SPRAY:"
+        },
+        "values": {
+          "radius": "700",
+          "quill_stacks": "2"
+        }
+      },
+      "talentIcon": "bristleback/16"
+    }
+  },
+  "talent_affects": {
+    "bristleback_bristleback": {
+      "activation_cooldown": [
+        21
+      ],
+      "activation_manacost": [
+        21
+      ],
+      "side_damage_reduction": [
+        5
+      ],
+      "back_damage_reduction": [
+        5
+      ]
+    },
+    "bristleback_quill_spray": {
+      "max_damage": [
+        18
+      ]
+    },
+    "bristleback_viscous_nasal_goo": {
+      "stack_limit": [
+        8,
+        11
+      ]
+    },
+    "bristleback_warpath": {
+      "max_stacks": [
+        1
+      ]
     }
   },
   "characteristics": {
@@ -959,5 +1075,6 @@
     "armorphysical": "4.3",
     "baseattackspeed": "120",
     "attackrate": "1.8"
-  }
+  },
+  "description": "Получает меньше урона, отвернувшись от врагов"
 }

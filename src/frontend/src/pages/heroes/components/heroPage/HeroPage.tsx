@@ -12,6 +12,10 @@ import {useTranslation} from "react-i18next";
 import {useMyData} from "../../../../context/HeroesDataContext";
 import {useHeroData} from "../../../../hooks/useHeroData";
 import {useLang} from "../../../../hooks/useLang";
+import {HeroSwitcher} from "./HeroSwitcher";
+import {ChangesButton} from "./ChangesButton";
+import {HeroChangesModal} from "../../../../widgets/heroChanges/HeroChangesModal";
+import {useHeroChanges} from "../../../../hooks/useHeroChanges";
 import {NotFoundPage} from "../../../notFound/NotFoundPage";
 
 type AttributeType = 'int' | 'str' | 'agi' | 'uni';
@@ -38,9 +42,15 @@ const HeroPage: React.FC = () => {
     const [heroInnate, setHeroInnate] = useState<{
         [key: string]: AbilityData;
     } | null>(null);
+    const [heroTalentAbilities, setHeroTalentAbilities] = useState<{
+        [key: string]: AbilityData;
+    } | null>(null);
     const { heroesAttributes } = useMyData();
     const lang = useLang();
     const { heroData, loading: heroDataLoading, notFound: heroDataNotFound } = useHeroData(name, lang);
+    const [isChangesOpen, setIsChangesOpen] = useState(false);
+    const [changesRequested, setChangesRequested] = useState(false);
+    const heroChanges = useHeroChanges(name, lang, changesRequested);
 
     const hero = React.useMemo(() => {
         if (!heroesAttributes || !name) return null;
@@ -99,12 +109,14 @@ const HeroPage: React.FC = () => {
             setHeroInformation(null);
             setHeroAbilities(null);
             setHeroInnate(null);
+            setHeroTalentAbilities(null);
             return;
         }
 
         setHeroInformation(heroData);
         setHeroAbilities(heroData.abilities);
         setHeroInnate(heroData.innate);
+        setHeroTalentAbilities(heroData.talent_abilities ?? null);
     }, [heroData]);
 
 
@@ -149,24 +161,33 @@ const HeroPage: React.FC = () => {
         return (
             <div className={styles.block_name}>
                 <img src={attributeInfo.image} alt={attributeInfo.text}/>
-                <div className={styles.text_name_hero}>{attributeInfo.text}</div>
+                <div className={`${styles.text_name_hero} ${styles[`text_name_hero_${attribute}`]}`}>
+                    {attributeInfo.text}
+                </div>
             </div>
         );
     };
     return (
-        <div className={styles.div}>
+        <div className={styles.div} key={name}>
             <div className={styles.heroSceneContainer}>
+                <HeroSwitcher heroName={name}/>
                 <HeroScenePage heroName={name!}/>
                 <div className={styles.overlayBlock}>
                     {attribute && renderAttribute(attribute)}
                     <div className={styles.overlayText}>
                         {name ? name.replace(/_/g, ' ').toUpperCase() : 'SLARK'}
                     </div>
+                    {heroInformation?.description && (
+                        <div className={styles.heroDescription}>{heroInformation.description}</div>
+                    )}
                     <Abilities heroName={name!} heroAbilities={heroAbilities} heroInnate={heroInnate}/>
-                    <HeroCharacteristics
-                        heroName={name!}
-                        characteristics={heroInformation?.characteristics}
-                    />
+                    <div className={styles.characteristics_column}>
+                        <HeroCharacteristics
+                            heroName={name!}
+                            characteristics={heroInformation?.characteristics}
+                        />
+                        <ChangesButton onClick={() => { setChangesRequested(true); setIsChangesOpen(true); }}/>
+                    </div>
                 </div>
                 {/*<HeroDifferences/>*/}
             </div>
@@ -178,8 +199,23 @@ const HeroPage: React.FC = () => {
                 />
             </div>
             <div className={styles.abilitiesSectionContainer}>
-                <AbilitiesSection heroName={name!} heroAbilities={heroAbilities} heroInnate={heroInnate}/>
+                <AbilitiesSection
+                    heroName={name!}
+                    heroAbilities={heroAbilities}
+                    heroInnate={heroInnate}
+                    heroTalentAbilities={heroTalentAbilities}
+                    talentAffects={heroInformation?.talent_affects ?? null}
+                />
             </div>
+            {isChangesOpen && (
+                <HeroChangesModal
+                    heroName={name!}
+                    patches={heroChanges.patches}
+                    loading={heroChanges.loading}
+                    error={heroChanges.error}
+                    onClose={() => setIsChangesOpen(false)}
+                />
+            )}
         </div>
     );
 };

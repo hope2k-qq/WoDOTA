@@ -748,7 +748,9 @@
         "duration": "6",
         "armor_hero_levelup": "0.05",
         "armor": "1",
-        "ally_factor": "50"
+        "ally_factor": "50",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_not_learnable dota_ability_behavior_force_no_innate_ui dota_ability_behavior_hidden",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -788,6 +790,10 @@
         "radius": "600",
         "slow_duration": "0.3",
         "movement_slow": "-100",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_ignore_backswing",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycooldown": "18",
         "abilitycastrange": "1000",
         "abilitymanacost": "90 105 120 135"
@@ -823,6 +829,11 @@
         "duration": "5",
         "move_speed": "13 16 19 22",
         "hp_regen": "24 36 48 60",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_allies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "700",
         "abilitycooldown": "16 15 14 13",
         "abilitymanacost": "90"
@@ -851,6 +862,7 @@
         "trigger_attacks": "7 6 5 4",
         "buff_duration": "1",
         "hp_leech_percent": "25 35 45 55",
+        "abilitybehavior": "dota_ability_behavior_passive",
         "abilitycooldown": "0.3"
       },
       "valuesInfo": {
@@ -879,6 +891,11 @@
         "duration": "3 3.5 4",
         "reward_damage": "10 20 30",
         "victory_range": "2000",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "200",
         "abilitymanacost": "75",
         "abilitycooldown": "60 55 50"
@@ -895,6 +912,30 @@
           "abilitycastrange": "200"
         }
       }
+    }
+  },
+  "talent_abilities": {},
+  "talent_affects": {
+    "legion_commander_duel": {
+      "duration": [
+        6
+      ],
+      "reward_damage": [
+        4
+      ]
+    },
+    "legion_commander_overwhelming_odds": {
+      "damage": [
+        9
+      ]
+    },
+    "legion_commander_press_the_attack": {
+      "duration": [
+        15
+      ],
+      "move_speed": [
+        18
+      ]
     }
   },
   "characteristics": {
@@ -916,5 +957,6 @@
     "armorphysical": "2.3",
     "baseattackspeed": "125",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Increases power with each duel victory"
 }

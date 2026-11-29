@@ -31,7 +31,7 @@
 //     }
 // };
 
-const CDN_VERSION = "5";
+const CDN_VERSION = "10";
 
 export const getImageUrl = (objectKey: string): string => {
     return `https://cdn.wodota.net/${objectKey}?v=${CDN_VERSION}`;

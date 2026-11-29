@@ -1,61 +1,75 @@
-import React, { createContext, useState, useContext, ReactNode, useEffect } from 'react';
+import React, { createContext, useState, useContext, ReactNode, useEffect, useCallback } from 'react';
 import Cookies from 'js-cookie';
-import {useUser} from "./UserContext";
+import { useUser } from "./UserContext";
+
+const FRESH_DAYS = 3;
+
+interface LatestNews {
+    id: number;
+    date: string | null;
+}
 
 interface UnreadNewsContextType {
-    unreadNewsCount: number;
-    setUnreadNewsCount: React.Dispatch<React.SetStateAction<number>>;
-    updateUnreadNewsCount: (newsIds: number[]) => void;
-    markNewsAsRead: (id: number) => void;
-    allNewsIds: number[];
-    setAllNewsIds: React.Dispatch<React.SetStateAction<number[]>>;
+    hasUnreadNews: boolean;
+    markNewsAsRead: () => void;
 }
 
 const UnreadNewsContext = createContext<UnreadNewsContextType | undefined>(undefined);
 
+const isFresh = (date: string | null): boolean => {
+    if (!date) return false;
+
+    const published = new Date(`${date}T00:00:00`).getTime();
+    if (Number.isNaN(published)) return false;
+
+    return Date.now() - published <= FRESH_DAYS * 24 * 60 * 60 * 1000;
+};
+
+const readIds = (): number[] => {
+    const stored = Cookies.get('readNews');
+    if (!stored) return [];
+
+    try {
+        const parsed = JSON.parse(stored);
+        return Array.isArray(parsed) ? parsed : [];
+    } catch {
+        return [];
+    }
+};
+
 export const UnreadNewsProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-    const [unreadNewsCount, setUnreadNewsCount] = useState<number>(0);
-    const [allNewsIds, setAllNewsIds] = useState<number[]>([]);
+    const [latest, setLatest] = useState<LatestNews | null>(null);
+    const [hasUnreadNews, setHasUnreadNews] = useState<boolean>(false);
     const API_URL = process.env.REACT_APP_API_URL;
-    const { user, loading  } = useUser();
+    const { user, loading } = useUser();
+
     useEffect(() => {
         const loadNewsData = async () => {
             try {
                 const res = await fetch(`${API_URL}/news/en`);
                 const data = await res.json();
 
-                const fetchedNews = Array.isArray(data) ? data : data.news || [];
-                const fetchedNewsIds = fetchedNews.map((news: { id: number }) => news.id);
-                setAllNewsIds(fetchedNewsIds);
+                const fetched = Array.isArray(data) ? data : data.news || [];
+                if (!fetched.length) return;
 
-                const localRead = Cookies.get('readNews');
-                const localReadNews = localRead ? JSON.parse(localRead) : [];
+                const newest: LatestNews = fetched.reduce(
+                    (best: LatestNews, item: LatestNews) => (item.id > best.id ? item : best),
+                    fetched[0],
+                );
+                setLatest({ id: newest.id, date: newest.date ?? null });
 
-                let mergedReadNews = [...localReadNews];
+                let read = readIds();
 
                 if (user) {
-                    const serverReadRes = await fetch(`${API_URL}/account/news/read`, { credentials: 'include' });
-                    const serverReadData = await serverReadRes.json();
-                    const serverReadNews = serverReadData.readNews || [];
+                    const serverRes = await fetch(`${API_URL}/account/news/read`, { credentials: 'include' });
+                    const serverData = await serverRes.json();
+                    const serverRead: number[] = serverData.readNews || [];
 
-                    mergedReadNews = Array.from(new Set([...localReadNews, ...serverReadNews]));
-
-                    if (serverReadNews.length !== mergedReadNews.length) {
-                        await fetch(`${API_URL}/account/settings`, {
-                            method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
-                            credentials: 'include',
-                            body: JSON.stringify({ readNews: mergedReadNews }),
-                        });
-                    }
-
-                    Cookies.set('readNews', JSON.stringify(mergedReadNews));
+                    read = Array.from(new Set([...read, ...serverRead]));
+                    Cookies.set('readNews', JSON.stringify(read));
                 }
 
-                const unread = fetchedNewsIds.filter((id: number) => !mergedReadNews.includes(id));
-                setUnreadNewsCount(unread.length);
-                Cookies.set('unreadNewsCount', unread.length.toString());
-
+                setHasUnreadNews(isFresh(newest.date ?? null) && !read.includes(newest.id));
             } catch (err) {
                 console.error("Ошибка загрузки новостей:", err);
             }
@@ -66,51 +80,33 @@ export const UnreadNewsProvider: React.FC<{ children: ReactNode }> = ({ children
         }
     }, [API_URL, loading, user]);
 
-    const updateUnreadNewsCount = (newsIds: number[]) => {
-        const storedReadNewsStr = Cookies.get('readNews');
-        const storedReadNews = storedReadNewsStr ? JSON.parse(storedReadNewsStr) : [];
+    const markNewsAsRead = useCallback(async () => {
+        setHasUnreadNews(false);
 
-        const unreadNewsIds = newsIds.filter((id) => !storedReadNews.includes(id));
-        setUnreadNewsCount(unreadNewsIds.length);
-        Cookies.set('unreadNewsCount', unreadNewsIds.length.toString());
-    };
+        if (!latest) return;
 
-    const markNewsAsRead = async (id: number) => {
-        const storedReadNewsStr = Cookies.get('readNews');
-        const storedReadNews = storedReadNewsStr ? JSON.parse(storedReadNewsStr) : [];
+        const read = readIds();
+        if (read.includes(latest.id)) return;
 
-        if (!storedReadNews.includes(id)) {
-            const updatedReadNews = [...storedReadNews, id];
-            Cookies.set('readNews', JSON.stringify(updatedReadNews));
-            updateUnreadNewsCount(allNewsIds);
+        const updated = [...read, latest.id];
+        Cookies.set('readNews', JSON.stringify(updated));
 
-
-            if (user) {
-                try {
-                    await fetch(`${API_URL}/account/settings`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        credentials: 'include',
-                        body: JSON.stringify({ readNews: updatedReadNews }),
-                    });
-                } catch (error) {
-                    console.error('Ошибка при сохранении прочитанных новостей:', error);
-                }
+        if (user) {
+            try {
+                await fetch(`${API_URL}/account/settings`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ readNews: updated }),
+                });
+            } catch (error) {
+                console.error('Ошибка при сохранении прочитанных новостей:', error);
             }
         }
-    };
-
-    const value = {
-        unreadNewsCount,
-        setUnreadNewsCount,
-        updateUnreadNewsCount,
-        markNewsAsRead,
-        allNewsIds,
-        setAllNewsIds,
-    };
+    }, [API_URL, latest, user]);
 
     return (
-        <UnreadNewsContext.Provider value={value}>
+        <UnreadNewsContext.Provider value={{ hasUnreadNews, markNewsAsRead }}>
             {children}
         </UnreadNewsContext.Provider>
     );

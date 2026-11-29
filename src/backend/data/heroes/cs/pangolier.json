@@ -742,19 +742,28 @@
     "modifier_pangolier_21_1": "Health Regeneration: <b><font color='#eabe10'>100%</font></b> of Mana Regeneration"
   },
   "innate": {
-    "pangolier_fortune_favors_the_bold_custom": {
+    "pangolier_fortune_favors_the_bold": {
       "name": "Fortune Favors the Bold",
       "description": "The hero can use any abilities and items without turning towards the target, and their chance-based effects are increased.",
+      "aura_radius": "RADIUS:",
+      "chance_reduce": "%CHANCE REDUCTION:",
+      "note0": "Applies to hero abilities and items.",
+      "note1": "Effect is a relative reduction in chance for effects to happen.",
       "chance_bonus": "%CHANCE INCREASE:",
       "values": {
-        "chance_bonus": "15"
+        "aura_radius": "1200",
+        "chance_reduce": "-50",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_not_learnable dota_ability_behavior_force_no_innate_ui dota_ability_behavior_hidden",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
-          "chance_bonus": "%CHANCE INCREASE:"
+          "aura_radius": "RADIUS:",
+          "chance_reduce": "%CHANCE REDUCTION:"
         },
         "values": {
-          "chance_bonus": "15"
+          "aura_radius": "1200",
+          "chance_reduce": "50"
         }
       }
     }
@@ -785,6 +794,9 @@
         "procs_onhit_effects": "1",
         "slow_duration": "0.6",
         "slow_percent": "-100",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_dont_resume_movement dota_ability_behavior_root_disables dota_ability_behavior_vector_targeting",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "abilityunitdamagetype": "damage_type_physical",
         "abilitycastrange": "575 650 725 800",
         "abilitymanacost": "85 90 95 100",
         "abilitycooldown": "19 16 13 10"
@@ -806,7 +818,7 @@
           "start_radius": "155",
           "strikes": "3",
           "slow_duration": "0.6",
-          "slow_percent": "-100"
+          "slow_percent": "100"
         }
       }
     },
@@ -836,6 +848,10 @@
         "jump_height": "250",
         "jump_height_gyroshell": "350",
         "jump_horizontal_distance": "225",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitymanacost": "75",
         "abilitycooldown": "15 12 9 6"
       },
@@ -866,7 +882,11 @@
         "chance_pct": "17",
         "duration": "1.75 2 2.25 2.5",
         "attack_slow": "-25 -50 -75 -100",
-        "armor": "-2 -4 -6 -8"
+        "armor": "-2 -4 -6 -8",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -878,8 +898,8 @@
         "values": {
           "chance_pct": "17",
           "duration": "1.75 / 2 / 2.25 / 2.5",
-          "attack_slow": "-25 / -50 / -75 / -100",
-          "armor": "-2 / -4 / -6 / -8"
+          "attack_slow": "25 / 50 / 75 / 100",
+          "armor": "2 / 4 / 6 / 8"
         }
       }
     },
@@ -923,6 +943,10 @@
         "shield_crash_cooldown": "9 6 3",
         "magic_resistance": "60",
         "damage": "100 200 300",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_root_disables dota_ability_behavior_ignore_backswing",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "0",
         "abilitymanacost": "100 125 150",
         "abilitycooldown": "100 90 80"
@@ -953,6 +977,92 @@
       }
     }
   },
+  "talent_abilities": {
+    "pangolier_rollup": {
+      "name": "Roll Up",
+      "description": "Pangolier curls into an immobile protective ball, gaining debuff immunity, %magic_resistance%%% magic resistance, and allowing him to turn. Can be cast during Rolling Thunder to temporarily hit the brakes. Can cast Rolling Thunder and Shield Crash during Roll Up. If enemies attack Pangolier during this, he will roll away from the attacker, applying Rolling Thunder damage/stun if there are enemies in the way.",
+      "lore": "It requires deft tailwork and immense balance to defy momentum in the heart of battle.",
+      "duration": "DURATION:",
+      "rollup_bounce_duration": "ROLL AWAY DURATION:",
+      "stop": "End Roll Up",
+      "stop_description": "Ends Pangolier's Roll Up early.",
+      "stop_custom": "End Roll Up",
+      "stop_custom_description": "Ends Pangolier's Roll Up early.",
+      "values": {
+        "cast_time_tooltip": "0.5",
+        "tick_interval": "0.05",
+        "forward_move_speed": "600",
+        "turn_rate_boosted": "275",
+        "turn_rate": "275",
+        "radius": "400",
+        "hit_radius": "150",
+        "bounce_duration": "0.4",
+        "stun_duration": "1 1.25 1.5",
+        "knockback_radius": "150",
+        "duration": "2.75",
+        "jump_recover_time": "0.25",
+        "rollup_bounce_duration": "0.75",
+        "magic_resistance": "80",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden dota_ability_behavior_show_in_guides",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitycastrange": "0",
+        "abilitycooldown": "40",
+        "abilitymanacost": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "DURATION:",
+          "rollup_bounce_duration": "ROLL AWAY DURATION:"
+        },
+        "values": {
+          "duration": "2.75",
+          "rollup_bounce_duration": "0.75"
+        }
+      },
+      "talentIcon": "pangolier/17"
+    }
+  },
+  "talent_affects": {
+    "pangolier_gyroshell": {
+      "forward_move_speed": [
+        20
+      ],
+      "turn_rate": [
+        20
+      ],
+      "turn_rate_boosted": [
+        20
+      ]
+    },
+    "pangolier_lucky_shot": {
+      "attack_slow": [
+        6
+      ],
+      "armor": [
+        6
+      ]
+    },
+    "pangolier_shield_crash": {
+      "radius": [
+        19
+      ],
+      "damage": [
+        16,
+        19
+      ]
+    },
+    "pangolier_swashbuckle": {
+      "range": [
+        9
+      ],
+      "damage": [
+        10,
+        12
+      ]
+    }
+  },
   "characteristics": {
     "attackrange": "150",
     "attributeprimary": "DOTA_ATTRIBUTE_ALL",
@@ -972,5 +1082,6 @@
     "armorphysical": "4.7",
     "baseattackspeed": "122",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Svým kordem i svým tělem omezuje pohyb nepřátel"
 }

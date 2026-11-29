@@ -756,7 +756,9 @@
         "movespeed_bonus_hero_levelup": "0.25",
         "movespeed_bonus": "7.75",
         "abilitycooldown_hero_levelup": "-0.5",
-        "abilitycooldown": "50.5"
+        "abilitycooldown": "50.5",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_not_learnable dota_ability_behavior_force_keybind",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -796,6 +798,10 @@
         "delay": "1.6",
         "torrent_damage": "110 180 250 320",
         "damage_tick_interval": "0.2",
+        "abilitybehavior": "dota_ability_behavior_aoe | dota_ability_behavior_point dota_ability_behavior_ignore_backswing",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "1300",
         "abilitycooldown": "16 14 12 10",
         "abilitymanacost": "90"
@@ -811,7 +817,7 @@
         },
         "values": {
           "radius": "250",
-          "movespeed_bonus": "-40",
+          "movespeed_bonus": "40",
           "slow_duration": "1 / 2 / 3 / 4",
           "stun_duration": "1.4",
           "delay": "1.6 / 1.6 / 1.6 / 1.6",
@@ -834,6 +840,11 @@
         "cleave_distance": "650 775 900 1025",
         "damage_bonus": "35 70 105 140",
         "cleave_damage": "150",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_autocast dota_ability_behavior_attack",
+        "abilityunitdamagetype": "damage_type_physical",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
         "abilitycastrange": "150",
         "abilitycooldown": "13 10 7 4"
       },
@@ -867,6 +878,11 @@
         "allied_duration": "6",
         "fow_range": "400",
         "fow_duration": "5.94",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_ignore_backswing",
+        "abilityunittargetteam": "dota_unit_target_team_both",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "550 700 850 1000",
         "abilitycooldown": "24 20 16 12",
         "abilitymanacost": "50"
@@ -907,6 +923,10 @@
         "ghostship_absorb": "30",
         "damage": "350 475 600",
         "rum_factor": "2",
+        "abilitybehavior": "dota_ability_behavior_directional | dota_ability_behavior_point dota_ability_behavior_ignore_backswing",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "1000",
         "abilitycooldown": "90 80 70",
         "abilitymanacost": "125 175 225"
@@ -929,6 +949,135 @@
       }
     }
   },
+  "talent_abilities": {
+    "kunkka_torrent_storm": {
+      "name": "Torrent Storm",
+      "description": "Применяет видимую всем способность Torrent в случайной области вокруг владельца каждые %torrent_interval% сек. Радиус действия: %torrent_max_distance%. Длительность: %torrent_duration% сек.",
+      "lore": "Сотням сухопутных лье не сдержать морской прилив.",
+      "values": {
+        "torrent_interval": "0.3",
+        "torrent_duration": "5",
+        "torrent_min_distance": "0",
+        "torrent_max_distance": "1100",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_hidden dota_ability_behavior_show_in_guides",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitycooldown": "60",
+        "abilitymanacost": "100",
+        "abilitycastrange": "900"
+      },
+      "valuesInfo": {
+        "descriptions": {},
+        "values": {}
+      },
+      "talentIcon": "kunkka/5"
+    },
+    "kunkka_attacker": {
+      "name": "Attacker",
+      "description": "Устанавливает мишень в выбранной точке. Герой выстрелит дважды по мишени с помощью Tidebringer спустя %delay% секунды. Выстрел поражает всех противников на своём пути.",
+      "lore": "Посвящается сильнейшему игроку на Kunkka в мире.",
+      "width": "ШИРИНА:",
+      "abilitycastrange": "ДАЛЬНОСТЬ ПРИМЕНЕНИЯ:",
+      "values": {
+        "delay": "2",
+        "width": "450",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_hidden dota_ability_behavior_show_in_guides",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycooldown": "12",
+        "abilitycastrange": "1100"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "width": "ШИРИНА:",
+          "abilitycastrange": "ДАЛЬНОСТЬ ПРИМЕНЕНИЯ:"
+        },
+        "values": {
+          "width": "450",
+          "abilitycastrange": "1100"
+        }
+      },
+      "talentIcon": "kunkka/10"
+    },
+    "kunkka_tidal_wave": {
+      "name": "Tidal Wave",
+      "description": "Герой выпускает из-за себя приливную волну, которая наносит врагам урон и толкает их в выбранном направлении, не давая им атаковать.",
+      "lore": "Хороший моряк непременно знает, когда ждать приливную волну.",
+      "damage": "УРОН:",
+      "speed": "СКОРОСТЬ:",
+      "radius": "РАДИУС:",
+      "duration": "ДЛИТЕЛЬНОСТЬ:",
+      "knockback_distance": "ДАЛЬНОСТЬ ТОЛЧКА:",
+      "wave_distance_tooltip": "ДАЛЬНОСТЬ ДВИЖЕНИЯ ВОЛНЫ:",
+      "damage_intellect": "%УРОН ОТ ИНТЕЛЛЕКТА:",
+      "values": {
+        "speed": "700",
+        "radius": "750",
+        "duration": "1",
+        "knockback_distance": "600",
+        "damage": "160",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycastrange": "1400",
+        "abilitycooldown": "15",
+        "abilitymanacost": "75"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "speed": "СКОРОСТЬ:",
+          "radius": "РАДИУС:",
+          "duration": "ДЛИТЕЛЬНОСТЬ:",
+          "knockback_distance": "ДАЛЬНОСТЬ ТОЛЧКА:",
+          "damage": "УРОН:"
+        },
+        "values": {
+          "speed": "700",
+          "radius": "750",
+          "duration": "1",
+          "knockback_distance": "600",
+          "damage": "160"
+        }
+      },
+      "talentIcon": "kunkka/16"
+    }
+  },
+  "talent_affects": {
+    "kunkka_ghostship": {
+      "damage": [
+        14
+      ]
+    },
+    "kunkka_tidal_wave": {
+      "damage": [
+        19
+      ]
+    },
+    "kunkka_tidebringer": {
+      "damage_bonus": [
+        4,
+        12
+      ]
+    },
+    "kunkka_torrent": {
+      "radius": [
+        7
+      ],
+      "delay": [
+        3
+      ],
+      "torrent_damage": [
+        2
+      ]
+    }
+  },
   "characteristics": {
     "attackrange": "150",
     "attributeprimary": "DOTA_ATTRIBUTE_STRENGTH",
@@ -948,5 +1097,6 @@
     "armorphysical": "5.3",
     "baseattackspeed": "120",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Нарушает планы врагов и выводит их из строя"
 }

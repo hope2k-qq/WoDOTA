@@ -1,0 +1,470 @@
+{
+  "hero": "slardar",
+  "patches": [
+    {
+      "version": "2.01c",
+      "patch_number": "2.01c",
+      "patch_name": "2.01c",
+      "patch_timestamp": 1789841919,
+      "hero_notes": [
+        {
+          "parameter": "StatusHealthRegen",
+          "note": "Базовое восстановление здоровья уменьшено на 0,25",
+          "icon": "/health_regen.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "slardar_seaborn_sentinel_custom",
+          "name": "Seaborn Sentinel",
+          "image": "abilities/innate_icon.png",
+          "innate": true,
+          "description": [
+            "Скорость передвижения, восстановление здоровья, броня и урон от атак героя увеличиваются, когда он находится в реке, в пруду или на водном следе. Доп. скорость передвижения: 18%. Доп. восстановление здоровья: 1,75 + 0,25 за уровень. Доп. броня: 1,8 + 0,2 за уровень. Доп. урон от атак: 11,4% + 0,6% за уровень."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Новая врождённая способность. Пассивная."
+            }
+          ]
+        },
+        {
+          "ability_id": "slardar_sprint_custom",
+          "name": "Guardian Sprint",
+          "image": "slardar_sprint.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка увеличена с 29/25/21/17 до 33/28/23/18 секунд"
+            },
+            {
+              "parameter": "speed_burst_max_duration",
+              "note": "Теперь даёт 100% сопротивления замедлениям в первые 2,5 сек. действия, после чего этот бонус постепенно снижается до нуля"
+            },
+            {
+              "parameter": "river_speed",
+              "note": "Больше не даёт в реке и пруду 18% к скорости передвижения, 2/4/6/8 к восстановлению здоровья и 1/2/3/4 к броне"
+            },
+            {
+              "parameter": "bonus_speed",
+              "note": "Бонус к скорости передвижения изменён с 15%/20%/25%/30% на 10%/18%/26%/34%"
+            }
+          ]
+        },
+        {
+          "ability_id": "slardar_slithereen_crush_custom",
+          "name": "Slithereen Crush",
+          "image": "slardar_slithereen_crush.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityChargeRestoreTime",
+              "note": "Время восстановления заряда изменено с 8 на 8,5/8/7,5/7 секунд"
+            },
+            {
+              "parameter": "crush_radius",
+              "note": "Радиус уменьшен с 350 до 325"
+            },
+            {
+              "parameter": "crush_extra_slow",
+              "note": "Замедление передвижения усилено с 10%/15%/20%/25% до 20%/25%/30%/35%"
+            },
+            {
+              "parameter": "puddle_duration",
+              "note": "Длительность пруда увеличена с 3/4/5/6 до 7 секунд"
+            },
+            {
+              "parameter": "crush_damage",
+              "note": "Урон увеличен с 70/140/210/280 до 75/150/225/300"
+            }
+          ]
+        },
+        {
+          "ability_id": "slardar_bash_custom",
+          "name": "Bash of the Deep",
+          "image": "slardar_bash.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "Больше не наносит крипам двойной урон"
+            },
+            {
+              "parameter": "bonus_damage",
+              "note": "Дополнительный урон уменьшен с 50/100/150/200 до 35/90/145/200"
+            },
+            {
+              "parameter": "duration",
+              "note": "Длительность оглушения уменьшена с 1,1 до 1 секунды"
+            },
+            {
+              "parameter": "attack_count",
+              "note": "Количество атак до срабатывания уменьшено с 6 до 5"
+            }
+          ]
+        },
+        {
+          "ability_id": "slardar_amplify_damage_custom",
+          "name": "Corrosive Haze",
+          "image": "slardar_amplify_damage.webp",
+          "ability_notes": [
+            {
+              "parameter": "armor_reduction",
+              "note": "Снижение брони ослаблено с 8/12/16 до 7,5/11,25/15"
+            },
+            {
+              "parameter": "duration",
+              "note": "Длительность увеличена с 15 до 18 секунд"
+            },
+            {
+              "parameter": "puddle_duration",
+              "note": "Длительность водного следа уменьшена с 8 до 7 секунд"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_slardar_6",
+            "image": "slardar_6.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Больше не убирает Bash of the Deep, длительность эффекта уменьшена с 4/8 до 2/3 секунд, а вместо предела в 60 брони теперь действует максимум в 15 эффектов"
+              }
+            ],
+            "talent_text": "Каждая Атака по герою увеличивает его Броню: 1\n\nДлительность Эффекта: 2/3 сек.\nМаксимум Эффектов: 15"
+          },
+          {
+            "talent_id": "modifier_slardar_7",
+            "image": "slardar_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Больше не даёт 80 к урону"
+              },
+              {
+                "note": "Восстановление здоровья в воде уменьшено с 40 до 22"
+              },
+              {
+                "note": "Сопротивление эффектам в воде увеличено с 20% до 40%"
+              }
+            ],
+            "talent_text": "Герой получает Дополнительные Бонусы в Воде:\n\nВосстановление Здоровья: 22\nСопротивление Эффектам: 40%\nБроня: 10"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_slardar_9",
+            "image": "slardar_9.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "«Увеличение восстановления здоровья в реке Guardian Sprint: 5/10, увеличение брони в реке Guardian Sprint: 3/6» заменено на «Здоровье: 200/400»"
+              }
+            ],
+            "talent_text": "Здоровье: 200/400"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_slardar_12",
+            "image": "slardar_12.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "«Увеличение Урона Slithereen Crush: 50/100/150» заменено на «Guardian Sprint Увеличивает Интеллект: 10/20/30. Увеличение Длительности Guardian Sprint: 1/2/3 сек»"
+              }
+            ],
+            "talent_text": "Guardian Sprint Увеличивает Интеллект: 10/20/30\n\nУвеличение Длительности Guardian Sprint: 1/2/3 сек."
+          },
+          {
+            "talent_id": "modifier_slardar_20",
+            "image": "slardar_20.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "«Slithereen Crush можно применить на область. Дальность Применения: 250/500» заменено на «Увеличение Урона Bash of The Deep: 70%/140%/210% от Интеллекта»"
+              }
+            ],
+            "talent_text": "Увеличение Урона Bash of The Deep: 70%/140%/210% от Интеллекта"
+          },
+          {
+            "talent_id": "modifier_slardar_19",
+            "image": "slardar_19.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Увеличение Урона Bash of The Deep: 70%/140%/210% от Интеллекта» заменено на «Увеличение Зарядов Slithereen Crush: 1. Увеличение Времени Перезарядки Slithereen Crush: 2 сек»"
+              }
+            ],
+            "talent_text": "Увеличение Зарядов Slithereen Crush: 1\n\n<b><font color='#ff0000'>Увеличение Времени Перезарядки Slithereen Crush: 2 сек.</font></b>"
+          },
+          {
+            "talent_id": "modifier_slardar_16",
+            "image": "slardar_16.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Увеличение Зарядов Slithereen Crush: 1. Увеличение Времени Перезарядки Slithereen Crush: 2 сек» заменено на «Slithereen Crush можно применить на область. Дальность Применения: 250/500»"
+              }
+            ],
+            "talent_text": "Slithereen Crush можно применить на область.\n\nДальность Применения: 250/500"
+          },
+          {
+            "talent_id": "modifier_slardar_15",
+            "image": "slardar_15.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "«Guardian Sprint Увеличивает Интеллект: 9%/18%/27%» заменено на «Увеличение Урона Slithereen Crush: 50/100/150»"
+              }
+            ],
+            "talent_text": "Увеличение Урона Slithereen Crush: 50/100/150"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.09",
+      "patch_number": "1.09",
+      "patch_name": "1.09",
+      "patch_timestamp": 1767528000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_slardar_21",
+            "image": "slardar_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Увеличение получаемого урона от заклинаний от Corrosive Haze ослаблено с 65% до 50%"
+              }
+            ],
+            "talent_text": "Corrosive Haze Увеличивает Весь Получаемый Урон от Заклинаний: 50%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.08",
+      "patch_number": "1.08",
+      "patch_name": "1.08",
+      "patch_timestamp": 1762776000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_slardar_19",
+            "image": "slardar_19.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Увеличение перезарядки Slithereen Crush ослаблено с 3 до 2 секунд"
+              }
+            ],
+            "talent_text": "Увеличение Зарядов Slithereen Crush: 1\n\n<b><font color='#ff0000'>Увеличение Времени Перезарядки Slithereen Crush: 2 сек.</font></b>"
+          },
+          {
+            "talent_id": "modifier_slardar_21",
+            "image": "slardar_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Увеличение получаемого урона от заклинаний от Corrosive Haze усилено с 50% до 65%"
+              }
+            ],
+            "talent_text": "Corrosive Haze Увеличивает Весь Получаемый Урон от Заклинаний: 65%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.05",
+      "patch_number": "1.05",
+      "patch_name": "1.05",
+      "patch_timestamp": 1753963200,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_slardar_5",
+            "image": "slardar_5.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Увеличение снижения брони Corrosive Haze усилено с 5 до 8"
+              }
+            ],
+            "talent_text": "Увеличение Снижения Брони Corrosive Haze: 8"
+          },
+          {
+            "talent_id": "modifier_slardar_3",
+            "image": "slardar_3.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Увеличение длительности оглушения Slithereen Crush усилено с 0,3/0,6 до 0,4/0,8 секунды"
+              }
+            ],
+            "talent_text": "Увеличение Длительности Оглушения Slithereen Crush: 0.4/0.8 сек."
+          }
+        ],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_slardar_21",
+            "image": "slardar_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Увеличение получаемого урона от заклинаний от Corrosive Haze усилено с 40% до 50%"
+              }
+            ],
+            "talent_text": "Corrosive Haze Увеличивает Весь Получаемый Урон от Заклинаний: 50%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.04",
+      "patch_number": "1.04",
+      "patch_name": "1.04",
+      "patch_timestamp": 1750680000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_slardar_2",
+            "image": "slardar_2.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Урон пруда в секунду увеличен со 100%/150%/200% до 150%/200%/250% от брони"
+              }
+            ],
+            "talent_text": "Пруд Slithereen Crush наносит Физический Урон в Секунду: 25 + 150%/200%/250% от Брони"
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.03",
+      "patch_number": "1.03",
+      "patch_name": "1.03",
+      "patch_timestamp": 1748174400,
+      "hero_notes": [
+        {
+          "parameter": "ArmorPhysical",
+          "note": "Базовая броня уменьшена на 1",
+          "icon": "/icon_armor.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_slardar_16",
+            "image": "slardar_16.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Дальность применения Slithereen Crush уменьшена с 350/700 до 250/500"
+              }
+            ],
+            "talent_text": "Slithereen Crush можно применить на область.\n\nДальность Применения: 250/500"
+          },
+          {
+            "talent_id": "modifier_slardar_17",
+            "image": "slardar_17.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Длительность Corrosive Haze от Slithereen Crush уменьшена с 5 до 3 секунд"
+              }
+            ],
+            "talent_text": "Slithereen Crush совершает Атаку по всем задетым целям и накладывает Corrosive Haze на 3 сек."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.00",
+      "patch_number": "1.00",
+      "patch_name": "1.00",
+      "patch_timestamp": 1740398400,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_slardar_7",
+            "image": "slardar_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Теперь также даёт 80 к урону"
+              }
+            ],
+            "talent_text": "Урон: 80\n\nГерой получает Дополнительные Бонусы в Воде:\n\nВосстановление Здоровья: 40\nСопротивление Эффектам: 20%\nБроня: 10"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_slardar_11",
+            "image": "slardar_11.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Длительность бонуса скорости атаки Slithereen Crush увеличена с 3 до 4 секунд"
+              }
+            ],
+            "talent_text": "Slithereen Crush не требует маны.\n\nSlithereen Crush Увеличивает Скорость Атаки: 50/100/150\n\nДлительность: 4 сек."
+          }
+        ],
+        "intelligence": []
+      }
+    }
+  ]
+}

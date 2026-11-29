@@ -757,7 +757,9 @@
       "mana_regen_per_str_custom": "ВІДНОВЛЕННЯ МАНИ ЗА ОДИНИЦЮ СИЛИ:",
       "values": {
         "mana_per_str_custom": "6",
-        "mana_regen_per_str_custom": "0.02"
+        "mana_regen_per_str_custom": "0.02",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_force_no_innate_ui dota_ability_behavior_hidden dota_ability_behavior_show_in_guides dota_ability_behavior_skip_for_keybinds",
+        "abilityunitdamagetype": "damage_type_none"
       },
       "valuesInfo": {
         "descriptions": {
@@ -787,6 +789,12 @@
         "multicast_delay": "0.6",
         "fireblast_damage": "70 130 190 250",
         "bonus_cast_speed": "0",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_aoe",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
         "abilitycastrange": "525",
         "abilitymanacost": "70 85 100 115"
       },
@@ -817,6 +825,12 @@
         "projectile_speed": "1000",
         "multicast_delay": "0.6",
         "ignite_multicast_aoe": "1400",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_aoe",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "700 800 900 1000",
         "abilitycooldown": "17",
         "abilitymanacost": "80 90 100 110"
@@ -830,7 +844,7 @@
         "values": {
           "duration": "5 / 6 / 7 / 8",
           "burn_damage": "20 / 30 / 40 / 50",
-          "slow_movement_speed_pct": "-25"
+          "slow_movement_speed_pct": "25"
         }
       }
     },
@@ -850,6 +864,11 @@
         "self_bonus": "20 30 40 50",
         "duration": "30",
         "multicast_bloodlust_aoe": "700",
+        "abilitybehavior": "dota_ability_behavior_autocast | dota_ability_behavior_unit_target dota_ability_behavior_dont_resume_attack",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic dota_unit_target_building",
+        "spellimmunitytype": "spell_immunity_allies_yes",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "650",
         "abilitycooldown": "20 18 16 14",
         "abilitymanacost": "40 50 60 70"
@@ -885,7 +904,9 @@
         "multicast_3_times": "0 30",
         "multicast_4_times": "0 15",
         "strength_for_one_pct": "16",
-        "one_tooltip": "1"
+        "one_tooltip": "1",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -899,6 +920,156 @@
           "multicast_4_times": "0 / 0 / 15"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "ogre_magi_smash": {
+      "name": "Fire Shield",
+      "description": "Створює навколо союзної істоти або споруди щит, що поглинає частину шкоди від наступних %attacks% атак героїв. У нападника вилітають вогняні кулі, які завдають йому шкоди.",
+      "lore": "Лише чисте везіння рятує друзів Аггрона від займання.",
+      "damage": "ШКОДА ВІД ВОГНЯНОЇ КУЛІ:",
+      "duration": "ТРИВАЛІСТЬ ЩИТА:",
+      "damage_absorb_pct": "%ПОГЛИНАННЯ ШКОДИ:",
+      "note0": "Бонус від Multicast: може спрацювати одразу на кількох союзників у радіусі %multicast_fireshield_aoe%.",
+      "strength_damage": "%ШКОДА ВІД СИЛИ:",
+      "values": {
+        "damage": "70",
+        "strength_damage": "100",
+        "attacks": "3",
+        "duration": "25",
+        "multicast_fireshield_aoe": "1000",
+        "projectile_speed": "1400",
+        "damage_absorb_pct_damage_type": "damage_type_none",
+        "damage_absorb_pct": "45",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_hidden",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic dota_unit_target_building",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycastrange": "600",
+        "abilitycooldown": "15",
+        "abilitymanacost": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage": "ШКОДА ВІД ВОГНЯНОЇ КУЛІ:",
+          "strength_damage": "%ШКОДА ВІД СИЛИ:",
+          "duration": "ТРИВАЛІСТЬ ЩИТА:",
+          "damage_absorb_pct": "%ПОГЛИНАННЯ ШКОДИ:"
+        },
+        "values": {
+          "damage": "70",
+          "strength_damage": "100",
+          "duration": "25",
+          "damage_absorb_pct": "45"
+        }
+      },
+      "talentIcon": "ogre_magi/2"
+    },
+    "ogre_magi_unrefined_fireblast": {
+      "name": "Unrefined Fireblast",
+      "description": "Вражає ворога вогняною хвилею, оглушуючи ціль і завдаючи їй магічної шкоди. На застосування цієї здібності витрачається частина поточного запасу мани.",
+      "lore": "Якщо огри не можуть вирішити, кому чаклувати першим, суперечка вирішується просто: вони чаклують одночасно.",
+      "note0": "За багаторазового спрацювання оглушення накладаються з інтервалом у %multicast_delay% секунди.",
+      "stun_duration": "ТРИВАЛІСТЬ ОГЛУШЕННЯ:",
+      "base_damage": "ШКОДА:",
+      "intellect_damage": "%ШКОДА ВІД ІНТЕЛЕКТУ:",
+      "values": {
+        "abilitycooldown": "16",
+        "stun_duration": "1.2",
+        "multicast_delay": "0.6",
+        "scepter_mana": "35",
+        "base_damage": "250",
+        "intellect_damage": "40",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_hidden",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
+        "abilitycastrange": "525"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "stun_duration": "ТРИВАЛІСТЬ ОГЛУШЕННЯ:",
+          "base_damage": "ШКОДА:",
+          "intellect_damage": "%ШКОДА ВІД ІНТЕЛЕКТУ:"
+        },
+        "values": {
+          "stun_duration": "1.2",
+          "base_damage": "250",
+          "intellect_damage": "40"
+        }
+      },
+      "talentIcon": "ogre_magi/21"
+    },
+    "ogre_magi_lightning_shield": {
+      "name": "Lightning Shield",
+      "description": "Створює навколо союзної істоти щит із блискавок, що завдає шкоди найближчим ворогам. Шкода від кількох щитів підсумовується.",
+      "lore": "Лише чисте везіння рятує друзів Аггрона від займання.",
+      "damage_per_second": "ШКОДА ЗА СЕКУНДУ:",
+      "duration": "ТРИВАЛІСТЬ ЩИТА:",
+      "radius": "РАДІУС:",
+      "note0": "Бонус від Multicast: може спрацювати одразу на кількох союзників у радіусі %multicast_fireshield_aoe%.",
+      "values": {
+        "damage_per_second": "50 100",
+        "radius": "200",
+        "duration": "40",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycastrange": "600",
+        "abilitycooldown": "40",
+        "abilitymanacost": "120"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage_per_second": "ШКОДА ЗА СЕКУНДУ:",
+          "radius": "РАДІУС:",
+          "duration": "ТРИВАЛІСТЬ ЩИТА:"
+        },
+        "values": {
+          "damage_per_second": "50 / 100",
+          "radius": "200",
+          "duration": "40"
+        }
+      },
+      "talentIcon": "ogre_magi/19"
+    }
+  },
+  "talent_affects": {
+    "ogre_magi_bloodlust": {
+      "bonus_movement_speed": [
+        13
+      ]
+    },
+    "ogre_magi_dumb_luck": {
+      "mana_per_str_custom": [
+        6
+      ],
+      "mana_regen_per_str_custom": [
+        6
+      ]
+    },
+    "ogre_magi_fireblast": {
+      "fireblast_damage": [
+        16
+      ]
+    },
+    "ogre_magi_ignite": {
+      "burn_damage": [
+        7
+      ]
+    },
+    "ogre_magi_multicast": {
+      "multicast_": [
+        10,
+        17
+      ]
     }
   },
   "characteristics": {
@@ -920,5 +1091,6 @@
     "armorphysical": "7.3",
     "baseattackspeed": "120",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Використовує удачу для посилення своїх здібностей"
 }

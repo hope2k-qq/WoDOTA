@@ -214,7 +214,10 @@
           "talentInfo": "#modifier_chaos_knight_7",
           "level": "1",
           "imagePath": "chaos_knight/7",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_chaos_knight_21"
+          ]
         },
         {
           "id": "empty_20"
@@ -662,7 +665,10 @@
           "talentInfo": "#modifier_chaos_knight_21",
           "level": "1",
           "imagePath": "chaos_knight/21",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_chaos_knight_7"
+          ]
         },
         {
           "id": "empty_20"
@@ -744,7 +750,9 @@
       "description": "Англійською: <b><font color='#F2A93E'>Fundamental Forging</font></b>\\nНейтральні предмети Лицаря Хаосу здобувають випадкове додаткове зачарування.",
       "note0": "Випадковим зачаруванням може бути будь-яке доступне зачарування цього ступеня, окрім зачарувань із негативними ефектами, включно із зачаруваннями, які зазвичай не доступні для героїв сили.",
       "note1": "Випадкове зачарування не може бути таким самим, як обране.",
-      "values": {},
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_skip_for_keybinds dota_ability_behavior_innate_ui"
+      },
       "valuesInfo": {
         "descriptions": {},
         "values": {}
@@ -774,6 +782,12 @@
         "fake_bolt_distance": "675",
         "abilitycastrange": "600",
         "abilitycooldown": "13 12 11 10",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
         "abilitymanacost": "110"
       },
       "valuesInfo": {
@@ -805,6 +819,11 @@
         "pull_distance": "300 350 400 450",
         "armor_reduction": "-4 -5 -6 -7",
         "duration": "6",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_root_disables",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycooldown": "22.5 16 13.5 9",
         "abilitymanacost": "50"
       },
@@ -815,7 +834,7 @@
         },
         "values": {
           "pull_distance": "300 / 350 / 400 / 450",
-          "armor_reduction": "-4 / -5 / -6 / -7"
+          "armor_reduction": "4 / 5 / 6 / 7"
         }
       }
     },
@@ -832,7 +851,10 @@
         "crit_min": "120",
         "crit_max": "150 170 190 210",
         "lifesteal": "20 30 40 50",
-        "creep_multiplier": "1"
+        "creep_multiplier": "1",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -870,11 +892,16 @@
         "images_count": "3",
         "illusion_duration": "30",
         "outgoing_damage": "-62.5 -43.75 -25",
+        "outgoing_damage_tooltip_damage_type": "damage_type_none",
         "outgoing_damage_tooltip": "37.5 56.25 75",
         "incoming_damage": "250",
+        "incoming_damage_tooltip_damage_type": "damage_type_none",
         "incoming_damage_tooltip": "350",
         "invuln_duration": "0.5",
         "vision_radius": "400",
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero",
         "abilitycooldown": "85 80 75",
         "abilitymanacost": "100 200 300"
       },
@@ -892,6 +919,141 @@
           "incoming_damage_tooltip": "350"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "chaos_knight_chaos_walk": {
+      "name": "Хаотична Хода",
+      "description": "Дозволяє ходити крізь істот та дерева. Герой залишає за собою адський слід, який кожну секунду завдає фізичної шкоди від його шкоди атаки.",
+      "model_scale": "%ЗБІЛЬШЕННЯ РОЗМІРУ МОДЕЛІ:",
+      "damage_percent": "%ШКОДА ЩО СЕКУНДУ ВІД ШКОДИ АТАКИ:",
+      "radius": "РАДІУС СЛІДУ:",
+      "path_duration": "ТРИВАЛІСТЬ СЛІДУ:",
+      "values": {
+        "model_scale": "40",
+        "damage_percent": "100",
+        "radius": "200",
+        "path_duration": "3",
+        "buff_duration": "3",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_not_learnable dota_ability_behavior_hidden",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "abilityunitdamagetype": "damage_type_physical"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "model_scale": "%ЗБІЛЬШЕННЯ РОЗМІРУ МОДЕЛІ:",
+          "damage_percent": "%ШКОДА ЩО СЕКУНДУ ВІД ШКОДИ АТАКИ:",
+          "radius": "РАДІУС СЛІДУ:",
+          "path_duration": "ТРИВАЛІСТЬ СЛІДУ:"
+        },
+        "values": {
+          "model_scale": "40",
+          "damage_percent": "100",
+          "radius": "200",
+          "path_duration": "3"
+        }
+      },
+      "talentIcon": "chaos_knight/7"
+    },
+    "chaos_knight_reins_of_chaos": {
+      "name": "Нескінченний хаос",
+      "description": "Англійською: <b><font color='#F2A93E'>Reins of Chaos</font></b>\\nЩоразу, коли створюється ілюзія Лицаря Хаосу, існує %bonus_illusion_chance%%% шансу, що з’являться додаткові ілюзії (%bonus_illusion_count%).",
+      "values": {
+        "bonus_illusion_chance": "20 40 60",
+        "bonus_illusion_count": "1",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_skip_for_keybinds dota_ability_behavior_innate_ui",
+        "isbreakable": "1"
+      },
+      "valuesInfo": {
+        "descriptions": {},
+        "values": {}
+      },
+      "talentIcon": "chaos_knight/13"
+    },
+    "chaos_knight_chaos_king_bar": {
+      "name": "Смуга Хаосу",
+      "description": "Застосовує на власника звичайне розсіювання. Дає %magical_resistance%%% до опору магії та захищає від дії негативних ефектів. Збільшує відновлення здоров’я.",
+      "health_regen": "%ВІДНОВЛЕННЯ ЗДОРОВ’Я ВІД ВІДНОВЛЕННЯ МАНИ:",
+      "duration": "ТРИВАЛІСТЬ:",
+      "magical_resistance": "%ОПІР МАГІЇ:",
+      "values": {
+        "health_regen": "200",
+        "duration": "2 4",
+        "magical_resistance": "60",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate dota_ability_behavior_not_learnable dota_ability_behavior_hidden",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "abilitycooldown": "60"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "health_regen": "%ВІДНОВЛЕННЯ ЗДОРОВ’Я ВІД ВІДНОВЛЕННЯ МАНИ:",
+          "duration": "ТРИВАЛІСТЬ:",
+          "magical_resistance": "%ОПІР МАГІЇ:"
+        },
+        "values": {
+          "health_regen": "200",
+          "duration": "2 / 4",
+          "magical_resistance": "60"
+        }
+      },
+      "talentIcon": "chaos_knight/19"
+    },
+    "chaos_knight_berserk_eclipse": {
+      "name": "Божевільне Затемнення",
+      "description": "Затемнення закликає пекельних демонів навколо героя, які безпосередньо знижують опір магії ворогів. Працює крізь невразливість до магії.",
+      "duration": "ТРИВАЛІСТЬ:",
+      "radius": "РАДІУС:",
+      "magical_resistance": "%ЗМЕНШЕННЯ ОПОРУ МАГІЇ:",
+      "values": {
+        "duration": "6.66",
+        "radius": "666",
+        "magical_resistance": "-66",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate dota_ability_behavior_not_learnable dota_ability_behavior_hidden",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "abilitycooldown": "30"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "ТРИВАЛІСТЬ:",
+          "radius": "РАДІУС:",
+          "magical_resistance": "%ЗМЕНШЕННЯ ОПОРУ МАГІЇ:"
+        },
+        "values": {
+          "duration": "6.66",
+          "radius": "666",
+          "magical_resistance": "66"
+        }
+      },
+      "talentIcon": "chaos_knight/21"
+    }
+  },
+  "talent_affects": {
+    "chaos_knight_chaos_bolt": {
+      "damage_max": [
+        16
+      ],
+      "damage_min": [
+        16
+      ]
+    },
+    "chaos_knight_chaos_strike": {
+      "chance": [
+        6
+      ],
+      "crit_max": [
+        5
+      ],
+      "crit_min": [
+        5
+      ]
+    },
+    "chaos_knight_phantasm": {
+      "incoming_damage": [
+        11
+      ],
+      "images_count": [
+        14
+      ]
     }
   },
   "characteristics": {
@@ -913,5 +1075,6 @@
     "armorphysical": "5.3",
     "baseattackspeed": "120",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Має сильну, але випадкову вихідну шкоду"
 }

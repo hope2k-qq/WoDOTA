@@ -1,0 +1,394 @@
+{
+  "hero": "morphling",
+  "patches": [
+    {
+      "version": "2.01",
+      "patch_number": "2.01",
+      "patch_name": "2.01",
+      "patch_timestamp": 1788823633,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_morphling_15",
+            "image": "morphling_15.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Максимум эффектов Waterraze уменьшен с 15 до 9"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Убирает Waveform, Adaptive Strike, Attribute Shift.</font></b>\n\n3 Новые Активные Способности: Waterraze\n\nГерой создаёт гейзер прямо перед собой, нанося урон всем врагам в зоне действия. Накладывает на жертву складывающийся эффект, увеличивающий урон от этой способности с каждым её попаданием, а также уменьшающий скорость передвижения и поворота. Максимум эффектов: 9\n\nБазовый Урон: 80/160/240\nДоп. Урон за Попадание: 2% от Текущей Маны\nЗамедление Передвижения: 12%\nЗамедление Поворота: 30%\nДлительность Эффекта: 8 сек.\nВремя Перезарядки: 13 сек."
+          },
+          {
+            "talent_id": "modifier_morphling_18",
+            "image": "morphling_18.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Перезарядка уменьшена с 5 до 3 секунд"
+              }
+            ],
+            "talent_text": "Каждое применение вражеской способности во время Morph создаёт ослабленный Waterraze на ближайшей цели. В первую очередь на героях. Уходит на перезарядку в 3 сек. после трёх срабатываний.\n\nУрон: 50% от Урона Waterraze\nРадиус: 900"
+          },
+          {
+            "talent_id": "modifier_morphling_20",
+            "image": "morphling_20.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Теперь также даёт 5%/10%/15% к урону от заклинаний"
+              }
+            ],
+            "talent_text": "Урон от Заклинаний: 5%/10%/15%\n\nПрименение Waterraze увеличивает Максимум Маны: 3%/4.5%/6%\n\nДлительность Эффекта: 15 сек."
+          }
+        ]
+      }
+    },
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "morphling_ebb_and_flow",
+          "name": "Ebb and Flow",
+          "image": "morphling_ebb_and_flow.webp",
+          "innate": true,
+          "description": [
+            "Герой получает бонусы к дальности применения заклинаний и сопротивлению замедлениям, зависящие от текущей силы, и бонусы к дальности атаки и скорости передвижения, зависящие от текущей ловкости. Эти бонусы сохраняются, даже если превратиться в другого героя. Дальность атаки от ловкости: 20%. Скорость передвижения от ловкости: 15%. Дальность применения заклинаний от силы: 20%. Сопротивление замедлениям от силы: 10%."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Новая врождённая способность. Пассивная."
+            }
+          ]
+        },
+        {
+          "ability_id": "morphling_waveform_custom",
+          "name": "Waveform",
+          "image": "morphling_waveform.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Расход маны уменьшен со 130 до 115"
+            }
+          ]
+        },
+        {
+          "ability_id": "morphling_adaptive_strike_agi_custom",
+          "name": "Adaptive Strike",
+          "image": "morphling_adaptive_strike_agi.webp",
+          "ability_notes": [
+            {
+              "parameter": "stun_max",
+              "note": "Теперь оглушает цель на 0,5 секунды, а при силе на 50% выше ловкости — на 1,4/1,8/2,2/2,6 секунды"
+            },
+            {
+              "parameter": "knockback_max",
+              "note": "Теперь отталкивает цель на 50, а при силе на 50% выше ловкости — на 350"
+            },
+            {
+              "parameter": "bonus_attributes",
+              "note": "Больше не даёт 3/5/7/9 к ловкости"
+            },
+            {
+              "parameter": "damage_base",
+              "note": "Базовый урон изменён с 55/65/75/85 на 50/70/90/110"
+            }
+          ]
+        },
+        {
+          "ability_id": "morphling_morph_agi_custom",
+          "name": "Attribute Shift (Agility Gain)",
+          "image": "morphling_morph_agi.webp",
+          "ability_notes": [
+            {
+              "parameter": "morph_rate",
+              "note": "Скорость превращения уменьшена с 5/10/15/20 до 4/8/12/16"
+            }
+          ]
+        },
+        {
+          "ability_id": "morphling_morph_str_custom",
+          "name": "Attribute Shift (Strength Gain)",
+          "image": "morphling_morph_str.webp",
+          "ability_notes": [
+            {
+              "parameter": "morph_rate",
+              "note": "Скорость превращения уменьшена с 5/10/15/20 до 4/8/12/16"
+            }
+          ]
+        },
+        {
+          "ability_id": "morphling_replicate_custom",
+          "name": "Morph",
+          "image": "morphling_replicate.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "Теперь герой также перенимает основной атрибут выбранного противника"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка увеличена с 80/70/60 до 140/100/60 секунд"
+            },
+            {
+              "parameter": "duration",
+              "note": "Длительность увеличена с 20 до 24 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "morphling_adaptive_strike_str_custom",
+          "name": "Adaptive Strike (Strength)",
+          "image": "morphling_adaptive_strike_str.webp",
+          "ability_notes": [
+            {
+              "note": "Удалена способность"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_morphling_3",
+            "image": "morphling_3.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Теперь Adaptive Strike действует на всех существ вокруг цели, а не только на крипов"
+              },
+              {
+                "note": "Больше не даёт 14 к силе"
+              }
+            ],
+            "talent_text": "Adaptive Strike работает на всех существ вокруг цели.\n\nРадиус: 300"
+          },
+          {
+            "talent_id": "modifier_morphling_6",
+            "image": "morphling_6.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Уменьшение пополнения здоровья противников теперь накладывает Adaptive Strike, а не атаки героя"
+              }
+            ],
+            "talent_text": "Adaptive Strike уменьшают Пополнение Здоровья Противников: 10%/20%\n\nДлительность: 3 сек."
+          },
+          {
+            "talent_id": "modifier_morphling_7",
+            "image": "morphling_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "«Уменьшение Времени Перезарядки Adaptive Strike (Ловкость) и Adaptive Strike (Сила): 2,5 сек. Adaptive Strike (Ловкость) и Adaptive Strike (Сила) больше не имеют общей перезарядки» заменено на «Уменьшение Времени Перезарядки Adaptive Strike: 2 сек. Adaptive Strike не требует маны»"
+              }
+            ],
+            "talent_text": "Уменьшение Времени Перезарядки Adaptive Strike: 2 сек.\n\nAdaptive Strike не требует маны."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_morphling_10",
+            "image": "morphling_10.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Уменьшение перезарядки Waveform ослаблено с 2/4 до 1,5/3 секунд"
+              }
+            ],
+            "talent_text": "Уменьшение Времени Перезарядки Waveform: 1.5/3 сек."
+          },
+          {
+            "talent_id": "modifier_morphling_12",
+            "image": "morphling_12.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Waveform совершает Атаку по всем задетым целям» заменено на «Уменьшение Затрат Маны Waveform: 33%/66%/100%. Дополнительная Дальность Waveform: 50/100/150»"
+              }
+            ],
+            "talent_text": "Уменьшение Затрат Маны Waveform: 33%/66%/100%\n\nДополнительная Дальность Waveform: 50/100/150"
+          },
+          {
+            "talent_id": "modifier_morphling_11",
+            "image": "morphling_11.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Уменьшение Затрат Маны Waveform: 33%/66%/100%. Дополнительная Дальность Waveform: 50/100/150» заменено на «Waveform совершает Атаку по всем задетым целям»"
+              }
+            ],
+            "talent_text": "Waveform совершает Атаку по всем задетым целям."
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.09",
+      "patch_number": "1.09",
+      "patch_name": "1.09",
+      "patch_timestamp": 1767528000,
+      "hero_notes": [
+        {
+          "parameter": "ArmorPhysical",
+          "note": "Базовая броня увеличена на 1",
+          "icon": "/icon_armor.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.05",
+      "patch_number": "1.05",
+      "patch_name": "1.05",
+      "patch_timestamp": 1753963200,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_morphling_21",
+            "image": "morphling_21.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Бонус к скорости передвижения увеличен с 30 до 50"
+              }
+            ],
+            "talent_text": "1 Здоровья за каждые 2 Максимума Маны\n\nСкорость Передвижения: 50"
+          },
+          {
+            "talent_id": "modifier_morphling_18",
+            "image": "morphling_18.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Перезарядка после трёх срабатываний уменьшена с 10 до 5 секунд"
+              }
+            ],
+            "talent_text": "Каждое применение вражеской способности во время Morph создаёт ослабленный Waterraze на ближайшей цели. В первую очередь на героях. Уходит на перезарядку в 5 сек. после трёх срабатываний.\n\nУрон: 50% от Урона Waterraze\nРадиус: 900"
+          },
+          {
+            "talent_id": "modifier_morphling_20",
+            "image": "morphling_20.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Увеличение максимума маны от Waterraze усилено с 2%/4%/6% до 3%/4,5%/6%"
+              }
+            ],
+            "talent_text": "Применение Waterraze увеличивает Максимум Маны: 3%/4.5%/6%\n\nДлительность Эффекта: 15 сек."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.04",
+      "patch_number": "1.04",
+      "patch_name": "1.04",
+      "patch_timestamp": 1750680000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_morphling_15",
+            "image": "morphling_15.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Максимум эффектов Waterraze увеличен с 10 до 15"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Убирает Waveform, Adaptive Strike, Attribute Shift.</font></b>\n\n3 Новые Активные Способности: Waterraze\n\nГерой создаёт гейзер прямо перед собой, нанося урон всем врагам в зоне действия. Накладывает на жертву складывающийся эффект, увеличивающий урон от этой способности с каждым её попаданием, а также уменьшающий скорость передвижения и поворота. Максимум эффектов: 15\n\nБазовый Урон: 80/160/240\nДоп. Урон за Попадание: 2% от Текущей Маны\nЗамедление Передвижения: 12%\nЗамедление Поворота: 30%\nДлительность Эффекта: 8 сек.\nВремя Перезарядки: 13 сек."
+          },
+          {
+            "talent_id": "modifier_morphling_18",
+            "image": "morphling_18.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Урон ослабленного Waterraze увеличен с 25% до 50% от урона Waterraze"
+              }
+            ],
+            "talent_text": "Каждое применение вражеской способности во время Morph создаёт ослабленный Waterraze на ближайшей цели. В первую очередь на героях. Уходит на перезарядку в 10 сек. после трёх срабатываний.\n\nУрон: 50% от Урона Waterraze\nРадиус: 900"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.03",
+      "patch_number": "1.03",
+      "patch_name": "1.03",
+      "patch_timestamp": 1748174400,
+      "hero_notes": [
+        {
+          "parameter": "StatusManaRegen",
+          "note": "Базовое восстановление маны уменьшено на 0,5",
+          "icon": "/mana_regen.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "morphling_morph_agi_custom",
+          "name": "Attribute Shift (Agility Gain)",
+          "image": "morphling_morph_agi.webp",
+          "ability_notes": [
+            {
+              "parameter": "mana_cost",
+              "note": "Расход маны в секунду изменён с 5/10/15/20 на 10"
+            }
+          ]
+        },
+        {
+          "ability_id": "morphling_morph_str_custom",
+          "name": "Attribute Shift (Strength Gain)",
+          "image": "morphling_morph_str.webp",
+          "ability_notes": [
+            {
+              "parameter": "mana_cost",
+              "note": "Расход маны в секунду изменён с 5/10/15/20 на 10"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    }
+  ]
+}

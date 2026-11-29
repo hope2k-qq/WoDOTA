@@ -416,7 +416,10 @@
           "talentInfo": "#modifier_monkey_king_13",
           "level": "3",
           "imagePath": "monkey_king/13",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_monkey_king_21"
+          ]
         },
         {
           "id": "modifier_woda_talent_attackspeed2",
@@ -668,7 +671,10 @@
           "talentInfo": "#modifier_monkey_king_21",
           "level": "1",
           "imagePath": "monkey_king/21",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_monkey_king_13"
+          ]
         },
         {
           "id": "empty_20"
@@ -757,6 +763,7 @@
         "invul_duration": "0.1",
         "abilitycooldown_hero_levelup": "-0.5",
         "abilitycooldown": "24.5",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_dont_resume_movement dota_ability_behavior_dont_resume_attack dota_ability_behavior_not_learnable",
         "abilitymanacost": "0"
       },
       "valuesInfo": {
@@ -785,6 +792,7 @@
       "note0": "Не проходить крізь невразливість до магії.",
       "values": {
         "stun_duration": "0.7 0.9 1.1 1.3",
+        "strike_crit_mult_damage_type": "damage_type_physical",
         "strike_crit_mult": "120 140 160 180",
         "strike_flat_damage": "20 40 60 80",
         "abilitycooldown": "24 21 18 15",
@@ -797,6 +805,12 @@
         "max_horizontal_acceleration": "30000",
         "duration": "0.2",
         "spring_channel_pct": "40",
+        "abilitybehavior": "dota_ability_behavior_point",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
+        "abilityunitdamagetype": "damage_type_physical",
         "abilitycastrange": "1100",
         "abilitymanacost": "85 90 95 100"
       },
@@ -832,6 +846,7 @@
         "give_up_distance": "1850",
         "ground_jump_distance": "900",
         "perched_jump_distance": "900",
+        "jump_damage_cooldown_damage_type": "damage_type_none",
         "jump_damage_cooldown": "3",
         "perched_day_vision": "700",
         "perched_night_vision": "500",
@@ -841,6 +856,9 @@
         "impact_damage_tooltip": "140 210 280 350",
         "impact_movement_slow_tooltip": "20 40 60 80",
         "range": "900",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_root_disables",
+        "abilityunittargettype": "dota_unit_target_tree",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
         "abilitycastrange": "900",
         "abilitycooldown": "1.8 1.2 0.6 0.3",
         "abilitymanacost": "0"
@@ -872,6 +890,10 @@
         "impact_movement_slow": "30 40 50 60",
         "impact_slow_duration": "4",
         "impact_radius": "375",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_channelled dota_ability_behavior_not_learnable dota_ability_behavior_root_disables dota_ability_behavior_overshoot",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "800",
         "abilitychanneltime": "1.75",
         "abilitymanacost": "100"
@@ -913,6 +935,11 @@
         "bonus_damage": "15 40 65 90",
         "lifesteal": "10 20 30 40",
         "max_duration": "35",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
+        "isbreakable": "1",
         "abilitycooldown": "0"
       },
       "valuesInfo": {
@@ -944,6 +971,7 @@
         "invul_duration": "0.1",
         "abilitycooldown_hero_levelup": "-0.5",
         "abilitycooldown": "24.5",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_dont_resume_movement dota_ability_behavior_dont_resume_attack dota_ability_behavior_not_learnable",
         "abilitymanacost": "0"
       },
       "valuesInfo": {
@@ -985,6 +1013,9 @@
         "attack_speed": "1.1",
         "duration": "14",
         "cast_range": "625",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_normal_when_stolen",
+        "abilityunitdamagetype": "damage_type_physical",
+        "abilityunittargettype": "dota_unit_target_hero",
         "abilitycastrange": "0",
         "abilitycooldown": "100 90 80",
         "abilitymanacost": "100"
@@ -1001,6 +1032,96 @@
           "duration": "14"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "monkey_king_transfiguration": {
+      "name": "Changing of the Guard",
+      "description": "Герой може помінятися місцями з одним із солдатів і перетворитися на його невідмінну копію на %transfiguration_duration% сек. У подобі солдата герой невразливий, але не може атакувати чи застосовувати заклинання.",
+      "values": {
+        "transfiguration_duration": "1.5",
+        "initial_cooldown": "1",
+        "abilitybehavior": "dota_ability_behavior_hidden | dota_ability_behavior_point dota_ability_behavior_not_learnable dota_ability_behavior_ignore_pseudo_queue dota_ability_behavior_root_disables",
+        "abilitycooldown": "5",
+        "abilitymanacost": "0",
+        "abilitycastrange": "1200"
+      },
+      "valuesInfo": {
+        "descriptions": {},
+        "values": {}
+      },
+      "talentIcon": "monkey_king/7"
+    },
+    "monkey_king_jingu_magic": {
+      "name": "Jingu Magic",
+      "description": "Використання предметів чи здібностей пробуджує силу Цзіньгубана. Кожна %required_hits% активація предмета чи здібності дарує посилення шкоди від заклять і вампіризм заклинаннями.",
+      "lore": "Чутливий до настрою свого повелителя, посох Цзіньгубан сяє від сили, коли Сунь Укун виявляє свій бойовий запал.",
+      "spell_amplify": "%ДОД. ШКОДА ВІД ЗАКЛЯТЬ:",
+      "spell_lifesteal": "%ДОД. ВАМПІРИЗМ ЗАКЛЯТТЯМИ:",
+      "duration": "ТРИВАЛІСТЬ ПОСИЛЕННЯ:",
+      "values": {
+        "required_hits": "4",
+        "duration": "4",
+        "spell_amplify": "5 10 15",
+        "spell_lifesteal": "10 15 20",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_not_learnable dota_ability_behavior_hidden",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
+        "isbreakable": "1",
+        "abilitycooldown": "0"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "ТРИВАЛІСТЬ ПОСИЛЕННЯ:",
+          "spell_amplify": "%ДОД. ШКОДА ВІД ЗАКЛЯТЬ:",
+          "spell_lifesteal": "%ДОД. ВАМПІРИЗМ ЗАКЛЯТТЯМИ:"
+        },
+        "values": {
+          "duration": "4",
+          "spell_amplify": "5 / 10 / 15",
+          "spell_lifesteal": "10 / 15 / 20"
+        }
+      },
+      "talentIcon": "monkey_king/18"
+    }
+  },
+  "talent_affects": {
+    "monkey_king_boundless_strike": {
+      "strike_crit_mult": [
+        9
+      ]
+    },
+    "monkey_king_jingu_magic": {
+      "spell_amplify": [
+        2
+      ],
+      "spell_lifesteal": [
+        2
+      ]
+    },
+    "monkey_king_jingu_mastery": {
+      "bonus_damage": [
+        2
+      ],
+      "lifesteal": [
+        2
+      ]
+    },
+    "monkey_king_primal_spring": {
+      "impact_damage": [
+        15
+      ]
+    },
+    "monkey_king_tree_dance": {
+      "unperched_stunned_duration": [
+        19
+      ]
+    },
+    "monkey_king_wukongs_command": {
+      "attack_speed": [
+        5
+      ]
     }
   },
   "characteristics": {
@@ -1022,5 +1143,6 @@
     "armorphysical": "5.2",
     "baseattackspeed": "120",
     "attackrate": "1.6"
-  }
+  },
+  "description": "Зістрибує з укриття на верхівках дерев"
 }

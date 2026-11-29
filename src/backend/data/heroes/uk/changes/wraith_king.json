@@ -1,0 +1,390 @@
+{
+  "hero": "wraith_king",
+  "patches": [
+    {
+      "version": "2.01",
+      "patch_number": "2.01",
+      "patch_name": "2.01",
+      "patch_timestamp": 1788823633,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_wraith_king_16",
+            "image": "wraith_king_16.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "«Vampiric Spirit більше не закликає Скелетов. Vampiric Spirit закликає Духів з далеким типом атаки та Магічною Втратою. Дальність Атаки Духів: 300/400/500. Дод. Здоров'я Духів: 100/150/200» замінено на «Герой отримує Ауру на Швидкість Атаки та Швидкість Пересування: 10/20. Радіус: 1200»"
+              }
+            ],
+            "talent_text": "Герой отримує Ауру на Швидкість Атаки та Швидкість Пересування: 10/20\n\nРадіус: 1200"
+          },
+          {
+            "talent_id": "modifier_wraith_king_15",
+            "image": "wraith_king_15.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "«Герой отримує Ауру на Швидкість Атаки та Швидкість Пересування: 10/20. Радіус: 1200» замінено на «Vampiric Spirit більше не закликає Скелетов. Vampiric Spirit закликає Духів з далеким типом атаки та Магічною Втратою. Дальність Атаки Духів: 300/400/500. Дод. Здоров'я Духів: 100/150/200»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Vampiric Spirit більше не закликає Скелетов.</font></b>\n\nVampiric Spirit закликає Духів з далеким типом атаки та Магічною Втратою.\n\nДальність Атаки Духів: 300/400/500\n\nДод. Здоров'я Духів: 100/150/200"
+          },
+          {
+            "talent_id": "modifier_wraith_king_17",
+            "image": "wraith_king_17.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Зменшення отримуваної шкоди істот тепер за кожні 55 максимуму мани замість 50"
+              }
+            ],
+            "talent_text": "Зменшення Отримуваної шкоди всіх Підконтрольних Істот: 1% за 55 Максимума Мани"
+          }
+        ]
+      }
+    },
+    {
+      "version": "2.00a",
+      "patch_number": "2.00a",
+      "patch_name": "2.00a",
+      "patch_timestamp": 1782993600,
+      "hero_notes": [
+        {
+          "parameter": "AttackDamageMin",
+          "note": "Базову шкоду збільшено на 2",
+          "icon": "/icon_damage.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_wraith_king_21",
+            "image": "wraith_king_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Бонус до мани зменшено з 750 до 500"
+              }
+            ],
+            "talent_text": "Точність атак підконтрольних істот: 100%\n\nМана: 500"
+          }
+        ]
+      }
+    },
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [
+        {
+          "parameter": "ArmorPhysical",
+          "note": "Базову броню зменшено на 1",
+          "icon": "/icon_armor.png"
+        },
+        {
+          "parameter": "AttackRate",
+          "note": "Базовий час атаки збільшено з 1,7 до 1,8",
+          "icon": "/icon_attack_time.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "wraith_king_vampiric_aura_custom",
+          "name": "Vampiric Spirit",
+          "image": "abilities/innate_icon.png",
+          "innate": true,
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Тепер є вродженою здібністю. Пасивна, покращується з рівнем героя"
+            },
+            {
+              "parameter": "duration",
+              "note": "Тепер, отримавши смертельну шкоду, герой ненадовго стає привидом, тривалість якого становить 1,75 секунди та збільшується на 0,25 за кожні 6 рівнів героя"
+            },
+            {
+              "parameter": "scepter_attack_speed",
+              "note": "У формі привида герой отримує 55 до швидкості атаки та 20% до швидкості пересування"
+            },
+            {
+              "parameter": "creep_lifesteal_reduction_pct",
+              "note": "Більше не зменшує на 40% вампіризм від шкоди по істотах, що не є героями"
+            },
+            {
+              "parameter": "max_skeleton_charges",
+              "note": "Заклик скелетів перенесено в окрему здібність Bone Guard"
+            },
+            {
+              "parameter": "vampiric_aura",
+              "note": "Вампіризм змінено з 15%/20%/25%/30% на 14% + 0,5% за рівень героя"
+            }
+          ]
+        },
+        {
+          "ability_id": "wraith_king_bone_guard_custom",
+          "name": "Bone Guard",
+          "image": "wraith_king_bone_guard.webp",
+          "description": [
+            "Призиває скелетів, які відроджуються один раз. На скелетів діє вампіризм від здібності Vampiric Spirit. Тривалість життя скелета: 40. Макс. зарядів: 1 / 2 / 3 / 4. Шкода скелетів: 34 / 39 / 43 / 49. Дод. шкода скелетів по героях: 25%. Перезарядка: 42. Витрати мани: 70 / 80 / 90 / 100."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Нова базова здібність. Активна."
+            }
+          ]
+        },
+        {
+          "ability_id": "wraith_king_mortal_strike_custom",
+          "name": "Mortal Strike",
+          "image": "wraith_king_mortal_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку змінено з 5,5/5/4,5/4 на 5 секунд"
+            },
+            {
+              "parameter": "crit_mult",
+              "note": "Критичну шкоду збільшено зі 130%/170%/210%/250% до 160%/200%/240%/280%"
+            }
+          ]
+        },
+        {
+          "ability_id": "wraith_king_reincarnation_custom",
+          "name": "Reincarnation",
+          "image": "wraith_king_reincarnation.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityBehavior",
+              "note": "Тепер здібність можна застосувати на себе, щоб миттєво померти"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Витрати мани змінено зі 180 на 220/110/0"
+            },
+            {
+              "parameter": "shard_skeleton_count",
+              "note": "Тепер під час переродження закликає 1/2/3 скелетів, які атакують найближчих ворожих героїв"
+            },
+            {
+              "parameter": "slow_radius",
+              "note": "Радіус сповільнення зменшено з 900 до 600"
+            },
+            {
+              "parameter": "slow_duration",
+              "note": "Тривалість сповільнення зменшено з 5 до 4 секунд"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_wraith_king_5",
+            "image": "wraith_king_5.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Reincarnation більше не дарує друге життя. Reincarnation можна використовувати, щоб переміститися в зазначену точку і миттєво завершити час перезарядки Wraithfire Blast. Дальність Застосування: 600. Час Перезарядки: 26/18 сек» замінено на «Прибирає Reincarnation. Нова активна здібність: Reincarnation Blink. Можна використати, щоб переміститися в обрану точку та миттєво скинути перезарядку Wraithfire Blast. Дальність застосування: 600. Перезарядка: 26/18 сек»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Прибирає Reincarnation. </font></b>\n\nНова активна здібність: Reincarnation Blink\n\nМожна використати, щоб переміститися в обрану точку та миттєво скинути перезарядку Wraithfire Blast.\n\nДальність застосування: 600\nПерезарядка: 26/18 сек."
+          },
+          {
+            "talent_id": "modifier_wraith_king_4",
+            "image": "wraith_king_4.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Бонус до завданої шкоди тепер дає застосування Reincarnation Blink, а не Reincarnation"
+              }
+            ],
+            "talent_text": "Застосування Reincarnation Blink збільшує весь нанесений урон: 10%/20%/30%\n\nТривалість: 4 сек."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_wraith_king_8",
+            "image": "wraith_king_8.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "«Vampiric Spirit стає пасивною здатністю і не дозволяє закликати істот. Сила, спритність, інтелект: 3/6/9» замінено на «Прибирає Bone Guard. Reincarnation більше не викликає скелетів. Сила, Спритність, Інтелект: 3/6/9»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Прибирає Bone Guard. Reincarnation більше не викликає скелетів. </font></b>\n\nСила, Спритність, Інтелект: 3/6/9"
+          },
+          {
+            "talent_id": "modifier_wraith_king_13",
+            "image": "wraith_king_13.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "«Збільшення критичної шкоди Mortal Strike: 20%/40%» замінено на «Mortal Strike накладає на ціль зглаз, і за 3 сек. вона отримує чисту шкоду, рівну 30%/60% від критичної шкоди. На шкоду від зглазу діє вампіризм здібності Vampiric Spirit»"
+              }
+            ],
+            "talent_text": "Mortal Strike накладає на ціль зглаз, через що через 3 сек. вона отримує чисту шкоду, рівну 30%/60% від критичної шкоди.\n\nНа шкоду від зглазу діє вампіризм здібності Vampiric Spirit."
+          },
+          {
+            "talent_id": "modifier_wraith_king_14",
+            "image": "wraith_king_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "«При отриманні смертельної шкоди герой отримує сильне розвіювання та перетворюється на Духа з імунітетом до негативних ефектів, безперешкодним оглядом і можливістю ходити крізь дерева, а після завершення ефекту вмирає. Дод. швидкість пересування у формі Духа: 60. Тривалість: 2 сек» замінено на «Збільшує тривалість привида Vampiric Spirit: 1 сек. Робить Vampiric Spirit аурою, що перетворює загиблих союзних героїв на привидів»"
+              }
+            ],
+            "talent_text": "Збільшує тривалість привида Vampiric Spirit: 1 сек.\n\nРобить Vampiric Spirit аурою, що перетворює загиблих союзних героїв на привидів."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_wraith_king_20",
+            "image": "wraith_king_20.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Зменшення поповнення здоров'я ворогів від Vampiric Spirit ослаблено з 10%/20%/30% до 6%/12%/18%"
+              }
+            ],
+            "talent_text": "Vampiric Spirit зменшує відновлення здоров’я ворогів: 6%/12%/18%\n\nРадіус: 1200"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.05",
+      "patch_number": "1.05",
+      "patch_name": "1.05",
+      "patch_timestamp": 1753963200,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_wraith_king_12",
+            "image": "wraith_king_12.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Зменшення витрати та втрати мани ослаблено з 60% до 50%"
+              },
+              {
+                "note": "Більше не дає 9 до спритності"
+              }
+            ],
+            "talent_text": "Зменшення Витрати та Втрати Мани: 50%"
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.03",
+      "patch_number": "1.03",
+      "patch_name": "1.03",
+      "patch_timestamp": 1748174400,
+      "hero_notes": [
+        {
+          "parameter": "MovementSpeed",
+          "note": "Швидкість пересування зменшено з 315 до 310",
+          "icon": "/icon_movement_speed.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_wraith_king_5",
+            "image": "wraith_king_5.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Коли здоров'я власника падає нижче 30%, Посилення Відновлення Здоров'я: 20%/30%/40%» замінено на «Reincarnation більше не дарує друге життя. Reincarnation можна використовувати, щоб переміститися в зазначену точку і миттєво завершити час перезарядки Wraithfire Blast. Дальність Застосування: 600. Час Перезарядки: 26/18 сек»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Reincarnation більше не дарує друге життя.</font></b>\n\nReincarnation можна використовувати, щоб переміститися в зазначену точку і миттєво завершити час перезарядки Wraithfire Blast\n\nДальність Застосування: 600\nЧас Перезарядки: 26/18 сек."
+          },
+          {
+            "talent_id": "modifier_wraith_king_4",
+            "image": "wraith_king_4.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Reincarnation більше не дарує друге життя. Reincarnation можна використовувати, щоб переміститися в зазначену точку і миттєво завершити час перезарядки Wraithfire Blast. Дальність Застосування: 600. Час Перезарядки: 26/18 сек» замінено на «Застосування Reincarnation збільшує Весь Втрата, що наноситься: 10%/20%/30%. Тривалість: 4 сек»"
+              },
+              {
+                "parameter": "talent_requires",
+                "note": "Тепер потребує прокачування «Талант 4»"
+              }
+            ],
+            "talent_text": "Застосування Reincarnation збільшує Весь Втрата, що наноситься: 10%/20%/30%\n\nТривалість: 4 сек."
+          }
+        ],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_wraith_king_20",
+            "image": "wraith_king_20.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "«Vampiric Spirit збільшує Вампіризм Заклинаннями: 5%/10%/15%» замінено на «Vampiric Spirit зменшує лікування, відновлення здоров'я, вампіризм та вампіризм здібностями супротивників: 10%/20%/30%. Радіус: 1200»"
+              }
+            ],
+            "talent_text": "Vampiric Spirit зменшує лікування, відновлення здоров'я, вампіризм та вампіризм здібностями супротивників: 10%/20%/30%\n\nРадіус: 1200"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.00",
+      "patch_number": "1.00",
+      "patch_name": "1.00",
+      "patch_timestamp": 1740398400,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_wraith_king_21",
+            "image": "wraith_king_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Бонус до мани збільшено з 500 до 750"
+              }
+            ],
+            "talent_text": "Точність Атак Підконтрольних Істот: 100%\n\nМана: 750"
+          }
+        ]
+      }
+    }
+  ]
+}

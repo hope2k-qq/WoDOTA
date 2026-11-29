@@ -755,7 +755,9 @@
         "puddle_armor_hero_levelup": "0.2",
         "puddle_armor": "1.8",
         "river_damage_pct_hero_levelup": "0.6",
-        "river_damage_pct": "11.4"
+        "river_damage_pct": "11.4",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_not_learnable",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -793,6 +795,8 @@
         "duration": "10",
         "speed_burst_max_duration": "2.5",
         "slow_resistance_tooltip": "100",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate dota_ability_behavior_ignore_channel",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "0",
         "abilitymanacost": "25",
         "abilitycooldown": "33 28 23 18"
@@ -855,11 +859,18 @@
         "puddle_duration": "7",
         "puddle_radius": "250",
         "crush_damage": "75 150 225 300",
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
         "abilitycastrange": "0",
+        "abilitychargerestoretime": "8.5 8 7.5 7",
         "abilitymanacost": "100"
       },
       "valuesInfo": {
         "descriptions": {
+          "abilitycharges": "МАКС. ЗАРЯДОВ:",
+          "abilitychargerestoretime": "БАЗОВОЕ ВРЕМЯ ВОССТ. ЗАРЯДА:",
           "crush_radius": "РАДИУС:",
           "crush_extra_slow": "%ЗАМЕДЛЕНИЕ ПЕРЕДВИЖЕНИЯ:",
           "crush_attack_slow_tooltip": "ЗАМЕДЛЕНИЕ АТАКИ:",
@@ -870,9 +881,11 @@
           "crush_damage": "УРОН:"
         },
         "values": {
+          "abilitycharges": "1",
+          "abilitychargerestoretime": "8.5 / 8 / 7.5 / 7",
           "crush_radius": "325",
-          "crush_extra_slow": "-20 / -25 / -30 / -35",
-          "crush_attack_slow_tooltip": "-20 / -25 / -30 / -35",
+          "crush_extra_slow": "20 / 25 / 30 / 35",
+          "crush_attack_slow_tooltip": "20 / 25 / 30 / 35",
           "crush_extra_slow_duration": "3 / 4 / 5 / 6",
           "stun_duration": "0.8",
           "puddle_duration": "7",
@@ -892,7 +905,11 @@
       "values": {
         "bonus_damage": "35 90 145 200",
         "duration": "1",
-        "attack_count": "5"
+        "attack_count": "5",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_yes_strong"
       },
       "valuesInfo": {
         "descriptions": {
@@ -919,6 +936,11 @@
         "duration": "18",
         "puddle_radius": "100",
         "puddle_duration": "7",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "900",
         "abilitycooldown": "10",
         "abilitymanacost": "25"
@@ -931,12 +953,55 @@
           "puddle_duration": "ДЛИТЕЛЬНОСТЬ СЛЕДА:"
         },
         "values": {
-          "armor_reduction": "-7.5 / -11.25 / -15",
+          "armor_reduction": "7.5 / 11.25 / 15",
           "duration": "18",
           "puddle_radius": "100",
           "puddle_duration": "7"
         }
       }
+    }
+  },
+  "talent_abilities": {},
+  "talent_affects": {
+    "slardar_amplify_damage": {
+      "armor_reduction": [
+        5
+      ]
+    },
+    "slardar_bash": {
+      "bonus_damage": [
+        20
+      ],
+      "attack_count": [
+        14
+      ]
+    },
+    "slardar_seaborn_sentinel": {
+      "puddle_armor": [
+        7
+      ],
+      "puddle_regen": [
+        7
+      ]
+    },
+    "slardar_slithereen_crush": {
+      "puddle_duration": [
+        1
+      ],
+      "crush_damage": [
+        15
+      ],
+      "stun_duration": [
+        3
+      ],
+      "puddle_radius": [
+        1
+      ]
+    },
+    "slardar_sprint": {
+      "duration": [
+        12
+      ]
     }
   },
   "characteristics": {
@@ -952,11 +1017,12 @@
     "health": "670",
     "mana": "315",
     "manaregen": "1.0",
-    "healthregen": "3.0",
+    "healthregen": "2.8",
     "attackdamagemin": "55",
     "attackdamagemax": "63",
     "armorphysical": "5.3",
     "baseattackspeed": "120",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Преследует, ослабляет и оглушает врагов"
 }

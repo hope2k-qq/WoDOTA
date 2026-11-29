@@ -1,0 +1,657 @@
+{
+  "hero": "kez",
+  "patches": [
+    {
+      "version": "2.01c",
+      "patch_number": "2.01c",
+      "patch_name": "2.01c",
+      "patch_timestamp": 1789841919,
+      "hero_notes": [
+        {
+          "parameter": "AttackDamageMin",
+          "note": "Base damage decreased by 1",
+          "icon": "/icon_damage.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "2.01",
+      "patch_number": "2.01",
+      "patch_name": "2.01",
+      "patch_timestamp": 1788823633,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_kez_1",
+            "image": "kez_1.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "Raptor Dance now activates the bonus Katana damage"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>This talent does not work if you have already learned Sai.</font></b>\n\nSwitch Discipline becomes a Passive Ability, and the hero always uses the <b>Katana</b>.\n\nKatana Base Attack Time: 1.7\n\nBonus Damage scales with <b>Strength</b> instead of Agility.\n\nCasting Raptor Dance activates the Katana's bonus damage."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_kez_8",
+            "image": "kez_8.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "Raven's Veil now activates the bonus Sai movement speed"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>This talent does not work if you have already learned Katana.</font></b>\n\nSwitch Discipline becomes a Passive Ability, and the hero always uses the <b>Sai</b>.\n\nIncreased Shodo Sai Critical Strike Chance: 5%\n\nCasting Raven's Veil activates the Sai's bonus movement speed."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_kez_15",
+            "image": "kez_15.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "Talon Toss now deals damage in a 175 radius"
+              }
+            ],
+            "talent_text": "Increased Talon Toss Damage: 50%/100% of Intelligence\n\nTalon Toss deals damage in a 175 radius"
+          },
+          {
+            "talent_id": "modifier_kez_21",
+            "image": "kez_21.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "«Switch Discipline is instantly recharged when using other abilities in the selected fighting style. The first ability used within 3 sec. after switching fighting styles will not start the cooldown of its alternate version in the other style» replaced with «Abilities in different Switch Discipline stances have separate cooldowns»"
+              }
+            ],
+            "talent_text": "Abilities in different Switch Discipline stances have separate cooldowns."
+          }
+        ]
+      }
+    },
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [
+        {
+          "parameter": "MovementSpeed",
+          "note": "Movement speed decreased from 315 to 310",
+          "icon": "/icon_movement_speed.png"
+        },
+        {
+          "parameter": "BaseAttackSpeed",
+          "note": "Base attack speed decreased from 110 to 100",
+          "icon": "/icon_base_attack_speed.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "kez_switch_weapons_custom",
+          "name": "Switch Discipline",
+          "image": "kez_switch_weapons_sai.webp",
+          "innate": true,
+          "ability_notes": [
+            {
+              "parameter": "sai_swap_bonus_movement_speed",
+              "note": "Switching to Sai now grants 12% movement speed for 2 seconds"
+            },
+            {
+              "parameter": "katana_swap_bonus_damage",
+              "note": "After switching to Katana, the next attack or ability now deals 12% more damage"
+            },
+            {
+              "parameter": "katana_agility_bonus_base_damage",
+              "note": "Katana bonus damage changed from 20% to 16% of Agility"
+            },
+            {
+              "parameter": "katana_base_attack_time",
+              "note": "Katana base attack time decreased from 2 to 1.9"
+            },
+            {
+              "parameter": "cooldown_reduction_per_level",
+              "note": "Cooldown reduction per hero level improved from 0.2 to 0.25 seconds"
+            }
+          ]
+        },
+        {
+          "ability_id": "kez_echo_slash_custom",
+          "name": "Echo Slash",
+          "image": "kez_echo_slash.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana cost decreased from 85/100/115/130 to 75/90/105/120"
+            },
+            {
+              "parameter": "katana_echo_damage",
+              "note": "Attack damage increased from 60%/70%/80%/90% to 70%/80%/90%/100%"
+            },
+            {
+              "parameter": "echo_hero_damage",
+              "note": "Bonus damage to heroes increased from 15/30/45/60 to 20/40/60/80"
+            }
+          ]
+        },
+        {
+          "ability_id": "kez_kazurai_katana_custom",
+          "name": "Kazurai Katana",
+          "image": "kez_kazurai_katana.webp",
+          "ability_notes": [
+            {
+              "parameter": "impale_duration",
+              "note": "The ability can now be activated to impale an enemy with the Katana for 0.5s, preventing them from moving or turning"
+            },
+            {
+              "parameter": "AbilityCastRange",
+              "note": "Now has a 200 cast range"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Now costs 40 mana"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Now has a 20/15/10/5 second cooldown"
+            },
+            {
+              "parameter": "AbilityCastPoint",
+              "note": "Cast point decreased from 0.2s to 0s"
+            },
+            {
+              "parameter": "bleed_as_rupture_pct",
+              "note": "The impale now instantly deals the damage of 50% of the applied stacks"
+            },
+            {
+              "parameter": "max_stacks",
+              "note": "Maximum impale damage is now 500"
+            },
+            {
+              "parameter": "katana_bleed_attack_damage_pct",
+              "note": "Damage per second increased from 3%/4%/5%/6% to 3%/6%/9%/12%"
+            }
+          ]
+        },
+        {
+          "ability_id": "kez_raptor_dance_custom",
+          "name": "Raptor Dance",
+          "image": "kez_raptor_dance.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "Damage to bosses is no longer reduced to 25%"
+            },
+            {
+              "parameter": "base_damage",
+              "note": "Base damage increased from 30/60/90 to 40/70/100"
+            }
+          ]
+        },
+        {
+          "ability_id": "kez_falcon_rush_custom",
+          "name": "Falcon Rush",
+          "image": "kez_falcon_rush.webp",
+          "ability_notes": [
+            {
+              "parameter": "base_echo_damage",
+              "note": "Echo attack damage decreased from 100% to 30%/35%/40%/45%"
+            },
+            {
+              "parameter": "slow_resist",
+              "note": "Now grants 15%/30%/45%/60% Slow Resistance"
+            },
+            {
+              "parameter": "echo_proc_chance_reduction",
+              "note": "Proc chances from echo attacks are now reduced by 50%"
+            },
+            {
+              "parameter": "base_attack_rate_katana",
+              "note": "No longer sets its own base attack time and no longer reduces the effect of bonus attack speed"
+            },
+            {
+              "parameter": "duration",
+              "note": "Duration increased from 3/4/5/6s to 3.75/4.5/5.25/6s"
+            },
+            {
+              "parameter": "rush_range",
+              "note": "Maximum rush range decreased from 575 to 525"
+            },
+            {
+              "parameter": "rush_speed",
+              "note": "Rush speed decreased from 1000 to 850"
+            }
+          ]
+        },
+        {
+          "ability_id": "kez_talon_toss_custom",
+          "name": "Talon Toss",
+          "image": "kez_talon_toss.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana cost decreased from 75 to 60/65/70/75"
+            },
+            {
+              "parameter": "damage",
+              "note": "Damage changed from 75/125/175/225 to 60/120/180/240"
+            },
+            {
+              "parameter": "silence_duration",
+              "note": "Silence duration increased from 1.75/2/2.25/2.5s to 2/2.25/2.5/2.75s"
+            }
+          ]
+        },
+        {
+          "ability_id": "kez_shodo_sai_custom",
+          "name": "Shodo Sai",
+          "image": "kez_shodo_sai.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "Attacks now critically strike directly instead of applying a Mark to enemies"
+            },
+            {
+              "parameter": "stun_duration",
+              "note": "Mark stun duration increased from 0.4s to 0.5/0.6/0.7/0.8s"
+            },
+            {
+              "parameter": "sai_proc_vuln_chance",
+              "note": "Critical strike chance increased from 14% to 20%"
+            },
+            {
+              "parameter": "vuln_slow",
+              "note": "The Mark no longer slows movement by 10%"
+            },
+            {
+              "parameter": "base_crit_pct",
+              "note": "Critical damage increased from 110%/120%/130%/140% to 118.75%/137.5%/156.25%/175%"
+            },
+            {
+              "parameter": "parry_bonus_crit",
+              "note": "The Mark applied by a parry no longer grants 10%/20%/30%/40% bonus critical damage"
+            },
+            {
+              "parameter": "parry_stun_duration",
+              "note": "Parry stun duration decreased from 0.5s to 0.4s"
+            }
+          ]
+        },
+        {
+          "ability_id": "kez_ravens_veil_custom",
+          "name": "Raven's Veil",
+          "image": "kez_ravens_veil.webp",
+          "ability_notes": [
+            {
+              "parameter": "buff_duration",
+              "note": "Duration increased from 7/8/9s to 8/10/12s"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_kez_1",
+            "image": "kez_1.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "«Increase Number of Echo Slash Lunges: 1» replaced with «Katana Base Attack Time: 1.7. Bonus Damage scales with Strength instead of Agility»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>This talent does not work if you have already learned Sai.</font></b>\n\nSwitch Discipline becomes a Passive Ability, and the hero always uses the Katana.\n\nKatana Base Attack Time: 1.7\n\nBonus Damage scales with Strength instead of Agility."
+          },
+          {
+            "talent_id": "modifier_kez_7",
+            "image": "kez_7.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "«Kazurai Katana can be activated: the hero stabs an enemy with the katana, briefly stunning them and himself, after which all of the ability's effects are removed from the victim, instantly dealing all remaining damage. Stun Duration: 0.6 sec. Effect Damage: 100%. Mana Cost: 50. Cooldown: 7 sec» replaced with «Echo Slash Thrust Count Increase: 1. Adds 100% Lifesteal to Kazurai Katana Impale. Kazurai Katana Impale Maximum Damage Increase: 500. If the target is facing away, the ability stuns it for 0.5 sec. and instantly deals all delayed damage»"
+              }
+            ],
+            "talent_text": "Echo Slash Thrust Count Increase: 1\n\nAdds 100% Lifesteal to Kazurai Katana Impale.\n\nIncreases Kazurai Katana Impale Maximum Damage: 500\n\nIf the target is facing away, the ability stuns for 0.5 sec. and instantly deals all delayed damage."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_kez_8",
+            "image": "kez_8.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "«Shodo Sai Mark Chance Increase: 3%» replaced with «Shodo Sai Critical Strike Chance Increase: 5%»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>This talent does not work if you have already learned Katana.</font></b>\n\nSwitch Discipline becomes a Passive Ability, the hero always uses Sai.\n\nIncreases Critical Strike Chance of Shodo Sai: 5%"
+          },
+          {
+            "talent_id": "modifier_kez_12",
+            "image": "kez_12.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "Shodo Sai critical damage bonus increased from 8%/16%/24% to 10%/20%/30%"
+              }
+            ],
+            "talent_text": "Increases Critical Damage of Shodo Sai: 10%/20%/30%"
+          },
+          {
+            "talent_id": "modifier_kez_14",
+            "image": "kez_14.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "The hero can now also turn during Shodo Sai"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Shodo Sai Cooldown Increase: 2 sec. </font></b>\n\nThe hero is not slowed and can attack and turn during Shodo Sai."
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.10",
+      "patch_number": "1.10",
+      "patch_name": "1.10",
+      "patch_timestamp": 1771675200,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "kez_switch_weapons_custom",
+          "name": "Switch Discipline",
+          "image": "kez_switch_weapons_sai.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityBehavior",
+              "note": "Can now be used while silenced"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.09",
+      "patch_number": "1.09",
+      "patch_name": "1.09",
+      "patch_timestamp": 1767528000,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "kez_shodo_sai_custom",
+          "name": "Shodo Sai",
+          "image": "kez_shodo_sai.webp",
+          "ability_notes": [
+            {
+              "parameter": "base_crit_pct",
+              "note": "Base mark critical damage decreased from 120%/130%/140%/150% to 110%/120%/130%/140%"
+            },
+            {
+              "parameter": "parry_bonus_crit",
+              "note": "Bonus critical damage after a parry decreased from 15%/30%/45%/60% to 10%/20%/30%/40%"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.08",
+      "patch_number": "1.08",
+      "patch_name": "1.08",
+      "patch_timestamp": 1762776000,
+      "hero_notes": [
+        {
+          "parameter": "StatusManaRegen",
+          "note": "Base mana regen increased by 0.25",
+          "icon": "/mana_regen.png"
+        },
+        {
+          "parameter": "AttackRate",
+          "note": "Base attack time decreased from 2 to 1.9",
+          "icon": "/icon_attack_time.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "kez_raptor_dance_custom",
+          "name": "Raptor Dance",
+          "image": "kez_raptor_dance.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityChannelTime",
+              "note": "No longer channeled: the 1s channel has been replaced with a 1s cast point"
+            },
+            {
+              "parameter": "invuln_period",
+              "note": "Casting the ability now grants 0.2s of invulnerability"
+            },
+            {
+              "parameter": "max_health_damage_pct",
+              "note": "Max health as damage decreased from 3% to 2.5%"
+            }
+          ]
+        },
+        {
+          "ability_id": "kez_falcon_rush_custom",
+          "name": "Falcon Rush",
+          "image": "kez_falcon_rush.webp",
+          "ability_notes": [
+            {
+              "parameter": "attack_speed_factor",
+              "note": "Attack speed factor increased from 6%/7%/8%/9% to 9%"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.05",
+      "patch_number": "1.05",
+      "patch_name": "1.05",
+      "patch_timestamp": 1753963200,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "kez_kazurai_katana_custom",
+          "name": "Kazurai Katana",
+          "image": "kez_kazurai_katana.webp",
+          "ability_notes": [
+            {
+              "parameter": "heal_reduction_pct",
+              "note": "No longer reduces healing by 10%/15%/20%/25%"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.03a",
+      "patch_number": "1.03a",
+      "patch_name": "1.03a",
+      "patch_timestamp": 1748520000,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "kez_talon_toss_custom",
+          "name": "Talon Toss",
+          "image": "kez_talon_toss.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityUnitDamageType",
+              "note": "Damage type changed from Magical to Physical"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.03",
+      "patch_number": "1.03",
+      "patch_name": "1.03",
+      "patch_timestamp": 1748174400,
+      "hero_notes": [
+        {
+          "parameter": "BaseAttackSpeed",
+          "note": "Base attack speed increased from 100 to 110",
+          "icon": "/icon_base_attack_speed.png"
+        },
+        {
+          "parameter": "StatusHealthRegen",
+          "note": "Base health regen increased by 0.5",
+          "icon": "/health_regen.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "kez_echo_slash_custom",
+          "name": "Echo Slash",
+          "image": "kez_echo_slash.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown changed from 20/18/16/14s to 21/18/15/12s"
+            }
+          ]
+        },
+        {
+          "ability_id": "kez_grappling_claw_custom",
+          "name": "Grappling Claw",
+          "image": "kez_grappling_claw.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana cost decreased from 50 to 40"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown decreased from 16/14/12/10s to 13/11/9/7s"
+            },
+            {
+              "parameter": "debuff_duration",
+              "note": "Slow duration is now 0.7/0.8/0.9/1s"
+            },
+            {
+              "parameter": "bonus_flat_lifesteal",
+              "note": "The attack after pulling in no longer heals"
+            },
+            {
+              "parameter": "katana_ms_slow_pct",
+              "note": "Slow changed from 80% to 70%/80%/90%/100%"
+            }
+          ]
+        },
+        {
+          "ability_id": "kez_kazurai_katana_custom",
+          "name": "Kazurai Katana",
+          "image": "kez_kazurai_katana.webp",
+          "ability_notes": [
+            {
+              "parameter": "katana_bleed_duration",
+              "note": "Effect duration increased from 4/5/6/7s to 7s"
+            }
+          ]
+        },
+        {
+          "ability_id": "kez_raptor_dance_custom",
+          "name": "Raptor Dance",
+          "image": "kez_raptor_dance.webp",
+          "ability_notes": [
+            {
+              "parameter": "strikes",
+              "note": "Number of strikes increased from 2/3/4 to 4"
+            },
+            {
+              "parameter": "base_damage",
+              "note": "Base damage changed from 75 to 30/60/90"
+            }
+          ]
+        },
+        {
+          "ability_id": "kez_falcon_rush_custom",
+          "name": "Falcon Rush",
+          "image": "kez_falcon_rush.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown changed from 20/18/16/14s to 21/18/15/12s"
+            }
+          ]
+        },
+        {
+          "ability_id": "kez_talon_toss_custom",
+          "name": "Talon Toss",
+          "image": "kez_talon_toss.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "Now inflicts an attack with True Strike and fixed damage instead of simply dealing magical damage"
+            },
+            {
+              "parameter": "AbilityBehavior",
+              "note": "Damage and silence now only affect the target unit instead of all enemies around it"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown decreased from 16/14/12/10s to 13/11/9/7s"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_kez_19",
+            "image": "kez_19.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "«Grappling Claw always heals and applies a 1/2s daze» replaced with «Grappling Claw slow duration increased by 1/2s»"
+              }
+            ],
+            "talent_text": "Increased Grappling Claw Slow Duration: 1/2 sec.\n\nHealth: 200/400"
+          }
+        ]
+      }
+    }
+  ]
+}

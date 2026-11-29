@@ -747,7 +747,11 @@
       "values": {
         "mana_multiplier_hero_levelup": "0.5",
         "mana_multiplier": "30",
-        "barrier_duration": "8"
+        "barrier_duration": "8",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden dota_ability_behavior_force_no_innate_ui",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -784,6 +788,10 @@
         "duration": "4",
         "vision_duration": "6",
         "nova_damage": "110 160 210 260",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "700",
         "abilitycooldown": "11 10 9 8",
         "abilitymanacost": "115 135 155 175"
@@ -798,8 +806,8 @@
         },
         "values": {
           "radius": "425",
-          "movespeed_slow": "-20 / -30 / -40 / -50",
-          "attackspeed_slow": "-30 / -45 / -60 / -75",
+          "movespeed_slow": "20 / 30 / 40 / 50",
+          "attackspeed_slow": "30 / 45 / 60 / 75",
           "duration": "4",
           "nova_damage": "110 / 160 / 210 / 260"
         }
@@ -819,6 +827,12 @@
         "creep_duration": "1.5 2 2.5 3",
         "tick_interval": "0.2",
         "creep_multiplier": "2",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "600",
         "abilitycooldown": "9 8 7 6",
         "abilitymanacost": "125 135 145 155"
@@ -846,7 +860,10 @@
         "proximity_mana_regen_tooltip": "1.2 1.8 2.4 3",
         "mana_regen_amp": "20 40 60 80",
         "proximity_bonus_factor": "3",
-        "proximity_bonus_radius": "1200"
+        "proximity_bonus_radius": "1200",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "spellimmunitytype": "spell_immunity_allies_yes"
       },
       "valuesInfo": {
         "descriptions": {
@@ -893,7 +910,10 @@
         "slow_duration": "1",
         "explosion_min_dist": "195",
         "explosion_max_dist": "785",
-        "damage": "110 180 250"
+        "damage": "110 180 250",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_channelled dota_ability_behavior_dont_resume_attack",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no"
       },
       "valuesInfo": {
         "descriptions": {
@@ -906,11 +926,102 @@
         "values": {
           "radius": "810",
           "explosion_radius": "320",
-          "movespeed_slow": "-40",
-          "attack_slow": "-80 / -120 / -160",
+          "movespeed_slow": "40",
+          "attack_slow": "80 / 120 / 160",
           "damage": "110 / 180 / 250"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "crystal_maiden_mass_frostbite": {
+      "name": "Crystal Clone",
+      "description": "The hero dashes in the chosen direction, disjointing incoming projectiles, and leaves behind a crystal clone. When the clone expires or is destroyed, Frostbite is applied to all enemies in a 450 radius. The owner's other abilities can also damage the clone.",
+      "radius": "RADIUS:",
+      "hop_distance": "RANGE:",
+      "clone_duration": "CLONE DURATION:",
+      "clone_health": "CLONE HEALTH:",
+      "values": {
+        "abilitycooldown": "15",
+        "abilitymanacost": "150",
+        "radius": "450",
+        "duration": "1",
+        "clone_duration": "5",
+        "hop_distance_custom": "275",
+        "hop_duration_custom": "0.3",
+        "anim_delay": "0.02",
+        "clone_health": "150",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_hidden dota_ability_behavior_show_in_guides dota_ability_behavior_dont_resume_movement dota_ability_behavior_dont_resume_attack dota_ability_behavior_ignore_backswing dota_ability_behavior_ignore_channel dota_ability_behavior_immediate",
+        "spellimmunitytype": "spell_immunity_enemies_no"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "RADIUS:",
+          "clone_duration": "CLONE DURATION:",
+          "clone_health": "CLONE HEALTH:"
+        },
+        "values": {
+          "radius": "450",
+          "clone_duration": "5",
+          "clone_health": "150"
+        }
+      },
+      "talentIcon": "crystal_maiden/14"
+    },
+    "crystal_maiden_mana_blade": {
+      "name": "Mana Blade",
+      "description": "Converts a portion of current mana into a powerful ice blast that hits all enemies in its path and deals magical damage equal to the mana spent.",
+      "manacost": "%MANA COST:",
+      "manacostdamage": "%DAMAGE FROM MANA SPENT:",
+      "abilitycastrange": "CAST RANGE:",
+      "values": {
+        "abilitycooldown": "20",
+        "manacost": "30",
+        "manacostdamage": "100",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_hidden",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilityunitdamagetype": "damage_type_magical",
+        "abilitycastrange": "650"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "manacost": "%MANA COST:",
+          "manacostdamage": "%DAMAGE FROM MANA SPENT:",
+          "abilitycastrange": "CAST RANGE:"
+        },
+        "values": {
+          "manacost": "30",
+          "manacostdamage": "100",
+          "abilitycastrange": "650"
+        }
+      },
+      "talentIcon": "crystal_maiden/21"
+    }
+  },
+  "talent_affects": {
+    "crystal_maiden_crystal_nova": {
+      "radius": [
+        3
+      ],
+      "nova_damage": [
+        4
+      ]
+    },
+    "crystal_maiden_frostbite": {
+      "creep_duration": [
+        12
+      ],
+      "damage_per_second": [
+        11,
+        15
+      ]
+    },
+    "crystal_maiden_glacial_guard": {
+      "mana_multiplier": [
+        19
+      ]
     }
   },
   "characteristics": {
@@ -932,5 +1043,6 @@
     "armorphysical": "3.3",
     "baseattackspeed": "120",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Může na své nepřátele seslat ničivou vánici"
 }

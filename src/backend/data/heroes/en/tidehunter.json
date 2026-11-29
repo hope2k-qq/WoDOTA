@@ -765,7 +765,9 @@
         "fish_model_scale": "1.1",
         "max_fish_spawn_distance": "200",
         "health_bar_offset_base": "160",
-        "health_bar_offset_per_level": "5"
+        "health_bar_offset_per_level": "5",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_force_no_innate_ui dota_ability_behavior_hidden",
+        "spelldispellabletype": "spell_dispellable_no"
       },
       "valuesInfo": {
         "descriptions": {
@@ -811,12 +813,21 @@
         "aoe_scepter": "260",
         "cooldown_scepter": "12",
         "cast_range_scepter": "2200",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "700",
         "abilityduration": "4.5",
-        "abilitymanacost": "100"
+        "abilitymanacost": "100",
+        "abilitychargerestoretime": "12"
       },
       "valuesInfo": {
         "descriptions": {
+          "abilitycharges": "MAX CHARGES:",
+          "abilitychargerestoretime": "BASE CHARGE RESTORE TIME:",
           "gush_damage": "DAMAGE:",
           "movement_speed": "%SLOW:",
           "negative_armor": "ARMOR REDUCTION:",
@@ -826,8 +837,10 @@
           "abilityduration": "DEBUFF DURATION:"
         },
         "values": {
+          "abilitycharges": "1",
+          "abilitychargerestoretime": "12",
           "gush_damage": "100 / 160 / 220 / 280",
-          "movement_speed": "-40",
+          "movement_speed": "40",
           "negative_armor": "3 / 4 / 5 / 6",
           "aoe_scepter": "260",
           "cooldown_scepter": "12",
@@ -858,6 +871,7 @@
         "damage_reduction": "15 35 55 75",
         "damage_cleanse": "600 550 500 450",
         "damage_reset_interval": "7",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate",
         "abilitymanacost": "45"
       },
       "valuesInfo": {
@@ -887,9 +901,14 @@
       "radius": "RADIUS:",
       "values": {
         "attack_damage": "25 50 75 100",
+        "damage_reduction_damage_type": "damage_type_none",
         "damage_reduction": "-12.5 -15 -17.5 -20",
         "reduction_duration": "6",
         "radius": "225",
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycooldown": "7 6 5 4",
         "abilitymanacost": "40 45 50 55"
       },
@@ -902,7 +921,7 @@
         },
         "values": {
           "attack_damage": "25 / 50 / 75 / 100",
-          "damage_reduction": "-12.5 / -15 / -17.5 / -20",
+          "damage_reduction": "12.5 / 15 / 17.5 / 20",
           "reduction_duration": "6 / 6 / 6 / 6",
           "radius": "225"
         }
@@ -921,20 +940,146 @@
         "radius": "1250",
         "speed": "725",
         "duration": "2 2.2 2.4",
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
         "abilitycastrange": "0",
         "abilitycooldown": "90",
+        "abilitydamage": "275 375 475",
         "abilitymanacost": "125 225 325"
       },
       "valuesInfo": {
         "descriptions": {
           "radius": "RADIUS:",
-          "duration": "STUN DURATION:"
+          "duration": "STUN DURATION:",
+          "abilitydamage": "DAMAGE:"
         },
         "values": {
           "radius": "1250",
-          "duration": "2 / 2.2 / 2.4"
+          "duration": "2 / 2.2 / 2.4",
+          "abilitydamage": "275 / 375 / 475"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "tidehunter_arm_of_the_deep": {
+      "name": "Tendrils of the Deep",
+      "description": "Tidehunter unleashes a targeted slew of tentacles that damage and stun enemies within a range %range_pct%%% of Ravage's radius.",
+      "damage_pct": "%DAMAGE:",
+      "duration_pct": "%STUN DURATION:",
+      "values": {
+        "projectile_width": "150",
+        "damage_pct": "75",
+        "duration_pct": "75",
+        "range_pct": "75",
+        "radius": "150",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_ignore_backswing dota_ability_behavior_hidden",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
+        "abilitycastrange": "0",
+        "abilitycooldown": "15",
+        "abilitymanacost": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage_pct": "%DAMAGE:",
+          "duration_pct": "%STUN DURATION:"
+        },
+        "values": {
+          "damage_pct": "75",
+          "duration_pct": "75"
+        }
+      },
+      "talentIcon": "tidehunter/3"
+    },
+    "tidehunter_dead_in_the_water": {
+      "name": "Dead in the Water",
+      "description": "Tidehunter attaches a heavy anchor to an enemy hero. The hero is leashed while attached to the anchor. Attempting to move more than %chain_length% units away from the anchor forces the hero to %max_movement_speed% move speed, dragging the anchor behind them. The anchor can be destroyed with %attacks_to_destroy% hero attacks.",
+      "lore": "Anchors Aweigh!",
+      "attacks_to_destroy": "ATTACKS TO DESTROY:",
+      "max_movement_speed": "ANCHOR DRAG SPEED:",
+      "chain_length": "CHAIN LENGTH:",
+      "duration": "ANCHOR DURATION:",
+      "values": {
+        "attacks_to_destroy": "4",
+        "max_movement_speed": "100",
+        "chain_length": "350",
+        "duration": "10",
+        "projectile_speed": "1000",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_hidden",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitycastrange": "350",
+        "abilitycooldown": "35",
+        "abilitydamage": "0",
+        "abilitymanacost": "110"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "attacks_to_destroy": "ATTACKS TO DESTROY:",
+          "max_movement_speed": "ANCHOR DRAG SPEED:",
+          "chain_length": "CHAIN LENGTH:",
+          "duration": "ANCHOR DURATION:"
+        },
+        "values": {
+          "attacks_to_destroy": "4",
+          "max_movement_speed": "100",
+          "chain_length": "350",
+          "duration": "10"
+        }
+      },
+      "talentIcon": "tidehunter/9"
+    }
+  },
+  "talent_affects": {
+    "tidehunter_anchor_smash": {
+      "attack_damage": [
+        11
+      ]
+    },
+    "tidehunter_arm_of_the_deep": {
+      "abilitydamage": [
+        6
+      ]
+    },
+    "tidehunter_gush": {
+      "speed_scepter": [
+        17
+      ],
+      "projectile_speed": [
+        17
+      ],
+      "aoe_scepter": [
+        17
+      ],
+      "gush_damage": [
+        15,
+        19
+      ],
+      "movement_speed": [
+        16
+      ]
+    },
+    "tidehunter_kraken_shell": {
+      "damage_reduction": [
+        4
+      ]
+    },
+    "tidehunter_ravage": {
+      "duration": [
+        7
+      ],
+      "abilitydamage": [
+        6
+      ]
     }
   },
   "characteristics": {
@@ -956,5 +1101,6 @@
     "armorphysical": "3.3",
     "baseattackspeed": "120",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Durable hero who shrugs off enemy damage"
 }

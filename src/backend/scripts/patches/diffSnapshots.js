@@ -52,7 +52,7 @@ function leafCount(value) {
     return total;
 }
 
-const SECTIONS = ['items', 'abilities', 'heroes', 'localization', 'talents', 'units'];
+const SECTIONS = ['items', 'abilities', 'heroes', 'localization', 'talents', 'units', 'runes'];
 
 function diffSnapshots(oldSnap, newSnap) {
     const sections = {};

@@ -762,7 +762,11 @@
         "imp_speed_hero_levelup": "3",
         "imp_speed": "297",
         "golem_can_summon": "0",
-        "tooltip_imp_explode_radius": "400"
+        "tooltip_imp_explode_radius": "400",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_not_learnable",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes"
       },
       "valuesInfo": {
         "descriptions": {
@@ -795,8 +799,14 @@
         "damage_share_percentage": "15 18 21 24",
         "duration": "18",
         "search_aoe": "700",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_ignore_backswing",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "1000",
         "abilitycooldown": "42 34 26 18",
+        "abilitydamage": "0",
         "abilitymanacost": "120 130 140 150"
       },
       "valuesInfo": {
@@ -826,6 +836,12 @@
         "duration": "10",
         "tick_interval": "0.5",
         "spell_aoe": "225",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_aoe",
+        "abilityunittargetteam": "dota_unit_target_team_both",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitymanacost": "110 120 130 140",
         "abilitycastrange": "650 700 750 800",
         "abilitycooldown": "15 14 13 12"
@@ -864,7 +880,12 @@
         "aspd_per_second": "10",
         "damage_per_second": "10",
         "max_damage": "35 60 85 110",
+        "damage_tick_interval_damage_type": "damage_type_none",
         "damage_tick_interval": "1",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_channelled dota_ability_behavior_aoe",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitychanneltime": "10 12 14 16",
         "abilitymanacost": "100",
         "abilitycastrange": "800",
@@ -918,6 +939,9 @@
         "golem_gold_bounty": "100 150 200",
         "stun_delay": "0.5",
         "bonus_slow_resistance": "60",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
         "abilitycooldown": "165",
         "abilitymanacost": "200 400 600",
         "abilitycastrange": "900"
@@ -946,6 +970,128 @@
       }
     }
   },
+  "talent_abilities": {
+    "warlock_self_immolation": {
+      "name": "Self Immolation",
+      "description": "Изменяет облик. Изменяет тип атаки героя на ближний, увеличивает характеристики.",
+      "bonus_health": "%ДОП. ЗДОРОВЬЕ:",
+      "status_resistance": "%СОПРОТИВЛЕНИЕ ЗАМЕДЛЕНИЯМ:",
+      "bonus_damage": "ДОП. УРОН:",
+      "regenhp": "%ВОССТАНОВЛЕНИЕ ЗДОРОВЬЯ:",
+      "speedbase": "БАЗОВАЯ СКОРОСТЬ АТАКИ:",
+      "values": {
+        "bonus_health": "15",
+        "status_resistance": "40",
+        "bonus_damage": "30",
+        "regenhp": "1",
+        "speedbase": "1.6",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "bonus_health": "%ДОП. ЗДОРОВЬЕ:",
+          "status_resistance": "%СОПРОТИВЛЕНИЕ ЗАМЕДЛЕНИЯМ:",
+          "bonus_damage": "ДОП. УРОН:",
+          "regenhp": "%ВОССТАНОВЛЕНИЕ ЗДОРОВЬЯ:",
+          "speedbase": "БАЗОВАЯ СКОРОСТЬ АТАКИ:"
+        },
+        "values": {
+          "bonus_health": "15",
+          "status_resistance": "40",
+          "bonus_damage": "30",
+          "regenhp": "1",
+          "speedbase": "1.6"
+        }
+      },
+      "talentIcon": "warlock/8"
+    },
+    "warlock_permanent_immolation": {
+      "name": "Permanent Immolation",
+      "description": "Обжигает противников рядом с големом, нанося им периодический урон.",
+      "damage": "УРОН:",
+      "radius": "РАДИУС АУРЫ:",
+      "values": {
+        "damage": "30 50 70",
+        "agility_damage": "10",
+        "radius": "300",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden dota_ability_behavior_not_learnable"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage": "УРОН:",
+          "radius": "РАДИУС АУРЫ:"
+        },
+        "values": {
+          "damage": "30 / 50 / 70",
+          "radius": "300"
+        }
+      },
+      "talentIcon": "warlock/9"
+    },
+    "warlock_flaming_fists": {
+      "name": "Flaming Fists",
+      "description": "Наносит дополнительный урон врагам вокруг цели атаки.",
+      "damage": "ДОПОЛНИТЕЛЬНЫЙ УРОН:",
+      "radius": "РАДИУС:",
+      "values": {
+        "damage": "10 20 30",
+        "agility_damage": "5",
+        "radius": "300",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden dota_ability_behavior_not_learnable"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage": "ДОПОЛНИТЕЛЬНЫЙ УРОН:",
+          "radius": "РАДИУС:"
+        },
+        "values": {
+          "damage": "10 / 20 / 30",
+          "radius": "300"
+        }
+      },
+      "talentIcon": "warlock/10"
+    }
+  },
+  "talent_affects": {
+    "warlock_eldritch_summoning": {
+      "imp_speed": [
+        11
+      ],
+      "imp_explode": [
+        14
+      ]
+    },
+    "warlock_fatal_bonds": {
+      "duration": [
+        2,
+        6
+      ],
+      "damage_share_percentage": [
+        6
+      ]
+    },
+    "warlock_rain_of_chaos": {
+      "stun_duration": [
+        19
+      ],
+      "golem_dmg": [
+        14
+      ]
+    },
+    "warlock_shadow_word": {
+      "spell_aoe": [
+        3
+      ],
+      "damage": [
+        5
+      ]
+    },
+    "warlock_upheaval": {
+      "max_damage": [
+        18
+      ]
+    }
+  },
   "characteristics": {
     "attackrange": "600",
     "attributeprimary": "DOTA_ATTRIBUTE_INTELLECT",
@@ -963,7 +1109,8 @@
     "attackdamagemin": "52",
     "attackdamagemax": "62",
     "armorphysical": "4.3",
-    "baseattackspeed": "110",
+    "baseattackspeed": "115",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Призывает на свою сторону могучих демонов"
 }

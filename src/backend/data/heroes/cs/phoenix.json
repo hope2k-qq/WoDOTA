@@ -771,7 +771,10 @@
       "values": {
         "radius": "400",
         "damage_pct": "2",
-        "tick_interval": "0.2"
+        "tick_interval": "0.2",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_not_learnable dota_ability_behavior_force_no_innate_ui dota_ability_behavior_hidden",
+        "spelldispellabletype": "spell_dispellable_no",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {},
@@ -806,6 +809,10 @@
         "burn_tick_interval": "0.2",
         "slow_movement_speed_pct": "-10 -15 -20 -25",
         "dive_duration": "2",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_ignore_backswing dota_ability_behavior_root_disables",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycooldown": "40 35 30 25",
         "abilitymanacost": "0"
       },
@@ -824,7 +831,7 @@
           "dash_width": "500",
           "burn_duration": "4",
           "damage_per_second": "20 / 40 / 60 / 80",
-          "slow_movement_speed_pct": "-10 / -15 / -20 / -25"
+          "slow_movement_speed_pct": "10 / 15 / 20 / 25"
         }
       }
     },
@@ -850,6 +857,10 @@
         "damage_per_second": "20 40 60 80",
         "spirit_count": "4",
         "tick_interval": "0.2",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "1400",
         "abilitycooldown": "50 40 30 20",
         "abilitymanacost": "100"
@@ -868,7 +879,7 @@
           "spirit_duration": "20",
           "radius": "200",
           "duration": "4",
-          "attackspeed_slow": "-50 / -80 / -110 / -140",
+          "attackspeed_slow": "50 / 80 / 110 / 140",
           "damage_per_second": "20 / 40 / 60 / 80"
         }
       }
@@ -914,6 +925,10 @@
         "forward_move_speed": "250",
         "turn_rate_initial": "250",
         "turn_rate": "25",
+        "abilitybehavior": "dota_ability_behavior_point",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "1200",
         "abilitycooldown": "30",
         "abilityduration": "6",
@@ -938,17 +953,6 @@
         }
       }
     },
-    "phoenix_sun_ray_toggle_move": {
-      "name": "Toggle Movement",
-      "description": "Toggles slow forward movement during Sun Ray firing.",
-      "note0": "Allows flying over obstacles and trees.",
-      "lore": "CAW!",
-      "values": {},
-      "valuesInfo": {
-        "descriptions": {},
-        "values": {}
-      }
-    },
     "phoenix_supernova": {
       "name": "Supernova",
       "description": "The Phoenix willingly ends its current life for the chance to be reborn. Transforms into a burning sun that scorches enemies in a huge area. The sun can be destroyed by attacks from enemy Heroes. After %abilityduration% seconds the sun explodes, stunning all nearby enemies while restoring Phoenix to full health and mana with refreshed abilities.\\n\\nDISPEL TYPE: Strong Dispel",
@@ -968,6 +972,12 @@
         "stun_duration": "1.6 2 2.4",
         "max_hero_attacks": "6 8 10",
         "egg_duration": "6",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_dont_resume_attack",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "500",
         "abilitycooldown": "120",
         "abilityduration": "6",
@@ -991,6 +1001,172 @@
       }
     }
   },
+  "talent_abilities": {
+    "phoenix_super_supernova": {
+      "name": "Super Supernova",
+      "description": "The hero receives Strong Dispel, becomes Invulnerable for %invul_duration% sec, and restores %health_restore%%% of maximum Health and Mana. Stuns all nearby enemies. Automatically activates upon taking lethal damage. Disabled by mana depletion.",
+      "health_restore": "%HEALTH AND MANA RESTORE:",
+      "radius": "RADIUS:",
+      "stun_duration": "STUN DURATION:",
+      "values": {
+        "invul_duration": "1",
+        "health_restore": "25",
+        "radius": "1200",
+        "stun_duration": "2.4",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_dont_resume_attack dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitycastrange": "1200",
+        "abilitycooldown": "90"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "health_restore": "%HEALTH AND MANA RESTORE:",
+          "radius": "RADIUS:",
+          "stun_duration": "STUN DURATION:"
+        },
+        "values": {
+          "health_restore": "25",
+          "radius": "1200",
+          "stun_duration": "2.4"
+        }
+      },
+      "talentIcon": "phoenix/14"
+    },
+    "phoenix_icicle_shard": {
+      "name": "Icicle Shard",
+      "description": "Summons icicles from the sky that deal magical damage and heavily slow all enemies in the area.",
+      "damage": "%DAMAGE FROM MAX MANA:",
+      "slow_duration": "SLOW DURATION:",
+      "slow": "%MOVEMENT SLOW:",
+      "radius": "RADIUS:",
+      "values": {
+        "damage": "8 12 16",
+        "slow": "-50",
+        "slow_duration": "2",
+        "radius": "300",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_hidden dota_ability_behavior_not_learnable dota_ability_behavior_aoe dota_ability_behavior_ignore_backswing",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "abilitycastrange": "900",
+        "abilitycooldown": "9",
+        "abilitymanacost": "180"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage": "%DAMAGE FROM MAX MANA:",
+          "slow": "%MOVEMENT SLOW:",
+          "slow_duration": "SLOW DURATION:",
+          "radius": "RADIUS:"
+        },
+        "values": {
+          "damage": "8 / 12 / 16",
+          "slow": "50",
+          "slow_duration": "2",
+          "radius": "300"
+        }
+      },
+      "talentIcon": "phoenix/15"
+    },
+    "phoenix_freezing_storm": {
+      "name": "Freezing Storm",
+      "description": "Freezing Burst grants the hero Status Immunity and increases movement speed. Pushes away nearby enemies.",
+      "radius": "RADIUS:",
+      "radius_knockback": "KNOCKBACK DISTANCE:",
+      "movement_speed": "%MOVEMENT SPEED:",
+      "duration": "DURATION:",
+      "values": {
+        "radius": "500",
+        "radius_knockback": "250",
+        "movement_speed": "20 30",
+        "duration": "2 3",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden dota_ability_behavior_not_learnable dota_ability_behavior_immediate",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "abilitycastrange": "0",
+        "abilitycooldown": "30",
+        "abilitymanacost": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "RADIUS:",
+          "radius_knockback": "KNOCKBACK DISTANCE:",
+          "movement_speed": "%MOVEMENT SPEED:",
+          "duration": "DURATION:"
+        },
+        "values": {
+          "radius": "500",
+          "radius_knockback": "250",
+          "movement_speed": "20 / 30",
+          "duration": "2 / 3"
+        }
+      },
+      "talentIcon": "phoenix/17"
+    },
+    "phoenix_frost_ray": {
+      "name": "Frost Ray",
+      "description": "Instantly emits a highly charged icy ray that deals magical damage and silences enemies. The ray is so powerful that it knocks the hero backward on cast.",
+      "damage": "%DAMAGE FROM MAX MANA:",
+      "duration": "SILENCE DURATION:",
+      "knockback_distance": "KNOCKBACK DISTANCE:",
+      "values": {
+        "damage": "24",
+        "duration": "3",
+        "knockback_distance": "350",
+        "length_distance": "1150",
+        "width": "130",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_hidden dota_ability_behavior_not_learnable dota_ability_behavior_ignore_backswing",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "abilitycastrange": "0",
+        "abilitycooldown": "30",
+        "abilitymanacost": "350"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage": "%DAMAGE FROM MAX MANA:",
+          "duration": "SILENCE DURATION:",
+          "knockback_distance": "KNOCKBACK DISTANCE:"
+        },
+        "values": {
+          "damage": "24",
+          "duration": "3",
+          "knockback_distance": "350"
+        }
+      },
+      "talentIcon": "phoenix/18"
+    }
+  },
+  "talent_affects": {
+    "phoenix_dying_light": {
+      "radius": [
+        2
+      ],
+      "damage_pct": [
+        1
+      ]
+    },
+    "phoenix_fire_spirits": {
+      "damage_per_second": [
+        13
+      ]
+    },
+    "phoenix_icarus_dive": {
+      "damage_per_second": [
+        13
+      ]
+    },
+    "phoenix_supernova": {
+      "max_hero_attacks": [
+        5
+      ]
+    }
+  },
   "characteristics": {
     "attackrange": "500",
     "attributeprimary": "DOTA_ATTRIBUTE_STRENGTH",
@@ -1010,5 +1186,6 @@
     "armorphysical": "2.3",
     "baseattackspeed": "120",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Pro léčení a udělování poškození využívá svého zdraví"
 }

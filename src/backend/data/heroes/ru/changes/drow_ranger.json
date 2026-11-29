@@ -1,0 +1,508 @@
+{
+  "hero": "drow_ranger",
+  "patches": [
+    {
+      "version": "2.01",
+      "patch_number": "2.01",
+      "patch_name": "2.01",
+      "patch_timestamp": 1788823633,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_drow_ranger_15",
+            "image": "drow_ranger_15.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "«Gust телепортирует героя в точку применения. Максимальная дальность телепортации равна дальности применения Gust. Задержка Телепортации: 0,5 сек» заменено на «Броня: 1/2/3. Gust увеличивает Скорость Передвижения: 12%/24%/36%»"
+              }
+            ],
+            "talent_text": "Броня: 1/2/3\n\nGust увеличивает Скорость Передвижения: 12%/24%/36%"
+          },
+          {
+            "talent_id": "modifier_drow_ranger_19",
+            "image": "drow_ranger_19.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Увеличение Скорости Передвижения Gust: 12%/24%/36%» заменено на «Gust телепортирует героя в точку применения. Максимальная дальность телепортации равна дальности применения Gust. Задержка Телепортации: 0,5 сек»"
+              }
+            ],
+            "talent_text": "Gust телепортирует героя в точку применения. Максимальная дальность телепортации равна дальности применения Gust.\n\nЗадержка Телепортации: 0.5 сек."
+          },
+          {
+            "talent_id": "modifier_drow_ranger_22",
+            "image": "drow_ranger_22.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Бонус к мане увеличен с 10% до 15%"
+              }
+            ],
+            "talent_text": "Gust работает во все стороны вокруг героя.\n\nМана: 15%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [
+        {
+          "parameter": "AttackDamageMin",
+          "note": "Базовый урон уменьшен на 2",
+          "icon": "/icon_damage.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "drow_ranger_trueshot_custom",
+          "name": "Precision Aura",
+          "image": "drow_ranger_trueshot.webp",
+          "innate": true,
+          "description": [
+            "Даёт владельцу дополнительную ловкость, зависящую от его уровня и от текущего показателя ловкости. Герои дальнего боя неподалёку получают 50% от бонуса. Радиус: 1200. Доп. ловкость: 4% + 0,4% за уровень."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Новая врождённая способность. Пассивная."
+            }
+          ]
+        },
+        {
+          "ability_id": "drow_ranger_frost_arrows_custom",
+          "name": "Frost Arrows",
+          "image": "drow_ranger_frost_arrows.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Расход маны увеличен с 8/9/10/11 до 9/10/11/12"
+            },
+            {
+              "parameter": "frost_arrows_movement_speed",
+              "note": "Замедление передвижения усилено с 10%/20%/30%/40% до 15%/25%/35%/45%"
+            },
+            {
+              "parameter": "damage",
+              "note": "Дополнительный урон увеличен с 6/12/18/24 до 12/18/24/30"
+            }
+          ]
+        },
+        {
+          "ability_id": "drow_ranger_wave_of_silence_custom",
+          "name": "Gust",
+          "image": "drow_ranger_wave_of_silence.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "Теперь также раскрывает невидимых существ"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка изменена с 14 на 19/17/15/13 секунд"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Расход маны уменьшен с 70 до 55"
+            },
+            {
+              "parameter": "bonus_movespeed",
+              "note": "Больше не даёт владельцу 10% к скорости передвижения"
+            }
+          ]
+        },
+        {
+          "ability_id": "drow_ranger_multishot_custom",
+          "name": "Multishot",
+          "image": "drow_ranger_multishot.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 27/25/23/21 до 24/21/18/15 секунд"
+            },
+            {
+              "parameter": "multishot_movespeed",
+              "note": "Теперь во время применения герой может передвигаться, но его скорость передвижения снижена на 35%"
+            },
+            {
+              "parameter": "arrow_slow_duration",
+              "note": "Длительность замедления от стрел изменена с 1,25/2/2,75/3,5 на 1,5 секунды"
+            }
+          ]
+        },
+        {
+          "ability_id": "drow_ranger_marksmanship_custom",
+          "name": "Marksmanship",
+          "image": "drow_ranger_marksmanship.webp",
+          "ability_notes": [
+            {
+              "parameter": "agility_multiplier",
+              "note": "Больше не даёт 8%/12%/16% к ловкости"
+            },
+            {
+              "parameter": "chance",
+              "note": "Шанс срабатывания увеличен с 15% до 15%/17,5%/20%"
+            },
+            {
+              "parameter": "bonus_damage",
+              "note": "Дополнительный урон при срабатывании уменьшен с 50/70/90 до 25/35/45"
+            },
+            {
+              "parameter": "disable_range",
+              "note": "Радиус, в котором способность отключается вражескими героями, уменьшен с 350 до 300"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_drow_ranger_7",
+            "image": "drow_ranger_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Бонус к силе вместо ловкости теперь даёт Precision Aura, а не Marksmanship"
+              }
+            ],
+            "talent_text": "Precision Aura даёт прибавку к Силе, а не к Ловкости."
+          }
+        ],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_drow_ranger_17",
+            "image": "drow_ranger_17.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Больше не даёт 3/6/9 к силе, ловкости и интеллекту"
+              }
+            ],
+            "talent_text": "Gust наносит Магический Урон: 150 + 10%/15%/20% от Текущей Маны"
+          },
+          {
+            "talent_id": "modifier_drow_ranger_18",
+            "image": "drow_ranger_18.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Уменьшение перезарядки Gust ослаблено с 3/6 до 2/4 секунд"
+              },
+              {
+                "note": "Теперь талант также даёт 4/8 к силе и интеллекту"
+              }
+            ],
+            "talent_text": "Уменьшение Времени Перезарядки Gust: 2/4 сек.\n\nСила, Интеллект: 4/8"
+          },
+          {
+            "talent_id": "modifier_drow_ranger_19",
+            "image": "drow_ranger_19.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Больше не требует прокачки других талантов"
+              }
+            ],
+            "talent_text": "Gust телепортирует героя в точку применения. Максимальная дальность телепортации равна дальности применения Gust.\n\nЗадержка Телепортации: 0.5 сек."
+          },
+          {
+            "talent_id": "modifier_drow_ranger_15",
+            "image": "drow_ranger_15.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Больше не требует прокачки других талантов"
+              }
+            ],
+            "talent_text": "Увеличение Скорости Передвижения Gust: 12%/24%/36%"
+          },
+          {
+            "talent_id": "modifier_drow_ranger_22",
+            "image": "drow_ranger_22.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Бонус к мане уменьшен с 20% до 10%"
+              }
+            ],
+            "talent_text": "Gust работает во все стороны вокруг героя.\n\nМана: 10%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.09",
+      "patch_number": "1.09",
+      "patch_name": "1.09",
+      "patch_timestamp": 1767528000,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "drow_ranger_marksmanship_custom",
+          "name": "Marksmanship",
+          "image": "drow_ranger_marksmanship.webp",
+          "ability_notes": [
+            {
+              "parameter": "chance",
+              "note": "Шанс срабатывания уменьшен с 20% до 15%"
+            },
+            {
+              "parameter": "bonus_damage",
+              "note": "Дополнительный урон при срабатывании увеличен с 25/35/45 до 50/70/90"
+            },
+            {
+              "parameter": "agility_multiplier",
+              "note": "Бонус к ловкости уменьшен с 17%/20%/23% до 8%/12%/16%"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.04b",
+      "patch_number": "1.04b",
+      "patch_name": "1.04b",
+      "patch_timestamp": 1750852800,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_drow_ranger_5",
+            "image": "drow_ranger_5.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Новая Пассивная Способность: Переохлаждение. Frost Arrow накладывают стаки Переохлаждения, которые уменьшают пополнение здоровья на 5%. Если враг умирает под действием Переохлаждения, то он взорвётся и нанесёт Магический Урон от Frost Arrow всем вокруг за каждый стак. Максимум стаков: 6» заменено на «Стрелы героя разделяются при попадании по противнику и поражают случайную цель неподалёку нанося 50% урона. Каждая такая стрела считается обычной атакой. Количество целей: 1/2»"
+              }
+            ],
+            "talent_text": "Стрелы героя разделяются при попадании по противнику и поражают случайную цель неподалёку нанося 50% урона. Каждая такая стрела считается обычной атакой.\n\nКоличество целей: 1/2"
+          },
+          {
+            "talent_id": "modifier_drow_ranger_4",
+            "image": "drow_ranger_4.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Стрелы героя разделяются при попадании по противнику и поражают случайную цель неподалёку нанося 50% урона. Каждая такая стрела считается обычной атакой. Количество целей: 1/2» заменено на «Новая Пассивная Способность: Переохлаждение. Frost Arrow накладывают стаки Переохлаждения, которые уменьшают пополнение здоровья на 5%. Если враг умирает под действием Переохлаждения, то он взорвётся и нанесёт Магический Урон от Frost Arrow всем вокруг за каждый стак. Максимум стаков: 6»"
+              }
+            ],
+            "talent_text": "Новая Пассивная Способность: Переохлаждение\n\nFrost Arrow накладывают стаки Переохлаждения, которые уменьшают пополнение здоровья на 5%. Если враг умирает под действием Переохлаждения, то он взорвётся и нанесёт Магический Урон от Frost Arrow всем вокруг за каждый стак.\n\nМаксимум стаков: 6"
+          },
+          {
+            "talent_id": "modifier_drow_ranger_6",
+            "image": "drow_ranger_6.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Теперь требует прокачки «Талант 5»",
+                "tooltip": "Раньше требовался для прокачки «Талант 4»"
+              }
+            ],
+            "talent_text": "Взрыв от Переохлаждения происходит когда цель получает максимум стаков.\n\nУвеличение Урона Взрыва: 25%/50% от Силы"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_drow_ranger_13",
+            "image": "drow_ranger_13.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "«Marksmanship работает даже если рядом с вами есть противник» заменено на «Multishot накладывает Эффекты Атаки»"
+              }
+            ],
+            "talent_text": "Multishot накладывает Эффекты Атаки"
+          },
+          {
+            "talent_id": "modifier_drow_ranger_16",
+            "image": "drow_ranger_16.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "«Multishot накладывает Эффекты Атаки» заменено на «Marksmanship работает даже если рядом с вами есть противник»"
+              }
+            ],
+            "talent_text": "Marksmanship работает даже если рядом с вами есть противник."
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.04",
+      "patch_number": "1.04",
+      "patch_name": "1.04",
+      "patch_timestamp": 1750680000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_drow_ranger_2",
+            "image": "drow_ranger_2.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "«Увеличение Урона Frost Arrow: 6/12/18» заменено на «Скорость Атаки: 15/30/45»"
+              }
+            ],
+            "talent_text": "Скорость Атаки: 15/30/45"
+          },
+          {
+            "talent_id": "modifier_drow_ranger_1",
+            "image": "drow_ranger_1.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "«Скорость Атаки: 20/40/60» заменено на «Увеличение Урона Frost Arrow: 10/20/30»"
+              }
+            ],
+            "talent_text": "Увеличение Урона Frost Arrow: 10/20/30"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_drow_ranger_8",
+            "image": "drow_ranger_8.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Бонус к ловкости уменьшен с 6/12/18 до 5/10/15"
+              }
+            ],
+            "talent_text": "Ловкость: 5/10/15"
+          },
+          {
+            "talent_id": "modifier_drow_ranger_14",
+            "image": "drow_ranger_14.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "«Marksmanship работает даже если рядом с вами есть противник» заменено на «Multishot становится векторной способностью. В точке применения устанавливается Неуязвимая Турель которая применяет Multishot»"
+              }
+            ],
+            "talent_text": "Multishot становится векторной способностью.\n\nВ точке применения устанавливается Неуязвимая Турель которая применяет Multishot."
+          },
+          {
+            "talent_id": "modifier_drow_ranger_16",
+            "image": "drow_ranger_16.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "«Multishot накладывает Эффекты Атаки» заменено на «Marksmanship работает даже если рядом с вами есть противник»"
+              }
+            ],
+            "talent_text": "Marksmanship работает даже если рядом с вами есть противник."
+          },
+          {
+            "talent_id": "modifier_drow_ranger_13",
+            "image": "drow_ranger_13.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "«Multishot становится векторной способностью. В точке применения устанавливается Неуязвимая Турель которая применяет Multishot» заменено на «Multishot накладывает Эффекты Атаки»"
+              }
+            ],
+            "talent_text": "Multishot накладывает Эффекты Атаки"
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "drow_ranger_wave_of_silence_custom",
+          "name": "Gust",
+          "image": "drow_ranger_wave_of_silence.webp",
+          "ability_notes": [
+            {
+              "parameter": "silence_duration",
+              "note": "Длительность немоты изменена с 3/3,3/3,6/3,9 на 2,5/3/3,5/4 секунды"
+            }
+          ]
+        },
+        {
+          "ability_id": "drow_ranger_marksmanship_custom",
+          "name": "Marksmanship",
+          "image": "drow_ranger_marksmanship.webp",
+          "ability_notes": [
+            {
+              "parameter": "chance",
+              "note": "Шанс срабатывания уменьшен с 25% до 20%"
+            },
+            {
+              "parameter": "agility_multiplier",
+              "note": "Бонусный урон от ловкости увеличен с 16%/18%/20% до 17%/20%/23%"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_drow_ranger_7",
+            "image": "drow_ranger_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Marksmanship больше нельзя активировать для атаки по всем целям в пределах дальности атаки"
+              }
+            ],
+            "talent_text": "Marksmanship даёт прибавку к Силе, а не к Ловкости."
+          }
+        ],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_drow_ranger_18",
+            "image": "drow_ranger_18.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Уменьшение перезарядки Gust усилено с 2,5/5 до 3/6 секунд"
+              }
+            ],
+            "talent_text": "Уменьшение Времени Перезарядки Gust: 3/6 сек."
+          },
+          {
+            "talent_id": "modifier_drow_ranger_22",
+            "image": "drow_ranger_22.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Бонус к мане увеличен с 17% до 20%"
+              }
+            ],
+            "talent_text": "Gust работает во все стороны вокруг героя.\n\nМана: 20%"
+          }
+        ]
+      }
+    }
+  ]
+}

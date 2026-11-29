@@ -1,0 +1,614 @@
+{
+  "hero": "spectre",
+  "patches": [
+    {
+      "version": "2.00a",
+      "patch_number": "2.00a",
+      "patch_name": "2.00a",
+      "patch_timestamp": 1782993600,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_spectre_11",
+            "image": "spectre_11.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Тепер Haunt також спрацьовує на 1 найближчого кріпа"
+              }
+            ],
+            "talent_text": "Зменшення часу перезарядки Haunt: 30/60/90 сек.\n\nHaunt також спрацьовує на 1 найближчого кріпа."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_spectre_19",
+            "image": "spectre_19.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Тепер Shadow Step також можна використовувати на кріпів"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Прибирає Haunt. </font></b>\n\nShadow Step можна використовувати на кріпів.\n\nВикористання Reality запускає Spectral Dagger у ціль.\n\nМана: 300/600/900"
+          }
+        ]
+      }
+    },
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [
+        {
+          "parameter": "StatusHealthRegen",
+          "note": "Базове відновлення здоров'я збільшено на 0,5",
+          "icon": "/health_regen.png"
+        },
+        {
+          "parameter": "MovementSpeed",
+          "note": "Швидкість пересування збільшено з 290 до 295",
+          "icon": "/icon_movement_speed.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "spectre_desolate_custom",
+          "name": "Desolate",
+          "image": "spectre_desolate.webp",
+          "innate": true,
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Тепер є вродженою здібністю. Пасивна, покращується з рівнем героя"
+            },
+            {
+              "parameter": "bonus_damage",
+              "note": "Додаткову шкоду змінено з 20/25/30/35 на 23 + 1 за рівень героя"
+            },
+            {
+              "parameter": "radius",
+              "note": "Радіус зменшено з 400 до 350"
+            }
+          ]
+        },
+        {
+          "ability_id": "spectre_spectral_dagger_custom",
+          "name": "Spectral Dagger",
+          "image": "spectre_spectral_dagger.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "Більше не застосовує на ціль ефект Desolate"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Витрати мани зменшено зі 130/140/150/160 до 100/110/120/130"
+            },
+            {
+              "parameter": "damage",
+              "note": "Шкоду змінено з 70/120/170/220 на 80/120/160/200"
+            },
+            {
+              "parameter": "bonus_movespeed",
+              "note": "Зміну швидкості пересування збільшено з 10%/12%/14%/16% до 10%/14%/18%/22%"
+            }
+          ]
+        },
+        {
+          "ability_id": "spectre_dispersion_custom",
+          "name": "Dispersion",
+          "image": "spectre_dispersion.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage_reflection_pct",
+              "note": "Відбивану шкоду зменшено з 6%/7%/8%/9% до 4,5%/6%/7,5%/9%"
+            },
+            {
+              "parameter": "min_radius",
+              "note": "Мінімальний радіус зменшено з 400 до 350"
+            },
+            {
+              "parameter": "max_radius",
+              "note": "Максимальний радіус зменшено з 800 до 700"
+            },
+            {
+              "parameter": "Description",
+              "note": "У режимі Arena більше не завдає лише 50% шкоди Dispersion"
+            }
+          ]
+        },
+        {
+          "ability_id": "spectre_reality_custom",
+          "name": "Reality",
+          "image": "spectre_reality.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "Більше не кидає в ціль ілюзії кинджал Spectral Dagger"
+            },
+            {
+              "parameter": "Description",
+              "note": "Тепер застосовується й на ілюзіях від Shadow Step"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Тепер витрачає 25 мани"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку зменшено з 8 до 1,5 секунди"
+            }
+          ]
+        },
+        {
+          "ability_id": "spectre_haunt_custom",
+          "name": "Haunt",
+          "image": "spectre_haunt.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "Тепер створює спектральну ілюзію біля кожного ворожого героя, а не лише біля найближчого до точки застосування"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку збільшено з 70/65/60 до 160/150/140 секунд"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Витрати мани змінено зі 150 на 125/150/175"
+            },
+            {
+              "parameter": "radius",
+              "note": "Радіус пошуку цілей тепер становить 1800"
+            },
+            {
+              "parameter": "duration",
+              "note": "Тривалість ілюзій змінено з 5/6/7 на 6 секунд"
+            },
+            {
+              "parameter": "illusion_damage_outgoing",
+              "note": "Шкоду ілюзій зменшено з 40%/60%/80% до 30%/50%/70%"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_spectre_2",
+            "image": "spectre_2.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Відновлення здоров'я та мани зменшено з 4/8 до 3/6"
+              }
+            ],
+            "talent_text": "Відновлення здоров'я та мани: 3/6"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_spectre_11",
+            "image": "spectre_11.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Зменшення перезарядки Haunt посилено з 5/10/15 до 30/60/90 секунд"
+              }
+            ],
+            "talent_text": "Зменшує час перезарядки Haunt: 30/60/90 сек."
+          },
+          {
+            "talent_id": "modifier_spectre_14",
+            "image": "spectre_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "«Нова активна здібність: Shadow Step. Герой телепортується вперед на відстань 300, залишаючи на попередній позиції ілюзію. Шкода ілюзії: 30%. Отримувана ілюзією шкода: 200%. Тривалість: 6 сек. Час перезарядки: 13 сек» замінено на «Збільшення зарядів Shadow Step: 1»"
+              }
+            ],
+            "talent_text": "Збільшує кількість зарядів Shadow Step: 1"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_spectre_17",
+            "image": "spectre_17.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "«Spectral Dagger не вимагає мани. Зменшення Часу Перезарядки Spectral Dagger: 1/2 сек» замінено на «Збільшення шкоди Spectral Dagger: 50/100/150»"
+              }
+            ],
+            "talent_text": "Збільшення шкоди Spectral Dagger: 50/100/150"
+          },
+          {
+            "talent_id": "modifier_spectre_15",
+            "image": "spectre_15.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "«Після використання Spectral Dagger герой залишає Тіньовий Слід. Тривалість: 2/4/6 сек. Сила, Інтелект: 3/6/9» замінено на «Зменшує витрати мани Spectral Dagger: 30%/60%. Зменшує час перезарядки Spectral Dagger: 1/2 сек»"
+              }
+            ],
+            "talent_text": "Зменшує витрати мани Spectral Dagger: 30%/60%\n\nЗменшує час перезарядки Spectral Dagger: 1/2 сек."
+          },
+          {
+            "talent_id": "modifier_spectre_18",
+            "image": "spectre_18.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Радіус виявлення героїв на сліді Spectral Dagger зменшено з 1200 до 800"
+              },
+              {
+                "note": "Бонус до швидкості пересування збільшено з 30 до 35"
+              }
+            ],
+            "talent_text": "Радіус виявлення героя на сліді Spectral Dagger: 800\n\nШвидкість пересування: 35"
+          },
+          {
+            "talent_id": "modifier_spectre_19",
+            "image": "spectre_19.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Бонус до мани зменшено з 400/800/1200 до 300/600/900"
+              },
+              {
+                "note": "Тепер застосування Reality запускає Spectral Dagger у ціль"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Прибирає Haunt. </font></b>\n\nВикористання Reality запускає Spectral Dagger у ціль.\n\nМана: 300/600/900"
+          },
+          {
+            "talent_id": "modifier_spectre_20",
+            "image": "spectre_20.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Ослаблення поповнення здоров'я ворогів на сліді Spectral Dagger посилено з 10%/20% до 15%/30%"
+              }
+            ],
+            "talent_text": "Слід Spectral Dagger зменшує відновлення здоров’я ворогів: 15%/30%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.09",
+      "patch_number": "1.09",
+      "patch_name": "1.09",
+      "patch_timestamp": 1767528000,
+      "hero_notes": [
+        {
+          "parameter": "AttributePrimary",
+          "note": "Тепер герой спритності",
+          "icon": "/agi.png"
+        },
+        {
+          "parameter": "AttributeBaseStrength",
+          "note": "Базову силу зменшено з 22 до 20",
+          "icon": "/str.png"
+        },
+        {
+          "parameter": "AttributeStrengthGain",
+          "note": "Приріст сили зменшено з 2,2 до 2",
+          "icon": "/str.png"
+        },
+        {
+          "parameter": "AttributeBaseAgility",
+          "note": "Базову спритність збільшено з 22 до 25",
+          "icon": "/agi.png"
+        },
+        {
+          "parameter": "AttributeAgilityGain",
+          "note": "Приріст спритності збільшено з 2,2 до 2,5",
+          "icon": "/agi.png"
+        },
+        {
+          "parameter": "AttributeBaseIntelligence",
+          "note": "Базовий інтелект зменшено з 22 до 20",
+          "icon": "/int.png"
+        },
+        {
+          "parameter": "AttributeIntelligenceGain",
+          "note": "Приріст інтелекту зменшено з 2,2 до 2",
+          "icon": "/int.png"
+        },
+        {
+          "parameter": "AttackDamageMin",
+          "note": "Базову шкоду збільшено на 2",
+          "icon": "/icon_damage.png"
+        },
+        {
+          "parameter": "BaseAttackSpeed",
+          "note": "Базову швидкість атаки збільшено з 90 до 110",
+          "icon": "/icon_base_attack_speed.png"
+        },
+        {
+          "parameter": "AttackRate",
+          "note": "Базовий час атаки збільшено з 1,7 до 1,8",
+          "icon": "/icon_attack_time.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_spectre_6",
+            "image": "spectre_6.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Бонус до швидкості атаки зменшено з 20/40 до 15/30"
+              }
+            ],
+            "talent_text": "Швидкість Атаки: 15/30\n\nЗдатність Desolate наносить у 2 рази більше втрат. Ілюзій героя більше немає цієї здібності."
+          },
+          {
+            "talent_id": "modifier_spectre_5",
+            "image": "spectre_5.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Підсилення шкоди від здібності Spectre Weakness ослаблено з 10%/15%/20% до 5%/10%/15%"
+              }
+            ],
+            "talent_text": "Нова Пасивна Здібність: Spectre Weakness\n\nПослаблює ворогів у області радіусом 600, через що вони отримують більше шкоди від заклять.\n\nПідсилення Шкоди від Здібностей: 5%/10%/15%"
+          },
+          {
+            "talent_id": "modifier_spectre_7",
+            "image": "spectre_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Збільшення відбиваної шкоди Dispersion ослаблено з 7% до 5%"
+              }
+            ],
+            "talent_text": "Збільшення Відбитої Шкоди Dispersion: 5%"
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.08",
+      "patch_number": "1.08",
+      "patch_name": "1.08",
+      "patch_timestamp": 1762776000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_spectre_17",
+            "image": "spectre_17.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Тривалість Тіньового Сліду збільшено з 2/3/4 до 2/4/6 секунд"
+              }
+            ],
+            "talent_text": "Після використання Spectral Dagger герой залишає Тіньовий Слід.\n\nТривалість: 2/4/6 сек.\n\nСила, Інтелект: 3/6/9"
+          },
+          {
+            "talent_id": "modifier_spectre_18",
+            "image": "spectre_18.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Бонус до швидкості пересування збільшено з 20 до 30"
+              }
+            ],
+            "talent_text": "Радіус Виявлення Героя на Тіньовому Сліді: 1200\n\nШвидкість Руху: 30"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.07",
+      "patch_number": "1.07",
+      "patch_name": "1.07",
+      "patch_timestamp": 1758974400,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "spectre_spectral_dagger_custom",
+          "name": "Spectral Dagger",
+          "image": "spectre_spectral_dagger.webp",
+          "ability_notes": [
+            {
+              "parameter": "hero_path_duration",
+              "note": "Тривалість збільшено з 6 до 7 секунд"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_spectre_17",
+            "image": "spectre_17.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Тіньовий Слід тепер з'являється лише після застосування Spectral Dagger"
+              },
+              {
+                "note": "Тривалість Тіньового Сліду збільшено з 2 до 2/3/4 секунд"
+              }
+            ],
+            "talent_text": "Після використання Spectral Dagger герой залишає Тіньовий Слід.\n\nТривалість: 2/3/4 сек.\n\nСила, Інтелект: 3/6/9"
+          },
+          {
+            "talent_id": "modifier_spectre_18",
+            "image": "spectre_18.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Тепер також дає 20 до швидкості пересування"
+              }
+            ],
+            "talent_text": "Радіус Виявлення Героя на Тіньовому Сліді: 1200\n\nШвидкість Руху: 20"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.03",
+      "patch_number": "1.03",
+      "patch_name": "1.03",
+      "patch_timestamp": 1748174400,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "spectre_haunt_custom",
+          "name": "Haunt",
+          "image": "spectre_haunt.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку зменшено з 100/90/80 до 70/65/60 секунд"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_spectre_11",
+            "image": "spectre_11.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Зменшення перезарядки Haunt посилено з 3/6/9 до 5/10/15 секунд"
+              }
+            ],
+            "talent_text": "Зменшення Часу Перезаряджання Haunt: 5/10/15 сек."
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_spectre_1",
+            "image": "spectre_1.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Силу та спритність збільшено з 3/6/9 до 4/8/12"
+              }
+            ],
+            "talent_text": "Сила, Спритність: 4/8/12"
+          },
+          {
+            "talent_id": "modifier_spectre_6",
+            "image": "spectre_6.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Швидкість атаки зменшено з 30/60 до 20/40"
+              },
+              {
+                "parameter": null,
+                "note": "Тепер Desolate завдає вдвічі більше шкоди, але ілюзії героя більше не мають цієї здібності"
+              }
+            ],
+            "talent_text": "Швидкість Атаки: 20/40\n\nЗдатність Desolate наносить у 2 рази більше втрат. Ілюзій героя більше немає цієї здібності."
+          },
+          {
+            "talent_id": "modifier_spectre_5",
+            "image": "spectre_5.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Підсилення шкоди від здібності Spectre Weakness посилено з 4%/8%/12% до 10%/15%/20%"
+              }
+            ],
+            "talent_text": "Нова Пасивна Здатність: Spectre Weakness\n\nПослаблює ворогів в області радіусом 600, через що вони отримують більше збитків від заклинань.\n\nПосилення Втрат від Здібностей: 10%/15%/20%"
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.00",
+      "patch_number": "1.00",
+      "patch_name": "1.00",
+      "patch_timestamp": 1740398400,
+      "hero_notes": [
+        {
+          "parameter": "AttributePrimary",
+          "note": "Тепер універсальний герой",
+          "icon": "/uni.png"
+        },
+        {
+          "parameter": "AttributeBaseStrength",
+          "note": "Базову силу збільшено з 20 до 22",
+          "icon": "/str.png"
+        },
+        {
+          "parameter": "AttributeStrengthGain",
+          "note": "Приріст сили збільшено з 2 до 2,2",
+          "icon": "/str.png"
+        },
+        {
+          "parameter": "AttributeBaseAgility",
+          "note": "Базову спритність зменшено з 25 до 22",
+          "icon": "/agi.png"
+        },
+        {
+          "parameter": "AttributeAgilityGain",
+          "note": "Приріст спритності зменшено з 2,5 до 2,2",
+          "icon": "/agi.png"
+        },
+        {
+          "parameter": "AttributeBaseIntelligence",
+          "note": "Базовий інтелект збільшено з 20 до 22",
+          "icon": "/int.png"
+        },
+        {
+          "parameter": "AttributeIntelligenceGain",
+          "note": "Приріст інтелекту збільшено з 2 до 2,2",
+          "icon": "/int.png"
+        },
+        {
+          "parameter": "AttackDamageMin",
+          "note": "Базову шкоду зменшено на 2",
+          "icon": "/icon_damage.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    }
+  ]
+}

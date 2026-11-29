@@ -742,14 +742,17 @@
     "modifier_naga_siren_21_1": "<b><font color='#ff0000'>Enemies do not fall asleep during Song of the Siren. </font></b> \n\n Reducing Damage Received by Hero and Mirror Image Illusions during Song of the Siren: <b><font color='#eabe10'>80%</font></b>"
   },
   "innate": {
-    "naga_siren_eelskin_custom": {
+    "naga_siren_eelskin": {
       "name": "Eelskin",
       "description": "Naga Siren has bonus evasion, increased per every other Naga Siren within %radius% radius.",
       "evasion_per_naga": "%EVASION PER NAGA:",
       "values": {
         "evasion_per_naga_hero_levelup": "0.05",
         "evasion_per_naga": "3",
-        "radius": "900"
+        "radius": "900",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_show_in_guides dota_ability_behavior_skip_for_keybinds",
+        "abilityunitdamagetype": "damage_type_none",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -782,6 +785,7 @@
         "tooltip_incoming_damage_total_pct": "350",
         "images_count": "3",
         "invuln_duration": "0.5",
+        "abilitybehavior": "dota_ability_behavior_no_target",
         "abilitycooldown": "40 35 30 25",
         "abilitymanacost": "75 90 105 120"
       },
@@ -811,6 +815,11 @@
         "duration": "2.75 3.5 4.25 5",
         "net_speed": "1500",
         "fake_ensnare_distance": "900",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitymanacost": "70 80 90 100",
         "abilitycooldown": "21 18 15 12",
         "abilitycastrange": "500 525 550 575"
@@ -840,7 +849,11 @@
         "armor_reduction": "-2 -4 -6 -8",
         "damage": "30 40 50 60",
         "radius": "300",
-        "duration": "4"
+        "duration": "4",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes"
       },
       "valuesInfo": {
         "descriptions": {
@@ -849,7 +862,7 @@
           "duration": "DURATION:"
         },
         "values": {
-          "armor_reduction": "-2 / -4 / -6 / -8",
+          "armor_reduction": "2 / 4 / 6 / 8",
           "damage": "30 / 40 / 50 / 60",
           "duration": "4"
         }
@@ -876,6 +889,9 @@
         "heal_pct": "1 2 3",
         "duration": "7",
         "animation_rate": "0.55",
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "1000 1200 1400",
         "abilitymanacost": "150 250 350",
         "abilitycooldown": "160 130 100"
@@ -892,6 +908,87 @@
           "duration": "7"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "naga_siren_reel_in": {
+      "name": "Reel In",
+      "lore": "Even the youngest Slithereen are well schooled in trawling for prey with nothing but their wits and nets.",
+      "description": "CHANNELED - Naga Siren channels for up to %AbilityChannelTime% seconds, pulling all units affected by Naga's Ensnare in a %radius% range towards her at a speed of %pull_strength%.",
+      "scepter_description": "Allows Reel In to affect Spell Immune units.",
+      "values": {
+        "radius": "1400",
+        "pull_strength": "200",
+        "min_pull_distance": "100",
+        "damage_ensnare_multiple": "4",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_channelled dota_ability_behavior_hidden",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitycastrange": "1400",
+        "abilitycooldown": "8",
+        "abilitymanacost": "0",
+        "abilitychanneltime": "5"
+      },
+      "valuesInfo": {
+        "descriptions": {},
+        "values": {}
+      },
+      "talentIcon": "naga_siren/4"
+    },
+    "naga_siren_harpoon": {
+      "name": "Harpoon",
+      "description": "Fires a harpoon at the target enemy, pulling the wielder and the target towards each other within attacking range.",
+      "abilitycastrange": "CAST RANGE:",
+      "values": {
+        "pull_duration": "0.3",
+        "pull_distance_pct": "35",
+        "min_distance": "100",
+        "max_distance": "1000",
+        "push_length": "600",
+        "projectile_speed": "2000",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_hidden",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitycastrange": "700",
+        "abilitycooldown": "18",
+        "abilitymanacost": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "abilitycastrange": "CAST RANGE:"
+        },
+        "values": {
+          "abilitycastrange": "700"
+        }
+      },
+      "talentIcon": "naga_siren/9"
+    }
+  },
+  "talent_affects": {
+    "naga_siren_ensnare": {
+      "net_speed": [
+        7
+      ]
+    },
+    "naga_siren_mirror_image": {
+      "incoming_damage": [
+        17
+      ]
+    },
+    "naga_siren_rip_tide": {
+      "damage": [
+        15
+      ],
+      "armor_reduction": [
+        6
+      ]
+    },
+    "naga_siren_song_of_the_siren": {
+      "heal_pct": [
+        12
+      ]
     }
   },
   "characteristics": {
@@ -913,5 +1010,6 @@
     "armorphysical": "5.2",
     "baseattackspeed": "125",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Able to capitivate and disable enemies with her song"
 }

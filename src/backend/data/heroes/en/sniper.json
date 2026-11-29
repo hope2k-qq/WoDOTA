@@ -752,7 +752,9 @@
       "values": {
         "bonus_damage_for_range_hero_levelup": "0.025",
         "bonus_damage_for_range": "0.75",
-        "bonus_damage_distance": "100"
+        "bonus_damage_distance": "100",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_not_learnable",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -787,19 +789,27 @@
         "damage_delay": "1.2",
         "slow_duration": "2",
         "abilitycharges": "3",
+        "abilitybehavior": "dota_ability_behavior_aoe | dota_ability_behavior_point dota_ability_behavior_ignore_backswing",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "1800",
         "abilitycooldown": "0",
         "abilitymanacost": "75"
       },
       "valuesInfo": {
         "descriptions": {
+          "abilitycharges": "MAX CHARGES:",
+          "abilitychargerestoretime": "BASE CHARGE RESTORE TIME:",
           "slow_movement_speed": "%MOVEMENT SLOW:",
           "radius": "RADIUS:",
           "shrapnel_damage": "DAMAGE:",
           "duration": "DURATION:"
         },
         "values": {
-          "slow_movement_speed": "-12 / -18 / -24 / -30",
+          "abilitycharges": "3",
+          "abilitychargerestoretime": "35",
+          "slow_movement_speed": "12 / 18 / 24 / 30",
           "radius": "400 / 425 / 450 / 475",
           "shrapnel_damage": "30 / 45 / 60 / 75",
           "duration": "10"
@@ -819,7 +829,11 @@
         "proc_chance": "40",
         "knockback_distance": "50",
         "slow": "-100",
-        "slow_duration": "0.2 0.3 0.4 0.5"
+        "slow_duration": "0.2 0.3 0.4 0.5",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -855,6 +869,10 @@
         "bonus_vision": "500 750 1000 1250",
         "view_restrict": "140",
         "passive_attack_range_bonus": "80 120 160 200",
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "0",
         "abilitycooldown": "20 18 16 14",
         "abilitymanacost": "50"
@@ -892,6 +910,12 @@
         "projectile_speed": "2500",
         "cooldown_reduction_on_kill": "0 5 10",
         "bonus_range": "0",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_normal_when_stolen",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spelldispellabletype": "spell_dispellable_no",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilityunitdamagetype": "damage_type_magical",
         "abilitycastrange": "3000",
         "abilitycooldown": "20 15 10",
         "abilitymanacost": "175"
@@ -906,6 +930,205 @@
           "bonus_range": "0"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "sniper_molotov_grenade": {
+      "name": "Molotov Cocktail",
+      "description": "The hero throws a grenade at the target area, setting enemies on fire and dealing magic damage.",
+      "lore": "WARNING: IN CASE OF DANGER, PULL THE PIN",
+      "damage": "%MAX HEALTH DAMAGE:",
+      "radius": "RADIUS:",
+      "debuff_duration": "BURN DURATION:",
+      "duration": "AREA DURATION:",
+      "values": {
+        "duration": "8",
+        "debuff_duration": "2",
+        "damage": "2 3 4",
+        "radius": "375",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_not_learnable dota_ability_behavior_hidden",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycooldown": "20",
+        "abilitymanacost": "50",
+        "abilitycastrange": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "AREA DURATION:",
+          "debuff_duration": "BURN DURATION:",
+          "damage": "%MAX HEALTH DAMAGE:",
+          "radius": "RADIUS:"
+        },
+        "values": {
+          "duration": "8",
+          "debuff_duration": "2",
+          "damage": "2 / 3 / 4",
+          "radius": "375"
+        }
+      },
+      "talentIcon": "sniper/3"
+    },
+    "sniper_smoke_grenade": {
+      "name": "Smoke Grenade",
+      "description": "The hero throws a grenade at the target area, creating a smoke screen. Enemies inside miss their attacks and cannot use abilities.",
+      "lore": "WARNING: IN CASE OF DANGER, PULL THE PIN",
+      "chance": "%MISS CHANCE:",
+      "radius": "RADIUS:",
+      "duration": "DURATION:",
+      "values": {
+        "duration": "8",
+        "chance": "100",
+        "radius": "375",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_not_learnable dota_ability_behavior_hidden",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycooldown": "20",
+        "abilitymanacost": "50",
+        "abilitycastrange": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "DURATION:",
+          "chance": "%MISS CHANCE:",
+          "radius": "RADIUS:"
+        },
+        "values": {
+          "duration": "8",
+          "chance": "100",
+          "radius": "375"
+        }
+      },
+      "talentIcon": "sniper/10"
+    },
+    "sniper_concussive_grenade": {
+      "name": "Concussive Grenade",
+      "description": "The hero launches a grenade at a target area, knocking himself back in the opposite direction. Deals magic damage to enemies, knocks them away from the center, applies disarm, and slows their movement.",
+      "lore": "WARNING: IN CASE OF DANGER, PULL THE PIN",
+      "damage": "DAMAGE:",
+      "radius": "RADIUS:",
+      "slow": "%MOVEMENT SLOW:",
+      "debuff_duration": "SLOW DURATION:",
+      "knockback_distance": "KNOCKBACK DISTANCE:",
+      "shard_description": "Reduces cooldown, increases damage, and allows the knockback to affect Sniper as well.",
+      "values": {
+        "damage": "50",
+        "attack_damage": "50 100 150",
+        "radius": "375",
+        "slow": "-50",
+        "debuff_duration": "3",
+        "knockback_height": "100",
+        "knockback_distance": "475",
+        "knockback_duration": "0.4",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_root_disables dota_ability_behavior_not_learnable dota_ability_behavior_hidden",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycooldown": "20",
+        "abilitymanacost": "50",
+        "abilitycastrange": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage": "DAMAGE:",
+          "radius": "RADIUS:",
+          "slow": "%MOVEMENT SLOW:",
+          "debuff_duration": "SLOW DURATION:",
+          "knockback_distance": "KNOCKBACK DISTANCE:"
+        },
+        "values": {
+          "damage": "50",
+          "radius": "375",
+          "slow": "50",
+          "debuff_duration": "3",
+          "knockback_distance": "475"
+        }
+      },
+      "talentIcon": "sniper/16"
+    },
+    "sniper_flashbang_grenade": {
+      "name": "Flashbang Grenade",
+      "description": "The hero throws a grenade at the target area, reducing enemy vision and stunning them.",
+      "lore": "WARNING: IN CASE OF DANGER, PULL THE PIN",
+      "stun_duration": "STUN DURATION:",
+      "radius": "RADIUS:",
+      "vision_debuff": "%VISION REDUCTION:",
+      "values": {
+        "stun_duration": "1.5",
+        "vision_debuff": "-75",
+        "radius": "375",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_not_learnable dota_ability_behavior_hidden",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycooldown": "20",
+        "abilitymanacost": "50",
+        "abilitycastrange": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "stun_duration": "STUN DURATION:",
+          "vision_debuff": "%VISION REDUCTION:",
+          "radius": "RADIUS:"
+        },
+        "values": {
+          "stun_duration": "1.5",
+          "vision_debuff": "75",
+          "radius": "375"
+        }
+      },
+      "talentIcon": "sniper/17"
+    }
+  },
+  "talent_affects": {
+    "sniper_assassinate": {
+      "damage": [
+        21
+      ],
+      "bonus_range": [
+        11
+      ]
+    },
+    "sniper_headshot": {
+      "damage": [
+        2
+      ],
+      "knockback_distance": [
+        7
+      ],
+      "slow_duration": [
+        7
+      ]
+    },
+    "sniper_shrapnel": {
+      "damage_delay": [
+        18
+      ],
+      "radius": [
+        19
+      ],
+      "duration": [
+        18
+      ],
+      "shrapnel_damage": [
+        18,
+        19
+      ]
+    },
+    "sniper_take_aim": {
+      "duration": [
+        9
+      ]
     }
   },
   "characteristics": {
@@ -927,5 +1150,6 @@
     "armorphysical": "4.2",
     "baseattackspeed": "125",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Picks off his enemies from afar"
 }

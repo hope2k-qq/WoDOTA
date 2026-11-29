@@ -759,7 +759,10 @@
         "radius_base_hero_levelup": "10",
         "radius_base": "300",
         "multiplier": "2",
-        "radius_treant": "1200"
+        "radius_treant": "1200",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_not_learnable dota_ability_behavior_force_no_innate_ui dota_ability_behavior_hidden",
+        "spelldispellabletype": "spell_dispellable_no",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -803,16 +806,25 @@
         "radius": "150",
         "sprout_damage": "70 130 190 250",
         "sprout_damage_radius": "275",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_point",
+        "abilityunittargetteam": "dota_unit_target_team_both",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
         "abilitycastrange": "625 700 775 850",
+        "abilitychargerestoretime": "14 12 10 8",
         "abilitymanacost": "70 80 90 100"
       },
       "valuesInfo": {
         "descriptions": {
+          "abilitycharges": "МАКСИМУМ ЗАРЯДІВ:",
+          "abilitychargerestoretime": "БАЗОВИЙ ЧАС ВІДНОВЛЕННЯ ЗАРЯДУ:",
           "duration": "ТРИВАЛЬНІСТЬ:",
           "sprout_damage": "УРОН:",
           "abilitycastrange": "ДАЛЬНІСТЬ ЗАСТОСУВАННЯ:"
         },
         "values": {
+          "abilitycharges": "1",
+          "abilitychargerestoretime": "14 / 12 / 10 / 8",
           "duration": "2.5 / 3 / 3.5 / 4",
           "sprout_damage": "70 / 130 / 190 / 250",
           "abilitycastrange": "625 / 700 / 775 / 850"
@@ -830,6 +842,8 @@
       "values": {
         "buff_duration": "15",
         "barrier": "70 130 190 250",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_normal_when_stolen dota_ability_behavior_root_disables",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "0",
         "abilitycooldown": "65 50 35 20",
         "abilitymanacost": "50 60 70 80"
@@ -869,6 +883,7 @@
         "treant_vision_day": "500",
         "treant_vision_night": "500",
         "treant_movespeed": "300 315 330 345",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe",
         "abilitycastrange": "750",
         "abilitycooldown": "45 40 35 30",
         "abilitymanacost": "85 90 95 100"
@@ -912,6 +927,12 @@
         "kill_damage": "0",
         "kill_damage_duration": "0",
         "radius": "1800",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_point",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilityunitdamagetype": "damage_type_magical",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_creep",
         "abilitycastrange": "0",
         "abilitycooldown": "85",
         "abilitymanacost": "130 160 190"
@@ -926,6 +947,72 @@
           "damage_percent_add": "10"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "nature's_prophet_curse_of_the_forest": {
+      "name": "Curse of the Oldgrowth",
+      "lore": "Навіть могутній лісовий пророк не обдарований всевидінням, і тому йому доводиться покладатися на розвідку та допомогу розгалуженої мережі багаторічних друзів.",
+      "description": "Накладає пристріт на всіх ворожих героїв у радіусі%range%: вони стають видно в тумані війни, сповільнюються і отримують періодичну шкоду, що залежить від кількості дерев в радіусі %radius%.",
+      "duration": "ТРИВАЛЬНІСТЬ:",
+      "damage_per_tree": "УРОН У СЕКУНДУ ЗА ДЕРЕВО:",
+      "slow_per_tree": "%ЗАУВАГА ЗА ДЕРЕВО:",
+      "values": {
+        "duration": "7",
+        "damage_per_tree": "11",
+        "slow_per_tree": "-5",
+        "radius": "250",
+        "range": "600",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilitycooldown": "18",
+        "abilitymanacost": "80"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "ТРИВАЛЬНІСТЬ:",
+          "damage_per_tree": "УРОН У СЕКУНДУ ЗА ДЕРЕВО:",
+          "slow_per_tree": "%ЗАУВАГА ЗА ДЕРЕВО:"
+        },
+        "values": {
+          "duration": "7",
+          "damage_per_tree": "11",
+          "slow_per_tree": "5"
+        }
+      },
+      "talentIcon": "nature's_prophet/15"
+    }
+  },
+  "talent_affects": {
+    "nature's_prophet_spirit_of_the_forest": {
+      "radius_base": [
+        11
+      ],
+      "damage_per_tree_pct": [
+        11
+      ]
+    },
+    "nature's_prophet_sprout": {
+      "duration": [
+        20
+      ],
+      "sprout_damage": [
+        17
+      ]
+    },
+    "nature's_prophet_teleportation": {
+      "barrier": [
+        8
+      ]
+    },
+    "nature's_prophet_wrath_of_nature": {
+      "radius": [
+        14
+      ]
     }
   },
   "characteristics": {
@@ -947,5 +1034,6 @@
     "armorphysical": "3.7",
     "baseattackspeed": "122",
     "attackrate": "1.5"
-  }
+  },
+  "description": "За бажанням може телепортуватися на будь-яку точку мапи"
 }

@@ -34,6 +34,7 @@ assets/patches/
 | `items.txt` | fallback характеристик предметов (чего нет в custom) |
 | `abilities_{russian,english,ukrainian}.txt` | полная база локализации для описаний нейтралок/новых предметов (с подстановкой значений) |
 | `talents_list.lua` | таблица талантов (`herotalents`) |
+| `util.js` | panorama-скрипт карты: таблица `RUNE_VALUES` — значения всех рун по уровням (категория «Арена», см. ниже) |
 | `npc_units_custom.txt` | нейтральные крипы `npc_woda_creep*`: все характеристики + `Ability1..N` (привязка их способностей к крипам; общая способность → ко ВСЕМ крипам, у кого она есть); имена крипов — токены в `addon_*` по id юнита |
 | `shop_items_information.js`, `talents.lua` | **не отслеживаются** |
 
@@ -93,6 +94,54 @@ assets/patches/
 (2) **база патча** `source/abilities_{russian,english,ukrainian}.txt`. Нужен реальный
 ru/en текст; если описания/шаблона нет — `null` (у энхансментов его обычно нет).
 Неизвестные `%переменные%` (нет такого поля) остаются как есть — видно при вычитке.
+
+### Арена: руны
+
+`arena` — категория изменений **самого режима**: не героя и не предмета. В выводе
+идёт **сразу после `general`**, перед нейтральными крипами. Сейчас в ней один
+подраздел — `runes`.
+
+**Откуда берутся значения.** Все руны лежат одной таблицей `RUNE_VALUES` в
+panorama-скрипте карты `util.js` (в VPK — `panorama/layout/custom_game/scripts/util.vjs_c`,
+`Source2Viewer` при распаковке с `-d` превращает его в `util.js`):
+
+```js
+rune_hunter: {values: [50, 100, 150, 200, 250], values_ranged: [100, 200, 300, 400, 500], suffix: ""},
+rune_radius: {values: [50, 100, 150, 200, 250], suffix: ""},
+```
+
+Больше нигде в читаемом виде этих чисел нет:
+- `scripts/vscripts/modifiers/runes/modifier_rune_*.lua` — по файлу на руну, значения
+  захардкожены в каждом (`local VALUES = {...}`), то есть 41 файл вместо одного;
+- `scripts/vscripts/configs/runes_list.lua` — завёрнут в `decrypt(...)`: AES, ключ карта
+  получает со своего сервера в рантайме, в VPK его нет.
+
+Поэтому источник один — `util.js`, и разбирается он текстом (`parseRunes` в
+`buildSnapshot.js`): гонять JS-парсер ради одной таблицы незачем, а `eval` чужого
+файла — тем более. Нет `util.js` в `source/` — категория пропускается целиком, её
+изменения уходят в `skipped.json` с `reason: "no-util-js"`.
+
+**Структура карточки** — как у таланта: `rune_id`, `name` (токен `rune_<id>` из
+`addon_*.txt`), `image`, `rune_notes[]`. В ноте — `parameter`, сырые
+`old_raw_value`/`new_raw_value` и шаблон `note` по языкам, который вычитывается
+руками (см. `assets/patches/README.md`). Руна, появившаяся в патче, помечается
+`is_new`.
+
+Разбираемые параметры (`RUNE_PARAM_LABEL` в `renderChangelog.js`):
+
+| Параметр | Подпись | Что значит |
+|----------|---------|------------|
+| `values` | Значения по уровням | основной массив, 5 значений по стакам руны |
+| `values_ranged` | Значения для героев дальнего боя | появляется, когда руну разделили на мили/рейндж |
+| `suffix` | Единица измерения | `%` или пусто |
+
+Значения массива склеиваются через `/` — `50/100/150/200/250`, как они подписаны
+в самой игре. Поля, которых нет в таблице выше, молча пропускаются: добавлять
+новый параметр = добавить ему подпись на четырёх языках.
+
+**Картинки.** Кандидат — `runes/<rune_id>.webp` в бакете; нет такой — мягкий откат
+на `pages/patches/standard_ability.webp`. В игре иконки лежат в
+`panorama/images/custom_game/runes/<rune_id>.png`, в бакет они пока не выгружены.
 
 ### Чья способность (герой / босс / глобально)
 
@@ -200,6 +249,7 @@ node scripts/patches/index.js publish-all           # publish каждому, у
 | `localization`      | `addon_{russian,english,ukrainian}.txt`            | тексты (ru/en/uk)                      |
 | `baseLocalization`  | `abilities_{russian,english,ukrainian}.txt`        | база для описаний предметов/нейтралок  |
 | `talents`           | `talents_list.lua`                                 | таблица `herotalents`                  |
+| `runes`             | `util.js`                                          | значения рун из `RUNE_VALUES`          |
 | `present`           | (наличие файлов)                                   | флаги для пропуска категорий           |
 
 `←` — fallback. Суффикс `_custom` игнорируется при сравнении id
@@ -223,7 +273,10 @@ node scripts/patches/index.js publish-all           # publish каждому, у
 
 ## Итоговый changelog (эндпоинт и changelog_*.json)
 
-Очищенный diff, сгруппированный по героям (стиль патчноутов Dota 2):
+Очищенный diff, сгруппированный по героям (стиль патчноутов Dota 2). Порядок
+секций: `general` → `arena` → `neutral_creeps` → `items` → `neutral_items` →
+`bosses` → `heroes`.
+- `arena.runes` — изменения рун, см. раздел «Арена: руны» выше;
 - `neutral_items` (нейтралки, перед `items`) и `items` (обычные) — см. раздел
   «Нейтральные предметы» выше;
 - `items` и `abilities` — сгруппированы по имени: `{ name, changes: [{label, old, new, direction?}] }`

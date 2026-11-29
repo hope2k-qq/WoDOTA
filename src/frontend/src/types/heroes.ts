@@ -44,12 +44,17 @@ export interface talentsDescription {
     [key: string]: string
 }
 
+export type TalentAffects = { [ability: string]: { [param: string]: number[] } };
+
 export interface HeroInformation {
+    description: string | null;
     innate: { [key: string]: AbilityData };
+    talent_abilities: { [key: string]: AbilityData };
     abilities: { [key: string]: AbilityData };
     characteristics: { [key: string]: string };
     talents_description: talentsDescription;
     talents_information: TalentsInformation;
+    talent_affects: TalentAffects | null;
 }
 
 export interface RenderTalentsProps {
@@ -65,6 +70,8 @@ export interface AbilitiesSectionProps {
     heroName: string;
     heroAbilities: { [key: string]: AbilityData } | null;
     heroInnate: { [key: string]: AbilityData } | null;
+    heroTalentAbilities: { [key: string]: AbilityData } | null;
+    talentAffects: TalentAffects | null;
 }
 
 

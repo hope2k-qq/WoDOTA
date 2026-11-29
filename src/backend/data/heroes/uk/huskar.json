@@ -760,7 +760,10 @@
     "huskar_blood_magic": {
       "name": "Кривава магія",
       "description": "Англійською: <b><font color='#F2A93E'>Blood Magic</font></b>\\nУ Хускара немає мани. Витрата мани на предмети замінюється витратою здоров’я.<br/><br/>Витрати здоров’я в Хускара — це магічна шкода, яку можна зменшити опором до магії.",
-      "values": {},
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_show_in_guides dota_ability_behavior_skip_for_keybinds",
+        "abilityunitdamagetype": "damage_type_none"
+      },
       "valuesInfo": {
         "descriptions": {},
         "values": {}
@@ -787,7 +790,11 @@
         "disarm_duration": "1.5 2 2.5 3",
         "knockback_distance": "400",
         "knockback_duration": "1",
-        "abilitycooldown": "17 15 13 11"
+        "abilitycooldown": "17 15 13 11",
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no"
       },
       "valuesInfo": {
         "descriptions": {
@@ -821,10 +828,18 @@
       "duration": "ТРИВАЛІСТЬ:",
       "health_cost": "%ВИТРАТА МАКС. ЗДОРОВ’Я:",
       "values": {
+        "health_cost_damage_type": "damage_type_magical",
         "health_cost": "2",
+        "burn_damage_max_pct_damage_type": "damage_type_magical",
         "burn_damage_max_pct": "0.25",
         "burn_damage": "5 10 15 20",
         "duration": "9",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_autocast dota_ability_behavior_attack",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "450",
         "abilitycooldown": "0",
         "abilitymanacost": "0"
@@ -869,7 +884,11 @@
         "maximum_attack_speed": "85 110 135 160",
         "maximum_health_regen": "12.5 20 27.5 35",
         "maximum_magic_resist": "7.5 10 12.5 15",
-        "hp_threshold_max": "10"
+        "hp_threshold_max": "10",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -911,10 +930,17 @@
         "charge_speed": "1200",
         "tooltip_health_damage": "16 19 22",
         "immunity_resist": "60",
+        "tooltip_health_cost_percent_damage_type": "damage_type_magical",
         "tooltip_health_cost_percent": "16 19 22",
         "movespeed": "-60",
         "attack_speed": "-60 -100 -140",
         "slow_duration_tooltip": "3 4 5",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_creep",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycooldown": "16 14 12",
         "abilitymanacost": "0",
         "abilitycastrange": "550"
@@ -930,11 +956,63 @@
         "values": {
           "tooltip_health_damage": "16 / 19 / 22",
           "tooltip_health_cost_percent": "16 / 19 / 22",
-          "movespeed": "-60 / -60 / -60",
-          "attack_speed": "-60 / -100 / -140",
+          "movespeed": "60 / 60 / 60",
+          "attack_speed": "60 / 100 / 140",
           "slow_duration_tooltip": "3 / 4 / 5"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "huskar_berserkers_blood_reverse": {
+      "name": "Reverse Berserker's Blood",
+      "description": "Чим вище здоров'я, тим сильніший герой. Збільшує його швидкість атаки, опір магії та відновлення здоров'я залежно від поточного здоров'я. Відновлення дорівнює частці від спритності героя.",
+      "maximum_attack_speed": "МАКС. ШВИДКІСТЬ АТАКИ:",
+      "maximum_health_regen": "%МАКС. ВІДНОВЛЕННЯ ВІД спритності:",
+      "maximum_magic_resist": "%МАКС. ОПІР МАГІЇ:",
+      "hp_threshold_max": "ЗДОРОВ'Я ДЛЯ МАКС. ЕФЕКТУ:",
+      "values": {
+        "maximum_attack_speed": "50 75 100",
+        "maximum_health_regen": "15 20 25",
+        "maximum_magic_resist": "15 20 25",
+        "hp_threshold_max": "88",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero",
+        "isbreakable": "1"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "maximum_attack_speed": "МАКС. ШВИДКІСТЬ АТАКИ:",
+          "maximum_health_regen": "%МАКС. ВІДНОВЛЕННЯ ВІД спритності:",
+          "maximum_magic_resist": "%МАКС. ОПІР МАГІЇ:",
+          "hp_threshold_max": "ЗДОРОВ'Я ДЛЯ МАКС. ЕФЕКТУ:"
+        },
+        "values": {
+          "maximum_attack_speed": "50 / 75 / 100",
+          "maximum_health_regen": "15 / 20 / 25",
+          "maximum_magic_resist": "15 / 20 / 25",
+          "hp_threshold_max": "88"
+        }
+      },
+      "talentIcon": "huskar/8"
+    }
+  },
+  "talent_affects": {
+    "huskar_berserkers_blood_reverse": {
+      "maximum_attack_speed": [
+        9
+      ]
+    },
+    "huskar_burning_spear": {
+      "burn_damage": [
+        16
+      ]
+    },
+    "huskar_life_break": {
+      "health_cost_percent": [
+        15
+      ]
     }
   },
   "characteristics": {
@@ -956,5 +1034,6 @@
     "armorphysical": "4.3",
     "baseattackspeed": "120",
     "attackrate": "1.6"
-  }
+  },
+  "description": "Жертвує своїм здоров’ям задля більшої шкоди"
 }

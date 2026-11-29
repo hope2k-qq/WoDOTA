@@ -1,0 +1,614 @@
+{
+  "hero": "spectre",
+  "patches": [
+    {
+      "version": "2.00a",
+      "patch_number": "2.00a",
+      "patch_name": "2.00a",
+      "patch_timestamp": 1782993600,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_spectre_11",
+            "image": "spectre_11.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Haunt now also affects 1 nearest creep"
+              }
+            ],
+            "talent_text": "Haunt Cooldown Reduction: 30/60/90 sec.\n\nHaunt also affects 1 nearest creep."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_spectre_19",
+            "image": "spectre_19.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "Shadow Step can now also be used on creeps"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Removes Haunt. </font></b>\n\nShadow Step can be used on creeps.\n\nCasting Reality launches a Spectral Dagger at the target.\n\nMana: 300/600/900"
+          }
+        ]
+      }
+    },
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [
+        {
+          "parameter": "StatusHealthRegen",
+          "note": "Base health regen increased by 0.5",
+          "icon": "/health_regen.png"
+        },
+        {
+          "parameter": "MovementSpeed",
+          "note": "Movement speed increased from 290 to 295",
+          "icon": "/icon_movement_speed.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "spectre_desolate_custom",
+          "name": "Desolate",
+          "image": "spectre_desolate.webp",
+          "innate": true,
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Now an innate ability. Passive, upgrades with hero level"
+            },
+            {
+              "parameter": "bonus_damage",
+              "note": "Bonus damage changed from 20/25/30/35 to 23 + 1 per hero level"
+            },
+            {
+              "parameter": "radius",
+              "note": "Radius decreased from 400 to 350"
+            }
+          ]
+        },
+        {
+          "ability_id": "spectre_spectral_dagger_custom",
+          "name": "Spectral Dagger",
+          "image": "spectre_spectral_dagger.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "No longer applies Desolate to the target"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana cost decreased from 130/140/150/160 to 100/110/120/130"
+            },
+            {
+              "parameter": "damage",
+              "note": "Damage rescaled from 70/120/170/220 to 80/120/160/200"
+            },
+            {
+              "parameter": "bonus_movespeed",
+              "note": "Movement speed change increased from 10%/12%/14%/16% to 10%/14%/18%/22%"
+            }
+          ]
+        },
+        {
+          "ability_id": "spectre_dispersion_custom",
+          "name": "Dispersion",
+          "image": "spectre_dispersion.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage_reflection_pct",
+              "note": "Reflected damage decreased from 6%/7%/8%/9% to 4.5%/6%/7.5%/9%"
+            },
+            {
+              "parameter": "min_radius",
+              "note": "Minimum radius decreased from 400 to 350"
+            },
+            {
+              "parameter": "max_radius",
+              "note": "Maximum radius decreased from 800 to 700"
+            },
+            {
+              "parameter": "Description",
+              "note": "No longer deals only 50% of Dispersion damage in Arena mode"
+            }
+          ]
+        },
+        {
+          "ability_id": "spectre_reality_custom",
+          "name": "Reality",
+          "image": "spectre_reality.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "No longer casts Spectral Dagger on the illusion's target"
+            },
+            {
+              "parameter": "Description",
+              "note": "Can now also be used on Shadow Step illusions"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Now costs 25 mana"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown decreased from 8s to 1.5s"
+            }
+          ]
+        },
+        {
+          "ability_id": "spectre_haunt_custom",
+          "name": "Haunt",
+          "image": "spectre_haunt.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "Now creates a spectral illusion next to every enemy hero instead of only the one closest to the target point"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown increased from 70/65/60s to 160/150/140s"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana cost rescaled from 150 to 125/150/175"
+            },
+            {
+              "parameter": "radius",
+              "note": "Search radius is now 1800"
+            },
+            {
+              "parameter": "duration",
+              "note": "Illusion duration rescaled from 5/6/7s to 6s"
+            },
+            {
+              "parameter": "illusion_damage_outgoing",
+              "note": "Illusion damage decreased from 40%/60%/80% to 30%/50%/70%"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_spectre_2",
+            "image": "spectre_2.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "Health and Mana Regeneration decreased from 4/8 to 3/6"
+              }
+            ],
+            "talent_text": "Health and Mana Regeneration: 3/6"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_spectre_11",
+            "image": "spectre_11.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Haunt cooldown reduction increased from 5/10/15s to 30/60/90s"
+              }
+            ],
+            "talent_text": "Reduces Haunt Cooldown: 30/60/90 sec."
+          },
+          {
+            "talent_id": "modifier_spectre_14",
+            "image": "spectre_14.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "«New active ability: Shadow Step. The hero teleports 300 units forward, leaving an illusion at the original position. Illusion damage: 30%. Illusion damage taken: 200%. Duration: 6 sec. Cooldown: 13 sec» replaced with «Shadow Step charges increase: 1»"
+              }
+            ],
+            "talent_text": "Increases Shadow Step Charges: 1"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_spectre_17",
+            "image": "spectre_17.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "«Spectral Dagger does not cost mana. Spectral Dagger Cooldown Reduction: 1/2 seconds» replaced with «Spectral Dagger Damage Increase: 50/100/150»"
+              }
+            ],
+            "talent_text": "Spectral Dagger Damage Increase: 50/100/150"
+          },
+          {
+            "talent_id": "modifier_spectre_15",
+            "image": "spectre_15.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "«After using Spectral Dagger, the hero leaves a Shadow Trail. Duration: 2/4/6 sec. Strength, Intelligence: 3/6/9» replaced with «Reduces Spectral Dagger Mana Cost: 30%/60%. Reduces Spectral Dagger Cooldown: 1/2 sec»"
+              }
+            ],
+            "talent_text": "Reduces Spectral Dagger Mana Cost: 30%/60%\n\nReduces Spectral Dagger Cooldown: 1/2 sec."
+          },
+          {
+            "talent_id": "modifier_spectre_18",
+            "image": "spectre_18.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Hero reveal radius on the Spectral Dagger trail decreased from 1200 to 800"
+              },
+              {
+                "note": "The movement speed bonus increased from 30 to 35"
+              }
+            ],
+            "talent_text": "Hero Reveal Radius on Spectral Dagger Trail: 800\n\nMovement Speed: 35"
+          },
+          {
+            "talent_id": "modifier_spectre_19",
+            "image": "spectre_19.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "Mana bonus decreased from 400/800/1200 to 300/600/900"
+              },
+              {
+                "note": "Casting Reality now launches a Spectral Dagger at the target"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Removes Haunt. </font></b>\n\nCasting Reality launches a Spectral Dagger at the target.\n\nMana: 300/600/900"
+          },
+          {
+            "talent_id": "modifier_spectre_20",
+            "image": "spectre_20.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "Enemy health restoration reduction on the Spectral Dagger trail increased from 10%/20% to 15%/30%"
+              }
+            ],
+            "talent_text": "Spectral Dagger Trail Reduces Enemy Health Regeneration: 15%/30%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.09",
+      "patch_number": "1.09",
+      "patch_name": "1.09",
+      "patch_timestamp": 1767528000,
+      "hero_notes": [
+        {
+          "parameter": "AttributePrimary",
+          "note": "Is now an Agility Hero",
+          "icon": "/agi.png"
+        },
+        {
+          "parameter": "AttributeBaseStrength",
+          "note": "Base Strength decreased from 22 to 20",
+          "icon": "/str.png"
+        },
+        {
+          "parameter": "AttributeStrengthGain",
+          "note": "Strength gain decreased from 2.2 to 2",
+          "icon": "/str.png"
+        },
+        {
+          "parameter": "AttributeBaseAgility",
+          "note": "Base Agility increased from 22 to 25",
+          "icon": "/agi.png"
+        },
+        {
+          "parameter": "AttributeAgilityGain",
+          "note": "Agility gain increased from 2.2 to 2.5",
+          "icon": "/agi.png"
+        },
+        {
+          "parameter": "AttributeBaseIntelligence",
+          "note": "Base Intelligence decreased from 22 to 20",
+          "icon": "/int.png"
+        },
+        {
+          "parameter": "AttributeIntelligenceGain",
+          "note": "Intelligence gain decreased from 2.2 to 2",
+          "icon": "/int.png"
+        },
+        {
+          "parameter": "AttackDamageMin",
+          "note": "Base damage increased by 2",
+          "icon": "/icon_damage.png"
+        },
+        {
+          "parameter": "BaseAttackSpeed",
+          "note": "Base attack speed increased from 90 to 110",
+          "icon": "/icon_base_attack_speed.png"
+        },
+        {
+          "parameter": "AttackRate",
+          "note": "Base attack time increased from 1.7 to 1.8",
+          "icon": "/icon_attack_time.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_spectre_6",
+            "image": "spectre_6.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Attack speed bonus decreased from 20/40 to 15/30"
+              }
+            ],
+            "talent_text": "Attack Speed: 15/30\n\nSpectre deals 2x damage with Desolate. Spectre's illusions no longer have Desolate."
+          },
+          {
+            "talent_id": "modifier_spectre_5",
+            "image": "spectre_5.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "Spectre Weakness spell damage amplification decreased from 10%/15%/20% to 5%/10%/15%"
+              }
+            ],
+            "talent_text": "New Passive Ability: Spectre Weakness\n\nWeakens enemies in an area with a radius of 600, causing them to take increased spell damage.\n\nAbility Damage Amplification: 5%/10%/15%"
+          },
+          {
+            "talent_id": "modifier_spectre_7",
+            "image": "spectre_7.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Dispersion reflected damage bonus decreased from 7% to 5%"
+              }
+            ],
+            "talent_text": "Dispersion Reflected Damage Increase: 5%"
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.08",
+      "patch_number": "1.08",
+      "patch_name": "1.08",
+      "patch_timestamp": 1762776000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_spectre_17",
+            "image": "spectre_17.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Shadow Trail duration increased from 2/3/4s to 2/4/6s"
+              }
+            ],
+            "talent_text": "After using Spectral Dagger, the hero leaves a Shadow Trail.\n\nDuration: 2/4/6 sec.\n\nStrength, Intelligence: 3/6/9"
+          },
+          {
+            "talent_id": "modifier_spectre_18",
+            "image": "spectre_18.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Movement speed bonus increased from 20 to 30"
+              }
+            ],
+            "talent_text": "Hero Reveal Radius on Shadow Trail: 1200\n\nMovement Speed: 30"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.07",
+      "patch_number": "1.07",
+      "patch_name": "1.07",
+      "patch_timestamp": 1758974400,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "spectre_spectral_dagger_custom",
+          "name": "Spectral Dagger",
+          "image": "spectre_spectral_dagger.webp",
+          "ability_notes": [
+            {
+              "parameter": "hero_path_duration",
+              "note": "Duration increased from 6s to 7s"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_spectre_17",
+            "image": "spectre_17.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "The Shadow Trail now appears only after casting Spectral Dagger"
+              },
+              {
+                "note": "Shadow Trail duration increased from 2s to 2/3/4s"
+              }
+            ],
+            "talent_text": "After using Spectral Dagger, the hero leaves a Shadow Trail.\n\nDuration: 2/3/4 sec.\n\nStrength, Intelligence: 3/6/9"
+          },
+          {
+            "talent_id": "modifier_spectre_18",
+            "image": "spectre_18.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Now also grants 20 movement speed"
+              }
+            ],
+            "talent_text": "Hero Reveal Radius on Shadow Trail: 1200\n\nMovement Speed: 20"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.03",
+      "patch_number": "1.03",
+      "patch_name": "1.03",
+      "patch_timestamp": 1748174400,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "spectre_haunt_custom",
+          "name": "Haunt",
+          "image": "spectre_haunt.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown decreased from 100/90/80s to 70/65/60s"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_spectre_11",
+            "image": "spectre_11.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Haunt cooldown reduction increased from 3/6/9s to 5/10/15s"
+              }
+            ],
+            "talent_text": "Haunt Cooldown Reduction: 5/10/15 seconds"
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_spectre_1",
+            "image": "spectre_1.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Strength and Agility increased from 3/6/9 to 4/8/12"
+              }
+            ],
+            "talent_text": "Strength, Agility: 4/8/12"
+          },
+          {
+            "talent_id": "modifier_spectre_6",
+            "image": "spectre_6.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Attack speed decreased from 30/60 to 20/40"
+              },
+              {
+                "parameter": null,
+                "note": "Desolate now deals double damage, but the hero's illusions no longer have it"
+              }
+            ],
+            "talent_text": "Attack Speed: 20/40\n\nSpectre deals 2x damage with Desolate. Spectre's illusions no longer have Desolate."
+          },
+          {
+            "talent_id": "modifier_spectre_5",
+            "image": "spectre_5.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Spectre Weakness spell damage amplification increased from 4%/8%/12% to 10%/15%/20%"
+              }
+            ],
+            "talent_text": "New Passive Ability: Specter Weakness\n\nWeakens enemies in a 600 radius area, causing them to take more damage from spells.\n\nSpell Damage Amplification: 10%/15%/20%"
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.00",
+      "patch_number": "1.00",
+      "patch_name": "1.00",
+      "patch_timestamp": 1740398400,
+      "hero_notes": [
+        {
+          "parameter": "AttributePrimary",
+          "note": "Is now a Universal Hero",
+          "icon": "/uni.png"
+        },
+        {
+          "parameter": "AttributeBaseStrength",
+          "note": "Base Strength increased from 20 to 22",
+          "icon": "/str.png"
+        },
+        {
+          "parameter": "AttributeStrengthGain",
+          "note": "Strength gain increased from 2 to 2.2",
+          "icon": "/str.png"
+        },
+        {
+          "parameter": "AttributeBaseAgility",
+          "note": "Base Agility decreased from 25 to 22",
+          "icon": "/agi.png"
+        },
+        {
+          "parameter": "AttributeAgilityGain",
+          "note": "Agility gain decreased from 2.5 to 2.2",
+          "icon": "/agi.png"
+        },
+        {
+          "parameter": "AttributeBaseIntelligence",
+          "note": "Base Intelligence increased from 20 to 22",
+          "icon": "/int.png"
+        },
+        {
+          "parameter": "AttributeIntelligenceGain",
+          "note": "Intelligence gain increased from 2 to 2.2",
+          "icon": "/int.png"
+        },
+        {
+          "parameter": "AttackDamageMin",
+          "note": "Base damage decreased by 2",
+          "icon": "/icon_damage.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    }
+  ]
+}

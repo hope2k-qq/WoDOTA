@@ -1,0 +1,194 @@
+{
+  "hero": "oracle",
+  "patches": [
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "oracle_prognosticate_custom",
+          "name": "Prognosticate",
+          "image": "abilities/innate_icon.png",
+          "innate": true,
+          "description": [
+            "The hero is able to see and reveal the location of all active runes on the map to allies."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "New innate ability. Passive."
+            }
+          ]
+        },
+        {
+          "ability_id": "oracle_fortunes_end_custom",
+          "name": "Fortune's End",
+          "image": "oracle_fortunes_end.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Fortune's End cooldown changed from 14/12/10/8s to 18/14/10/6s"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Fortune's End mana cost decreased from 100 to 80"
+            },
+            {
+              "parameter": "minimum_purge_duration",
+              "note": "Fortune's End minimum purge duration increased from 0.5s to 0.75s"
+            },
+            {
+              "parameter": "maximum_purge_duration",
+              "note": "Fortune's End maximum purge duration increased from 2.5s to 2.75s"
+            }
+          ]
+        },
+        {
+          "ability_id": "oracle_fates_edict_custom",
+          "name": "Fate's Edict",
+          "image": "oracle_fates_edict.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "Fate's Edict now both disarms the target and grants it 100% magic resistance, whether it is an ally or an enemy"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Fate's Edict cooldown changed from 20s to 34/28/22/16s"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Fate's Edict mana cost increased from 50 to 70"
+            },
+            {
+              "parameter": "duration",
+              "note": "Fate's Edict duration increased from 2/2.5/3/3.5s to 3/3.5/4/4.5s"
+            }
+          ]
+        },
+        {
+          "ability_id": "oracle_purifying_flames_custom",
+          "name": "Purifying Flames",
+          "image": "oracle_purifying_flames.webp",
+          "ability_notes": [
+            {
+              "parameter": "heal_per_second",
+              "note": "Purifying Flames healing per second increased from 11/22/33/44 to 15/25/35/45"
+            },
+            {
+              "parameter": "duration",
+              "note": "Purifying Flames duration increased from 9s to 10s"
+            }
+          ]
+        },
+        {
+          "ability_id": "oracle_false_promise_custom",
+          "name": "False Promise",
+          "image": "oracle_false_promise.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "False Promise cooldown changed from 90/80/70s to 110/85/60s"
+            },
+            {
+              "parameter": "duration",
+              "note": "False Promise duration decreased from 4/4.5/5s to 3.5/4.25/5s"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_oracle_5",
+            "image": "oracle_5.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "The reduction of all incoming damage under False Promise increased from 10%/20% to 15%/30%"
+              }
+            ],
+            "talent_text": "False Promise reduces all incoming damage: 15%/30%"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_oracle_21",
+            "image": "oracle_21.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "«New Passive Ability: Looking to the Future. Hero has a 13% chance to instantly respond to a enemy attack with a counterattack. Chance to Avoid Any Damage: 13%» replaced with «If False Promise is not on cooldown, then the ability will automatically trigger on 1 Health. At the end of the False Promise effect, the hero cannot die. Instead, he is left with 10% of his Max Health»"
+              }
+            ],
+            "talent_text": "If False Promise is not on cooldown, then the ability will automatically trigger on 1 Health.\n\nAt the end of the False Promise effect, the hero cannot die. Instead, he is left with 10% of his Max Health."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_oracle_17",
+            "image": "oracle_17.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "Rain of Destiny damage and healing per second increased from 15 to 30 plus 80% of Mana Regeneration"
+              },
+              {
+                "note": "Rain of Destiny radius increased from 600 to 650"
+              },
+              {
+                "note": "Rain of Destiny cooldown increased from 21s to 40s"
+              }
+            ],
+            "talent_text": "New Active Ability: Rain of Destiny\n\nThe hero summons rain around themselves that damages enemies and heals allies. All healing received under the rain is reduced for enemies and increased for allies.\n\nDamage/Healing per Second: 30 + 80% of Mana Regeneration\nHealing Modification: 15%\nDuration: 10 sec.\nRadius: 650\nCooldown: 40 sec.\nMana Cost: 150"
+          },
+          {
+            "talent_id": "modifier_oracle_14",
+            "image": "oracle_14.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "«If False Promise is not on cooldown, then the ability will automatically trigger on 1 Health. At the end of the False Promise effect, the hero cannot die. Instead, he is left with 10% of his Max Health» replaced with «New Passive Ability: Diviner's Deck. Upon gaining this ability and every 90 sec. thereafter, the hero draws a random tarot card. They always know which card will come next. Only one card can be active at a time. «Death»: 40% Spell Damage. «Fool»: 20% Gold Earned. «World»: 40% Intelligence. «Lovers»: 40% Healing Amplification. «Tower»: Barrier against all damage types with 400 health (restores if no damage is taken for 7 sec.)»"
+              }
+            ],
+            "talent_text": "New Passive Ability: Diviner's Deck\n\nUpon gaining this ability and every 90 sec. thereafter, the hero draws a random tarot card. They always know which card will come next. Only one card can be active at a time.\n\n<b>«Death»</b>: +40% Spell Damage\n<b>«Fool»</b>: +20% Gold Earned\n<b>«World»</b>: +40% Intelligence\n<b>«Lovers»</b>: +40% Healing Amplification\n<b>«Tower»</b>: Barrier against all damage types with 400 health (restores if no damage is taken for 7 sec.)"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.03",
+      "patch_number": "1.03",
+      "patch_name": "1.03",
+      "patch_timestamp": 1748174400,
+      "hero_notes": [
+        {
+          "parameter": "AttackRange",
+          "note": "Attack range increased from 620 to 625",
+          "icon": "/icon_attack_range.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "oracle_fates_edict_custom",
+          "name": "Fate's Edict",
+          "image": "oracle_fates_edict.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCastRange",
+              "note": "Cast range changed from 500/600/700/800 to 700"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    }
+  ]
+}

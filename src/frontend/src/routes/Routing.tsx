@@ -376,7 +376,7 @@ const LanguageSwitchingRoutes = () => {
     const { reloadData, language } = useMyData();
 
     useEffect(() => {
-        if (language !== lang) {
+        if (language && language !== lang) {
             document.documentElement.lang = lang;
             i18n.changeLanguage(lang);
             reloadData(lang);

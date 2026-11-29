@@ -61,7 +61,9 @@ export const HeroScenePage: React.FC<HeroScenePageProps> = ({ heroName }) => {
     return (
 
         <div className={styles.canvasContainer}>
-            <div className={styles.diagonalOverlay}></div>
+            <div className={styles.diagonalClip}>
+                <div className={styles.diagonalOverlay}></div>
+            </div>
             <video
                 preload="auto"
                 loop

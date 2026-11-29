@@ -748,7 +748,9 @@
       "mp_regen": "РЕГЕНЕРАЦІЯ МАНИ:",
       "values": {
         "secondary_stat_bonus_pct": "30",
-        "damage_stat_bonus_pct": "15"
+        "damage_stat_bonus_pct": "15",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_show_in_guides dota_ability_behavior_skip_for_keybinds",
+        "abilityunitdamagetype": "damage_type_none"
       },
       "valuesInfo": {
         "descriptions": {
@@ -798,11 +800,19 @@
         "creep_damage_pct": "0",
         "artifice_duration_override": "0",
         "artifice_pct_effectiveness": "0",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_dont_resume_movement dota_ability_behavior_vector_targeting",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "850",
         "abilitymanacost": "75 80 85 90"
       },
       "valuesInfo": {
         "descriptions": {
+          "abilitycharges": "МАКСИМУМ ЗАРЯДІВ:",
+          "abilitychargerestoretime": "БАЗОВИЙ ЧАС ВІДНОВЛЕННЯ ЗАРЯДУ:",
           "remnant_watch_distance": "ДАЛЬНІСТЬ ПОШУКУ ЦІЛІ:",
           "activation_delay": "ЧАС ДО АКТИВАЦІЇ:",
           "impact_damage": "ШКОДА:",
@@ -810,6 +820,8 @@
           "duration": "ЧАС ІСНУВАННЯ КОПІЇ:"
         },
         "values": {
+          "abilitycharges": "1",
+          "abilitychargerestoretime": "17 / 15 / 13 / 11",
           "remnant_watch_distance": "450",
           "activation_delay": "0.4",
           "impact_damage": "90 / 140 / 190 / 240",
@@ -846,7 +858,13 @@
         "artifice_duration_override_tooltip": "0",
         "artifice_pct_effectiveness_tooltip": "0",
         "artifice_extra_offset": "0",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_root_disables",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitycooldown": "20 17 14 11",
+        "abilitydamage": "105 185 265 345",
         "abilitymanacost": "120"
       },
       "valuesInfo": {
@@ -889,11 +907,17 @@
         "silence_duration_scepter": "2",
         "abilitycharges": "1",
         "abilitychargerestoretime": "18",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_ignore_backswing",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "0",
         "abilitymanacost": "115 120 125 130"
       },
       "valuesInfo": {
         "descriptions": {
+          "abilitycharges": "МАКСИМУМ ЗАРЯДІВ:",
+          "abilitychargerestoretime": "БАЗОВИЙ ЧАС ВІДНОВЛЕННЯ ЗАРЯДУ:",
           "radius": "РАДІУС ХВИЛІ:",
           "damage": "ШКОДА:",
           "buff_duration": "ТРИВАЛІСТЬ БАР’ЄРА:",
@@ -903,6 +927,8 @@
           "silence_duration_scepter": "ТРИВ. ЗНЕМОВЛЕННЯ:"
         },
         "values": {
+          "abilitycharges": "1",
+          "abilitychargerestoretime": "18",
           "radius": "500",
           "damage": "60 / 110 / 160 / 210",
           "buff_duration": "10",
@@ -926,26 +952,104 @@
         "abilitychargerestoretime": "25 20 15",
         "min_travel_distance": "200",
         "max_travel_distance": "800 900 1000",
+        "pop_damage_delay_damage_type": "damage_type_none",
         "pop_damage_delay": "1.25",
         "pop_damage": "130 230 330",
         "movement_slow_pct": "40 60 80",
         "ability_chance_pct": "0",
         "attack_chance_pct": "0",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_ignore_backswing dota_ability_behavior_root_disables",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
         "abilitycooldown": "0",
+        "abilitycharges": "2",
         "abilitymanacost": "90"
       },
       "valuesInfo": {
         "descriptions": {
+          "abilitycharges": "МАКСИМУМ ЗАРЯДІВ:",
+          "abilitychargerestoretime": "БАЗОВИЙ ЧАС ВІДНОВЛЕННЯ ЗАРЯДУ:",
           "max_travel_distance": "ДАЛЬНІСТЬ:",
           "pop_damage": "ШКОДА ВІД МІТКИ ПОРОЖНЕЧІ:",
           "movement_slow_pct": "%СПОВІЛЬНЕННЯ РУХУ:"
         },
         "values": {
+          "abilitycharges": "2",
+          "abilitychargerestoretime": "25 / 20 / 15",
           "max_travel_distance": "800 / 900 / 1000",
           "pop_damage": "130 / 230 / 330",
           "movement_slow_pct": "40 / 60 / 80"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "void_spirit_dissimilate_burst": {
+      "name": "Dissimilate Burst",
+      "description": "Після невеликої затримки здійснює вибух від здібності Dissimilate у вказаній точці.",
+      "abilitycastrange": "ДАЛЬНІСТЬ ЗАСТОСУВАННЯ:",
+      "damage": "%ШКОДА ВІД DISSIMILATE",
+      "radius": "РАДІУС:",
+      "delay": "ЗАТРИМКА ВИБУХУ:",
+      "values": {
+        "damage": "150",
+        "radius": "275",
+        "delay": "0.4",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_hidden dota_ability_behavior_aoe",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycastrange": "700",
+        "abilitymanacost": "120",
+        "abilitycooldown": "30"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage": "%ШКОДА ВІД DISSIMILATE",
+          "radius": "РАДІУС:",
+          "delay": "ЗАТРИМКА ВИБУХУ:",
+          "abilitycastrange": "ДАЛЬНІСТЬ ЗАСТОСУВАННЯ:"
+        },
+        "values": {
+          "damage": "150",
+          "radius": "275",
+          "delay": "0.4",
+          "abilitycastrange": "700"
+        }
+      },
+      "talentIcon": "void_spirit/21"
+    }
+  },
+  "talent_affects": {
+    "void_spirit_aether_remnant": {
+      "impact_damage": [
+        2
+      ]
+    },
+    "void_spirit_dissimilate_burst": {
+      "damage": [
+        18
+      ]
+    },
+    "void_spirit_dissimilate": {
+      "portals_per_ring": [
+        20
+      ],
+      "damage": [
+        18
+      ]
+    },
+    "void_spirit_resonant_pulse": {
+      "damage": [
+        15
+      ],
+      "base_absorb_amount": [
+        8
+      ]
     }
   },
   "characteristics": {
@@ -967,5 +1071,6 @@
     "armorphysical": "2.7",
     "baseattackspeed": "122",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Пересувається між вимірами для атак на ворогів"
 }

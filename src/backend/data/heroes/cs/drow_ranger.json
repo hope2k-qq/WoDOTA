@@ -754,7 +754,9 @@
         "radius": "1200",
         "trueshot_agi_bonus_hero_levelup": "0.4",
         "trueshot_agi_bonus": "4",
-        "trueshot_agi_bonus_allies_pct": "50"
+        "trueshot_agi_bonus_allies_pct": "50",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_force_no_innate_ui dota_ability_behavior_hidden dota_ability_behavior_not_learnable dota_ability_behavior_skip_for_keybinds",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -791,6 +793,12 @@
         "frost_arrows_movement_speed": "-15 -25 -35 -45",
         "damage": "12 18 24 30",
         "duration": "1.5",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_autocast dota_ability_behavior_attack",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunitdamagetype": "damage_type_physical",
         "abilitycastrange": "625",
         "abilitymanacost": "9 10 11 12"
       },
@@ -801,7 +809,7 @@
           "duration": "DURATION:"
         },
         "values": {
-          "frost_arrows_movement_speed": "-15 / -25 / -35 / -45",
+          "frost_arrows_movement_speed": "15 / 25 / 35 / 45",
           "damage": "12 / 18 / 24 / 30",
           "duration": "1.5"
         }
@@ -826,6 +834,9 @@
         "knockback_height": "0",
         "wave_length": "800",
         "bonus_movespeed": "0",
+        "abilitybehavior": "dota_ability_behavior_point",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "800",
         "abilitycooldown": "19 17 15 13",
         "abilitymanacost": "55"
@@ -879,6 +890,11 @@
         "arrow_angle": "50",
         "bypass_block": "1",
         "multishot_movespeed": "35",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_directional",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitychanneltime": "1.75",
         "abilitycooldown": "24 21 18 15",
         "abilitymanacost": "50 70 90 110"
@@ -914,7 +930,12 @@
         "agility_range": "1200",
         "split_range": "375",
         "split_damage_reduction": "50",
-        "disable_range": "300"
+        "disable_range": "300",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "abilityunitdamagetype": "damage_type_physical"
       },
       "valuesInfo": {
         "descriptions": {
@@ -926,6 +947,89 @@
           "bonus_damage": "25 / 35 / 45"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "drow_ranger_glacier": {
+      "name": "Glacier",
+      "description": "Drow creates a hill of ice beneath her, knocking away nearby enemies. Units on the hill gain flying vision and Drow and her ranged allies gain bonus attack range. Drow gains additional damage while on the Glacier and attacking targets below her.<br><br>The front of the hill obscures vision and cannot be moved through except by Drow. Does not interrupt Multishot when cast.",
+      "lore": "Traxex wasn't just adopted by the Drow, she was adopted by the lands they lived in.",
+      "shard_duration": "DURATION:",
+      "attack_range_bonus": "ATTACK RANGE BONUS:",
+      "multishot_arrow_bonus": "BONUS ARROWS PER WAVE:",
+      "damage_bonus": "%HIGH GROUND DAMAGE BONUS:",
+      "values": {
+        "shard_width": "180",
+        "shard_count": "5",
+        "shard_speed": "1200",
+        "shard_duration": "8",
+        "shard_angle_step": "40",
+        "shard_distance": "125",
+        "turn_rate_slow": "0",
+        "end_height": "128",
+        "hilltop_offset": "150",
+        "ramp_radius": "150",
+        "attack_range_bonus": "200",
+        "multishot_arrow_bonus": "1",
+        "knockback_duration": "0.1",
+        "knockback_distance": "225",
+        "knockback_height": "50",
+        "z_speed_override": "800",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilitycastrange": "400",
+        "abilitycooldown": "20",
+        "abilitymanacost": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "shard_duration": "DURATION:",
+          "attack_range_bonus": "ATTACK RANGE BONUS:",
+          "multishot_arrow_bonus": "BONUS ARROWS PER WAVE:"
+        },
+        "values": {
+          "shard_duration": "8",
+          "attack_range_bonus": "200",
+          "multishot_arrow_bonus": "1"
+        }
+      },
+      "talentIcon": "drow_ranger/21"
+    },
+    "drow_ranger_multishot_2": {
+      "name": "Multishot",
+      "description": "Channeling. Drow releases a flurry of arrows in continuous salvos, hitting enemies for extra damage and applying longer duration Frost Arrows.",
+      "wave_count": "WAVE COUNT:",
+      "arrow_count_per_wave": "ARROWS PER WAVE:",
+      "arrow_damage_pct": "%ARROW BASE DAMAGE BONUS:",
+      "arrow_slow_duration": "ARROW SLOW DURATION:",
+      "arrow_range_multiplier": "ARROW RANGE MULTIPLIER:",
+      "lore": "In the ranger's youth, learning to fire multiple arrows at once was considered a distracting frivolity. In the war of the Ancients, such technique has become strange necessity.",
+      "values": {},
+      "valuesInfo": {
+        "descriptions": {},
+        "values": {}
+      },
+      "talentIcon": "drow_ranger/12"
+    }
+  },
+  "talent_affects": {
+    "drow_ranger_frost_arrows": {
+      "damage": [
+        1,
+        3,
+        6
+      ]
+    },
+    "drow_ranger_multishot": {
+      "arrow_damage_pct": [
+        10
+      ],
+      "wave_count": [
+        11
+      ]
     }
   },
   "characteristics": {
@@ -947,5 +1051,6 @@
     "armorphysical": "4.2",
     "baseattackspeed": "125",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Zpomaluje nepřátele svými ledovými šípy"
 }

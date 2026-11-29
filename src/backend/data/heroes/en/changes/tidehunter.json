@@ -1,0 +1,356 @@
+{
+  "hero": "tidehunter",
+  "patches": [
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [
+        {
+          "parameter": "StatusManaRegen",
+          "note": "Base mana regen decreased by 0.5",
+          "icon": "/mana_regen.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "tidehunter_leviathans_catch",
+          "name": "Leviathan's Catch",
+          "image": "tidehunter_leviathans_catch.webp",
+          "innate": true,
+          "description": [
+            "Whenever an enemy hero is killed by Tidehunter or dies under his debuffs, a fish appears in their place; Tidehunter can eat the fish to permanently gain 3 Health, 2 Attack Range, and 1 Bonus Damage Block. Tidehunter eats a free fish every time he reaches an even hero level."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "New innate ability. Passive."
+            }
+          ]
+        },
+        {
+          "ability_id": "tidehunter_gush_custom",
+          "name": "Gush",
+          "image": "tidehunter_gush.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityChargeRestoreTime",
+              "note": "Charge restore time increased from 10s to 12s"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana cost decreased from 100/105/110/115 to 100"
+            },
+            {
+              "parameter": "gush_damage",
+              "note": "Damage rescaled from 110/160/210/260 to 100/160/220/280"
+            },
+            {
+              "parameter": "movement_speed",
+              "note": "Slow increased from 30% to 40%"
+            }
+          ]
+        },
+        {
+          "ability_id": "tidehunter_kraken_shell_custom",
+          "name": "Kraken Shell",
+          "image": "tidehunter_kraken_shell.webp",
+          "ability_notes": [
+            {
+              "parameter": "active_pct_effectiveness",
+              "note": "The ability can now be activated to double the damage block for 4 seconds at the cost of 40% movement speed"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Now costs 45 mana"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Now has a 30 second cooldown"
+            },
+            {
+              "parameter": "creep_reduction_penalty_pct",
+              "note": "Damage block against creeps is now reduced by 50%"
+            },
+            {
+              "parameter": "damage_reduction",
+              "note": "Damage block increased from 12/18/24/30 to 15/35/55/75"
+            },
+            {
+              "parameter": "cooldown_purge",
+              "note": "Removing negative effects no longer has a 7s cooldown"
+            }
+          ]
+        },
+        {
+          "ability_id": "tidehunter_anchor_smash_custom",
+          "name": "Anchor Smash",
+          "image": "tidehunter_anchor_smash.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown decreased from 8/7/6/5s to 7/6/5/4s"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana cost decreased from 45/50/55/60 to 40/45/50/55"
+            },
+            {
+              "parameter": "attack_damage",
+              "note": "Bonus damage decreased from 40/60/80/100 to 25/50/75/100"
+            },
+            {
+              "parameter": "damage_reduction",
+              "note": "Damage reduction rescaled from 10%/20%/30%/40% to 12.5%/15%/17.5%/20%"
+            },
+            {
+              "parameter": "radius",
+              "note": "Radius changed from 375 to Tidehunter's attack range plus 225"
+            }
+          ]
+        },
+        {
+          "ability_id": "tidehunter_ravage_custom",
+          "name": "Ravage",
+          "image": "tidehunter_ravage.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityDamage",
+              "note": "Damage increased from 250/350/450 to 275/375/475"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_tidehunter_16",
+            "image": "tidehunter_16.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "«Each attack on the hero has a chance to create a Ravage Tentacle near the enemy. Damage: 50% of Ravage. Stun: 50% of Ravage. Chance: 20%/40%/60%. Cooldown: 10/9/8 seconds. If Ravage is not learned, then:. Damage: 75. Stun: 1 seconds» replaced with «Increases Gush slow: 10%/20%/30%»"
+              }
+            ],
+            "talent_text": "Increases Gush slow: 10%/20%/30%"
+          },
+          {
+            "talent_id": "modifier_tidehunter_3",
+            "image": "tidehunter_3.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Tendrils of the Deep mana cost decreased from 80 to 50"
+              },
+              {
+                "note": "Tendrils of the Deep cooldown decreased from 20s to 15s"
+              }
+            ],
+            "talent_text": "New Active Ability: Tendrils of the Deep\n\nThe hero releases a wave of Ravage tentacles in the target direction, stunning enemies and dealing damage.\n\nDamage: 75% of Ravage\nStun: 75% of Ravage\nCast Range: 75% of Ravage\nMana Cost: 50\nCooldown: 15 sec."
+          },
+          {
+            "talent_id": "modifier_tidehunter_6",
+            "image": "tidehunter_6.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "«Kraken Shell Damage Block Increase: 8/16» replaced with «Increases Ravage damage: 150%/250% of Strength»"
+              }
+            ],
+            "talent_text": "Increases Ravage damage: 150%/250% of Strength"
+          },
+          {
+            "talent_id": "modifier_tidehunter_5",
+            "image": "tidehunter_5.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "Now permanently grants 0.3%/0.6% health regeneration instead of 0.2%/0.4% for 15 seconds after Kraken Shell's damage threshold is reached"
+              }
+            ],
+            "talent_text": "Health Regeneration: 0.3%/0.6%"
+          },
+          {
+            "talent_id": "modifier_tidehunter_4",
+            "image": "tidehunter_4.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "«Ravage Damage Increase: 80%/160% of Strength» replaced with «Increases Kraken Shell damage block: 15/30»"
+              }
+            ],
+            "talent_text": "Increases Kraken Shell damage block: 15/30"
+          },
+          {
+            "talent_id": "modifier_tidehunter_7",
+            "image": "tidehunter_7.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Ravage stun duration bonus increased from 0.6s to 1s"
+              }
+            ],
+            "talent_text": "Reduces Ravage cooldown: 50 sec.\n\nIncreases Ravage stun duration: 1 sec."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_tidehunter_12",
+            "image": "tidehunter_12.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "«Anchor Smash Damage Increase: 30/60/90» replaced with «Movement Speed: 4%/8%/12%. Attack Speed: 20/40/60»"
+              }
+            ],
+            "talent_text": "Movement Speed: 4%/8%/12%\n\nAttack Speed: 20/40/60"
+          },
+          {
+            "talent_id": "modifier_tidehunter_11",
+            "image": "tidehunter_11.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "«Movement Speed: 4%/8%/12%. Attack Speed: 20/40/60» replaced with «Increases bonus damage of Anchor Smash: 25/50/75»"
+              }
+            ],
+            "talent_text": "Increases bonus damage of Anchor Smash: 25/50/75"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_tidehunter_18",
+            "image": "tidehunter_18.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "«Kraken Shell becomes an active ability: the hero gains movement speed and cannot be slowed, but cannot attack. Movement Speed: 20%. Duration: 3 sec. Cooldown: 10 sec» replaced with «Kraken Shell cooldown reduction: 3/6/9 sec. Activating Kraken Shell does not slow movement, the hero cannot attack, gains movement speed and cannot be slowed. Kraken Shell increases Movement Speed: 5%/10%/15%»"
+              }
+            ],
+            "talent_text": "Reduces Kraken Shell cooldown: 3/6/9 sec.\n\nActivating Kraken Shell does not slow movement; the hero cannot attack, gains movement speed, and cannot be slowed.\n\nKraken Shell increases Movement Speed: 5%/10%/15%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.10",
+      "patch_number": "1.10",
+      "patch_name": "1.10",
+      "patch_timestamp": 1771675200,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_tidehunter_9",
+            "image": "tidehunter_9.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "parameter": "AbilityDamage",
+                "note": "Dead in the Water no longer deals 100 damage"
+              }
+            ],
+            "talent_text": "New Active Ability: Dead in the Water\n\nTidehunter attaches a heavy anchor to an enemy hero. The hero is leashed while attached to the anchor. Attempting to move more than 350 units away from the anchor forces the hero to 100 move speed, dragging the anchor behind them. The anchor can be destroyed with 5 hero attacks and deal 200 magic damage.\n\nCast Range: 350\nDuration: 10 seconds\nMana Cost: 80\nCooldown: 25 seconds"
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.05",
+      "patch_number": "1.05",
+      "patch_name": "1.05",
+      "patch_timestamp": 1753963200,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_tidehunter_2",
+            "image": "tidehunter_2.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "Ravage Tentacle chance increased from 20%/30%/40% to 20%/40%/60%"
+              }
+            ],
+            "talent_text": "Each attack on the hero has a chance to create a Ravage Tentacle near the enemy.\n\nDamage: 50% of Ravage\nStun: 50% of Ravage\nChance: 20%/40%/60%\nCooldown: 10/9/8 seconds\n\nIf Ravage is not learned, then:\nDamage: 75\nStun: 1 seconds"
+          },
+          {
+            "talent_id": "modifier_tidehunter_3",
+            "image": "tidehunter_3.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Tendrils of the Deep damage increased from 50% to 75% of Ravage damage"
+              },
+              {
+                "note": "Tendrils of the Deep stun duration increased from 50% to 75% of Ravage stun"
+              }
+            ],
+            "talent_text": "New Active Ability: Tendrils of the Deep\n\nThe hero releases a wave of Ravage Tentacles in the targeted direction, stunning and damaging enemies.\n\nDamage: 75% of Ravage\nStun: 75% of Ravage\nMana Cost: 80\nCooldown: 20 sec."
+          },
+          {
+            "talent_id": "modifier_tidehunter_4",
+            "image": "tidehunter_4.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Kraken Shell damage block bonus increased from 6/12 to 8/16"
+              }
+            ],
+            "talent_text": "Kraken Shell Damage Block Increase: 8/16"
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_tidehunter_2",
+            "image": "tidehunter_2.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Ravage tentacle chance decreased from 25%/50%/75% to 20%/30%/40%"
+              },
+              {
+                "parameter": null,
+                "note": "Cooldown increased from 7s to 10/9/8s"
+              }
+            ],
+            "talent_text": "Each attack on the hero has a chance to create a Ravage Tentacle near the enemy.\n\nDamage: 50% of Ravage\nStun: 50% of Ravage\nChance: 20%/30%/40%\nCooldown: 10/9/8 seconds\n\nIf Ravage is not learned, then:\nDamage: 75\nStun: 1 seconds"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_tidehunter_9",
+            "image": "tidehunter_9.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "parameter": "AbilityDamage",
+                "note": "Dead in the Water damage decreased from 200 to 100"
+              }
+            ],
+            "talent_text": "New Active Ability: Dead in the Water\n\nTidehunter attaches a heavy anchor to an enemy hero. The hero is leashed while attached to the anchor. Attempting to move more than 350 units away from the anchor forces the hero to 100 move speed, dragging the anchor behind them. The anchor can be destroyed with 5 hero attacks and deal 200 magic damage.\n\nCast Range: 350\nDuration: 10 seconds\nMana Cost: 80\nCooldown: 25 seconds"
+          }
+        ],
+        "intelligence": []
+      }
+    }
+  ]
+}

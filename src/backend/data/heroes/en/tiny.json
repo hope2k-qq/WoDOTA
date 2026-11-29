@@ -756,7 +756,10 @@
       "str_to_slow_resist_pct": "%STRENGTH TO SLOW RESIST:",
       "values": {
         "str_to_slow_resist_pct": "5",
-        "str_to_status_resist_pct": "5"
+        "str_to_status_resist_pct": "5",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden dota_ability_behavior_force_no_innate_ui",
+        "spelldispellabletype": "spell_dispellable_no",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -787,6 +790,10 @@
         "projectile_speed": "1200",
         "avalanche_damage": "90 180 270 360",
         "toss_multiplier": "1.5",
+        "abilitybehavior": "dota_ability_behavior_aoe | dota_ability_behavior_point",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
         "abilitycastrange": "600",
         "abilitycooldown": "23 20 17 14",
         "abilitymanacost": "105 120 135 150"
@@ -840,6 +847,11 @@
         "radius": "275",
         "bonus_damage_pct": "0",
         "toss_damage": "90 180 270 360",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_aoe dota_ability_behavior_rune_target",
+        "abilityunittargetteam": "dota_unit_target_team_custom",
+        "abilityunittargettype": "dota_unit_target_custom",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
         "abilitycastrange": "800 900 1000 1100",
         "abilitycooldown": "20 17 14 11",
         "abilitymanacost": "125"
@@ -871,11 +883,18 @@
       "values": {
         "attack_count": "5 6 7 8",
         "bonus_damage": "10 20 30 40",
+        "bonus_damage_buildings_damage_type": "damage_type_none",
         "bonus_damage_buildings": "30 40 50 60",
         "attack_range": "300",
         "splash_width": "200",
         "splash_range": "400",
         "splash_pct": "70 80 90 100",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargettype": "dota_unit_target_tree | dota_unit_target_custom",
+        "abilityunittargetteam": "dota_unit_target_team_custom",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "165",
         "abilitycooldown": "18 15 12 9",
         "abilitymanacost": "40 35 30 25"
@@ -917,9 +936,12 @@
         "bonus_armor": "5 10 15",
         "bonus_damage": "60 120 180",
         "attack_speed_reduction": "-35",
+        "toss_bonus_damage_damage_type": "damage_type_magical",
         "toss_bonus_damage": "50 150 250",
         "slow_resistance": "0",
-        "move_speed": "10 20 30"
+        "move_speed": "10 20 30",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "abilityunitdamagetype": "damage_type_physical"
       },
       "valuesInfo": {
         "descriptions": {
@@ -932,11 +954,102 @@
         "values": {
           "bonus_armor": "5 / 10 / 15",
           "bonus_damage": "60 / 120 / 180",
-          "attack_speed_reduction": "-35",
+          "attack_speed_reduction": "35",
           "toss_bonus_damage": "50 / 150 / 250",
           "move_speed": "10 / 20 / 30"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "tiny_tree_channel": {
+      "name": "Tree Volley",
+      "description": "CHANNELED - Tiny channels to throw random trees within range towards the targeted area. Deals Tiny's attack damage to enemies in that area with each tree thrown. The ability works even if there are no trees nearby.",
+      "lore": "Sticks thrown from stones are like to shatter many bones.",
+      "splash_radius": "TARGET RADIUS:",
+      "abilitychanneltime": "MAX CHANNEL TIME:",
+      "tree_grab_radius": "TREE GRAB RADIUS:",
+      "interval": "THROW INTERVAL:",
+      "values": {
+        "speed": "1000",
+        "range": "1200",
+        "splash_radius": "400",
+        "tree_grab_radius": "700",
+        "interval": "0.5",
+        "abilitybehavior": "dota_ability_behavior_channelled  | dota_ability_behavior_point dota_ability_behavior_aoe dota_ability_behavior_hidden dota_ability_behavior_show_in_guides",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "abilitychanneltime": "2.5",
+        "abilitycastrange": "1200",
+        "abilitycooldown": "12",
+        "abilitymanacost": "0"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "splash_radius": "TARGET RADIUS:",
+          "tree_grab_radius": "TREE GRAB RADIUS:",
+          "interval": "THROW INTERVAL:",
+          "abilitychanneltime": "MAX CHANNEL TIME:"
+        },
+        "values": {
+          "splash_radius": "400",
+          "tree_grab_radius": "700",
+          "interval": "0.5",
+          "abilitychanneltime": "2.5"
+        }
+      },
+      "talentIcon": "tiny/7"
+    },
+    "tiny_ring": {
+      "name": "Tiny's Ring",
+      "description": "Allows the hero to walk through units and trees. Enemies beneath the owner take damage every second based on his Agility.",
+      "model_scale": "REDUCING MODEL SIZE:",
+      "radius": "RADIUS:",
+      "damage_agility": "%DAMAGE FROM AGILITY:",
+      "lore": "Small, but smart.",
+      "values": {
+        "damage_agility": "110",
+        "model_scale": "-10",
+        "radius": "100",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden",
+        "abilityunitdamagetype": "damage_type_magical"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage_agility": "%DAMAGE FROM AGILITY:",
+          "model_scale": "REDUCING MODEL SIZE:",
+          "radius": "RADIUS:"
+        },
+        "values": {
+          "damage_agility": "110",
+          "model_scale": "10",
+          "radius": "100"
+        }
+      },
+      "talentIcon": "tiny/9"
+    }
+  },
+  "talent_affects": {
+    "tiny_avalanche": {
+      "tick_count": [
+        6
+      ],
+      "avalanche_damage": [
+        4
+      ]
+    },
+    "tiny_ring": {
+      "radius": [
+        10
+      ]
+    },
+    "tiny_toss": {
+      "radius": [
+        21
+      ],
+      "toss_damage": [
+        15
+      ]
     }
   },
   "characteristics": {
@@ -958,5 +1071,6 @@
     "armorphysical": "0.0",
     "baseattackspeed": "85",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Grows in size and strength as battle ensues"
 }

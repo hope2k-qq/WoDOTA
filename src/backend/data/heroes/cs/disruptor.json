@@ -757,7 +757,10 @@
         "damage_reset_interval": "7",
         "distance_per_int": "0",
         "damage_per_int": "1.5",
-        "abilitycooldown": "10"
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_not_learnable",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitycooldown": "10",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {},
@@ -783,6 +786,12 @@
         "strike_damage": "30 60 90 120",
         "slow_duration": "0.3",
         "slow_amount": "100",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_ignore_backswing",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycooldown": "18 15 12 9",
         "abilitymanacost": "125 130 135 140",
         "abilitycastrange": "800"
@@ -816,6 +825,12 @@
         "max_damage": "100 160 220 280",
         "max_distance": "1400",
         "damage_to_distance_pct": "20 25 30 35",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_both",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitymanacost": "70 85 100 115",
         "abilitycastrange": "600 1000 1400 1800",
         "abilitycooldown": "24 22 20 18"
@@ -846,6 +861,8 @@
         "radius": "350",
         "formation_time": "1",
         "duration": "2.6 3.2 3.8 4.4",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_ignore_backswing",
+        "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitycooldown": "20 18 16 14",
         "abilitymanacost": "70",
         "abilitycastrange": "900"
@@ -863,6 +880,28 @@
         }
       }
     },
+    "disruptor_electromagnetic_repulsion": {
+      "name": "Electromagnetic Repulsion",
+      "description": "Whenever Disruptor takes more than %damage_threshold% damage from any source within %effect_radius% radius, all nearby enemies within take damage equal to %damage_per_int%x of Disruptor's Intelligence, and are pushed back up to a %effect_radius% distance away.",
+      "lore": "Safe harbor found inside the storm.",
+      "note0": "After %damage_reset_interval%s, the damage counter is reset.",
+      "values": {
+        "damage_threshold": "250",
+        "effect_radius": "400",
+        "knockback_duration": "0.2",
+        "damage_reset_interval": "7",
+        "distance_per_int": "0",
+        "damage_per_int": "1.5",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_not_learnable",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitycooldown": "10",
+        "isbreakable": "1"
+      },
+      "valuesInfo": {
+        "descriptions": {},
+        "values": {}
+      }
+    },
     "disruptor_static_storm": {
       "name": "Static Storm",
       "description": "Creates a damaging static storm that also silences all enemy units in the area for the duration.  The damage starts off weak, but increases in power over the duration.",
@@ -877,6 +916,10 @@
         "pulses": "20",
         "damage_max": "200 275 350",
         "duration": "6",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_ignore_backswing",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "100 85 70",
         "abilitymanacost": "125 175 225",
         "abilitycastrange": "800"
@@ -895,6 +938,77 @@
           "duration": "6"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "disruptor_static_mana": {
+      "name": "Static Mana",
+      "description": "Creates a static storm that deals Magic Damage every second to all enemy units in the target area. The damage depends on the amount of your current mana.",
+      "lore": "Electrical storms that bring life-sustaining rains arrive at a cost, and many are the charred and smoking corpses left in their wake.",
+      "radius": "RADIUS:",
+      "damage": "DAMAGE:",
+      "damage_mana": "%DAMAGE FROM MANA:",
+      "duration": "DURATION:",
+      "values": {
+        "radius": "350",
+        "damage": "50",
+        "damage_mana": "4 6 8",
+        "duration": "5",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitymanacost": "100",
+        "abilitycooldown": "9",
+        "abilitycastrange": "900"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "RADIUS:",
+          "damage": "DAMAGE:",
+          "damage_mana": "%DAMAGE FROM MANA:",
+          "duration": "DURATION:"
+        },
+        "values": {
+          "radius": "350",
+          "damage": "50",
+          "damage_mana": "4 / 6 / 8",
+          "duration": "5"
+        }
+      },
+      "talentIcon": "disruptor/15"
+    }
+  },
+  "talent_affects": {
+    "disruptor_glimpse": {
+      "max_damage": [
+        18
+      ]
+    },
+    "disruptor_kinetic_field": {
+      "formation_time": [
+        11
+      ],
+      "duration": [
+        12
+      ]
+    },
+    "disruptor_static_storm": {
+      "radius": [
+        21
+      ],
+      "duration": [
+        5,
+        21
+      ]
+    },
+    "disruptor_thunder_strike": {
+      "strike_interval": [
+        1
+      ],
+      "strikes": [
+        2
+      ]
     }
   },
   "characteristics": {
@@ -916,5 +1030,6 @@
     "armorphysical": "3.3",
     "baseattackspeed": "120",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Může uvěznit a umlčet své nepřátele ve statické bouři"
 }

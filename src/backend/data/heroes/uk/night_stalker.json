@@ -217,7 +217,10 @@
           "talentInfo": "#modifier_night_stalker_7",
           "level": "1",
           "imagePath": "night_stalker/7",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_night_stalker_14"
+          ]
         },
         {
           "id": "empty_20"
@@ -447,7 +450,10 @@
           "talentInfo": "#modifier_night_stalker_14",
           "level": "1",
           "imagePath": "night_stalker/14",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_night_stalker_7"
+          ]
         },
         {
           "id": "empty_20"
@@ -768,7 +774,11 @@
         "bonus_movement_speed_pct_night_custom_levelup_interval": "3",
         "bonus_movement_speed_pct_night_custom": "12",
         "bonus_attack_speed_night_custom_hero_levelup": "2",
-        "bonus_attack_speed_night_custom": "18"
+        "bonus_attack_speed_night_custom": "18",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_force_no_innate_ui dota_ability_behavior_hidden",
+        "isbreakable": "1",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_basic"
       },
       "valuesInfo": {
         "descriptions": {
@@ -808,6 +818,12 @@
         "duration_night": "1.6 2.2 2.8 3.4",
         "movespeed_slow": "-50",
         "attackspeed_slow": "-50",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "525",
         "abilitycooldown": "11 10 9 8",
         "abilitymanacost": "90 95 100 105"
@@ -824,8 +840,8 @@
           "damage": "80 / 160 / 240 / 320",
           "duration_day": "1.25",
           "duration_night": "1.6 / 2.2 / 2.8 / 3.4",
-          "movespeed_slow": "-50",
-          "attackspeed_slow": "-50"
+          "movespeed_slow": "50",
+          "attackspeed_slow": "50"
         }
       }
     },
@@ -844,6 +860,10 @@
         "radius": "375",
         "dps": "25 30 35 40",
         "tick_rate": "0.4",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunitdamagetype": "damage_type_magical",
         "abilitycooldown": "30 25 20 15",
         "abilitymanacost": "50"
       },
@@ -862,39 +882,40 @@
         }
       }
     },
-    "night_stalker_hunter_in_the_night": {
-      "name": "Нічний мисливець",
-      "description": "Англійською: <b><font color='#F2A93E'>Hunter in the Night</font></b>\\nНіч — стихія Баланара. У цей час він рухається й атакує із шаленою швидкістю.",
-      "scepter_description": "Збільшує додаткову швидкість руху на %bonus_bonus_movement_speed_pct_night%%% та швидкість атаки на %bonus_bonus_attack_speed_night%. Убивство ворожого героя скидає всі зарядки базових здібностей.",
-      "shard_description": "Здібність Нічний мисливець може застосовуватися на кріпа, що миттєвого його вбиває та відновлює частину від максимального здоров’я й мани Нічного Мисливця. Не може застосовуватися на древніх кріпів удень.",
-      "facet_night_stalker_dayswap": "Збільшує максимальний рівень Нічного мисливця до %max_level_tooltip%. Герой починає гру з бонусним рівнем Нічного мисливця.",
-      "lore": "Мисливські інстинкти Баланара загострюються з настанням ночі.",
-      "bonus_movement_speed_pct_night": "%ШВИДКІСТЬ РУХУ:",
-      "bonus_attack_speed_night": "ШВИДКІСТЬ АТАКИ:",
-      "shard_hp_restore_pct": "%МАКС. ВІДНОВЛЕННЯ ЗДОРОВ’Я:",
-      "shard_mana_restore_pct": "%ВІДНОВЛЕННЯ МАКС. МАНИ:",
-      "shard_cooldown": "ЗАРЯДКА:",
-      "shard_cast_range": "ДАЛЬНІСТЬ ЧАКЛУВАННЯ:",
-      "bonus_movement_speed_pct_night_custom": "%ШВИДКІСТЬ РУХУ:",
-      "bonus_attack_speed_night_custom": "ШВИДКІСТЬ АТАКИ:",
+    "night_stalker_midnight_feast": {
+      "1": "Ранковий бенкет",
+      "2": "Обідній бенкет",
+      "3": "Вечірній бенкет",
+      "name": "Опівнічний бенкет",
+      "description": "Англійською: <b><font color='#F2A93E'>Midnight Feast</font></b>\\nНічний Мисливець лікує себе, коли атакує ворожих істот. Уночі здібність можна активувати, щоби миттєво зжерти недревнього кріпа й відновити відсоток максимального здоров’я та мани.",
+      "note0": "На обсяг здобутого від атак здоров’я впливає відновлення здоров’я. Обсяг зменшується, якщо атакувати негеройські цілі.",
+      "attack_heal": "ВАМПІРИЗМ:",
+      "hp_restore": "%МАКС. ВІДНОВЛЕННЯ ЗДОРОВ’Я:",
+      "mp_restore": "%ВІДНОВЛЕННЯ МАКС. МАНИ:",
+      "heal_duration": "ТРИВАЛІСТЬ:",
       "values": {
-        "bonus_movement_speed_pct_night_custom_hero_levelup": "2",
-        "bonus_movement_speed_pct_night_custom_levelup_interval": "3",
-        "bonus_movement_speed_pct_night_custom": "12",
-        "bonus_attack_speed_night_custom_hero_levelup": "2",
-        "bonus_attack_speed_night_custom": "18"
+        "attack_heal": "12 16 20 24",
+        "hp_restore": "10 15 20 25",
+        "mp_restore": "10 12 14 16",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilitymanacost": "0",
+        "abilitycooldown": "39 36 33 30",
+        "abilitycastrange": "125"
       },
       "valuesInfo": {
         "descriptions": {
-          "bonus_movement_speed_pct_night_custom": "%ШВИДКІСТЬ РУХУ:",
-          "bonus_attack_speed_night_custom": "ШВИДКІСТЬ АТАКИ:"
+          "attack_heal": "ВАМПІРИЗМ:",
+          "hp_restore": "%МАКС. ВІДНОВЛЕННЯ ЗДОРОВ’Я:",
+          "mp_restore": "%ВІДНОВЛЕННЯ МАКС. МАНИ:"
         },
         "values": {
-          "bonus_movement_speed_pct_night_custom": "12",
-          "bonus_movement_speed_pct_night_custom_hero_levelup": "2",
-          "bonus_movement_speed_pct_night_custom_levelup_interval": "3",
-          "bonus_attack_speed_night_custom": "18",
-          "bonus_attack_speed_night_custom_hero_levelup": "2"
+          "attack_heal": "12 / 16 / 20 / 24",
+          "hp_restore": "10 / 15 / 20 / 25",
+          "mp_restore": "10 / 12 / 14 / 16"
         }
       }
     },
@@ -907,6 +928,9 @@
       "values": {
         "duration": "30",
         "bonus_damage": "50 100 150",
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "140 135 130",
         "abilitymanacost": "125 175 225"
       },
@@ -920,6 +944,155 @@
           "bonus_damage": "50 / 100 / 150"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "night_stalker_hunter_in_the_day": {
+      "name": "Hunter In The Day",
+      "description": "Вдень герой виявляється у своїй стихії: він атакує сильніше і пересувається зі збільшеною швидкістю.",
+      "movement_speed": "ШВИДКІСТЬ ПЕРЕДВИЖЕННЯ:",
+      "cleave_damage": "% ПРОРУБНИЙ УРОН:",
+      "values": {
+        "movement_speed": "40 80 120",
+        "cleave_damage": "30 40 50",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_not_learnable dota_ability_behavior_force_no_innate_ui",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_basic"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "movement_speed": "ШВИДКІСТЬ ПЕРЕДВИЖЕННЯ:",
+          "cleave_damage": "% ПРОРУБНИЙ УРОН:"
+        },
+        "values": {
+          "movement_speed": "40 / 80 / 120",
+          "cleave_damage": "30 / 40 / 50"
+        }
+      },
+      "talentIcon": "night_stalker/8"
+    },
+    "night_stalker_revelation": {
+      "name": "Revelation",
+      "description": "Створює сяюче світло, яке прискорює героя і зцілює. Вдень також скасовує всі уповільнення, а здатність триває довше.",
+      "heal": "ЗЛІКУВАННЯ:",
+      "duration_night": "ТРИВАЛЬНІСТЬ ВНОЧІ:",
+      "duration_day": "ТРИВАЛЬНІСТЬ ДЕНЬ:",
+      "movement_speed": "Швидкість руху:",
+      "attack_speed": "ШВИДКІСТЬ АТАКИ:",
+      "values": {
+        "heal": "400",
+        "duration_night": "2",
+        "duration_day": "3",
+        "movement_speed": "20",
+        "attack_speed": "50",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilitycooldown": "12 8",
+        "abilitymanacost": "55"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "heal": "ЗЛІКУВАННЯ:",
+          "duration_night": "ТРИВАЛЬНІСТЬ ВНОЧІ:",
+          "duration_day": "ТРИВАЛЬНІСТЬ ДЕНЬ:",
+          "movement_speed": "Швидкість руху:",
+          "attack_speed": "ШВИДКІСТЬ АТАКИ:"
+        },
+        "values": {
+          "heal": "400",
+          "duration_night": "2",
+          "duration_day": "3",
+          "movement_speed": "20",
+          "attack_speed": "50"
+        }
+      },
+      "talentIcon": "night_stalker/9"
+    },
+    "night_stalker_creaping_smile": {
+      "name": "Crippling Smile",
+      "description": "Герой смішить ворогів поруч із собою, накладаючи на них обеззброєння і завдаючи їм періодичних втрат. Вдень ефект триває довше.",
+      "duration_day": "ТРИВАЛЬНІСТЬ ДЕНЬ:",
+      "duration_night": "ТРИВАЛЬНІСТЬ ВНОЧІ:",
+      "radius": "РАДІУС:",
+      "damage_per_second": "УРОН У СЕКУНДУ:",
+      "values": {
+        "duration_day": "4",
+        "duration_night": "2",
+        "radius": "375",
+        "damage_per_second": "60",
+        "tick_rate": "0.4",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilitycooldown": "15",
+        "abilitymanacost": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration_day": "ТРИВАЛЬНІСТЬ ДЕНЬ:",
+          "duration_night": "ТРИВАЛЬНІСТЬ ВНОЧІ:",
+          "radius": "РАДІУС:",
+          "damage_per_second": "УРОН У СЕКУНДУ:"
+        },
+        "values": {
+          "duration_day": "4",
+          "duration_night": "2",
+          "radius": "375",
+          "damage_per_second": "60"
+        }
+      },
+      "talentIcon": "night_stalker/11"
+    },
+    "night_stalker_day_walker": {
+      "name": "Day Walker",
+      "description": "Пригнічує пітьму, створюючи ясне світло, розкриваючи сили героя в повній мірі. Він отримує безперешкодний огляд, політ, а його атаки випалюють ману і завдають рівної кількості фізичної шкоди. Скидає перезарядки решти всіх здібностей.",
+      "duration": "ТРИВАЛЬНІСТЬ:",
+      "mana_purge": "ВИПАЛЮВАННЯ МАНИ:",
+      "values": {
+        "duration": "30",
+        "mana_purge": "80",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilitycooldown": "95",
+        "abilitymanacost": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "ТРИВАЛЬНІСТЬ:",
+          "mana_purge": "ВИПАЛЮВАННЯ МАНИ:"
+        },
+        "values": {
+          "duration": "30",
+          "mana_purge": "80"
+        }
+      },
+      "talentIcon": "night_stalker/12"
+    }
+  },
+  "talent_affects": {
+    "night_stalker_creaping_smile": {
+      "duration_day": [
+        14
+      ],
+      "damage_per_second": [
+        15,
+        19
+      ]
+    },
+    "night_stalker_crippling_fear": {
+      "duration_night": [
+        7
+      ],
+      "dps": [
+        15,
+        19
+      ]
+    },
+    "night_stalker_revelation": {
+      "duration_day": [
+        14
+      ]
+    },
+    "night_stalker_void": {
+      "duration_night": [
+        7
+      ]
     }
   },
   "characteristics": {
@@ -941,5 +1114,6 @@
     "armorphysical": "5.3",
     "baseattackspeed": "120",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Підсилюється тінями ночі"
 }

@@ -773,7 +773,9 @@
         "souls_per_kill": "1",
         "souls_per_hero_kill": "4",
         "necromastery_soul_release": "0.7",
-        "soul_release_tooltip": "30"
+        "soul_release_tooltip": "30",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_not_learnable dota_ability_behavior_force_no_innate_ui dota_ability_behavior_hidden",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -812,6 +814,10 @@
         "movement_speed_pct": "0",
         "turn_rate_pct": "0",
         "damage_per_soul": "3",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_ignore_backswing",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitymanacost": "75",
         "abilitycooldown": "9"
       },
@@ -861,6 +867,10 @@
         "movement_speed_pct": "0",
         "turn_rate_pct": "0",
         "damage_per_soul": "3",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_ignore_backswing",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitymanacost": "75",
         "abilitycooldown": "9"
       },
@@ -910,6 +920,10 @@
         "movement_speed_pct": "0",
         "turn_rate_pct": "0",
         "damage_per_soul": "3",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_ignore_backswing",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitymanacost": "75",
         "abilitycooldown": "9"
       },
@@ -956,6 +970,8 @@
         "soul_collection_per_hero": "3",
         "soul_collection_per_creep": "1",
         "linger_duration": "8",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycooldown": "21",
         "abilitymanacost": "60 65 70 75"
       },
@@ -985,6 +1001,9 @@
       "values": {
         "presence_armor_reduction": "-2.5 -4 -5.5 -7",
         "presence_radius": "1200",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_aura",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
         "abilitycastrange": "1200"
       },
       "valuesInfo": {
@@ -993,7 +1012,7 @@
           "presence_radius": "РАДІУС:"
         },
         "values": {
-          "presence_armor_reduction": "-2.5 / -4 / -5.5 / -7",
+          "presence_armor_reduction": "2.5 / 4 / 5.5 / 7",
           "presence_radius": "1200"
         }
       }
@@ -1022,6 +1041,10 @@
         "requiem_line_speed": "700",
         "soul_death_release": "0.5",
         "max_soul_release": "20",
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitymanacost": "150 175 200",
         "abilitycooldown": "120 110 100"
       },
@@ -1033,10 +1056,75 @@
         },
         "values": {
           "damage": "80 / 120 / 160",
-          "requiem_reduction_ms": "-20 / -25 / -30",
-          "requiem_reduction_mres": "-5 / -10 / -15"
+          "requiem_reduction_ms": "20 / 25 / 30",
+          "requiem_reduction_mres": "5 / 10 / 15"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "shadow_fiend_righteous_lord": {
+      "name": "Righteous Lord",
+      "description": "Кожної секунди герой отримує величезну магічну шкоду від максимального здоров'я. Противники неподалік отримують магічну шкоду від вашого максимального здоров'я. Працює поки у вас є Здоров'я. Коли здатність активована вона збільшує шкоду від заклинань.",
+      "base_damage_self": "УРОН ПО СЕБЕ:",
+      "damage_self": "%УРОН ПО СЕБЕ:",
+      "base_damage_enemy": "УРОН ПО ВОРОГАМ:",
+      "damage_enemy_health": "%УРОН ЗА ВОРОГАМИ:",
+      "spell_amplify": "%ЗБІЛЬШЕННЯ УРОНУ ВІД ЗАКЛИНАНЬ:",
+      "radius": "РАДІУС:",
+      "lore": "Героя охоплює пекельне полум'я, яке швидко спалює його та навколишніх ворогів.",
+      "values": {
+        "base_damage_self": "60",
+        "base_damage_enemy": "30",
+        "damage_self": "3",
+        "damage_enemy_health": "3",
+        "spell_amplify": "20",
+        "radius": "300",
+        "interval": "0.25",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_toggle dota_ability_behavior_immediate dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "abilitycastrange": "300"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "base_damage_self": "УРОН ПО СЕБЕ:",
+          "base_damage_enemy": "УРОН ПО ВОРОГАМ:",
+          "damage_self": "%УРОН ПО СЕБЕ:",
+          "damage_enemy_health": "%УРОН ЗА ВОРОГАМИ:",
+          "spell_amplify": "%ЗБІЛЬШЕННЯ УРОНУ ВІД ЗАКЛИНАНЬ:",
+          "radius": "РАДІУС:"
+        },
+        "values": {
+          "base_damage_self": "60",
+          "base_damage_enemy": "30",
+          "damage_self": "3",
+          "damage_enemy_health": "3",
+          "spell_amplify": "20",
+          "radius": "300"
+        }
+      },
+      "talentIcon": "shadow_fiend/2"
+    }
+  },
+  "talent_affects": {
+    "shadow_fiend_necromastery": {
+      "necromastery_soul_release": [
+        12
+      ],
+      "necromastery_max_souls": [
+        10,
+        14,
+        18
+      ]
+    },
+    "shadow_fiend_shadowraze": {
+      "stack_bonus_damage": [
+        16
+      ],
+      "duration": [
+        17
+      ]
     }
   },
   "characteristics": {
@@ -1058,5 +1146,6 @@
     "armorphysical": "4.2",
     "baseattackspeed": "125",
     "attackrate": "1.6"
-  }
+  },
+  "description": "Вивільнює душі загиблих ворогів для завдання шкоди"
 }

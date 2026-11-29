@@ -1,0 +1,410 @@
+{
+  "hero": "rubick",
+  "patches": [
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [
+        {
+          "parameter": "AttackDamageMin",
+          "note": "Базову шкоду зменшено на 1",
+          "icon": "/icon_damage.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "rubick_curiosity",
+          "name": "Curiosity",
+          "image": "rubick_curiosity.webp",
+          "innate": true,
+          "description": [
+            "Rubick здобуває 1 допитливості за рівень. Заряд допитливості дає йому 1 до базової шкоди, 0,3% тривалості позитивних та негативних ефектів і 2 додаткової області дії. Якщо в поле зору Rubick потрапляє ворожий герой, який застосовує здібність у межах 1200 від нього, здобуває 2 допитливості на 20 с. Якщо ворожий герой помирає, коли Rubick має від нього допитливість і завдав цьому ворожому герою шкоди впродовж останніх 3 с, назавжди здобуває 1 допитливості."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Нова вроджена здібність. Пасивна."
+            }
+          ]
+        },
+        {
+          "ability_id": "rubick_telekinesis_custom",
+          "name": "Telekinesis",
+          "image": "rubick_telekinesis.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку зменшено з 23/20/17/14 до 22/19/16/13 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "rubick_fade_bolt_custom",
+          "name": "Fade Bolt",
+          "image": "rubick_fade_bolt.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "Тепер також знижує шкоду жертв від заклять"
+            },
+            {
+              "parameter": "attack_damage_reduction",
+              "note": "Зниження шкоди жертв змінено з 5%/15%/25%/35% на 6%/12%/18%/24%"
+            }
+          ]
+        },
+        {
+          "ability_id": "rubick_spell_steal_custom",
+          "name": "Spell Steal",
+          "image": "rubick_spell_steal.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку зменшено з 40/35/30 до 32/20/8 секунд"
+            },
+            {
+              "parameter": "stolen_spell_cooldown_percent",
+              "note": "Тепер зменшує перезарядку вкрадених здібностей на 10%/20%/30%"
+            },
+            {
+              "parameter": "stolen_debuff_amp",
+              "note": "Більше не збільшує тривалість негативних ефектів вкрадених здібностей на 10%/20%/30%"
+            },
+            {
+              "parameter": "Description",
+              "note": "У режимі Arena більше не можна красти здібності в союзників"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_rubick_2",
+            "image": "rubick_2.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Перезарядку Fade Lightning збільшено з 9 до 12 секунд"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Видаляє Spell Steal. </font></b>\n\nНова пасивна здатність: Fade Lightning\n\nВражає струмом 1/2 випадкових ворогів у радіусі 700 ослабленим Fade Bolt, який не накладає негативний ефект і не відскакує.\n\nЧас перезарядки: 12 сек.\nШкода: 50% від шкоди Fade Bolt"
+          }
+        ],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_rubick_15",
+            "image": "rubick_15.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Більше не дозволяє Spell Steal мати дві вкрадені здібності при 300 спритності або інтелекту"
+              }
+            ],
+            "talent_text": "Спритність, Інтелект: 5/10"
+          },
+          {
+            "talent_id": "modifier_rubick_19",
+            "image": "rubick_19.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Зменшення часу перезарядки у здібностей Spell Steal: 8%/16%/24%» замінено на «Збільшення шкоди вкрадених здібностей Spell Steal: 10%/20%/30%»"
+              }
+            ],
+            "talent_text": "Збільшення шкоди вкрадених здібностей Spell Steal: 10%/20%/30%"
+          },
+          {
+            "talent_id": "modifier_rubick_20",
+            "image": "rubick_20.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Зменшення перезарядки Spell Steal ослаблено з 15 до 4 секунд"
+              }
+            ],
+            "talent_text": "Вкрадені здібності Spell Steal не мають обмеження за часом.\n\nЗменшення часу перезарядки Spell Steal: 4 сек."
+          },
+          {
+            "talent_id": "modifier_rubick_21",
+            "image": "rubick_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Тепер дозволяє мати 2 вкрадені здібності Spell Steal замість збільшення їхньої шкоди на 50%, а шкоду від заклять збільшено з 15% до 25%"
+              }
+            ],
+            "talent_text": "Spell Steal дозволяє мати 2 вкрадені здібності.\n\nШкода від заклять: 25%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.09",
+      "patch_number": "1.09",
+      "patch_name": "1.09",
+      "patch_timestamp": 1767528000,
+      "hero_notes": [
+        {
+          "parameter": "AttackDamageMin",
+          "note": "Базову шкоду збільшено на 1",
+          "icon": "/icon_damage.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.07",
+      "patch_number": "1.07",
+      "patch_name": "1.07",
+      "patch_timestamp": 1758974400,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_rubick_19",
+            "image": "rubick_19.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Зменшення перезарядки здібностей Spell Steal ослаблено з 10%/20%/30% до 8%/16%/24%"
+              }
+            ],
+            "talent_text": "Зменшення Часу Перезаряджання у здібностей Spell Steal: 8%/16%/24%"
+          },
+          {
+            "talent_id": "modifier_rubick_21",
+            "image": "rubick_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Збільшення всієї завданої шкоди здібностями Spell Steal ослаблено з 65% до 50%"
+              }
+            ],
+            "talent_text": "Збільшення Загального Завданого Урону від здібностей Spell Steal: 50%\n\nУрон від Заклять: 15%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.06",
+      "patch_number": "1.06",
+      "patch_name": "1.06",
+      "patch_timestamp": 1756382400,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_rubick_6",
+            "image": "rubick_6.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Тепер зменшує інтервал ударів Fade Lightning, а не його перезарядку"
+              }
+            ],
+            "talent_text": "Зменшення Інтервалу Ударів Fade Lightning: 1/2/3 сек."
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.04",
+      "patch_number": "1.04",
+      "patch_name": "1.04",
+      "patch_timestamp": 1750680000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_rubick_16",
+            "image": "rubick_16.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "1/2 до базової шкоди тепер надається за кожні 3% шкоди від заклять замість 2%"
+              }
+            ],
+            "talent_text": "Збільшення Базової шкоди на 1/2 за кожні 3% шкоди від Заклинань."
+          },
+          {
+            "talent_id": "modifier_rubick_21",
+            "image": "rubick_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Збільшення всієї завданої шкоди здібностей Spell Steal посилено з 50% до 65%"
+              },
+              {
+                "note": "Шкоду від заклять зменшено з 30% до 15%"
+              }
+            ],
+            "talent_text": "Збільшення Загального Завданого Урону від здібностей Spell Steal: 65%\n\nУрон від Заклять: 15%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.03",
+      "patch_number": "1.03",
+      "patch_name": "1.03",
+      "patch_timestamp": 1748174400,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "rubick_telekinesis_custom",
+          "name": "Telekinesis",
+          "image": "rubick_telekinesis.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку зменшено з 24/21/18/15 до 23/20/17/14 секунд"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.01a",
+      "patch_number": "1.01a",
+      "patch_name": "1.01a",
+      "patch_timestamp": 1744632000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_rubick_21",
+            "image": "rubick_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Шкоду від заклять зменшено з 50% до 30%"
+              }
+            ],
+            "talent_text": "Збільшення Усього Ушкодження, що наноситься у здібностей Spell Steal: 50%\n\nВтрата від Заклинань: 30%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_rubick_4",
+            "image": "rubick_4.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Збільшення шкоди Fade Bolt посилено з 50% до 60% від сили"
+              }
+            ],
+            "talent_text": "Збільшення втрати Fade Bolt: 60% від Сили"
+          },
+          {
+            "talent_id": "modifier_rubick_7",
+            "image": "rubick_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Шкоду Flash Bolt збільшено з 100% до 120% від шкоди Fade Bolt"
+              },
+              {
+                "parameter": null,
+                "note": "Перезарядку Flash Bolt зменшено з 10 до 9 секунд"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Прибирає Spell Steal. </font></b>\n\nНова Активна Здатність: Flash Bolt\n\nГерой здійснює ривок у точку застосування, вражаючи всіх противників навколо себе в радіусі 700 ослабленою здатністю Fade Bolt, яка не накладає негативний ефект і не відскакує.\n\nВтрата: 120% від Урона Fade Bolt Дальність Застосування: 400\nЧас Перезарядки: 9 сек.\nВитрати Мани: 50"
+          }
+        ],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_rubick_17",
+            "image": "rubick_17.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Шкоду від приземлення Telekinesis збільшено з 50 + 50%/100%/150% до 50 + 50%/150%/250% від інтелекту"
+              }
+            ],
+            "talent_text": "Приземлення від Telekinesis завдає Магічний шкоди: 50 + 50%/150%/250% від Інтелекту"
+          },
+          {
+            "talent_id": "modifier_rubick_18",
+            "image": "rubick_18.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Зменшення тривалості ефекту Fade Bolt ослаблено з 8/6 до 5/0 секунд"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Зменшення Тривалості Ефекту Fade Bolt: 5/0 сек. </font></b>\n\nЕфект Fade Bolt не можна розвіяти.\n\nЕфект Fade Bolt працює крізь Несприйнятливість до Магії.\n\nБроня: 4/8"
+          },
+          {
+            "talent_id": "modifier_rubick_20",
+            "image": "rubick_20.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Тепер також зменшує перезарядку Spell Steal на 15 секунд"
+              }
+            ],
+            "talent_text": "Здібності Spell Steal не мають обмеження за часом.\n\nЗменшення Часу Перезарядки Spell Steal: 15 сек."
+          },
+          {
+            "talent_id": "modifier_rubick_21",
+            "image": "rubick_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Збільшення всієї завданої шкоди вкрадених здібностей ослаблено з 100% до 50%"
+              },
+              {
+                "parameter": null,
+                "note": "Тепер також дає 50% до шкоди від заклять"
+              }
+            ],
+            "talent_text": "Збільшення Усього Ушкодження, що наноситься у здібностей Spell Steal: 50%\n\nВтрата від Заклинань: 50%"
+          }
+        ]
+      }
+    }
+  ]
+}

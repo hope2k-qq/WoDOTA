@@ -763,7 +763,9 @@
       "values": {
         "attack_projectile_slow": "40",
         "slow_distance_max": "500",
-        "friendly_hero_distance": "1200"
+        "friendly_hero_distance": "1200",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_not_learnable",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {},
@@ -793,6 +795,8 @@
         "abilitycooldown": "31.5 24 16.5 9",
         "backtrack_duration": "2",
         "dodge_chance_pct": "100",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_directional dota_ability_behavior_root_disables",
+        "spellimmunitytype": "spell_immunity_allies_yes",
         "abilitycastrange": "0",
         "abilitymanacost": "40"
       },
@@ -829,6 +833,10 @@
         "cooldown_percentage": "30 40 50 60",
         "base_damage": "0",
         "damage_per_stack": "4 6 8 10",
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitycooldown": "28 24 20 16",
         "abilitymanacost": "90"
       },
@@ -843,7 +851,7 @@
         "values": {
           "radius": "775",
           "duration": "7 / 8 / 9 / 10",
-          "slow": "-4 / -5 / -6 / -7",
+          "slow": "4 / 5 / 6 / 7",
           "cooldown_percentage": "30 / 40 / 50 / 60",
           "damage_per_stack": "4 / 6 / 8 / 10"
         }
@@ -863,7 +871,12 @@
         "duration_creep": "0.5",
         "chance_pct": "8 12 16 20",
         "bonus_damage": "18 22 26 30",
-        "delay": "0.4"
+        "delay": "0.4",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -892,6 +905,9 @@
         "duration": "2.5 2.75 3",
         "vision_radius": "500",
         "bonus_attack_speed": "0",
+        "abilitybehavior": "dota_ability_behavior_aoe | dota_ability_behavior_point",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "500",
         "abilitycooldown": "155 145 135",
         "abilitymanacost": "125 200 275"
@@ -906,6 +922,169 @@
           "duration": "2.5 / 2.75 / 3"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "faceless_void_time_zone": {
+      "name": "Time Zone",
+      "description": "Створює просторово-часовий куб, який збільшує швидкість пересування, повороту, застосування заклять і швидкість снарядів для союзників усередині та зменшує ці показники для ворогів. Крім того, прискорює перезарядку союзних заклять і зупиняє перезарядку ворожих.",
+      "lore": "Зупинити час — тривіальне завдання для прислужників Класза, але лише деякі з них досягають майстерності, що дозволяє точково маніпулювати його плином.",
+      "radius": "РАДІУС:",
+      "bonus_attack_speed": "ЗМІНА ШВИДКОСТІ АТАКИ:",
+      "bonus_move_speed": "%ЗМІНА ШВИДКОСТІ РУХУ:",
+      "bonus_cast_speed": "%ЗМІНА ШВИДКОСТІ ЗАКЛЯТЬ:",
+      "bonus_turn_speed": "%ЗМІНА ШВИДКОСТІ ПОВОРОТУ:",
+      "bonus_projectile_speed": "%ЗМІНА ШВИДКОСТІ СНАРЯДІВ:",
+      "duration": "ТРИВАЛІСТЬ:",
+      "cooldown_acceleration": "%ПРИСКОРЕННЯ ПЕРЕЗАРЯДКИ:",
+      "values": {
+        "radius": "700",
+        "duration": "3",
+        "vision_radius": "675",
+        "bonus_attack_speed": "0",
+        "bonus_move_speed": "50",
+        "bonus_cast_speed": "50",
+        "bonus_turn_speed": "50",
+        "bonus_projectile_speed": "40",
+        "yaw": "45",
+        "cooldown_acceleration": "400",
+        "abilitybehavior": "dota_ability_behavior_aoe | dota_ability_behavior_point dota_ability_behavior_hidden",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitycastrange": "500",
+        "abilitycooldown": "90",
+        "abilitymanacost": "0"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "РАДІУС:",
+          "duration": "ТРИВАЛІСТЬ:",
+          "bonus_attack_speed": "ЗМІНА ШВИДКОСТІ АТАКИ:",
+          "bonus_move_speed": "%ЗМІНА ШВИДКОСТІ РУХУ:",
+          "bonus_cast_speed": "%ЗМІНА ШВИДКОСТІ ЗАКЛЯТЬ:",
+          "bonus_turn_speed": "%ЗМІНА ШВИДКОСТІ ПОВОРОТУ:",
+          "bonus_projectile_speed": "%ЗМІНА ШВИДКОСТІ СНАРЯДІВ:",
+          "cooldown_acceleration": "%ПРИСКОРЕННЯ ПЕРЕЗАРЯДКИ:"
+        },
+        "values": {
+          "radius": "700",
+          "duration": "3",
+          "bonus_attack_speed": "0",
+          "bonus_move_speed": "50",
+          "bonus_cast_speed": "50",
+          "bonus_turn_speed": "50",
+          "bonus_projectile_speed": "40",
+          "cooldown_acceleration": "400"
+        }
+      },
+      "talentIcon": "faceless_void/7"
+    },
+    "faceless_void_bash_wave": {
+      "name": "Bash Wave",
+      "description": "Герой випускає в заданому напрямку ударну хвилю, що застосовує Time Lock до ворогів і завдає їм магічної шкоди.",
+      "shock_damage": "ШКОДА:",
+      "range": "ДАЛЬНІСТЬ ХВИЛІ:",
+      "target_counter": "КІЛЬКІСТЬ ЦІЛЕЙ TIME LOCK:",
+      "values": {
+        "shock_speed": "1200",
+        "shock_width": "200",
+        "shock_damage": "100 150 200",
+        "range": "1000",
+        "target_counter": "1 2 3",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_point dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilitycooldown": "17",
+        "abilitymanacost": "100"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "shock_damage": "ШКОДА:",
+          "range": "ДАЛЬНІСТЬ ХВИЛІ:",
+          "target_counter": "КІЛЬКІСТЬ ЦІЛЕЙ TIME LOCK:"
+        },
+        "values": {
+          "shock_damage": "100 / 150 / 200",
+          "range": "1000",
+          "target_counter": "1 / 2 / 3"
+        }
+      },
+      "talentIcon": "faceless_void/16"
+    },
+    "faceless_void_face_ward": {
+      "name": "Face Ward",
+      "description": "Встановлює невидимий тотем спостереження, що дає наземний огляд.",
+      "duration": "ТРИВАЛІСТЬ:",
+      "attack_destroy": "АТАК ДЛЯ ЗНИЩЕННЯ ГЕРОЄМ:",
+      "radius": "РАДІУС ОГЛЯДУ:",
+      "values": {
+        "duration": "120",
+        "attack_destroy": "2",
+        "radius": "1400",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "abilitycooldown": "240 160",
+        "abilitymanacost": "0",
+        "abilitycastrange": "500"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "ТРИВАЛІСТЬ:",
+          "attack_destroy": "АТАК ДЛЯ ЗНИЩЕННЯ ГЕРОЄМ:",
+          "radius": "РАДІУС ОГЛЯДУ:"
+        },
+        "values": {
+          "duration": "120",
+          "attack_destroy": "2",
+          "radius": "1400"
+        }
+      },
+      "talentIcon": "faceless_void/17"
+    },
+    "faceless_void_time_walk_reverse": {
+      "name": "Reverse Time Walk",
+      "description": "Цю здібність можна використати протягом 1,5 с після Time Walk, щоб повернутися на попередню позицію.",
+      "lore": "Усе відносно.",
+      "values": {
+        "buff_duration": "3000",
+        "speed": "3000",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden dota_ability_behavior_root_disables dota_ability_behavior_show_in_guides",
+        "spellimmunitytype": "spell_immunity_allies_yes",
+        "abilitycastrange": "0",
+        "abilitycooldown": "0.5",
+        "abilitymanacost": "0"
+      },
+      "valuesInfo": {
+        "descriptions": {},
+        "values": {}
+      },
+      "talentIcon": "faceless_void/20"
+    }
+  },
+  "talent_affects": {
+    "faceless_void_time_dilation": {
+      "duration": [
+        5
+      ],
+      "damage_per_stack": [
+        2,
+        3
+      ]
+    },
+    "faceless_void_time_lock": {
+      "chance_pct": [
+        13
+      ],
+      "bonus_damage": [
+        18
+      ]
+    },
+    "faceless_void_time_walk": {
+      "range": [
+        10
+      ]
     }
   },
   "characteristics": {
@@ -927,5 +1106,6 @@
     "armorphysical": "4.2",
     "baseattackspeed": "125",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Може заморозити в часі своїх ворогів"
 }

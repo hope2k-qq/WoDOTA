@@ -126,14 +126,42 @@ export interface PatchGeneral {
     global_changes: PatchGlobalEntry[];
 }
 
+export interface PatchRune {
+    rune_id: string;
+    name?: Localized | null;
+    image?: string;
+    is_new?: boolean;
+    rune_notes: PatchNote[];
+}
+
+export interface PatchArena {
+    runes: PatchRune[];
+}
+
 export interface PatchLog {
     patch_number: string;
     patch_name: string;
     patch_timestamp: number;
     general: PatchGeneral;
+    arena?: PatchArena;
     items?: { base: PatchItem[]; upgrade: PatchItem[] };
     neutral_items?: { artifacts: PatchNeutralItem[]; enhancements: PatchNeutralItem[] };
     heroes: PatchHero[];
     bosses?: PatchBoss[];
     neutral_creeps?: PatchNeutralCreep[];
+}
+
+export interface HeroPatchEntry {
+    version: string;
+    patch_number: string;
+    patch_name: string;
+    patch_timestamp: number;
+    hero_notes: PatchNote[];
+    abilities: PatchAbility[];
+    talents: PatchTalents;
+}
+
+export interface HeroChanges {
+    hero: string;
+    patches: HeroPatchEntry[];
 }

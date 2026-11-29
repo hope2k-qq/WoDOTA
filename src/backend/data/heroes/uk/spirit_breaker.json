@@ -793,6 +793,11 @@
         "vision_duration": "0.94",
         "windup_time": "1.5",
         "min_movespeed_bonus_pct": "25",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_dont_alert_target dota_ability_behavior_root_disables",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "0",
         "abilitycooldown": "22 19 16 13",
         "abilitymanacost": "90 100 110 120"
@@ -819,6 +824,8 @@
         "movement_speed": "8 12 16 20",
         "status_resistance": "20 25 30 35",
         "duration": "8",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycooldown": "22 20 18 16",
         "abilitymanacost": "30 40 50 60"
       },
@@ -858,6 +865,10 @@
         "knockback_height": "50",
         "bonus_movespeed_pct": "17",
         "movespeed_duration": "3",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
         "abilitycooldown": "1.2"
       },
       "valuesInfo": {
@@ -892,6 +903,12 @@
       "values": {
         "damage": "150 250 350",
         "fade_time": "1",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_ignore_backswing dota_ability_behavior_root_disables",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
+        "abilityunitdamagetype": "damage_type_magical",
         "abilitycastrange": "700",
         "abilitycooldown": "75 55 35",
         "abilitymanacost": "125 150 175"
@@ -906,6 +923,55 @@
           "abilitycastrange": "700"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "spirit_breaker_astral_charge": {
+      "name": "Astral Charge",
+      "description": "Відправляє астральну копію на ворога, ігноруючи перешкоди на своєму шляху. На ціль розбігу і будь-яких ворогів, яких він зачепить, спрацює здатність Greater Bash.",
+      "lore": "Час проривається крізь темряву з нестримною силою.",
+      "movement_speed": "ДОП. ШВИДКІСТЬ ПРИ РОЗБІГІ:",
+      "stun_duration": "ТРИВАЛЬНІСТЬ ОГЛУШЕННЯ:",
+      "values": {
+        "movement_speed": "400",
+        "stun_duration": "1.8",
+        "bash_radius": "300",
+        "vision_radius": "400",
+        "vision_duration": "0.94",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_dont_alert_target dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitycastrange": "0",
+        "abilitycooldown": "24"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "movement_speed": "ДОП. ШВИДКІСТЬ ПРИ РОЗБІГІ:",
+          "stun_duration": "ТРИВАЛЬНІСТЬ ОГЛУШЕННЯ:"
+        },
+        "values": {
+          "movement_speed": "400",
+          "stun_duration": "1.8"
+        }
+      },
+      "talentIcon": "spirit_breaker/10"
+    }
+  },
+  "talent_affects": {
+    "spirit_breaker_bulldoze": {
+      "movement_speed": [
+        5
+      ],
+      "status_resistance": [
+        5
+      ]
+    },
+    "spirit_breaker_greater_bash": {
+      "duration": [
+        9
+      ]
     }
   },
   "characteristics": {
@@ -927,5 +993,6 @@
     "armorphysical": "4.3",
     "baseattackspeed": "120",
     "attackrate": "1.9"
-  }
+  },
+  "description": "Мчить із розгону на ворогів із будь-якої точки на мапі"
 }

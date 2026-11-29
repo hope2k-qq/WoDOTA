@@ -726,8 +726,8 @@
     "modifier_wraith_king_16_0": "Герой отримує Ауру на Швидкість Атаки та Швидкість Пересування: 10/20 \n\n Радіус: 1200",
     "modifier_wraith_king_16_1": "Герой отримує Ауру на Швидкість Атаки та Швидкість Пересування: <b><font color='#eabe10'>10</font></b>/20 \n\n Радіус: 1200",
     "modifier_wraith_king_16_2": "Герой отримує Ауру на Швидкість Атаки та Швидкість Пересування: 10/<b><font color='#eabe10'>20</font></b> \n\n Радіус: 1200",
-    "modifier_wraith_king_17_0": "Зменшення Отримуваної шкоди всіх Підконтрольних Істот: 1% за 55 Максимума Мани",
-    "modifier_wraith_king_17_1": "Зменшення Отримуваної шкоди всіх підконтрольних істот: <b><font color='#eabe10'>1%</font></b> за 55 Максимума Мани",
+    "modifier_wraith_king_17_0": "Зменшення Отримуваної шкоди всіх Підконтрольних Істот: 1% за 55 Максимума Мани \n\n <b><font color='#ff0000'>Максимальний бонус досягається при 5445 Мани.</font></b>",
+    "modifier_wraith_king_17_1": "Зменшення Отримуваної шкоди всіх підконтрольних істот: <b><font color='#eabe10'>1%</font></b> за 55 Максимума Мани \n\n <b><font color='#ff0000'>Максимальний бонус досягається при 5445 Мани.</font></b>",
     "modifier_wraith_king_18_0": "Збільшення Завданої шкоди всіх підконтрольних істот: 1%/2%/3% за 2% Втрат від Заклинань",
     "modifier_wraith_king_18_1": "Збільшення Завданої шкоди всіх підконтрольних істот: <b><font color='#eabe10'>1%</font></b>/2%/3% за 2% Втрат від заклинань",
     "modifier_wraith_king_18_2": "Збільшення Завданої шкоди всіх підконтрольних істот: 1%/<b><font color='#eabe10'>2%</font></b>/3% за 2% Втрат від заклинань",
@@ -761,7 +761,9 @@
         "duration_levelup_interval": "6",
         "duration": "1.75",
         "scepter_attack_speed": "55",
-        "scepter_move_speed_pct": "20"
+        "scepter_move_speed_pct": "20",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_not_learnable",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -800,8 +802,15 @@
         "blast_dot_damage": "20 40 60 80",
         "bonus_move_speed": "25",
         "bonus_attack_speed": "25",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
         "abilitycastrange": "525",
         "abilitycooldown": "17 14 11 8",
+        "abilitydamage": "75 90 105 120",
         "abilitymanacost": "95 110 125 140"
       },
       "valuesInfo": {
@@ -814,47 +823,53 @@
         "values": {
           "blast_stun_duration": "1 / 1.2 / 1.4 / 1.6",
           "blast_dot_duration": "2",
-          "blast_slow": "-20",
+          "blast_slow": "20",
           "blast_dot_damage": "20 / 40 / 60 / 80"
         }
       }
     },
-    "wraith_king_vampiric_aura": {
-      "name": "Вампірський дух",
-      "description": "Англійською: <b><font color='#F2A93E'>Vampiric Spirit</font></b>\\nДає Королю-Духу вампіризм. Після вбивства Король-Дух ненадовго перетворюється на блукаючого духа з додатковою швидкістю атаки й руху, що відтерміновує його смерть. Не може переродитися після перетворення на духа.",
-      "vampiric_aura": "%ВАМПІРИЗМ:",
-      "duration": "ДІЯ ДУХА:",
-      "scepter_attack_speed": "ДОД. ШВИДКІСТЬ АТАКИ:",
-      "scepter_move_speed_pct": "%ДОД. ШВИДКІСТЬ РУХУ:",
-      "scepter_aura_radius": "РАДІУС АУРИ:",
-      "note0": "Нагороду за союзника, який перетворився на духа, отримує той, хто завдав смертельний удар.",
-      "note1": "Не діє на смерті від Переродження.",
-      "note2": "Переривання скасовує лише пасивний вампіризм.",
-      "note3": "Час до відродження зменшується на тривалість Духа.",
+    "wraith_king_bone_guard": {
+      "name": "Охоронець кісток",
+      "description": "Англійською: <b><font color='#F2A93E'>Bone Guard</font></b>\\nПризиває скелетів, які відроджуються один раз. На скелетів діє вампіризм від здібності Vampiric Spirit.",
+      "lore": "Своїм клинком Король-дух висмоктує життя з ворогів, щоби підживити власну примарну ауру.",
+      "note0": "Переривання скасовує здобуття нових зарядів.",
+      "note1": "Після застосування Примарного вогню на ворога прикликані скелети почнуть атакувати його.",
+      "max_skeleton_charges": "МАКС. ЗАРЯДІВ:",
+      "skeleton_duration": "ТРИВАЛІСТЬ ЖИТТЯ СКЕЛЕТА:",
+      "skeleton_damage_tooltip": "ШКОДА СКЕЛЕТІВ:",
+      "skeleton_building_damage_reduction": "%ЗМЕНШЕННЯ ШКОДИ СКЕЛЕТІВ СПОРУДАМ:",
+      "skeleton_bonus_hero_damage": "%ДОД. ШКОДА СКЕЛЕТІВ ПО ГЕРОЯХ:",
       "values": {
-        "vampiric_aura_hero_levelup": "0.5",
-        "vampiric_aura": "14",
-        "duration_hero_levelup": "0.25",
-        "duration_levelup_interval": "6",
-        "duration": "1.75",
-        "scepter_attack_speed": "55",
-        "scepter_move_speed_pct": "20"
+        "skeleton_duration": "40",
+        "max_skeleton_charges": "1 2 3 4",
+        "min_skeleton_spawn": "0",
+        "spawn_interval": "0.25",
+        "reincarnate_time": "3",
+        "gold_bounty": "5",
+        "xp_bounty": "5",
+        "skeleton_damage_tooltip": "34 39 43 49",
+        "skeleton_bonus_hero_damage": "25",
+        "skeleton_charges_per_hero_multiplier": "4",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_show_in_guides",
+        "abilityunitdamagetype": "damage_type_physical",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "isbreakable": "1",
+        "abilitymanacost": "70 80 90 100",
+        "abilitycooldown": "42"
       },
       "valuesInfo": {
         "descriptions": {
-          "vampiric_aura": "%ВАМПІРИЗМ:",
-          "duration": "ДІЯ ДУХА:",
-          "scepter_attack_speed": "ДОД. ШВИДКІСТЬ АТАКИ:",
-          "scepter_move_speed_pct": "%ДОД. ШВИДКІСТЬ РУХУ:"
+          "skeleton_duration": "ТРИВАЛІСТЬ ЖИТТЯ СКЕЛЕТА:",
+          "max_skeleton_charges": "МАКС. ЗАРЯДІВ:",
+          "skeleton_damage_tooltip": "ШКОДА СКЕЛЕТІВ:",
+          "skeleton_bonus_hero_damage": "%ДОД. ШКОДА СКЕЛЕТІВ ПО ГЕРОЯХ:"
         },
         "values": {
-          "vampiric_aura": "14",
-          "vampiric_aura_hero_levelup": "0.5",
-          "duration": "1.75",
-          "duration_hero_levelup": "0.25",
-          "duration_levelup_interval": "6",
-          "scepter_attack_speed": "55",
-          "scepter_move_speed_pct": "20"
+          "skeleton_duration": "40",
+          "max_skeleton_charges": "1 / 2 / 3 / 4",
+          "skeleton_damage_tooltip": "34 / 39 / 43 / 49",
+          "skeleton_bonus_hero_damage": "25"
         }
       }
     },
@@ -865,6 +880,9 @@
       "crit_mult": "%КРИТИЧНА ШКОДА:",
       "values": {
         "crit_mult": "160 200 240 280",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero",
         "abilitycooldown": "5"
       },
       "valuesInfo": {
@@ -897,6 +915,11 @@
         "attackslow": "-75",
         "slow_duration": "4",
         "shard_skeleton_count": "1 2 3",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_can_self_cast",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitymanacost": "220 110 0",
         "abilitycastrange": "600",
         "abilitycooldown": "180 150 120"
@@ -911,12 +934,57 @@
         },
         "values": {
           "reincarnate_time": "3 / 3 / 3",
-          "movespeed": "-75",
-          "attackslow": "-75",
+          "movespeed": "75",
+          "attackslow": "75",
           "slow_duration": "4",
           "shard_skeleton_count": "1 / 2 / 3"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "wraith_king_reincarnation_blink": {
+      "name": "Reincarnation Blink",
+      "description": "Можна використати, щоб переміститися в обрану точку та миттєво скинути перезарядку Wraithfire Blast.",
+      "abilitycastrange": "ДАЛЬНІСТЬ ЗАСТОСУВАННЯ:",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilitymanacost": "0",
+        "abilitycooldown": "26 18",
+        "abilitycastrange": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "abilitycastrange": "ДАЛЬНІСТЬ ЗАСТОСУВАННЯ:"
+        },
+        "values": {
+          "abilitycastrange": "600"
+        }
+      },
+      "talentIcon": "wraith_king/5"
+    }
+  },
+  "talent_affects": {
+    "wraith_king_hellfire_blast": {
+      "blast_stun_duration": [
+        6
+      ],
+      "blast_dot_duration": [
+        3
+      ],
+      "blast_dot_damage": [
+        1
+      ]
+    },
+    "wraith_king_reincarnation": {
+      "slow_radius": [
+        8
+      ]
+    },
+    "wraith_king_vampiric_aura": {
+      "duration": [
+        14
+      ]
     }
   },
   "characteristics": {
@@ -938,5 +1006,6 @@
     "armorphysical": "3.3",
     "baseattackspeed": "120",
     "attackrate": "1.8"
-  }
+  },
+  "description": "Може миттєво відродитися після смерті"
 }

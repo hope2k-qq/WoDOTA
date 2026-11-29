@@ -1,0 +1,398 @@
+{
+  "hero": "phoenix",
+  "patches": [
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [
+        {
+          "parameter": "AttackRange",
+          "note": "Дальность атаки уменьшена с 525 до 500",
+          "icon": "/icon_attack_range.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "phoenix_dying_light_custom",
+          "name": "Dying Light",
+          "image": "phoenix_dying_light.webp",
+          "innate": true,
+          "description": [
+            "Герой каждую секунду наносит врагам в радиусе 400 магический урон в размере 2% от недостающего у него здоровья."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Новая врождённая способность. Пассивная."
+            }
+          ]
+        },
+        {
+          "ability_id": "phoenix_icarus_dive_custom",
+          "name": "Icarus Dive",
+          "image": "phoenix_icarus_dive.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage_per_second",
+              "note": "Урон в секунду увеличен с 15/30/45/60 до 20/40/60/80"
+            }
+          ]
+        },
+        {
+          "ability_id": "phoenix_fire_spirits_custom",
+          "name": "Fire Spirits",
+          "image": "phoenix_fire_spirits.webp",
+          "ability_notes": [
+            {
+              "parameter": "attackspeed_slow",
+              "note": "Замедление атаки усилено с 40/60/80/100 до 50/80/110/140"
+            },
+            {
+              "parameter": "damage_per_second",
+              "note": "Урон в секунду увеличен с 15/30/45/60 до 20/40/60/80"
+            }
+          ]
+        },
+        {
+          "ability_id": "phoenix_sun_ray_custom",
+          "name": "Sun Ray",
+          "image": "phoenix_sun_ray.webp",
+          "ability_notes": [
+            {
+              "parameter": "hp_cost_perc_per_second",
+              "note": "Расход здоровья в секунду уменьшен с 6% до 5%"
+            },
+            {
+              "parameter": "base_damage",
+              "note": "Базовый урон в секунду изменён с 14/20/26/32 на 15/20/25/30"
+            },
+            {
+              "parameter": "hp_perc_damage",
+              "note": "Максимальный урон от здоровья изменён с 1%/2,75%/4,5%/6,25% на 1,5%/3%/4,5%/6%"
+            },
+            {
+              "parameter": "hp_perc_heal",
+              "note": "Максимальное лечение уменьшено с 0,5%/1%/1,5%/2% до 0,4%/0,8%/1,2%/1,6%"
+            },
+            {
+              "parameter": "Description",
+              "note": "В режиме Arena больше не наносит только 50% урона по крипам"
+            }
+          ]
+        },
+        {
+          "ability_id": "phoenix_supernova_custom",
+          "name": "Supernova",
+          "image": "phoenix_supernova.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage_per_sec",
+              "note": "Урон в секунду уменьшен с 60/90/120 до 50/80/110"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_phoenix_1",
+            "image": "phoenix_1.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "«Новая пассивная способность Dying Light: каждую секунду наносит всем врагам в радиусе 300 магический урон в размере 3%/4% от недостающего здоровья героя» заменено на «Увеличение урона Dying Light от недостающего здоровья: 1%/2%»"
+              },
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь можно изучить вместе с «Талант 1» из ветки Интеллекта"
+              }
+            ],
+            "talent_text": "Увеличение Урона от Недостающего Здоровья Dying Light: 1%/2%"
+          },
+          {
+            "talent_id": "modifier_phoenix_2",
+            "image": "phoenix_2.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Больше не требует прокачки других талантов"
+              }
+            ],
+            "talent_text": "Увеличение Радиуса Dying Light: 150/300"
+          },
+          {
+            "talent_id": "modifier_phoenix_6",
+            "image": "phoenix_6.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Больше не требует прокачки других талантов"
+              }
+            ],
+            "talent_text": "Dying Light работает с максимальной силой во время Supernova.\n\nDying Light также срабатывает на все задетые цели Sun Ray."
+          }
+        ],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_phoenix_15",
+            "image": "phoenix_15.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Теперь талант работает вместе с Dying Light и убирает только базовые способности"
+              },
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь можно изучить вместе с «Талант 1» из ветки Силы"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Этот талант не работает если вы уже изучили Super Supernova.\n\nУбирает все базовые способности. </font></b>\n\nМана: 1000\n\nНовая Активная Способность: Icicle Shard\n\nПризывает с неба сосульки, которые наносят магический урон всем врагам в области и значительно замедляют их.\n\nУрон: 8%/12%/16% от Максимальной Маны\nЗамедление Передвижения: 50%\nДлительность Замедления: 2 сек.\nРадиус: 300\nЗатраты Маны: 180\nВремя Перезарядки: 9 сек."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.09",
+      "patch_number": "1.09",
+      "patch_name": "1.09",
+      "patch_timestamp": 1767528000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_phoenix_8",
+            "image": "phoenix_8.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Уменьшение перезарядки Icarus Dive усилено с 8/12 до 8/13 секунд"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Убирает Sun Ray. </font></b>\n\nIcarus Dive не расходует Здоровье.\n\nУменьшение Времени Перезарядки Icarus Dive: 8/13 сек.\n\nУменьшение Времени Перезарядки Icarus Dive на 5 сек., если у героя более 300 Ловкости."
+          },
+          {
+            "talent_id": "modifier_phoenix_9",
+            "image": "phoenix_9.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Теперь также увеличивает дальность атаки во время Icarus Dive на 150/225/300"
+              }
+            ],
+            "talent_text": "Увеличение Дальности Атаки и Скорости Атаки во время Icarus Dive: 150/225/300"
+          },
+          {
+            "talent_id": "modifier_phoenix_13",
+            "image": "phoenix_13.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Увеличение урона Icarus Dive и Fire Spirits усилено с 20%/40% до 40%/60% от ловкости"
+              }
+            ],
+            "talent_text": "Увеличение Урона Icarus Dive и Fire Spirits: 40%/60% от Ловкости"
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.08",
+      "patch_number": "1.08",
+      "patch_name": "1.08",
+      "patch_timestamp": 1762776000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_phoenix_20",
+            "image": "phoenix_20.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Порог оглушения уменьшен с 11 до 9 эффектов заморозки"
+              }
+            ],
+            "talent_text": "Ледяные Способности героя накладывают на противников эффекты заморозки. Frost Ray накладывает сразу 3 эффекта заморозки. Эффекты обновляют время действия друг друга. При достижении 9 эффектов оглушает. Работает сквозь Невосприимчивость к Магии.\n\nДлительность Эффекта: 5 сек.\nДлительность Оглушения: 1.6/2/2.4 сек."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.04c",
+      "patch_number": "1.04c",
+      "patch_name": "1.04c",
+      "patch_timestamp": 1752840000,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "phoenix_icarus_dive_custom",
+          "name": "Icarus Dive",
+          "image": "phoenix_icarus_dive.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage_per_second",
+              "note": "Урон в секунду уменьшен с 20/40/60/80 до 15/30/45/60"
+            }
+          ]
+        },
+        {
+          "ability_id": "phoenix_fire_spirits_custom",
+          "name": "Fire Spirits",
+          "image": "phoenix_fire_spirits.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage_per_second",
+              "note": "Урон в секунду уменьшен с 20/40/60/80 до 15/30/45/60"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.04b",
+      "patch_number": "1.04b",
+      "patch_name": "1.04b",
+      "patch_timestamp": 1750852800,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "phoenix_sun_ray_custom",
+          "name": "Sun Ray",
+          "image": "phoenix_sun_ray.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCastPoint",
+              "note": "Задержка перед применением увеличена с 0,01 до 0,15 секунды"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_phoenix_8",
+            "image": "phoenix_8.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Уменьшение перезарядки Icarus Dive ослаблено с 10/15 до 8/12 секунд"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Убирает Sun Ray. </font></b>\n\nIcarus Dive не расходует Здоровье.\n\nУменьшение Времени Перезарядки Icarus Dive: 8/12 сек.\n\nУменьшение Времени Перезарядки Icarus Dive на 5 сек., если у героя более 300 Ловкости."
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.04a",
+      "patch_number": "1.04a",
+      "patch_name": "1.04a",
+      "patch_timestamp": 1750766400,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_phoenix_1",
+            "image": "phoenix_1.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Теперь не работает, если изучен Icicle Shard, а не Freezing Spirits"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Этот талант не работает если вы уже изучили Icicle Shard. </font></b>\n\nНовая Пассивная Способность: Dying Light\n\nКаждую секунду наносит всем противникам вокруг Магический Урон: 3%/4% от Недостающего Здоровья героя\n\nРадиус: 300"
+          },
+          {
+            "talent_id": "modifier_phoenix_4",
+            "image": "phoenix_4.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "«Уменьшение Времени Перезарядки Sun Ray: 4/8/12 сек. Sun Ray сразу работает с максимальной силой» заменено на «Уменьшение Расхода и Потери Маны: 30%/60%. Увеличение Урона от Заклинаний: 5%/10%»"
+              }
+            ],
+            "talent_text": "Уменьшение Расхода и Потери Маны: 30%/60%\n\nУвеличение Урона от Заклинаний: 5%/10%"
+          },
+          {
+            "talent_id": "modifier_phoenix_3",
+            "image": "phoenix_3.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Уменьшение Расхода и Потери Маны: 40%/80%. Увеличение Урона от Заклинаний: 8%/16%» заменено на «Уменьшение Времени Перезарядки Sun Ray: 4/8/12 сек. Sun Ray сразу работает с максимальной силой»"
+              }
+            ],
+            "talent_text": "Уменьшение Времени Перезарядки Sun Ray: 4/8/12 сек.\n\nSun Ray сразу работает с максимальной силой."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_phoenix_8",
+            "image": "phoenix_8.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Уменьшение перезарядки Icarus Dive усилено с 5/10 до 10/15 секунд"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Убирает Sun Ray. </font></b>\n\nIcarus Dive не расходует Здоровье.\n\nУменьшение Времени Перезарядки Icarus Dive: 10/15 сек.\n\nУменьшение Времени Перезарядки Icarus Dive на 5 сек., если у героя более 300 Ловкости."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_phoenix_15",
+            "image": "phoenix_15.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "«Новая Пассивная Способность: Freezing Spirits. Вокруг героя летают 1/2 ледяных птицы, которые атакуют магическим уроном самую далёкую цель в радиусе атаки героя. Урон: 3% от Максимальной Маны. Время Перезарядки: 3 сек» заменено на «Новая Активная Способность: Icicle Shard. Призывает с неба сосульки, которые наносят магический урон всем врагам в области и значительно замедляют их. Урон: 8%/12%/16% от Максимальной Маны. Замедление Передвижения: 50%. Длительность Замедления: 2 сек. Радиус: 300. Затраты Маны: 180. Время Перезарядки: 9 сек»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Этот талант не работает если вы уже изучили Dying Light или Super Supernova.\n\nУбирает все способности. </font></b>\n\nМана: 1000\n\nНовая Активная Способность: Icicle Shard\n\nПризывает с неба сосульки, которые наносят магический урон всем врагам в области и значительно замедляют их.\n\nУрон: 8%/12%/16% от Максимальной Маны\nЗамедление Передвижения: 50%\nДлительность Замедления: 2 сек.\nРадиус: 300\nЗатраты Маны: 180\nВремя Перезарядки: 9 сек."
+          },
+          {
+            "talent_id": "modifier_phoenix_16",
+            "image": "phoenix_16.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "«Новая Активная Способность: Icicle Shard. Призывает с неба сосульки, которые наносят магический урон всем врагам в области и значительно замедляют их. Урон: 8%/12%/16% от Максимальной Маны. Замедление Передвижения: 50%. Длительность Замедления: 2 сек. Радиус: 300. Затраты Маны: 180. Время Перезарядки: 9 сек» заменено на «Новая Пассивная Способность: Freezing Spirits. Вокруг героя летают 1/2 ледяных птицы, которые атакуют магическим уроном самую далёкую цель в радиусе атаки героя. Урон: 3% от Максимальной Маны. Время Перезарядки: 3 сек»"
+              }
+            ],
+            "talent_text": "Новая Пассивная Способность: Freezing Spirits\n\nВокруг героя летают 1/2 ледяных птицы, которые атакуют случайного врага неподалёку магическим уроном. Выбирает самую далёкую цель в радиусе. Радиус атаки равен вашему радиусу атаки.\n\nУрон: 3% от Максимальной Маны\nВремя Перезарядки: 3 сек."
+          },
+          {
+            "talent_id": "modifier_phoenix_17",
+            "image": "phoenix_17.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Freezing Storm теперь даёт невосприимчивость к эффектам, а не к магии"
+              }
+            ],
+            "talent_text": "Новая Активная Способность: Freezing Storm\n\nЛедяная вспышка даёт герою Невосприимчивость к Эффектам и увеличивает скорость передвижения. Отталкивает противников вокруг.\n\nДлительность: 2/3 сек.\nСкорость Передвижения: 20%/30%\nРадиус Отталкивания: 500\nДальность Отталкивания: 250\nЗатраты Маны: 50\nВремя Перезарядки: 30 сек."
+          }
+        ]
+      }
+    }
+  ]
+}

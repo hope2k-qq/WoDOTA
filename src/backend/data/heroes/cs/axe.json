@@ -758,7 +758,10 @@
       "values": {
         "armor_pct_as_strength": "50",
         "radius": "700",
-        "bonus_linger_duration": "3"
+        "bonus_linger_duration": "3",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden",
+        "spelldispellabletype": "spell_dispellable_no",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -786,7 +789,11 @@
         "radius": "315",
         "bonus_armor": "12 13 14 15",
         "duration": "1.8 2.1 2.4 2.7",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_dont_resume_movement",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "18 16 14 12",
+        "abilitydamage": "0",
         "abilitymanacost": "90 100 110 120"
       },
       "valuesInfo": {
@@ -817,6 +824,12 @@
         "slow": "-18 -22 -26 -30",
         "damage_per_second": "12 18 24 30",
         "armor_multiplier": "0",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_pure",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycooldown": "20 15 10 5",
         "abilitymanacost": "50 60 70 80",
         "abilitycastrange": "700 775 850 925"
@@ -830,7 +843,7 @@
         },
         "values": {
           "duration": "12",
-          "slow": "-18 / -22 / -26 / -30",
+          "slow": "18 / 22 / 26 / 30",
           "damage_per_second": "12 / 18 / 24 / 30",
           "armor_multiplier": "0"
         }
@@ -853,7 +866,11 @@
         "damage": "100 120 140 160",
         "trigger_attacks": "7 6 5 4",
         "radius": "275",
-        "abilitycooldown": "0.3"
+        "abilitycooldown": "0.3",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "abilityunitdamagetype": "damage_type_pure",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -887,6 +904,12 @@
         "speed_aoe": "900",
         "charge_speed": "1200",
         "armor_per_stack": "0.5 0.75 1",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "abilityunitdamagetype": "damage_type_pure",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycooldown": "80 75 70",
         "abilitymanacost": "100 125 150",
         "abilitycastrange": "175"
@@ -911,6 +934,36 @@
       }
     }
   },
+  "talent_abilities": {},
+  "talent_affects": {
+    "axe_battle_hunger": {
+      "armor_multiplier": [
+        19
+      ]
+    },
+    "axe_berserkers_call": {
+      "bonus_armor": [
+        17
+      ],
+      "radius": [
+        17
+      ]
+    },
+    "axe_counter_helix": {
+      "damage": [
+        9,
+        13
+      ]
+    },
+    "axe_culling_blade": {
+      "damage": [
+        5
+      ],
+      "armor_per_stack": [
+        2
+      ]
+    }
+  },
   "characteristics": {
     "attackrange": "150",
     "attributeprimary": "DOTA_ATTRIBUTE_STRENGTH",
@@ -930,5 +983,6 @@
     "armorphysical": "3.3",
     "baseattackspeed": "120",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Nutí na sebe útočit nepřátele"
 }

@@ -214,7 +214,10 @@
           "talentInfo": "#modifier_marci_7",
           "level": "1",
           "imagePath": "marci/7",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_marci_14"
+          ]
         },
         {
           "id": "empty_20"
@@ -438,7 +441,10 @@
           "talentInfo": "#modifier_marci_14",
           "level": "1",
           "imagePath": "marci/14",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_marci_7"
+          ]
         },
         {
           "id": "empty_20"
@@ -760,7 +766,8 @@
         "abilitycooldown_hero_levelup": "-5",
         "abilitycooldown": "245",
         "duration_tooltip": "15",
-        "radius": "300"
+        "radius": "300",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_show_in_guides dota_ability_behavior_not_learnable"
       },
       "valuesInfo": {
         "descriptions": {
@@ -794,6 +801,12 @@
         "debuff_duration": "3",
         "impact_damage": "60 150 240 320",
         "movement_slow_pct": "-20 -30 -40 -50",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_both",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "175",
         "abilitycooldown": "16 14 12 10",
         "abilitymanacost": "80"
@@ -809,7 +822,7 @@
           "throw_distance_behind": "250",
           "debuff_duration": "3",
           "impact_damage": "60 / 150 / 240 / 320",
-          "movement_slow_pct": "-20 / -30 / -40 / -50"
+          "movement_slow_pct": "20 / 30 / 40 / 50"
         }
       }
     },
@@ -846,6 +859,12 @@
         "ally_movespeed_pct": "15 20 25 30",
         "impact_position_offset": "64",
         "target_abort_distance": "700",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_vector_targeting dota_ability_behavior_dont_resume_movement dota_ability_behavior_root_disables dota_ability_behavior_alt_castable",
+        "abilityunittargetteam": "dota_unit_target_team_both",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_creep",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
         "abilitymanacost": "70 80 90 100"
       },
       "valuesInfo": {
@@ -880,6 +899,12 @@
         "counter_cooldown": "0.45",
         "shared_barrier": "90 160 230 300",
         "shared_barrier_replenish_amount": "30",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunitdamagetype": "damage_type_physical",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero",
+        "spellimmunitytype": "spell_immunity_allies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "600",
         "abilitycooldown": "20",
         "abilitymanacost": "45 40 35 30"
@@ -896,6 +921,33 @@
           "bonus_damage": "6 / 9 / 12 / 15",
           "bodyguard_duration": "7",
           "shared_barrier": "90 / 160 / 230 / 300"
+        }
+      }
+    },
+    "marci_special_delivery": {
+      "name": "Особлива доставка",
+      "description": "Герой свистить своєму кур’єру, миттєво телепортуючи його до себе. Після телепортації кур’єр створює торгову зону на %duration_tooltip% секунд.",
+      "lore": "Професійна солідарність між кур’єрами.",
+      "note0": "Має затримку перед застосуванням у %abilitycastpoint% сек.",
+      "note1": "Якщо кур’єр не передав жодних предметів чи все ще має предмети після застосування, він лишиться поруч із Марсі.",
+      "abilitycooldown": "ПЕРЕЗАРЯДКА:",
+      "radius": "РАДІУС:",
+      "values": {
+        "abilitycooldown_hero_levelup": "-5",
+        "abilitycooldown": "245",
+        "duration_tooltip": "15",
+        "radius": "300",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_show_in_guides dota_ability_behavior_not_learnable"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "abilitycooldown": "ПЕРЕЗАРЯДКА:",
+          "radius": "РАДІУС:"
+        },
+        "values": {
+          "abilitycooldown": "245",
+          "abilitycooldown_hero_levelup": "-5",
+          "radius": "300"
         }
       }
     },
@@ -926,6 +978,9 @@
         "max_time_window_per_hit": "1",
         "bonus_movespeed": "15",
         "recovery_fixed_attack_rate": "2",
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "80 70 60",
         "abilitymanacost": "100 125 150"
       },
@@ -945,10 +1000,81 @@
           "flurry_bonus_attack_speed": "700 / 925 / 1150",
           "pulse_radius": "800",
           "pulse_damage": "50 / 100 / 150",
-          "pulse_move_slow_pct": "-30",
-          "pulse_attack_slow_pct": "-60 / -80 / -100"
+          "pulse_move_slow_pct": "30",
+          "pulse_attack_slow_pct": "60 / 80 / 100"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "marci_beatiful_illusion": {
+      "name": "Beautiful Illusion",
+      "description": "Краси багато не буває! Створює ілюзію героя.",
+      "duration": "ЧАС ЖИТТЯ ІЛЮЗІЇ:",
+      "illusion_count": "МАКСИМУМ ІЛЮЗІЙ:",
+      "damage_out": "%УРОН ІЛЮЗІЇ:",
+      "damage_in": "%УРОН ПО ІЛЮЗІЇ:",
+      "values": {
+        "duration": "20",
+        "illusion_count": "1",
+        "damage_out": "50 75 100",
+        "damage_in": "100",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_not_learnable dota_ability_behavior_hidden",
+        "abilitycooldown": "10",
+        "abilitymanacost": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "ЧАС ЖИТТЯ ІЛЮЗІЇ:",
+          "illusion_count": "МАКСИМУМ ІЛЮЗІЙ:",
+          "damage_out": "%УРОН ІЛЮЗІЇ:",
+          "damage_in": "%УРОН ПО ІЛЮЗІЇ:"
+        },
+        "values": {
+          "duration": "20",
+          "illusion_count": "1",
+          "damage_out": "50 / 75 / 100",
+          "damage_in": "100"
+        }
+      },
+      "talentIcon": "marci/15"
+    }
+  },
+  "talent_affects": {
+    "marci_beatiful_illusion": {
+      "damage_in": [
+        18
+      ]
+    },
+    "marci_companion_run": {
+      "debuff_duration": [
+        13
+      ]
+    },
+    "marci_grapple": {
+      "impact_damage": [
+        1,
+        20
+      ]
+    },
+    "marci_guardian": {
+      "bodyguard_duration": [
+        4
+      ],
+      "shared_barrier": [
+        4
+      ],
+      "shared_barrier_replenish_amount": [
+        4
+      ]
+    },
+    "marci_unleash": {
+      "duration": [
+        3
+      ],
+      "pulse_damage": [
+        5
+      ]
     }
   },
   "characteristics": {
@@ -970,5 +1096,6 @@
     "armorphysical": "3.7",
     "baseattackspeed": "122",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Стрімко рухається між ворогами й завдає їм блискавичних ударів"
 }

@@ -754,7 +754,9 @@
       "values": {
         "impact_damage_pct": "100",
         "burn_damage_pct": "64",
-        "burn_duration": "4"
+        "burn_duration": "4",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_innate_ui dota_ability_behavior_skip_for_keybinds dota_ability_behavior_not_learnable",
+        "abilityunitdamagetype": "damage_type_magical"
       },
       "valuesInfo": {
         "descriptions": {},
@@ -777,6 +779,11 @@
         "dragon_slave_width_end": "200",
         "dragon_slave_distance": "1075",
         "abilitycooldown": "11 10 9 8",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_point",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitycastrange": "1075",
         "abilityduration": "0.6875",
         "abilitymanacost": "100 110 120 130"
@@ -804,6 +811,10 @@
         "light_strike_array_delay_time": "0.5",
         "light_strike_array_stun_duration": "1.2 1.6 2 2.4",
         "light_strike_array_damage": "80 125 170 215",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
         "abilitycastrange": "700",
         "abilitycooldown": "13 11 9 7",
         "abilitymanacost": "100 110 120 130"
@@ -838,7 +849,10 @@
         "fiery_soul_attack_speed_bonus": "4 8 12 16",
         "fiery_soul_move_speed_bonus": "1 1.5 2 2.5",
         "fiery_soul_max_stacks": "7",
-        "fiery_soul_stack_duration": "18"
+        "fiery_soul_stack_duration": "18",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "spelldispellabletype": "spell_dispellable_no",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -869,6 +883,11 @@
         "damage": "400 580 760",
         "damage_delay": "0.25",
         "abilitycooldown": "70 60 50",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilityunitdamagetype": "damage_type_magical",
         "abilitycastrange": "600",
         "abilitymanacost": "150 300 450"
       },
@@ -880,6 +899,133 @@
           "damage": "400 / 580 / 760"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "lina_brand_of_fire": {
+      "name": "Brand of Fire",
+      "description": "Ставить вогняну мітку. Коли ворог заходить у мітку, вона вибухає через %damage_delay% сек., оглушує й завдає магічної шкоди.",
+      "radius": "РАДІУС:",
+      "duration": "ТРИВАЛІСТЬ МІТКИ:",
+      "stun_duration": "ТРИВАЛІСТЬ ОГЛУШЕННЯ:",
+      "damage": "ШКОДА:",
+      "values": {
+        "radius": "250",
+        "duration": "10",
+        "stun_duration": "2",
+        "damage": "100 200 300",
+        "damage_delay": "0.5",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_not_learnable dota_ability_behavior_hidden",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
+        "abilitycastrange": "700",
+        "abilitycooldown": "10",
+        "abilitymanacost": "100"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "РАДІУС:",
+          "duration": "ТРИВАЛІСТЬ МІТКИ:",
+          "stun_duration": "ТРИВАЛІСТЬ ОГЛУШЕННЯ:",
+          "damage": "ШКОДА:"
+        },
+        "values": {
+          "radius": "250",
+          "duration": "10",
+          "stun_duration": "2",
+          "damage": "100 / 200 / 300"
+        }
+      },
+      "talentIcon": "lina/1"
+    },
+    "lina_flame_cloak": {
+      "name": "Flame Cloak",
+      "lore": "Вроджений захист від настирливих сестер і зубастих потвор.",
+      "description": "Дарує героїні вільне пересування. Збільшує шкоду від заклять і опір магії. Накладає максимум ефектів Fiery Soul.",
+      "flame_cloak_duration": "ТРИВАЛІСТЬ:",
+      "spell_amp": "%ДОД. ШКОДА ВІД ЗАКЛЯТЬ:",
+      "magic_resistance": "%ОПІР МАГІЇ:",
+      "values": {
+        "flame_cloak_duration": "7",
+        "magic_resistance": "35",
+        "spell_amp": "35",
+        "visualzdelta": "100",
+        "zchangespeed": "350",
+        "abilitybehavior": "dota_ability_behavior_immediate | dota_ability_behavior_no_target dota_ability_behavior_hidden",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitycooldown": "25",
+        "abilitymanacost": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "flame_cloak_duration": "ТРИВАЛІСТЬ:",
+          "magic_resistance": "%ОПІР МАГІЇ:",
+          "spell_amp": "%ДОД. ШКОДА ВІД ЗАКЛЯТЬ:"
+        },
+        "values": {
+          "flame_cloak_duration": "7",
+          "magic_resistance": "35",
+          "spell_amp": "35"
+        }
+      },
+      "talentIcon": "lina/12"
+    }
+  },
+  "talent_affects": {
+    "lina_brand_of_fire": {
+      "duration": [
+        2
+      ],
+      "radius": [
+        2
+      ],
+      "damage": [
+        3
+      ]
+    },
+    "lina_dragon_slave": {
+      "dragon_slave_width_initial": [
+        17
+      ],
+      "dragon_slave_width_end": [
+        17
+      ],
+      "dragon_slave_distance": [
+        17
+      ],
+      "dragon_slave_damage": [
+        15
+      ]
+    },
+    "lina_fiery_soul": {
+      "fiery_soul_move_speed_bonus": [
+        10
+      ],
+      "fiery_soul_attack_speed_bonus": [
+        10
+      ]
+    },
+    "lina_laguna_blade": {
+      "damage": [
+        18
+      ]
+    },
+    "lina_light_strike_array": {
+      "light_strike_array_damage": [
+        16
+      ]
+    },
+    "lina_slow_burn": {
+      "burn_damage_pct": [
+        15,
+        16,
+        18,
+        21
+      ],
+      "burn_duration": [
+        21
+      ]
     }
   },
   "characteristics": {
@@ -901,5 +1047,6 @@
     "armorphysical": "3.3",
     "baseattackspeed": "120",
     "attackrate": "1.6"
-  }
+  },
+  "description": "З кожним чаклуванням збільшує швидкість руху й атаки"
 }

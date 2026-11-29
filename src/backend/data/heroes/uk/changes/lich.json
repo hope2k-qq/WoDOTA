@@ -1,0 +1,209 @@
+{
+  "hero": "lich",
+  "patches": [
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [
+        {
+          "parameter": "StatusManaRegen",
+          "note": "Базове відновлення мани зменшено на 1,75",
+          "icon": "/mana_regen.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "lich_death_charge_custom",
+          "name": "Sacrifice",
+          "image": "lich_death_charge.webp",
+          "innate": true,
+          "description": [
+            "Герой приносить в жертву ворожого крипа, перетворюючи його поточне здоров'я на ману для себе та отримуючи досвід за його вбивство. Не можна застосувати на древніх крипів. Мана від поточного здоров'я крипа: 15% + 0,5% за рівень. Досвід за крипа: 70% + 3% за рівень. Відновлення заряду: 120. Дальність застосування: 700."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Нова вроджена здібність. Активна."
+            }
+          ]
+        },
+        {
+          "ability_id": "lich_frost_shield_custom",
+          "name": "Frost Shield",
+          "image": "lich_frost_shield.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage_reduction",
+              "note": "Зменшення шкоди посилено з 15%/20%/25%/30% до 22,5%/25%/27,5%/30%"
+            },
+            {
+              "parameter": "movement_slow",
+              "note": "Сповільнення змінено з 9%/12%/15%/18% на 10%/12,5%/15%/17,5%"
+            },
+            {
+              "parameter": "damage",
+              "note": "Шкоду змінено з 20/30/40/50 на 18/32/46/60"
+            },
+            {
+              "parameter": "duration",
+              "note": "Тривалість ефекту зменшено з 5/6/7/8 до 4/5/6/7 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "lich_sinister_gaze_custom",
+          "name": "Sinister Gaze",
+          "image": "lich_sinister_gaze.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "Застосування на крипа більше не триває у 2 рази довше і не завдає йому 150 шкоди за секунду"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Витрати мани зменшено з 50/60/70/80 до 25"
+            },
+            {
+              "parameter": "mana_drain",
+              "note": "Крадіжку мани за секунду збільшено з 20% до 25%"
+            }
+          ]
+        },
+        {
+          "ability_id": "lich_chain_frost_custom",
+          "name": "Chain Frost",
+          "image": "lich_chain_frost.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку збільшено з 80/70/60 до 100/80/60 секунд"
+            },
+            {
+              "parameter": "frostbound_duration",
+              "note": "Якщо снаряду немає в кого відскочити, він тепер кружляє навколо останньої цілі 2 секунди й відскакує, щойно в радіусі з'явиться нова ціль"
+            },
+            {
+              "parameter": "damage",
+              "note": "Шкоду за відскок збільшено з 250/350/450 до 250/400/550"
+            },
+            {
+              "parameter": "jump_range",
+              "note": "Радіус відскоку зменшено з 600 до 550"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_lich_5",
+            "image": "lich_5.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Талант тепер збільшує тривалість очікування Chain Frost на 0,5/1/1,5 секунди замість кружляння снаряда навколо останньої цілі протягом 3 секунд"
+              }
+            ],
+            "talent_text": "Збільшує шкоду відскоку Chain Frost: 2%/4%/6% від максимального здоров'я\n\nЗбільшує затримку між відскоками Chain Frost: 0.5/1/1.5 сек."
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.05a",
+      "patch_number": "1.05a",
+      "patch_name": "1.05a",
+      "patch_timestamp": 1754222400,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_lich_8",
+            "image": "lich_8.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер не можна вивчити разом із «Талант 4» з гілки Інтелекту"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Ви не можете атакувати.</font></b>\n\nFrost Shield стає пасивною здатністю на герої. Швидкість нанесення шкоди залежить від Швидкості атаки.\n\nДодає 1 Рівень до здатності Frost Shield."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_lich_16",
+            "image": "lich_16.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер не можна вивчити разом із «Талант 1» з гілки Спритності"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Прибирає Frost Shield.</font></b>\n\nНова Активна Здатність: Frost Blast Ring\n\nПісля невеликої затримки застосовує здатність Frost Blast по колу навколо героя\n\nРадіус: 500\n\nЧас Перезарядки: 7 сек.\nВитрати Мани: 140"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.04",
+      "patch_number": "1.04",
+      "patch_name": "1.04",
+      "patch_timestamp": 1750680000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_lich_21",
+            "image": "lich_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Збільшення витрати та втрати мани ослаблено з 45% до 40%"
+              },
+              {
+                "note": "Збільшення шкоди від заклять посилено з 60% до 80%"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Збільшення Витрати та Втрати Мани: 40% </font></b>\n\nЗбільшення Втрат від Заклинань: 80%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.03",
+      "patch_number": "1.03",
+      "patch_name": "1.03",
+      "patch_timestamp": 1748174400,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "lich_sinister_gaze_custom",
+          "name": "Sinister Gaze",
+          "image": "lich_sinister_gaze.webp",
+          "ability_notes": [
+            {
+              "parameter": "mana_drain",
+              "note": "Висмоктування мани за секунду збільшено з 10% до 20%"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    }
+  ]
+}

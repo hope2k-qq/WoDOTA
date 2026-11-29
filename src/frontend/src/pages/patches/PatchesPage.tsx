@@ -10,6 +10,7 @@ import { SectionTitle } from './components/sectionTitle/SectionTitle';
 import { CategoryTitle } from './components/categoryTitle/CategoryTitle';
 import { Notes } from './components/notes/Notes';
 import { EntityBlock } from './components/entityBlock/EntityBlock';
+import { RuneList } from './components/runes/Runes';
 import { RegularItems, NeutralItems } from './components/items/Items';
 import { ReactComponent as ArrowDescIcon } from '../../assets/icons/ArrowDescIcon.svg';
 import styles from './patches.module.scss';
@@ -122,6 +123,8 @@ export const PatchesPage = () => {
     const heroes = data?.heroes || [];
     const bosses = data?.bosses || [];
     const neutralCreeps = data?.neutral_creeps || [];
+    const runes = data?.arena?.runes || [];
+    const hasArena = runes.length > 0;
 
     return (
         <div className={styles.div}>
@@ -188,7 +191,7 @@ export const PatchesPage = () => {
 
             {!loading && !error && data && (
                 <div className={styles.container}>
-                    {!hasGeneral && !neutralItems.length && !items.length && !heroes.length && !bosses.length && !neutralCreeps.length && (
+                    {!hasGeneral && !hasArena && !neutralItems.length && !items.length && !heroes.length && !bosses.length && !neutralCreeps.length && (
                         <div className={styles.status}>{t.empty}</div>
                     )}
 
@@ -216,6 +219,15 @@ export const PatchesPage = () => {
                                         ))}
                                     </div>
                                 ))}
+                            </div>
+                        </div>
+                    )}
+
+                    {hasArena && (
+                        <div className={styles.section}>
+                            <SectionTitle text={t.arena} />
+                            <div className={styles.panel}>
+                                <RuneList title={t.runes} list={runes} version={selected} />
                             </div>
                         </div>
                     )}

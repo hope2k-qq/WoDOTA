@@ -11,6 +11,7 @@ interface TalentPreviewProps extends HTMLAttributes<HTMLDivElement> {
     align?: TalentPreviewAlign;
     enabled?: boolean;
     arrow?: boolean;
+    forced?: boolean;
     autoFlip?: boolean;
     children: ReactNode;
 }
@@ -50,13 +51,14 @@ export const TalentPreview = ({
     align = 'left',
     enabled = true,
     arrow = true,
+    forced = false,
     autoFlip = false,
     className,
     children,
     onMouseEnter,
     ...rest
 }: TalentPreviewProps) => {
-    const show = enabled && !!text;
+    const show = (enabled || forced) && !!text;
     const rootRef = useRef<HTMLDivElement>(null);
     const bubbleRef = useRef<HTMLDivElement>(null);
     const [flipped, setFlipped] = useState<TalentPreviewVertical | null>(null);
@@ -81,7 +83,9 @@ export const TalentPreview = ({
     return (
         <div
             ref={rootRef}
-            className={className ? `${styles.preview} ${className}` : styles.preview}
+            className={[styles.preview, forced ? styles.forced : '', className]
+                .filter(Boolean)
+                .join(' ')}
             onMouseEnter={autoFlip && show ? placeBubble : onMouseEnter}
             {...rest}
         >

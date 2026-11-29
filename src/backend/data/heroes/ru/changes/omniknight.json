@@ -1,0 +1,679 @@
+{
+  "hero": "omniknight",
+  "patches": [
+    {
+      "version": "2.01",
+      "patch_number": "2.01",
+      "patch_name": "2.01",
+      "patch_timestamp": 1788823633,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_omniknight_19",
+            "image": "omniknight_19.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Расход маны уменьшен с 16% до 14% от максимальной маны в секунду"
+              }
+            ],
+            "talent_text": "Degen Aura становится переключаемой способностью.\n\nКогда эта способность активирована Degen Aura наносит в 3 раза больше урона, но каждую секунду потребляет 14% от Максимума Маны."
+          }
+        ]
+      }
+    },
+    {
+      "version": "2.00a",
+      "patch_number": "2.00a",
+      "patch_name": "2.00a",
+      "patch_timestamp": 1782993600,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "omniknight_martyr_custom",
+          "name": "Repel",
+          "image": "omniknight_martyr.webp",
+          "ability_notes": [
+            {
+              "parameter": "SpellDispellableType",
+              "note": "Больше нельзя развеять"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [
+        {
+          "parameter": "ArmorPhysical",
+          "note": "Базовая броня уменьшена на 1",
+          "icon": "/icon_armor.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "omniknight_degen_aura_custom",
+          "name": "Degen Aura",
+          "image": "omniknight_degen_aura.webp",
+          "innate": true,
+          "ability_notes": [
+            {
+              "parameter": "speed_bonus",
+              "note": "Замедление передвижения изменено с 15% на 11% + 0,5% за уровень"
+            },
+            {
+              "parameter": "radius",
+              "note": "Радиус уменьшен с 400 до 325"
+            }
+          ]
+        },
+        {
+          "ability_id": "omniknight_purification_custom",
+          "name": "Purification",
+          "image": "omniknight_purification.webp",
+          "ability_notes": [
+            {
+              "parameter": "SpellImmunityType",
+              "note": "Теперь эффект проходит сквозь невосприимчивость к эффектам"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 18/16/14/12 до 15/14/13/12 секунд"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Расход маны увеличен с 80/95/110/125 до 90/105/120/135"
+            }
+          ]
+        },
+        {
+          "ability_id": "omniknight_martyr_custom",
+          "name": "Repel",
+          "image": "omniknight_martyr.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 55/50/45/40 до 40/35/30/25 секунд"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Расход маны изменён с 95/105/115/125 на 90/105/120/135"
+            },
+            {
+              "parameter": "base_strength",
+              "note": "Больше не даёт цели 7/10/13/16 к силе"
+            },
+            {
+              "parameter": "base_hpregen",
+              "note": "Дополнительное восстановление здоровья увеличено с 7/10/13/16 до 8/12/16/20"
+            },
+            {
+              "parameter": "strength_bonus",
+              "note": "Больше не увеличивает силу и восстановление здоровья на 3/4/5/6 за каждый отрицательный эффект на цели"
+            },
+            {
+              "parameter": "duration",
+              "note": "Длительность увеличена с 4 до 5 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "omniknight_hammer_of_purity_custom",
+          "name": "Hammer of Purity",
+          "image": "omniknight_hammer_of_purity.webp",
+          "ability_notes": [
+            {
+              "parameter": "SpellImmunityType",
+              "note": "Теперь эффект проходит сквозь невосприимчивость к эффектам"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 16/12/8/4 до 13/10/7/4 секунд"
+            },
+            {
+              "parameter": "heal_pct",
+              "note": "Герой теперь лечится на 35% от нанесённого урона в течение 5 секунд после атаки"
+            },
+            {
+              "parameter": "base_damage",
+              "note": "Доля от базового урона уменьшена с 55%/70%/85%/100% до 30%/50%/70%/90%"
+            },
+            {
+              "parameter": "bonus_damage",
+              "note": "Урон уменьшен с 40/60/80/100 до 25/45/65/85"
+            }
+          ]
+        },
+        {
+          "ability_id": "omniknight_guardian_angel_custom",
+          "name": "Guardian Angel",
+          "image": "omniknight_guardian_angel.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityBehavior",
+              "note": "Теперь применяется без выбора цели, а не на выбранную точку"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Расход маны уменьшен со 150/200/250 до 125/175/225"
+            },
+            {
+              "parameter": "duration",
+              "note": "Длительность уменьшена с 5/6/7 до 4/4,75/5,5 секунды"
+            },
+            {
+              "parameter": "radius",
+              "note": "Радиус увеличен с 400 до 700"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_omniknight_3",
+            "image": "omniknight_3.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "«Сила: 7/14» заменено на «Уменьшение Времени Перезарядки Purification: 1/2 сек»"
+              }
+            ],
+            "talent_text": "Уменьшение Времени Перезарядки Purification: 1/2 сек."
+          },
+          {
+            "talent_id": "modifier_omniknight_1",
+            "image": "omniknight_1.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "«Уменьшение Времени Перезарядки Purification: 2/4 сек» заменено на «После задержки в 3 секунды Purification срабатывает на союзниках ещё раз, но в 15%/30% от обычной силы»"
+              }
+            ],
+            "talent_text": "После задержки в 3 секунды Purification срабатывает на союзниках ещё раз, но в 15%/30% от обычной силы."
+          },
+          {
+            "talent_id": "modifier_omniknight_5",
+            "image": "omniknight_5.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Repel больше не увеличивает силу, а увеличение восстановления здоровья повышено с 8/16 до 10/20"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Repel не даёт невосприимчивость к отрицательным эффектам и сопротивление магии.</font></b>\n\nRepel становится Пассивной Способностью.\n\nУвеличение Восстановления Здоровья Repel: 10/20"
+          },
+          {
+            "talent_id": "modifier_omniknight_6",
+            "image": "omniknight_6.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Интервал срабатывания Repel уменьшен с 45/35 до 25/21 секунды"
+              }
+            ],
+            "talent_text": "Repel даёт невосприимчивость к отрицательным эффектам и сопротивление магии каждые 25/21 секунд."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_omniknight_13",
+            "image": "omniknight_13.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Лечение от всего нанесённого урона в области Hammer of Purity уменьшено с 30%/40%/50% до 10%/20%/30%"
+              }
+            ],
+            "talent_text": "В месте применения Hammer of Purity остаётся область радиусом 300 внутри которой вы исцеляетесь от Всего Нанесённого Урона: 10%/20%/30%\n\nДлительность: 4 сек."
+          },
+          {
+            "talent_id": "modifier_omniknight_12",
+            "image": "omniknight_12.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Увеличение базового урона Hammer of Purity ослаблено с 30% до 20%"
+              }
+            ],
+            "talent_text": "Увеличение Базового Урона Hammer of Purity: 20%"
+          },
+          {
+            "talent_id": "modifier_omniknight_14",
+            "image": "omniknight_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Больше не даёт Hammer of Purity проходить сквозь невосприимчивость к эффектам: способность теперь делает это без таланта"
+              }
+            ],
+            "talent_text": "Hammer of Purity срабатывает на всех противников в радиусе 300.\n\nУменьшение Времени Перезарядки Hammer of Purity: 0.5 сек."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_omniknight_15",
+            "image": "omniknight_15.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Больше не даёт 5%/10% сопротивления эффектам"
+              },
+              {
+                "note": "Восстановление маны увеличено с 2/4 до 3/6"
+              },
+              {
+                "note": "Теперь также даёт 3/6 к восстановлению здоровья"
+              }
+            ],
+            "talent_text": "Восстановление Здоровья: 3/6\n\nВосстановление Маны: 3/6"
+          },
+          {
+            "talent_id": "modifier_omniknight_17",
+            "image": "omniknight_17.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "«Новая Пассивная Способность: Degen Aura. Значительно снижает скорость передвижения врагов, осмелившихся подойти слишком близко. Замедление Передвижения: 15%. Радиус: 300» заменено на «Degen Aura наносит Магический Урон в Секунду: 10%/15%/20% от Интеллекта»"
+              },
+              {
+                "parameter": "talent_requires",
+                "note": "Больше не требует прокачки других талантов"
+              }
+            ],
+            "talent_text": "Degen Aura наносит Магический Урон в Секунду: 10%/15%/20% от Интеллекта"
+          },
+          {
+            "talent_id": "modifier_omniknight_19",
+            "image": "omniknight_19.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "«Degen Aura наносит Магический Урон в Секунду: 8%/16%/24% от Интеллекта» заменено на «Degen Aura становится переключаемой способностью. Когда эта способность активирована Degen Aura наносит в 3 раза больше урона, но каждую секунду потребляет 16% от максимальной маны»"
+              },
+              {
+                "parameter": "talent_requires",
+                "note": "Теперь требует прокачки «Талант 2»",
+                "tooltip": "Раньше требовался для прокачки «Талант 4»"
+              }
+            ],
+            "talent_text": "Degen Aura становится переключаемой способностью.\n\nКогда эта способность активирована Degen Aura наносит в 3 раза больше урона, но каждую секунду потребляет 16% от Максимума Маны."
+          },
+          {
+            "talent_id": "modifier_omniknight_16",
+            "image": "omniknight_16.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Увеличение Радиуса Degen Aura: 100/200/300» заменено на «Сопротивление Эффектам: 10%»"
+              }
+            ],
+            "talent_text": "Сопротивление Эффектам: 10%"
+          },
+          {
+            "talent_id": "modifier_omniknight_18",
+            "image": "omniknight_18.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Degen Aura становится переключаемой способностью. Когда эта способность активирована Degen Aura наносит в 3 раза больше урона, но каждую секунду потребляет 10% от максимальной маны» заменено на «Увеличение Радиуса Degen Aura: 100/200/300»"
+              },
+              {
+                "parameter": "talent_requires",
+                "note": "Больше не требует прокачки других талантов"
+              }
+            ],
+            "talent_text": "Увеличение Радиуса Degen Aura: 100/200/300"
+          },
+          {
+            "talent_id": "modifier_omniknight_21",
+            "image": "omniknight_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Эффект теперь работает через Degen Aura, а не через отдельную пассивную способность Omnipresent"
+              }
+            ],
+            "talent_text": "Урон владельца Degen Aura по врагу увеличивается на 1% за каждые 0.5 сек., что враг провёл в ней.\n\nМакс. Дополнительный Урон: 20%\nРадиус: 700"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.10",
+      "patch_number": "1.10",
+      "patch_name": "1.10",
+      "patch_timestamp": 1771675200,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_omniknight_7",
+            "image": "omniknight_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Радиус Rain of Purification уменьшен с 1100 до 900"
+              },
+              {
+                "note": "Расход маны Rain of Purification уменьшен с 450 до 400"
+              },
+              {
+                "note": "Перезарядка Rain of Purification уменьшена с 50 до 45 секунд"
+              }
+            ],
+            "talent_text": "Новая Активная Способность: Rain of Purification\n\nСоздаёт множество ослабленных Purification в случайной области вокруг владельца.\n\nИнтервал Purification: 0.25 сек.\nУрон Purification: 50%\nДлительность: 5 сек.\nРадиус: 900\nЗатраты Маны: 400\nВремя Перезарядки: 45 сек."
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.09",
+      "patch_number": "1.09",
+      "patch_name": "1.09",
+      "patch_timestamp": 1767528000,
+      "hero_notes": [
+        {
+          "parameter": "ArmorPhysical",
+          "note": "Базовая броня увеличена на 1",
+          "icon": "/icon_armor.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.08",
+      "patch_number": "1.08",
+      "patch_name": "1.08",
+      "patch_timestamp": 1762776000,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "omniknight_purification_custom",
+          "name": "Purification",
+          "image": "omniknight_purification.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCastRange",
+              "note": "Дальность применения увеличена с 550 до 700"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.04",
+      "patch_number": "1.04",
+      "patch_name": "1.04",
+      "patch_timestamp": 1750680000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_omniknight_13",
+            "image": "omniknight_13.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Лечение изменено с 20%/40%/60% на 30%/40%/50% от всего нанесённого урона"
+              }
+            ],
+            "talent_text": "В месте применения Hammer of Purity остаётся область внутри которой вы исцеляетесь от Всего Нанесённого Урона: 30%/40%/50%\n\nДлительность: 4 сек."
+          },
+          {
+            "talent_id": "modifier_omniknight_9",
+            "image": "omniknight_9.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Бонус к дальности атаки Hammer of Purity уменьшен с 200 до 100"
+              }
+            ],
+            "talent_text": "Увеличение Дальности Атаки Hammer of Purity: 100\n\nТочность Атаки Hammer of Purity: 100%"
+          },
+          {
+            "talent_id": "modifier_omniknight_14",
+            "image": "omniknight_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Уменьшение перезарядки Hammer of Purity ослаблено с 1 до 0,5 секунды"
+              }
+            ],
+            "talent_text": "Hammer of Purity срабатывает на всех противников в радиусе 300.\n\nУменьшение Времени Перезарядки Hammer of Purity: 0.5 сек.\n\nHammer of Purity работает сквозь невосприимчивость к Магии."
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.03a",
+      "patch_number": "1.03a",
+      "patch_name": "1.03a",
+      "patch_timestamp": 1748520000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_omniknight_12",
+            "image": "omniknight_12.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Увеличение базового урона Hammer of Purity ослаблено с 70% до 30%"
+              }
+            ],
+            "talent_text": "Увеличение Базового Урона Hammer of Purity: 30%"
+          },
+          {
+            "talent_id": "modifier_omniknight_9",
+            "image": "omniknight_9.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Теперь также даёт 100% точности атакам Hammer of Purity"
+              }
+            ],
+            "talent_text": "Увеличение Дальности Атаки Hammer of Purity: 200\n\nТочность Атаки Hammer of Purity: 100%"
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.03",
+      "patch_number": "1.03",
+      "patch_name": "1.03",
+      "patch_timestamp": 1748174400,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "omniknight_hammer_of_purity_custom",
+          "name": "Hammer of Purity",
+          "image": "omniknight_hammer_of_purity.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityBehavior",
+              "note": "Теперь является модификатором атаки с автоприменением"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 16/14/12/10 до 16/12/8/4 секунд"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Больше не расходует 40/45/50/55 маны"
+            },
+            {
+              "parameter": "attack_range_bonus",
+              "note": "Дополнительная дальность атаки теперь составляет 75"
+            },
+            {
+              "parameter": "movement_slow",
+              "note": "Теперь замедляет цель на 75% на 0,2 секунды"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_omniknight_11",
+            "image": "omniknight_11.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Снижение брони Hammer of Purity ослаблено с 3/6/9 до 2/4/6"
+              }
+            ],
+            "talent_text": "Hammer of Purity снижает Броню: 2/4/6\n\nДлительность: 5 сек."
+          },
+          {
+            "talent_id": "modifier_omniknight_10",
+            "image": "omniknight_10.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "«Hammer of Purity замедляет противников на 40%/80% на 5 сек» заменено на «Увеличение длительности замедления Hammer of Purity: 0,7/1,4 сек»"
+              }
+            ],
+            "talent_text": "Увеличение Длительности Замедления Hammer of Purity: 0.7/1.4 сек."
+          },
+          {
+            "talent_id": "modifier_omniknight_13",
+            "image": "omniknight_13.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Доля лечения от нанесённого урона уменьшена с 60% до 20%/40%/60%"
+              },
+              {
+                "note": "Длительность области изменена с 3/6/9 на 4 секунды"
+              }
+            ],
+            "talent_text": "В месте применения Hammer of Purity остаётся область внутри которой вы исцеляетесь от Всего Нанесённого Урона: 20%/40%/60%\n\nДлительность: 4 сек."
+          },
+          {
+            "talent_id": "modifier_omniknight_9",
+            "image": "omniknight_9.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "«Hammer of Purity не требует маны. Увеличение дальности применения Hammer of Purity: 200» заменено на «Увеличение дальности атаки Hammer of Purity: 200»"
+              }
+            ],
+            "talent_text": "Увеличение Дальности Атаки Hammer of Purity: 200"
+          },
+          {
+            "talent_id": "modifier_omniknight_14",
+            "image": "omniknight_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "«Hammer of Purity получает 2 заряда, может быть применён на область, а также телепортирует вас в точку применения. Радиус: 300» заменено на «Hammer of Purity срабатывает на всех противников в радиусе 300. Уменьшение перезарядки Hammer of Purity: 1 сек. Hammer of Purity проходит сквозь невосприимчивость к магии»"
+              }
+            ],
+            "talent_text": "Hammer of Purity срабатывает на всех противников в радиусе 300.\n\nУменьшение Времени Перезарядки Hammer of Purity: 1 сек.\n\nHammer of Purity работает сквозь невосприимчивость к Магии."
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "omniknight_hammer_of_purity_custom",
+          "name": "Hammer of Purity",
+          "image": "omniknight_hammer_of_purity.webp",
+          "ability_notes": [
+            {
+              "parameter": "base_damage",
+              "note": "Доля от базового урона уменьшена с 60%/80%/100%/120% до 55%/70%/85%/100%"
+            },
+            {
+              "parameter": "bonus_damage",
+              "note": "Урон уменьшен с 50/75/100/125 до 40/60/80/100"
+            },
+            {
+              "parameter": "movement_slow",
+              "note": "Больше не замедляет скорость передвижения цели на 14%/22%/30%/38%"
+            }
+          ]
+        },
+        {
+          "ability_id": "omniknight_guardian_angel_custom",
+          "name": "Guardian Angel",
+          "image": "omniknight_guardian_angel.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCastRange",
+              "note": "Дальность применения теперь составляет 600"
+            },
+            {
+              "parameter": "AbilityBehavior",
+              "note": "Теперь применяется в выбранную точку, а не без выбора цели"
+            },
+            {
+              "parameter": "radius",
+              "note": "Радиус уменьшен с 1200 до 400"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_omniknight_10",
+            "image": "omniknight_10.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Замедление передвижения противников от Hammer of Purity усилено с 20%/40% до 40%/80%"
+              }
+            ],
+            "talent_text": "Hammer of Purity замедляет Скорость Передвижения противников: 40%/80%\n\nДлительность: 5 сек."
+          }
+        ],
+        "intelligence": []
+      }
+    }
+  ]
+}

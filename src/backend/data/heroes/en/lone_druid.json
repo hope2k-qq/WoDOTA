@@ -817,6 +817,7 @@
         "bonus_hp_per_level": "50",
         "bonus_damage_per_level": "5",
         "distance_silence": "1100",
+        "abilitybehavior": "dota_ability_behavior_no_target",
         "abilitycooldown": "60",
         "abilitymanacost": "100"
       },
@@ -868,6 +869,12 @@
         "root_heroes_on_cast": "0",
         "entangle_duration": "1.2 1.6 2 2.4",
         "damage": "90",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe",
+        "abilityunitdamagetype": "damage_type_magical",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "700",
         "abilitymanacost": "60"
       },
@@ -900,7 +907,9 @@
       "values": {
         "bonus_movement_speed_druid": "10 20 30 40",
         "bonus_movement_speed_bear": "20 40 60 80",
-        "lifesteal_percent": "10 15 20 25"
+        "lifesteal_percent": "10 15 20 25",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "spelldispellabletype": "spell_dispellable_yes"
       },
       "valuesInfo": {
         "descriptions": {
@@ -940,6 +949,9 @@
         "radius": "375",
         "bonus_speed": "20",
         "duration": "1.1 1.4 1.7 2",
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycooldown": "29 26 23 20",
         "abilitymanacost": "50"
       },
@@ -1014,6 +1026,7 @@
         "bonus_hp_per_level": "50",
         "bonus_damage_per_level": "5",
         "distance_silence": "1100",
+        "abilitybehavior": "dota_ability_behavior_no_target",
         "abilitycooldown": "60",
         "abilitymanacost": "100"
       },
@@ -1054,9 +1067,12 @@
       "values": {
         "bonus_armor": "10 15 20",
         "bonus_hp": "500 1000 1500",
+        "bonus_attack_damage_damage_type": "damage_type_physical",
         "bonus_attack_damage": "50 90 130",
         "duration": "25",
         "transformation_time": "1.933",
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "60 55 50",
         "abilitymanacost": "80"
       },
@@ -1078,6 +1094,135 @@
       }
     }
   },
+  "talent_abilities": {
+    "lone_druid_unity_with_nature": {
+      "name": "Unity with Nature",
+      "description": "You merge with the Spirit Bear. The hero can use items without leaving the Spirit Bear. The hero's health always matches the Spirit Bear's health percentage.",
+      "exit": "Quit",
+      "exit_description": "Cancels the link with the Spirit Bear.",
+      "bear_exit": "Quit",
+      "bear_exit_description": "Cancels the link with the Spirit Bear.",
+      "values": {
+        "bonus_damage": "30",
+        "bonus_health": "30",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_hidden",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilitycooldown": "60",
+        "abilitycastrange": "150",
+        "abilitymanacost": "200"
+      },
+      "valuesInfo": {
+        "descriptions": {},
+        "values": {}
+      },
+      "talentIcon": "lone_druid/4"
+    },
+    "lone_druid_moonlight": {
+      "name": "Moonlight",
+      "description": "A beam of moonlight burns the enemy.",
+      "damage": "DAMAGE:",
+      "abilitycastrange": "CAST RANGE:",
+      "lore": "The Fault in Our Stars.",
+      "values": {
+        "damage": "150 210 270 330",
+        "radius": "300",
+        "count": "2",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_hidden",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilitycooldown": "8",
+        "abilitycastrange": "650",
+        "abilitymanacost": "100"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage": "DAMAGE:",
+          "abilitycastrange": "CAST RANGE:"
+        },
+        "values": {
+          "damage": "150 / 210 / 270 / 330",
+          "abilitycastrange": "650"
+        }
+      },
+      "talentIcon": "lone_druid/17"
+    },
+    "lone_druid_entanglig_root": {
+      "name": "Entangling Roots",
+      "description": "Puts roots on the enemy, preventing them from moving or attacking. As soon as you hit the enemy, the effect will end.",
+      "duration": "DURATION:",
+      "abilitycastrange": "CAST RANGE:",
+      "lore": "Druids can approach combat in completely different ways.",
+      "values": {
+        "duration": "3 6 9",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycooldown": "30",
+        "abilitymanacost": "50",
+        "abilitycastrange": "650"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "DURATION:",
+          "abilitycastrange": "CAST RANGE:"
+        },
+        "values": {
+          "duration": "3 / 6 / 9",
+          "abilitycastrange": "650"
+        }
+      },
+      "talentIcon": "lone_druid/20"
+    },
+    "lone_druid_spotlight_moonlight": {
+      "name": "Spotlight, uh, Moonlight",
+      "description": "Strikes random nearby enemies with beams from Moonlight. Intellect increases the number of beams.",
+      "wave_intellect": "Intellect PER ONE BEAM:",
+      "radius": "RADIUS:",
+      "interval": "BEAM INTERVAL:",
+      "lore": "The druid looks good in the moonlight.",
+      "values": {
+        "wave_intellect": "25",
+        "interval": "0.5",
+        "radius": "675",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilitycooldown": "80",
+        "abilitymanacost": "450"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "wave_intellect": "Intellect PER ONE BEAM:",
+          "interval": "BEAM INTERVAL:",
+          "radius": "RADIUS:"
+        },
+        "values": {
+          "wave_intellect": "25",
+          "interval": "0.5",
+          "radius": "675"
+        }
+      },
+      "talentIcon": "lone_druid/22"
+    }
+  },
+  "talent_affects": {
+    "lone_druid_true_form": {
+      "duration": [
+        19
+      ],
+      "transformation_time": [
+        19
+      ]
+    }
+  },
   "characteristics": {
     "attackrange": "550",
     "attributeprimary": "DOTA_ATTRIBUTE_AGILITY",
@@ -1097,5 +1242,6 @@
     "armorphysical": "4.2",
     "baseattackspeed": "125",
     "attackrate": "1.6"
-  }
+  },
+  "description": "Commands a powerful spirit bear in battle"
 }

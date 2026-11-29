@@ -60,7 +60,7 @@ const Abilities: React.FC<AbilitiesProps> = ({ heroName, heroAbilities, heroInna
                             : getImageUrl(`abilities/${key}.webp`))
                     }
                     alt={ability.name}
-                    className={styles.abilityImage}
+                    className={`${styles.abilityImage} ${isInnate ? styles.abilityImageInnate : ''}`}
                 />
 
                 <div className={styles.abilityDetails}>

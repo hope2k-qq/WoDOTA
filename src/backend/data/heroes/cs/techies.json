@@ -763,7 +763,10 @@
         "max_mana_pct_as_damage": "30",
         "explosion_delay": "1.5",
         "abilitycooldown": "0",
-        "abilitycastrange": "0"
+        "abilitycastrange": "0",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden dota_ability_behavior_force_no_innate_ui dota_ability_behavior_show_in_guides dota_ability_behavior_force_keybind",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no"
       },
       "valuesInfo": {
         "descriptions": {
@@ -810,6 +813,10 @@
         "acceleration": "2000",
         "pre_chase_time": "0.1",
         "max_chase_time": "4",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "1000",
         "abilitycooldown": "16 13 10 7",
         "abilitymanacost": "100 115 130 145"
@@ -852,7 +859,13 @@
         "disarm_duration": "2.1 2.4 2.7 3",
         "bonus_ms": "18 22 26 30",
         "stun_radius": "400",
+        "damage_damage_type": "damage_type_magical",
         "damage": "60 110 160 210",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_creep",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "500",
         "abilitycooldown": "26 22 18 14",
         "abilitymanacost": "60"
@@ -890,8 +903,14 @@
         "radius": "400",
         "damage": "200 300 400 500",
         "stun_duration": "0.8 1 1.2 1.4",
+        "hp_cost_damage_type": "damage_type_pure",
         "hp_cost": "20",
         "duration": "0.75",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_normal_when_stolen dota_ability_behavior_root_disables",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "1000",
         "abilitycooldown": "40 35 30 25",
         "abilitymanacost": "100 125 150 175"
@@ -942,12 +961,19 @@
         "mres_reduction": "-7.5 -10 -12.5",
         "burn_duration": "5",
         "building_damage_pct": "30",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitycastrange": "400",
         "abilitycooldown": "0",
+        "abilitycharges": "3",
         "abilitymanacost": "110 140 170"
       },
       "valuesInfo": {
         "descriptions": {
+          "abilitycharges": "MAX. POČET NABITÍ:",
+          "abilitychargerestoretime": "ZÁKL. DOBA OBNOVENÍ NABITÍ:",
           "radius": "EXPLOSION RADIUS:",
           "damage": "DAMAGE:",
           "activation_delay": "ACTIVATION DELAY:",
@@ -957,15 +983,144 @@
           "building_damage_pct": "%BUILDING DAMAGE:"
         },
         "values": {
+          "abilitycharges": "3",
+          "abilitychargerestoretime": "15",
           "radius": "500",
           "damage": "400 / 550 / 700",
           "activation_delay": "1",
           "duration": "120",
-          "mres_reduction": "-7.5 / -10 / -12.5",
+          "mres_reduction": "7.5 / 10 / 12.5",
           "burn_duration": "5",
           "building_damage_pct": "30"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "techies_burn_out": {
+      "name": "Burn Out",
+      "description": "The hero accelerates, leaving a trail of fire behind him. The fire deals Magic Damage to enemies every second and destroys trees.",
+      "duration": "DURATION:",
+      "bonus_ms": "%EXTRA MOVEMENT SPEED:",
+      "damage": "%DAMAGE FROM MAX HEALTH:",
+      "width": "TRAIL WIDTH:",
+      "health_cost": "%CURRENT HP SELF DAMAGE:",
+      "values": {
+        "duration": "8",
+        "bonus_ms": "30",
+        "damage": "3",
+        "width": "150",
+        "health_cost_damage_type": "damage_type_pure",
+        "health_cost": "20",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_creep",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycastrange": "0",
+        "abilitycooldown": "15",
+        "abilitymanacost": "0"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "DURATION:",
+          "bonus_ms": "%EXTRA MOVEMENT SPEED:",
+          "damage": "%DAMAGE FROM MAX HEALTH:",
+          "width": "TRAIL WIDTH:",
+          "health_cost": "%CURRENT HP SELF DAMAGE:"
+        },
+        "values": {
+          "duration": "8",
+          "bonus_ms": "30",
+          "damage": "3",
+          "width": "150",
+          "health_cost": "20"
+        }
+      },
+      "talentIcon": "techies/4"
+    },
+    "techies_minefield_sign": {
+      "name": "Minefield Sign",
+      "description": "The hero places a sign that makes Proximity Mines invulnerable and increases their damage by %bonus_mine_damage_pct%%%. \n\n When an enemy hero moves within %trigger_radius% radius of the sign, a %aura_radius% radius area around it becomes a minefield for %minefield_duration% sec., damaging moving enemy heroes. The sign disappears when the effect ends.",
+      "lifetime": "SIGN DURATION:",
+      "lore": "Watch your step!",
+      "aura_radius": "EFFECT RADIUS:",
+      "scepter_move_damage": "DAMAGE:",
+      "scepter_move_amt": "MOVEMENT DISTANCE TO TRIGGER:",
+      "values": {
+        "aura_radius": "1000",
+        "lifetime": "30",
+        "minefield_duration": "10",
+        "trigger_radius": "200",
+        "scepter_move_damage": "400",
+        "scepter_move_amt": "200",
+        "bonus_mine_damage_pct": "15",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunitdamagetype": "damage_type_magical",
+        "abilitycastrange": "10",
+        "abilitymanacost": "0",
+        "abilitycooldown": "30"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "aura_radius": "EFFECT RADIUS:",
+          "lifetime": "SIGN DURATION:",
+          "scepter_move_damage": "DAMAGE:",
+          "scepter_move_amt": "MOVEMENT DISTANCE TO TRIGGER:"
+        },
+        "values": {
+          "aura_radius": "1000",
+          "lifetime": "30",
+          "scepter_move_damage": "400",
+          "scepter_move_amt": "200"
+        }
+      },
+      "talentIcon": "techies/21"
+    }
+  },
+  "talent_affects": {
+    "techies_land_mines": {
+      "placement_radius": [
+        18
+      ],
+      "activation_delay": [
+        19
+      ],
+      "damage": [
+        17
+      ]
+    },
+    "techies_mutually_assured_destruction": {
+      "explosion_delay": [
+        11
+      ]
+    },
+    "techies_reactive_tazer": {
+      "disarm_duration": [
+        12
+      ],
+      "bonus_ms": [
+        12
+      ],
+      "damage": [
+        13
+      ]
+    },
+    "techies_sticky_bomb": {
+      "radius": [
+        15
+      ],
+      "explosion_radius": [
+        15
+      ]
+    },
+    "techies_suicide": {
+      "damage": [
+        3
+      ],
+      "stun_duration": [
+        7
+      ]
     }
   },
   "characteristics": {
@@ -987,5 +1142,6 @@
     "armorphysical": "5.7",
     "baseattackspeed": "112",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Překvapují své nepřátele neviditelnými minami a výbušnými útoky"
 }

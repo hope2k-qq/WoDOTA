@@ -755,7 +755,9 @@
         "duration": "30",
         "damage_window": "3",
         "spell_amp": "20",
-        "debuff_amp": "20"
+        "debuff_amp": "20",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_skip_for_keybinds",
+        "spelldispellabletype": "spell_dispellable_no"
       },
       "valuesInfo": {
         "descriptions": {},
@@ -778,6 +780,12 @@
         "duration": "1 1.3 1.6 1.9",
         "length_buffer": "275",
         "speed": "2800",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_unit_target dota_ability_behavior_ignore_backswing",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
         "abilitycastrange": "650",
         "abilitymanacost": "90 110 130 150",
         "abilitycooldown": "14 13 12 11"
@@ -803,6 +811,11 @@
       "values": {
         "duration": "1.5 1.8 2.1 2.4",
         "movespeed": "120",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
         "abilitycastrange": "575 600 625 650",
         "abilitymanacost": "110 140 170 200",
         "abilitycooldown": "24 20 16 12"
@@ -835,6 +848,11 @@
         "movespeed": "15 20 25 30",
         "ally_pct": "50",
         "movespeed_bonus_when_empty_pct": "15",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_channelled dota_ability_behavior_ignore_backswing",
+        "abilityunittargetteam": "dota_unit_target_team_both",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "850",
         "abilitychanneltime": "5.1",
         "abilitycooldown": "15 12 9 6",
@@ -857,7 +875,7 @@
     },
     "lion_finger_of_death": {
       "name": "Finger of Death",
-      "description": "Rips at an enemy unit, trying to turn it inside-out, dealing massive damage to the target.\n\nAfter using Finger of Death, Lion's hand becomes empowered, allowing him to use a cleaving melee attack with %punch_attack_range% range with bonus movement speed.\n\nFinger of Death gains permanent bonus damage for it and the fist for each enemy Hero it or the fist kills. \n\nThe melee attack may be disabled by setting the ability to Alt Cast.",
+      "description": "Rips at an enemy unit, trying to turn it inside-out, dealing massive damage to the target.\n\nAfter using Finger of Death, Lion's hand becomes empowered, allowing him to use a cleaving melee attack with %punch_attack_range% range with bonus movement speed.\n\nFinger of Death gains permanent bonus damage for it and the fist for each enemy Hero it or the fist kills. In melee, Lion's attacks gain bonus damage equal to %punch_kill_damage_pct%%% of this bonus. \n\nThe melee attack may be disabled by setting the ability to Alt Cast.",
       "punch_duration": "MELEE DURATION:",
       "punch_bonus_damage_base": "MELEE BONUS DAMAGE:",
       "punch_bonus_movespeed": "MELEE BONUS MOVE SPEED:",
@@ -881,11 +899,19 @@
         "punch_duration": "20",
         "punch_bonus_movespeed": "7.5",
         "punch_attack_range": "250",
+        "punch_kill_damage_pct": "10",
+        "punch_bonus_damage_base_damage_type": "damage_type_physical",
         "punch_bonus_damage_base": "20 30 40",
+        "cleave_damage_damage_type": "damage_type_physical",
         "cleave_damage": "25",
         "cleave_starting_width": "150",
         "cleave_ending_width": "350",
         "cleave_distance": "650",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_aoe dota_ability_behavior_alt_castable",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitycastrange": "900",
         "abilitycooldown": "110 70 30",
         "abilitymanacost": "200 400 600"
@@ -916,6 +942,33 @@
       }
     }
   },
+  "talent_abilities": {},
+  "talent_affects": {
+    "lion_finger_of_death": {
+      "damage": [
+        14
+      ]
+    },
+    "lion_impale": {
+      "damage": [
+        20
+      ]
+    },
+    "lion_mana_drain": {
+      "mana_per_second": [
+        1,
+        4
+      ],
+      "movespeed": [
+        5
+      ]
+    },
+    "lion_voodoo": {
+      "duration": [
+        13
+      ]
+    }
+  },
   "characteristics": {
     "attackrange": "600",
     "attributeprimary": "DOTA_ATTRIBUTE_INTELLECT",
@@ -935,5 +988,6 @@
     "armorphysical": "3.3",
     "baseattackspeed": "135",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Steals enemy mana to fuel his own abilities"
 }

@@ -775,7 +775,9 @@
         "duration": "2.5",
         "max_movespeed": "600",
         "applies_on_attack": "0",
-        "undispellable": "0"
+        "undispellable": "0",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_force_no_innate_ui dota_ability_behavior_hidden",
+        "spelldispellabletype": "spell_dispellable_yes"
       },
       "valuesInfo": {
         "descriptions": {
@@ -806,8 +808,14 @@
         "arrow_speed": "1650",
         "shackle_count": "1",
         "shackle_angle": "23",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
         "abilitycastrange": "800",
         "abilitycooldown": "16 14 12 10",
+        "abilitydamage": "0",
         "abilitymanacost": "70 80 90 100"
       },
       "valuesInfo": {
@@ -831,6 +839,7 @@
       "note0": "Powershot will destroy trees in its area of effect.",
       "values": {
         "powershot_damage": "170 270 370 470",
+        "damage_reduction_damage_type": "damage_type_none",
         "damage_reduction": "15",
         "arrow_width": "125",
         "arrow_range": "2000",
@@ -840,6 +849,9 @@
         "slow": "22 28 34 40",
         "slow_duration": "3",
         "vision_duration": "3.34",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_channelled",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitycastrange": "2250",
         "abilitycooldown": "12 11 10 9",
         "abilitychanneltime": "1",
@@ -877,6 +889,9 @@
         "enemy_movespeed_bonus_pct": "0",
         "radius": "0",
         "duration": "3 4 5 6",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycooldown": "14 13 12 11",
         "abilityduration": "3 4 5 6",
         "abilitymanacost": "50"
@@ -922,6 +937,11 @@
         "duration_increase_per_kill": "0",
         "cooldown_reduction_per_kill": "0",
         "unfocused_cancel_initial_cooldown": "0.5",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_ignore_backswing",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic dota_unit_target_building",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "600",
         "abilitycooldown": "50 40 30",
         "abilitymanacost": "75 100 125"
@@ -933,9 +953,141 @@
         },
         "values": {
           "bonus_attack_speed": "350 / 425 / 500",
-          "focusfire_damage_reduction": "-25"
+          "focusfire_damage_reduction": "25"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "windranger_ultra_powershot": {
+      "name": "Ultra Powershot",
+      "description": "Windranger charges her bow to fire a powerful shot. The arrow deals damage to enemies. The damage increases as it charges, lasting no more than %abilitychanneltime% seconds, and decreases with each enemy hit.",
+      "powershot_damage": "DAMAGE:",
+      "damage_reduction": "%REDUCTION PER UNIT:",
+      "arrow_range": "RANGE:",
+      "lore": "Lyralei fires a powerful shot that even cuts through trees on its way to its target.",
+      "note0": "Destroy trees in its area of effect.",
+      "values": {
+        "powershot_damage": "720 990 1260",
+        "damage_reduction_damage_type": "damage_type_none",
+        "damage_reduction": "20",
+        "arrow_width": "125",
+        "arrow_range": "2000",
+        "arrow_speed": "2600",
+        "tree_width": "75",
+        "vision_radius": "400",
+        "vision_duration": "3.34",
+        "slow": "22 28 34 40",
+        "slow_duration": "3",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_channelled dota_ability_behavior_hidden",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilitycastrange": "2000",
+        "abilitycooldown": "25",
+        "abilitychanneltime": "3",
+        "abilitymanacost": "300 330 360"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "powershot_damage": "DAMAGE:",
+          "damage_reduction": "%REDUCTION PER UNIT:",
+          "arrow_range": "RANGE:"
+        },
+        "values": {
+          "powershot_damage": "720 / 990 / 1260",
+          "damage_reduction": "20",
+          "arrow_range": "2000"
+        }
+      },
+      "talentIcon": "windranger/19"
+    },
+    "windranger_gale_force": {
+      "name": "Gale Force",
+      "description": "Summons a strong wind that pushes all enemies in the target area towards the target direction. Vector Targeted.",
+      "duration": "DURATION:",
+      "wind_strength": "WIND SPEED:",
+      "radius": "RADIUS:",
+      "range": "CAST RANGE:",
+      "lore": "At last Lyralei has learned to call upon the might of her true birthright.",
+      "values": {
+        "duration": "3",
+        "wind_strength": "120",
+        "radius": "900",
+        "range": "1200",
+        "abilitybehavior": "dota_ability_behavior_point |  dota_ability_behavior_vector_targeting dota_ability_behavior_hidden",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilitycastrange": "1200",
+        "abilitycooldown": "20",
+        "abilitymanacost": "150"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "DURATION:",
+          "wind_strength": "WIND SPEED:",
+          "radius": "RADIUS:",
+          "range": "CAST RANGE:"
+        },
+        "values": {
+          "duration": "3",
+          "wind_strength": "120",
+          "radius": "900",
+          "range": "1200"
+        }
+      },
+      "talentIcon": "windranger/3"
+    },
+    "windranger_focusfire_whirlwind": {
+      "name": "Whirlwind",
+      "description": "The hero performs a fixed number of attacks each second on random enemies within attack range (prioritizing heroes). The same enemy can only be targeted every 4 attacks. Shares level and cooldown with Focus Fire.",
+      "lore": "Lyralei's ability to bombard opponents with a flurry of arrows is unparalleled - even at the expense of accuracy.",
+      "attacks_per_second": "NUMBER OF ATTACKS PER SECOND:",
+      "focusfire_damage_reduction": "%DAMAGE REDUCTION:",
+      "abilityduration": "DURATION:",
+      "values": {
+        "abilityduration": "8",
+        "bonus_attack_speed": "0",
+        "attacks_per_second": "7 9 11",
+        "focusfire_damage_reduction": "-25",
+        "focusfire_fire_on_the_move": "1",
+        "process_procs": "1",
+        "is_unfocused": "1",
+        "duration_increase_per_kill": "0",
+        "cooldown_reduction_per_kill": "0",
+        "unfocused_cancel_initial_cooldown": "0.5",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_ignore_backswing dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic dota_unit_target_building",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitycastrange": "600",
+        "abilitycooldown": "50 40 30",
+        "abilitymanacost": "75 100 125"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "abilityduration": "DURATION:",
+          "attacks_per_second": "NUMBER OF ATTACKS PER SECOND:",
+          "focusfire_damage_reduction": "%DAMAGE REDUCTION:"
+        },
+        "values": {
+          "abilityduration": "8",
+          "attacks_per_second": "7 / 9 / 11",
+          "focusfire_damage_reduction": "25"
+        }
+      },
+      "talentIcon": "windranger/7"
+    }
+  },
+  "talent_affects": {
+    "windranger_gale_force": {
+      "duration": [
+        6
+      ]
+    },
+    "windranger_powershot": {
+      "powershot_damage": [
+        22
+      ]
     }
   },
   "characteristics": {
@@ -957,5 +1109,6 @@
     "armorphysical": "3.7",
     "baseattackspeed": "112",
     "attackrate": "1.5"
-  }
+  },
+  "description": "Dokáže v mžiku zasypat jeden cíl smrští šípů"
 }

@@ -762,7 +762,10 @@
         "projectile_body_damage_creep": "27",
         "projectile_body_damage_hero_hero_levelup": "15",
         "projectile_body_damage_hero": "135",
-        "projectile_body_damage_additional_percent_health": "3"
+        "projectile_body_damage_additional_percent_health": "3",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_innate_ui",
+        "spelldispellabletype": "spell_dispellable_no",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -814,6 +817,12 @@
         "fissure_radius": "225",
         "stun_duration": "1 1.2 1.4 1.6",
         "fissure_damage": "100 160 220 280",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_ignore_backswing",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
         "abilitycastrange": "1400",
         "abilitycooldown": "18 17 16 15",
         "abilitymanacost": "115 120 125 130"
@@ -858,6 +867,10 @@
         "scepter_acceleration_horizontal": "3000",
         "scepter_leap_duration": "0.8",
         "bonus_attack_range": "100",
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycooldown": "5",
         "abilitymanacost": "45 55 65 75"
       },
@@ -886,7 +899,11 @@
       "values": {
         "duration": "1 1.1 1.2 1.3",
         "aftershock_range": "350",
-        "aftershock_damage": "65 90 115 140"
+        "aftershock_damage": "65 90 115 140",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong"
       },
       "valuesInfo": {
         "descriptions": {
@@ -914,6 +931,9 @@
         "echo_slam_echo_range": "700",
         "echo_slam_echo_damage": "70 90 110",
         "echo_slam_initial_damage": "100 140 180",
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitycooldown": "110 100 90",
         "abilitymanacost": "150 200 250"
       },
@@ -929,6 +949,120 @@
           "echo_slam_initial_damage": "100 / 140 / 180"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "earthshaker_fissure_2": {
+      "name": "Fissure",
+      "description": "Герой разбивает землю могучим тотемом, оставляя перед собой непроходимую каменную борозду, при этом оглушая стоящих на её пути врагов и нанося им урон.",
+      "fissure_range": "ДЛИНА БОРОЗДЫ:",
+      "fissure_duration": "ДЛИТЕЛЬНОСТЬ БОРОЗДЫ:",
+      "stun_duration": "ДЛИТЕЛЬНОСТЬ ОГЛУШЕНИЯ:",
+      "fissure_damage": "УРОН:",
+      "lore": "Силою земли нишианский тотем раскалывает поверхность планеты до её ядра.",
+      "values": {},
+      "valuesInfo": {
+        "descriptions": {},
+        "values": {}
+      },
+      "talentIcon": "earthshaker/14"
+    },
+    "earthshaker_enchant_moment": {
+      "name": "Enchant Moment",
+      "description": "Ударяет тотемом наполненным природной энергией по земле нанося урон от текущей маны всем противникам неподалёку.",
+      "damage_mana": "%УРОН ОТ ТЕКУЩЕЙ МАНЫ:",
+      "base_damage": "УРОН:",
+      "radius": "РАДИУС:",
+      "lore": "Земля полна природной чакры.",
+      "values": {
+        "damage_mana": "10",
+        "base_damage": "150",
+        "radius": "300",
+        "aftershock_range": "300",
+        "distance_scepter": "950",
+        "scepter_height": "800",
+        "scepter_height_arcbuffer": "100",
+        "scepter_acceleration_z": "4000",
+        "scepter_acceleration_horizontal": "3000",
+        "scepter_leap_duration": "0.8",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycooldown": "5",
+        "abilitymanacost": "60"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage_mana": "%УРОН ОТ ТЕКУЩЕЙ МАНЫ:",
+          "base_damage": "УРОН:",
+          "radius": "РАДИУС:"
+        },
+        "values": {
+          "damage_mana": "10",
+          "base_damage": "150",
+          "radius": "300"
+        }
+      },
+      "talentIcon": "earthshaker/18"
+    }
+  },
+  "talent_affects": {
+    "earthshaker_aftershock": {
+      "aftershock_damage": [
+        10,
+        17
+      ],
+      "aftershock_range": [
+        13
+      ]
+    },
+    "earthshaker_echo_slam": {
+      "echo_slam_initial_damage": [
+        21
+      ],
+      "echo_slam_echo_damage": [
+        21
+      ]
+    },
+    "earthshaker_enchant_moment": {
+      "distance_scepter": [
+        7
+      ],
+      "scepter_height": [
+        7
+      ],
+      "radius": [
+        7
+      ],
+      "scepter_leap_duration": [
+        7
+      ],
+      "base_damage": [
+        7
+      ],
+      "damage_mana": [
+        7
+      ]
+    },
+    "earthshaker_enchant_totem": {
+      "distance_scepter": [
+        7
+      ],
+      "scepter_height": [
+        7
+      ],
+      "scepter_leap_duration": [
+        7
+      ],
+      "duration": [
+        7
+      ]
+    },
+    "earthshaker_fissure": {
+      "fissure_damage": [
+        15
+      ]
     }
   },
   "characteristics": {
@@ -950,5 +1084,6 @@
     "armorphysical": "5.3",
     "baseattackspeed": "120",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Мешает врагам, оглушая их раз за разом"
 }

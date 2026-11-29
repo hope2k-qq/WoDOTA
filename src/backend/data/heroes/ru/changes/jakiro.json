@@ -1,0 +1,456 @@
+{
+  "hero": "jakiro",
+  "patches": [
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "jakiro_double_trouble",
+          "name": "Double Trouble",
+          "image": "abilities/innate_icon.png",
+          "innate": true,
+          "description": [
+            "Герой атакует обеими головами одновременно, но каждая атака наносит меньше урона. Снижение урона от атак: 50,5% - 0,5% за уровень."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Новая врождённая способность. Пассивная."
+            }
+          ]
+        },
+        {
+          "ability_id": "jakiro_dual_breath_custom",
+          "name": "Dual Breath",
+          "image": "jakiro_dual_breath.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Расход маны увеличен со 125/140/155/170 до 135/150/165/180"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка изменена с 10 на 12/11/10/9 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "jakiro_ice_path_custom",
+          "name": "Ice Path",
+          "image": "jakiro_ice_path.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка увеличена с 18/15/12/9 до 20/17/14/11 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "jakiro_liquid_fire_custom",
+          "name": "Liquid Fire",
+          "image": "jakiro_liquid_fire.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Теперь расходует 20 маны"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 13/12/11/10 до 13/10/7/4 секунд"
+            },
+            {
+              "parameter": "damage",
+              "note": "Огненный урон уменьшен с 20/30/40/50 до 12/24/36/48"
+            }
+          ]
+        },
+        {
+          "ability_id": "jakiro_liquid_ice_custom",
+          "name": "Liquid Frost",
+          "image": "jakiro_liquid_ice.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Теперь расходует 20 маны"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 13/12/11/10 до 13/10/7/4 секунд"
+            },
+            {
+              "parameter": "duration",
+              "note": "Длительность увеличена с 4 до 5 секунд"
+            },
+            {
+              "parameter": "damage",
+              "note": "Первичный урон изменён с 10/15/20/25 на 8/16/24/32"
+            }
+          ]
+        },
+        {
+          "ability_id": "jakiro_macropyre_custom",
+          "name": "Macropyre",
+          "image": "jakiro_macropyre.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Расход маны уменьшен с 300/400/500 до 225/325/425"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_jakiro_8",
+            "image": "jakiro_8.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Увеличение огненного урона Liquid Fire ослаблено с 15/30 до 12/24"
+              }
+            ],
+            "talent_text": "Увеличение Огненного Урона Liquid Fire: 12/24"
+          },
+          {
+            "talent_id": "modifier_jakiro_9",
+            "image": "jakiro_9.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Уменьшение перезарядки Liquid Fire ослаблено с 3/6 до 1/2 секунд, а бонус 10/20 к урону заменён на 6/12 к силе"
+              },
+              {
+                "parameter": "talent_requires",
+                "note": "Больше не требует прокачки других талантов"
+              }
+            ],
+            "talent_text": "Уменьшение Времени Перезарядки Liquid Fire: 1/2 сек.\n\nСила: 6/12"
+          },
+          {
+            "talent_id": "modifier_jakiro_10",
+            "image": "jakiro_10.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Теперь Macropyre создаётся каждой 16/12 атакой, а не каждой 10, а длительность изменена с 1/2/3 на 2 секунды"
+              },
+              {
+                "parameter": "talent_requires",
+                "note": "Теперь требует прокачки «Талант 1»",
+                "tooltip": "Раньше требовался для прокачки «Талант 2»"
+              }
+            ],
+            "talent_text": "Каждая 16/12 атака создаст Macropyre вокруг цели.\n\nРадиус: 250\nДлительность: 2 сек."
+          },
+          {
+            "talent_id": "modifier_jakiro_11",
+            "image": "jakiro_11.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Теперь увеличивает и урон, и первичный урон Liquid Frost, а бонус изменён с 50/100 на 8/16/24"
+              }
+            ],
+            "talent_text": "Увеличение Урона и Первичного Урона Liquid Frost: 8/16/24"
+          },
+          {
+            "talent_id": "modifier_jakiro_12",
+            "image": "jakiro_12.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Уменьшение перезарядки Liquid Frost ослаблено с 3/6 до 1/2 секунд, а бонус 250/500 к здоровью заменён на 7/14 к ловкости"
+              },
+              {
+                "parameter": "talent_requires",
+                "note": "Больше не требует прокачки других талантов"
+              }
+            ],
+            "talent_text": "Уменьшение Времени Перезарядки Liquid Frost: 1/2 сек.\n\nЛовкость: 7/14"
+          },
+          {
+            "talent_id": "modifier_jakiro_13",
+            "image": "jakiro_13.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Теперь Ice Path создаётся каждой 17/13 атакой, а не каждой 11, а длительность оглушения увеличена с 0,5/1 до 1 секунды"
+              },
+              {
+                "parameter": "talent_requires",
+                "note": "Теперь требует прокачки «Талант 4»",
+                "tooltip": "Раньше требовался для прокачки «Талант 5»"
+              }
+            ],
+            "talent_text": "Каждая 17/13 атака создаст Ice Path вокруг цели.\n\nРадиус: 150\nДлительность Оглушения: 1 сек."
+          },
+          {
+            "talent_id": "modifier_jakiro_14",
+            "image": "jakiro_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "«Герой атакует обеими головами одновременно с уменьшением урона от атаки на 50% и убирает общую перезарядку у Liquid Fire и Liquid Frost» заменено на «Liquid Fire и Liquid Frost не расходуют ману и перезаряжаются отдельно»"
+              }
+            ],
+            "talent_text": "Liquid Fire и Liquid Frost не требуют маны.\n\nLiquid Fire и Liquid Frost перезаряжается отдельно."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_jakiro_21",
+            "image": "jakiro_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Ice Path теперь даёт на время полёта невосприимчивость к эффектам и 65% сопротивления магии, а не невосприимчивость к магии"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Увеличение Времени Перезарядки Ice Path: 1 сек. </font></b>\n\nIce Path применяется моментально.\n\nIce Path перемещает героя в точку применения, на время полёта даёт невосприимчивость к эффектам и 65% сопротивления магии."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.05",
+      "patch_number": "1.05",
+      "patch_name": "1.05",
+      "patch_timestamp": 1753963200,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_jakiro_2",
+            "image": "jakiro_2.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Перезарядка Fire Gush уменьшена с 12 до 9 секунд"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Убирает Ice Path. </font></b>\n\nНовая Активная Способность: Fire Gush\n\nПризывает огненный поток, наносящий противникам магический урон и увеличивающий получаемый ими урон. Подействует на всех врагов на своём пути.\n\nРадиус волны: 260\nДальность волны: 1200\nУрон: 100 + 100%/200% от Силы\nУвеличение Урона по Противникам: 15%\nДлительность Эффекта: 4 сек.\nЗатраты Маны: 50\nВремя Перезарядки: 9 сек."
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.04",
+      "patch_number": "1.04",
+      "patch_name": "1.04",
+      "patch_timestamp": 1750680000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_jakiro_7",
+            "image": "jakiro_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Урон от заклинаний увеличен с 20% до 30%"
+              }
+            ],
+            "talent_text": "По бокам от линии огня Macropyre появляются лавовые стены, которые блокирует передвижение.\n\nMacropyre наносит Чистый Урон.\n\nУрон от Заклинаний: 30%"
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.03",
+      "patch_number": "1.03",
+      "patch_name": "1.03",
+      "patch_timestamp": 1748174400,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "jakiro_liquid_ice_custom",
+          "name": "Liquid Frost",
+          "image": "jakiro_liquid_ice.webp",
+          "ability_notes": [
+            {
+              "parameter": "bonus_instance_damage_from_other_abilities",
+              "note": "Дополнительный урон, получаемый жертвой от других способностей героя, изменён с 12/18/24/30 на 8/16/24/32"
+            }
+          ]
+        },
+        {
+          "ability_id": "jakiro_macropyre_custom",
+          "name": "Macropyre",
+          "image": "jakiro_macropyre.webp",
+          "ability_notes": [
+            {
+              "parameter": "linger_duration",
+              "note": "Длительность действия эффекта после выхода из области уменьшена с 2 до 1 секунды"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_jakiro_14",
+            "image": "jakiro_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Теперь также убирает общую перезарядку у Liquid Fire и Liquid Frost"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Уменьшение Урона от Атаки: -50% </font></b>\n\nГерой атакует обеими головами одновременно.\n\nУбирает общую перезарядку у Liquid Fire и Liquid Frost."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_jakiro_20",
+            "image": "jakiro_20.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Увеличение урона и дальности Dual Breath ослаблено с 60/120 до 50/100"
+              }
+            ],
+            "talent_text": "Увеличение Урона и Дальности Dual Breath: 50/100"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.02",
+      "patch_number": "1.02",
+      "patch_name": "1.02",
+      "patch_timestamp": 1746446400,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "jakiro_liquid_fire_custom",
+          "name": "Liquid Fire",
+          "image": "jakiro_liquid_fire.webp",
+          "description": [
+            "Герой наполняет свою атаку жидким пламенем, поджигая цель и всех врагов вокруг неё. Жертвы получают периодический урон и медленнее атакуют. Замедление атаки: -30 / -40 / -50 / -60. Радиус: 300. Огненный урон: 20 / 30 / 40 / 50. Урон постройкам: 75%. Длительность: 5. Перезарядка: 13 / 12 / 11 / 10. Дальность применения: 600."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Новая базовая способность. Активная."
+            }
+          ]
+        },
+        {
+          "ability_id": "jakiro_liquid_ice_custom",
+          "name": "Liquid Frost",
+          "image": "jakiro_liquid_ice.webp",
+          "description": [
+            "Герой наполняет свою атаку жидким морозом, который замедляет передвижение жертвы на 4 сек. и увеличивает урон, получаемый ей от атак и других способностей этого героя. Замедление передвижения: -15% / -20% / -25% / -30%. Увеличение урона: 12 / 18 / 24 / 30. Длительность: 4. Первичный урон: 10 / 15 / 20 / 25. Перезарядка: 13 / 12 / 11 / 10. Дальность применения: 600."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Новая базовая способность. Активная."
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_jakiro_8",
+            "image": "jakiro_8.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "«Новая Активная Способность: Liquid Fire. Герой наполняет свою атаку жидким пламенем, поджигая цель и всех врагов вокруг неё. Жертвы получают периодический урон и медленнее атакуют. Замедление Атаки: 25/50. Огненный Урон: 25/50. Радиус: 300. Длительность: 4 сек. Время Перезарядки: 12 сек» заменено на «Увеличение Огненного Урона Liquid Fire: 15/30»"
+              }
+            ],
+            "talent_text": "Увеличение Огненного Урона Liquid Fire: 15/30"
+          },
+          {
+            "talent_id": "modifier_jakiro_9",
+            "image": "jakiro_9.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Уменьшение перезарядки Liquid Fire ослаблено с 4/8 до 3/6 секунд"
+              }
+            ],
+            "talent_text": "Уменьшение Времени Перезарядки Liquid Fire: 3/6 сек.\n\nУрон: 10/20"
+          },
+          {
+            "talent_id": "modifier_jakiro_11",
+            "image": "jakiro_11.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Новая Активная Способность: Liquid Frost. Герой наполняет свою атаку жидким морозом, который замедляет передвижение жертвы на 4 сек. и увеличивает урон, получаемый ей от атак и других способностей этого героя. Замедление Передвижения: 15%/30%. Увеличение Урона: 15/30. Длительность: 4 сек. Время Перезарядки: 12» заменено на «Увеличение Первичного Урона Liquid Frost: 50/100»"
+              }
+            ],
+            "talent_text": "Увеличение Первичного Урона Liquid Frost: 50/100"
+          },
+          {
+            "talent_id": "modifier_jakiro_12",
+            "image": "jakiro_12.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Уменьшение перезарядки Liquid Frost ослаблено с 4/8 до 3/6 секунд"
+              }
+            ],
+            "talent_text": "Уменьшение Времени Перезарядки Liquid Frost: 3/6 сек.\n\nЗдоровье: 250/500"
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_jakiro_2",
+            "image": "jakiro_2.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Эффект Fire Gush изменён со снижения сопротивления магии на увеличение получаемого противниками урона (15%)"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Убирает Ice Path. </font></b>\n\nНовая Активная Способность: Fire Gush\n\nПризывает огненный поток, наносящий противникам магический урон и увеличивающий получаемый ими урон. Подействует на всех врагов на своём пути.\n\nРадиус волны: 260\nДальность волны: 1200\nУрон: 100 + 100%/200% от Силы\nУвеличение Урона по Противникам: 15%\nДлительность Эффекта: 4 сек.\nЗатраты Маны: 50\nВремя Перезарядки: 12 сек."
+          },
+          {
+            "talent_id": "modifier_jakiro_7",
+            "image": "jakiro_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Урон от заклинаний увеличен с 12% до 20%"
+              }
+            ],
+            "talent_text": "По бокам от линии огня Macropyre появляются лавовые стены, которые блокирует передвижение.\n\nMacropyre наносит Чистый Урон.\n\nУрон от Заклинаний: 20%"
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    }
+  ]
+}

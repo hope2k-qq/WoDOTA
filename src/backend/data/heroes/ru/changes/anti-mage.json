@@ -1,0 +1,361 @@
+{
+  "hero": "anti-mage",
+  "patches": [
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [
+        {
+          "parameter": "ArmorPhysical",
+          "note": "Базовая броня увеличена на 1",
+          "icon": "/icon_armor.png"
+        },
+        {
+          "parameter": "StatusHealthRegen",
+          "note": "Базовое восстановление здоровья увеличено на 0,5",
+          "icon": "/health_regen.png"
+        },
+        {
+          "parameter": "MovementSpeed",
+          "note": "Скорость передвижения увеличена с 310 до 315",
+          "icon": "/icon_movement_speed.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "anti-mage_persectur_custom",
+          "name": "Persecutor",
+          "image": "abilities/innate_icon.png",
+          "innate": true,
+          "description": [
+            "Атаки замедляют жертв в зависимости от недостающей у них маны. Замедление начинает действовать при 60% маны и становится максимальным при полном её отсутствии. Мин. замедление передвижения: 12% + 0,5% за уровень. Макс. замедление передвижения: 24% + 1% за уровень. Длительность замедления: 0,75."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Новая врождённая способность. Пассивная."
+            }
+          ]
+        },
+        {
+          "ability_id": "anti-mage_mana_break_custom",
+          "name": "Mana Break",
+          "image": "anti-mage_mana_break.webp",
+          "ability_notes": [
+            {
+              "parameter": "mana_per_hit_pct",
+              "note": "Теперь также сжигает 0,9%/1,35%/1,8%/2,25% от максимальной маны за атаку"
+            },
+            {
+              "parameter": "move_slow",
+              "note": "Больше не замедляет передвижение на 25%/30%/35%/40%"
+            },
+            {
+              "parameter": "percent_damage_per_burn",
+              "note": "Урон от сожжённой маны увеличен с 50% до 60%"
+            },
+            {
+              "parameter": "mana_per_hit",
+              "note": "Сжигание маны за атаку изменено с 20/29/38/47 на 25/30/35/40"
+            }
+          ]
+        },
+        {
+          "ability_id": "anti-mage_blink_custom",
+          "name": "Blink",
+          "image": "anti-mage_blink.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Расход маны увеличен с 45 до 65/60/55/50"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка увеличена с 14/12/10/8 до 15,75/13,5/11,25/9 секунд"
+            },
+            {
+              "parameter": "AbilityCastRange",
+              "note": "Дальность применения увеличена с 700/800/900/1000 до 875/950/1025/1100"
+            }
+          ]
+        },
+        {
+          "ability_id": "anti-mage_counterspell_custom",
+          "name": "Counterspell",
+          "image": "anti-mage_counterspell.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка изменена с 15/13/11/9 на 30/22/14/6 секунд"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Расход маны увеличен с 45 до 50"
+            },
+            {
+              "parameter": "magic_resistance",
+              "note": "Бонус к сопротивлению магии изменён с 15%/20%/25%/30% на 14%/21%/28%/35%"
+            },
+            {
+              "parameter": "duration",
+              "note": "Длительность увеличена с 1,2 до 1,3 секунды"
+            }
+          ]
+        },
+        {
+          "ability_id": "anti-mage_mana_void_custom",
+          "name": "Mana Void",
+          "image": "anti-mage_mana_void.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Расход маны уменьшен со 100/200/300 до 100/150/200"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка увеличена с 70 до 100/85/70 секунд"
+            },
+            {
+              "parameter": "mana_void_damage_per_mana",
+              "note": "Урон за единицу недостающей маны изменён с 0,8/0,95/1,1 на 1"
+            },
+            {
+              "parameter": "mana_void_aoe_radius",
+              "note": "Радиус уменьшен с 500 до 400/450/500"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_anti-mage_4",
+            "image": "anti-mage_4.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "«Сила: 5/10/15» заменено на «Увеличение Минимального Порога Маны Persecutor: 10%/20%/30%. Увеличение Замедления Передвижения Persecutor: 2%/4%/6%»"
+              }
+            ],
+            "talent_text": "Увеличение Минимального Порога Маны Persecutor: 10%/20%/30%\n\nУвеличение Замедления Передвижения Persecutor: 2%/4%/6%"
+          },
+          {
+            "talent_id": "modifier_anti-mage_1",
+            "image": "anti-mage_1.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "«Mana Break можно активировать. Герой совершает атаку по всем противникам неподалёку. Радиус: 200/400. Время Перезарядки: 11 сек» заменено на «Сила: 5/10/15»"
+              }
+            ],
+            "talent_text": "Сила: 5/10/15"
+          },
+          {
+            "talent_id": "modifier_anti-mage_5",
+            "image": "anti-mage_5.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "«Увеличение Урона от Сожжённой Маны Mana Break: 25%/50%» заменено на «Mana Break можно активировать. Герой совершает атаку по всем противникам неподалёку. Радиус: 200/400. Время Перезарядки: 15 сек»"
+              }
+            ],
+            "talent_text": "Mana Break можно активировать.\n\nГерой совершает атаку по всем противникам неподалёку.\n\nРадиус: 200/400\nВремя Перезарядки: 15 сек."
+          },
+          {
+            "talent_id": "modifier_anti-mage_2",
+            "image": "anti-mage_2.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Увеличение Сжигания Маны Mana Break: 18/36» заменено на «Увеличение Урона от Сожжённой Маны Mana Break: 20%/40%»"
+              }
+            ],
+            "talent_text": "Увеличение Урона от Сожжённой Маны Mana Break: 20%/40%"
+          },
+          {
+            "talent_id": "modifier_anti-mage_3",
+            "image": "anti-mage_3.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Замедление Mana Break начинает работать при 20%/40%/60% Маны Противника» заменено на «Увеличение Сжигания Маны Mana Break: 12/24»"
+              },
+              {
+                "parameter": "talent_requires",
+                "note": "Больше не требует прокачки других талантов"
+              }
+            ],
+            "talent_text": "Увеличение Сжигания Маны Mana Break: 12/24"
+          },
+          {
+            "talent_id": "modifier_anti-mage_7",
+            "image": "anti-mage_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Скорость атаки теперь увеличивается на 1 за каждые 3 силы вместо 2"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Вы не можете использовать активные способности предметов, только переключаемые.</font></b>\n\nCounterspell становится Пассивной Способностью и срабатывает автоматически.\n\nУвеличение Скорости Атаки на 1 за каждые 3 Силы."
+          }
+        ],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_anti-mage_16",
+            "image": "anti-mage_16.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "«Сожжённая мана от Mana Break увеличивает вашу текущую и максимальную ману. Длительность: 6/12/18 сек.» заменено на «Убирает Mana Break. Каждая атака увеличивает текущую и максимальную ману: 30/45/60. Длительность: 10/15/20 сек.»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Убирает Mana Break. </font></b>\n\nУрон: 2% от Текущей Маны\n\nКаждая Атака увеличивает Текущую и Максимальную Ману: 30/45/60\n\nДлительность: 10/15/20 сек."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.07",
+      "patch_number": "1.07",
+      "patch_name": "1.07",
+      "patch_timestamp": 1758974400,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_anti-mage_5",
+            "image": "anti-mage_5.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Перезарядка активируемого Mana Break увеличена с 9 до 11 секунд"
+              }
+            ],
+            "talent_text": "Mana Break можно активировать.\n\nГерой совершает атаку по всем противникам неподалёку.\n\nРадиус: 200/400\nВремя Перезарядки: 11 сек."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_anti-mage_9",
+            "image": "anti-mage_9.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Counterspell пассивно уменьшает урон от заклинаний противников. Уменьшение Урона от Заклинаний: 5%/10%. Радиус: 900» заменено на «Увеличение Дальности Применения Blink: 100/200»"
+              }
+            ],
+            "talent_text": "Увеличение Дальности Применения Blink: 100/200"
+          },
+          {
+            "talent_id": "modifier_anti-mage_10",
+            "image": "anti-mage_10.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Больше не требует прокачки других талантов"
+              }
+            ],
+            "talent_text": "Counterspell Пассивно Уменьшает Урон от Заклинаний противников.\n\nУменьшение Урона от Заклинаний: 10%/20%\nРадиус: 300"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_anti-mage_18",
+            "image": "anti-mage_18.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Бонус к скорости атаки увеличен с 7/14/21 до 10/20/30"
+              },
+              {
+                "note": "Уменьшение получаемого урона от атак при максимуме маны ослаблено с 7%/14%/21% до 5%/10%/15%"
+              }
+            ],
+            "talent_text": "Скорость Атаки: 10/20/30\n\nЕсли у героя Максимум Маны, то:\nУменьшает Получаемый Урон от Атак: 5%/10%/15%"
+          },
+          {
+            "talent_id": "modifier_anti-mage_15",
+            "image": "anti-mage_15.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "«Уменьшение Расхода и Потери Маны: 18%/36%. Здоровье: 125/250. Мана: 125/250» заменено на «Blink восстанавливает Здоровье: 10%/20% от Текущей Маны»"
+              }
+            ],
+            "talent_text": "Blink восстанавливает Здоровье: 10%/20% от Текущей Маны"
+          },
+          {
+            "talent_id": "modifier_anti-mage_17",
+            "image": "anti-mage_17.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Blink Восстанавливает Здоровье: 8%/16% от Текущей Маны» заменено на «Уменьшение Расхода и Потери Маны: 18%/36%. Здоровье: 125/250. Мана: 125/250»"
+              }
+            ],
+            "talent_text": "Уменьшение Расхода и Потери Маны: 18%/36%\n\nЗдоровье: 125/250\n\nМана: 125/250"
+          },
+          {
+            "talent_id": "modifier_anti-mage_20",
+            "image": "anti-mage_20.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Длительность невосприимчивости к магии после Blink увеличена с 0,1 до 0,3 секунды"
+              }
+            ],
+            "talent_text": "Нормальное Развеивание и Невосприимчивость к Магии после Blink: 0.3 сек."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_anti-mage_1",
+            "image": "anti-mage_1.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Counterspell больше не отражает заклинания"
+              },
+              {
+                "parameter": null,
+                "note": "Сила уменьшена с 6/12/18 до 5/10/15"
+              }
+            ],
+            "talent_text": "Сила: 5/10/15"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_anti-mage_14",
+            "image": "anti-mage_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Увеличение исходящего урона всех иллюзий ослаблено с 20% до 15%"
+              }
+            ],
+            "talent_text": "Увеличение Исходящего Урона всех Иллюзий: 15%"
+          }
+        ],
+        "intelligence": []
+      }
+    }
+  ]
+}

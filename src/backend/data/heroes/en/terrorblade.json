@@ -763,7 +763,8 @@
       "values": {
         "radius": "1200",
         "inside_radius_bonus_damage_pct": "30",
-        "outside_radius_bonus_damage_pct": "0"
+        "outside_radius_bonus_damage_pct": "0",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_skip_for_keybinds"
       },
       "valuesInfo": {
         "descriptions": {
@@ -797,6 +798,9 @@
         "move_slow": "-15 -20 -25 -30",
         "attack_slow": "-15 -20 -25 -30",
         "radius": "400",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "700",
         "abilitymanacost": "60 65 70 75",
         "abilitycooldown": "23 20 17 14"
@@ -812,8 +816,8 @@
         "values": {
           "illusion_duration": "5",
           "illusion_outgoing_damage": "30 / 45 / 60 / 75",
-          "move_slow": "-15 / -20 / -25 / -30",
-          "attack_slow": "-15 / -20 / -25 / -30",
+          "move_slow": "15 / 20 / 25 / 30",
+          "attack_slow": "15 / 20 / 25 / 30",
           "radius": "400"
         }
       }
@@ -834,6 +838,7 @@
         "illusion_duration": "34",
         "illusion_outgoing_damage": "25 30 35 40",
         "illusion_incoming_damage": "250",
+        "abilitybehavior": "dota_ability_behavior_no_target",
         "abilitycooldown": "16",
         "abilitymanacost": "50 60 70 80"
       },
@@ -869,6 +874,9 @@
         "tooltip_attack_range": "450 500 550 600",
         "bonus_damage": "20 40 60 80",
         "metamorph_aura_tooltip": "1200",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "145 140 135 130",
         "abilitymanacost": "100"
       },
@@ -900,6 +908,10 @@
       "hit_point_minimum_pct": "%MINIMUM HP SWAP:",
       "values": {
         "hit_point_minimum_pct": "35 30 25",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_dont_resume_attack",
+        "abilityunittargetteam": "dota_unit_target_team_both",
+        "abilityunittargettype": "dota_unit_target_custom",
+        "spellimmunitytype": "spell_immunity_allies_no",
         "abilitycooldown": "110 75 40",
         "abilitycastrange": "475",
         "abilitymanacost": "100 75 50"
@@ -912,6 +924,137 @@
           "hit_point_minimum_pct": "35 / 30 / 25"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "terrorblade_demon_zeal": {
+      "name": "Demon Zeal",
+      "description": "The hero sacrifices a portion of their current health to gain bonus attack speed and health regeneration.",
+      "lore": "Fear is fueled by confusion when Terrorblade's enemies see that the first cut he makes is one to embolden himself.",
+      "health_cost_pct": "%CURRENT HEALTH COST:",
+      "hp_regen": "BONUS HEALTH REGEN:",
+      "berserk_bonus_movement_speed": "BONUS MOVEMENT SPEED:",
+      "berserk_bonus_attack_speed": "BONUS ATTACK SPEED:",
+      "duration": "DURATION:",
+      "heal_regen": "HEALTH REGENERATION:",
+      "values": {
+        "berserk_bonus_attack_speed": "50",
+        "berserk_bonus_movement_speed": "0",
+        "heal_regen": "10",
+        "melee_bonus": "0",
+        "duration": "11",
+        "health_cost_pct_damage_type": "damage_type_pure",
+        "health_cost_pct": "20",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycooldown": "16",
+        "abilitymanacost": "0"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "berserk_bonus_attack_speed": "BONUS ATTACK SPEED:",
+          "berserk_bonus_movement_speed": "BONUS MOVEMENT SPEED:",
+          "heal_regen": "HEALTH REGENERATION:",
+          "duration": "DURATION:",
+          "health_cost_pct": "%CURRENT HEALTH COST:"
+        },
+        "values": {
+          "berserk_bonus_attack_speed": "50",
+          "berserk_bonus_movement_speed": "0",
+          "heal_regen": "10",
+          "duration": "11",
+          "health_cost_pct": "20"
+        }
+      },
+      "talentIcon": "terrorblade/2"
+    },
+    "terrorblade_terror_wave": {
+      "name": "Terror Wave",
+      "description": "Releases a circular wave that causes affected enemy heroes to flee in fear. Deals magical damage and applies Metamorphosis or Demon Hunter for %scepter_meta_duration% seconds.",
+      "lore": "A shockwave of power strong enough to break the walls of Foulfell itself.",
+      "damage": "DAMAGE:",
+      "fear_duration": "FEAR DURATION:",
+      "scepter_radius": "RADIUS:",
+      "scepter_meta_duration": "TRANSFORMATION DURATION:",
+      "values": {
+        "fear_duration": "2",
+        "scepter_radius": "1600",
+        "scepter_speed": "1000",
+        "damage": "200",
+        "scepter_spawn_delay": "0.6",
+        "scepter_meta_duration": "15",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate dota_ability_behavior_hidden",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycooldown": "75",
+        "abilitymanacost": "75"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "fear_duration": "FEAR DURATION:",
+          "scepter_radius": "RADIUS:",
+          "damage": "DAMAGE:",
+          "scepter_meta_duration": "TRANSFORMATION DURATION:"
+        },
+        "values": {
+          "fear_duration": "2",
+          "scepter_radius": "1600",
+          "damage": "200",
+          "scepter_meta_duration": "15"
+        }
+      },
+      "talentIcon": "terrorblade/13"
+    },
+    "terrorblade_demon_hunter": {
+      "name": "Demon Hunter",
+      "description": "The hero falls into a demonic frenzy, mana loss are reduced.",
+      "lore": "Behind the demon hunters' apparent blindness lies the true power of their heightened perception.",
+      "duration": "DURATION:",
+      "manacost_reduce": "%MANA LOSS REDUCTION:",
+      "bonus_damage": "INTELLECT:",
+      "values": {
+        "duration": "20",
+        "manacost_reduce": "30",
+        "bonus_damage": "30",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate dota_ability_behavior_hidden",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitycooldown": "60",
+        "abilitymanacost": "100"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "DURATION:",
+          "manacost_reduce": "%MANA LOSS REDUCTION:",
+          "bonus_damage": "INTELLECT:"
+        },
+        "values": {
+          "duration": "20",
+          "manacost_reduce": "30",
+          "bonus_damage": "30"
+        }
+      },
+      "talentIcon": "terrorblade/16"
+    }
+  },
+  "talent_affects": {
+    "terrorblade_conjure_image": {
+      "illusion_incoming_damage": [
+        8
+      ],
+      "illusion_duration": [
+        9
+      ],
+      "illusion_outgoing_damage": [
+        12
+      ]
+    },
+    "terrorblade_reflection": {
+      "illusion_duration": [
+        10
+      ]
     }
   },
   "characteristics": {
@@ -933,5 +1076,6 @@
     "armorphysical": "10.2",
     "baseattackspeed": "135",
     "attackrate": "1.5"
-  }
+  },
+  "description": "Transforms into a powerful ranged demon"
 }

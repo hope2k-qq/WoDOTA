@@ -1,0 +1,390 @@
+{
+  "hero": "wraith_king",
+  "patches": [
+    {
+      "version": "2.01",
+      "patch_number": "2.01",
+      "patch_name": "2.01",
+      "patch_timestamp": 1788823633,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_wraith_king_16",
+            "image": "wraith_king_16.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "«Vampiric Spirit no longer summons Skeletons. Vampiric Spirit summons Spirits with a ranged attack type and Magic Damage. Spirit Attack Range: 300/400/500. Add. Spirit Health: 100/150/200» replaced with «The hero gains an Aura for Attack Speed and Movement Speed: 10/20. Radius: 1200»"
+              }
+            ],
+            "talent_text": "The hero gains an Aura for Attack Speed and Movement Speed: 10/20\n\nRadius: 1200"
+          },
+          {
+            "talent_id": "modifier_wraith_king_15",
+            "image": "wraith_king_15.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "«The hero gains an Aura for Attack Speed and Movement Speed: 10/20. Radius: 1200» replaced with «Vampiric Spirit no longer summons Skeletons. Vampiric Spirit summons Spirits with a ranged attack type and Magic Damage. Spirit Attack Range: 300/400/500. Add. Spirit Health: 100/150/200»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Vampiric Spirit no longer summons Skeletons.</font></b>\n\nVampiric Spirit summons Spirits with a ranged attack type and Magic Damage.\n\nSpirit Attack Range: 300/400/500\n\nAdd. Spirit Health: 100/150/200"
+          },
+          {
+            "talent_id": "modifier_wraith_king_17",
+            "image": "wraith_king_17.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Controlled units' damage reduction is now per 55 Max Mana instead of 50"
+              }
+            ],
+            "talent_text": "Reduce Damage Taken of all Controlled Creatures: 1% per 55 Maximum Mana"
+          }
+        ]
+      }
+    },
+    {
+      "version": "2.00a",
+      "patch_number": "2.00a",
+      "patch_name": "2.00a",
+      "patch_timestamp": 1782993600,
+      "hero_notes": [
+        {
+          "parameter": "AttackDamageMin",
+          "note": "Base damage increased by 2",
+          "icon": "/icon_damage.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_wraith_king_21",
+            "image": "wraith_king_21.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Mana bonus decreased from 750 to 500"
+              }
+            ],
+            "talent_text": "Controlled Units Attack Accuracy: 100%\n\nMana: 500"
+          }
+        ]
+      }
+    },
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [
+        {
+          "parameter": "ArmorPhysical",
+          "note": "Base armor decreased by 1",
+          "icon": "/icon_armor.png"
+        },
+        {
+          "parameter": "AttackRate",
+          "note": "Base attack time increased from 1.7 to 1.8",
+          "icon": "/icon_attack_time.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "wraith_king_vampiric_aura_custom",
+          "name": "Vampiric Spirit",
+          "image": "abilities/innate_icon.png",
+          "innate": true,
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Now an innate ability. Passive, upgrades with hero level"
+            },
+            {
+              "parameter": "duration",
+              "note": "Now, upon taking lethal damage, the hero briefly becomes a wraith, whose duration is 1.75 seconds and increases by 0.25 every 6 hero levels"
+            },
+            {
+              "parameter": "scepter_attack_speed",
+              "note": "While in wraith form the hero gains 55 attack speed and 20% movement speed"
+            },
+            {
+              "parameter": "creep_lifesteal_reduction_pct",
+              "note": "No longer reduces lifesteal from damage dealt to non-hero units by 40%"
+            },
+            {
+              "parameter": "max_skeleton_charges",
+              "note": "Summoning skeletons has been moved to a separate ability, Bone Guard"
+            },
+            {
+              "parameter": "vampiric_aura",
+              "note": "Lifesteal changed from 15%/20%/25%/30% to 14% + 0.5% per hero level"
+            }
+          ]
+        },
+        {
+          "ability_id": "wraith_king_bone_guard_custom",
+          "name": "Bone Guard",
+          "image": "wraith_king_bone_guard.webp",
+          "description": [
+            "Summons skeletons that resurrect once. Skeletons benefit from lifesteal from the Vampiric Spirit ability. Skeleton duration: 40. Max charges: 1 / 2 / 3 / 4. Skeleton damage: 34 / 39 / 43 / 49. Skeleton hero bonus damage: 25%. Cooldown: 42. Mana cost: 70 / 80 / 90 / 100."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "New basic ability. Active."
+            }
+          ]
+        },
+        {
+          "ability_id": "wraith_king_mortal_strike_custom",
+          "name": "Mortal Strike",
+          "image": "wraith_king_mortal_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown changed from 5.5/5/4.5/4s to 5s"
+            },
+            {
+              "parameter": "crit_mult",
+              "note": "Critical damage increased from 130%/170%/210%/250% to 160%/200%/240%/280%"
+            }
+          ]
+        },
+        {
+          "ability_id": "wraith_king_reincarnation_custom",
+          "name": "Reincarnation",
+          "image": "wraith_king_reincarnation.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityBehavior",
+              "note": "The ability can now be self-cast to die instantly"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana cost changed from 180 to 220/110/0"
+            },
+            {
+              "parameter": "shard_skeleton_count",
+              "note": "Now summons 1/2/3 skeletons upon reincarnating that attack nearby enemy heroes"
+            },
+            {
+              "parameter": "slow_radius",
+              "note": "Slow radius decreased from 900 to 600"
+            },
+            {
+              "parameter": "slow_duration",
+              "note": "Slow duration decreased from 5s to 4s"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_wraith_king_5",
+            "image": "wraith_king_5.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "«Reincarnation no longer grants a second life. Reincarnation can be used to teleport to a target location and instantly end the cooldown of Wraithfire Blast. Cast Range: 600. Cooldown: 26/18 seconds» replaced with «Removes Reincarnation. New Active Ability: Reincarnation Blink. Can be used to move to the target point and instantly refresh the cooldown of Wraithfire Blast. Cast Range: 600. Cooldown: 26/18 sec»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Removes Reincarnation. </font></b>\n\nNew Active Ability: Reincarnation Blink\n\nCan be used to move to the target point and instantly refresh the cooldown of Wraithfire Blast.\n\nCast Range: 600\nCooldown: 26/18 sec."
+          },
+          {
+            "talent_id": "modifier_wraith_king_4",
+            "image": "wraith_king_4.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "The damage bonus is now granted by using Reincarnation Blink instead of Reincarnation"
+              }
+            ],
+            "talent_text": "Using Reincarnation Blink increases all damage dealt: 10%/20%/30%\n\nDuration: 4 sec."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_wraith_king_8",
+            "image": "wraith_king_8.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "«Vampiric Spirit becomes a Passive Ability and does not allow you to summon creatures. Strength, Dexterity, Intellect: 3/6/9» replaced with «Removes Bone Guard. Reincarnation no longer summons skeletons. Strength, Agility, Intelligence: 3/6/9»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Removes Bone Guard. Reincarnation no longer summons skeletons. </font></b>\n\nStrength, Agility, Intelligence: 3/6/9"
+          },
+          {
+            "talent_id": "modifier_wraith_king_13",
+            "image": "wraith_king_13.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "«Increase Mortal Strike Critical Damage: 20%/40%» replaced with «Mortal Strike applies a hex to the target, causing it to take pure damage after 3 sec equal to 30%/60% of the critical damage. The hex damage benefits from Vampiric Spirit lifesteal»"
+              }
+            ],
+            "talent_text": "Mortal Strike applies a hex to the target, causing it to take pure damage after 3 sec equal to 30%/60% of the critical damage.\n\nThe hex damage benefits from Vampiric Spirit lifesteal."
+          },
+          {
+            "talent_id": "modifier_wraith_king_14",
+            "image": "wraith_king_14.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "«When taking Lethal Damage, the hero receives a strong dispel and turns into a Spirit with immunity to negative effects, unobstructed vision and the ability to walk through trees, dying once the effect ends. Bonus Movement Speed in Spirit Form: 60. Duration: 2 sec» replaced with «Increases Vampiric Spirit ghost duration: 1 sec. Makes Vampiric Spirit an aura that turns fallen allied heroes into ghosts»"
+              }
+            ],
+            "talent_text": "Increases Vampiric Spirit ghost duration: 1 sec.\n\nMakes Vampiric Spirit an aura that turns fallen allied heroes into ghosts."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_wraith_king_20",
+            "image": "wraith_king_20.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "Vampiric Spirit enemy health restoration reduction decreased from 10%/20%/30% to 6%/12%/18%"
+              }
+            ],
+            "talent_text": "Vampiric Spirit reduces enemy Health Regeneration: 6%/12%/18%\n\nRadius: 1200"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.05",
+      "patch_number": "1.05",
+      "patch_name": "1.05",
+      "patch_timestamp": 1753963200,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_wraith_king_12",
+            "image": "wraith_king_12.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "Mana cost and drain reduction decreased from 60% to 50%"
+              },
+              {
+                "note": "No longer grants 9 Agility"
+              }
+            ],
+            "talent_text": "Mana Loss Reduction: 50%"
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.03",
+      "patch_number": "1.03",
+      "patch_name": "1.03",
+      "patch_timestamp": 1748174400,
+      "hero_notes": [
+        {
+          "parameter": "MovementSpeed",
+          "note": "Movement speed decreased from 315 to 310",
+          "icon": "/icon_movement_speed.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_wraith_king_5",
+            "image": "wraith_king_5.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "«When the wearer's health falls below 30%, Health Regen Amplification: 20%/30%/40%» replaced with «Reincarnation no longer grants a second life. Reincarnation can be used to teleport to a target location and instantly end the cooldown of Wraithfire Blast. Cast Range: 600. Cooldown: 26/18 seconds»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Reincarnation no longer grants a second life.</font></b>\n\nReincarnation can be used to teleport to a target location and instantly end the cooldown of Wraithfire Blast.\n\nCast Range: 600\nCooldown: 26/18 seconds"
+          },
+          {
+            "talent_id": "modifier_wraith_king_4",
+            "image": "wraith_king_4.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "«Reincarnation no longer grants a second life. Reincarnation can be used to teleport to a target location and instantly end the cooldown of Wraithfire Blast. Cast Range: 600. Cooldown: 26/18 seconds» replaced with «Using Reincarnation increases All Damage Dealt: 10%/20%/30%. Duration: 4 sec»"
+              },
+              {
+                "parameter": "talent_requires",
+                "note": "Now requires upgrading «Talent 4»"
+              }
+            ],
+            "talent_text": "Using Reincarnation increases All Damage Dealt: 10%/20%/30%\n\nDuration: 4 sec."
+          }
+        ],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_wraith_king_20",
+            "image": "wraith_king_20.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "«Vampiric Spirit increases Spell Lifesteal: 5%/10%/15%» replaced with «Vampiric Spirit reduces enemies' healing, health regen, lifesteal and spell lifesteal: 10%/20%/30%. Radius: 1200»"
+              }
+            ],
+            "talent_text": "Vampiric Spirit reduces enemys healing, health regeneration, lifesteal and spell lifesteal: 10%/20%/30%\n\nRadius: 1200"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.00",
+      "patch_number": "1.00",
+      "patch_name": "1.00",
+      "patch_timestamp": 1740398400,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_wraith_king_21",
+            "image": "wraith_king_21.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Mana bonus increased from 500 to 750"
+              }
+            ],
+            "talent_text": "Attack Accuracy of Controlled Creatures: 100%\n\nMana: 750"
+          }
+        ]
+      }
+    }
+  ]
+}

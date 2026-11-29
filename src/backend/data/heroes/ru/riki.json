@@ -762,10 +762,13 @@
       "note0": "При добивании союзных существ работает с эффективностью в %ally_multiplier%%%.",
       "note1": "У иллюзий также имеется анимация атак в спину, однако они не наносят дополнительного урона.",
       "values": {
+        "damage_multiplier_damage_type": "damage_type_none",
         "damage_multiplier_hero_levelup": "0.01",
         "damage_multiplier": "0.55",
         "backstab_angle": "105",
-        "ally_multiplier": "25"
+        "ally_multiplier": "25",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_not_learnable dota_ability_behavior_force_no_innate_ui dota_ability_behavior_hidden",
+        "abilityunitdamagetype": "damage_type_physical"
       },
       "valuesInfo": {
         "descriptions": {
@@ -795,6 +798,9 @@
         "radius": "425",
         "miss_rate": "40 50 60 70",
         "abilitycooldown": "17 15 13 11",
+        "abilitybehavior": "dota_ability_behavior_aoe | dota_ability_behavior_point dota_ability_behavior_ignore_backswing dota_ability_behavior_ignore_channel",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "550",
         "abilitymanacost": "75"
       },
@@ -826,16 +832,25 @@
         "abilitychargerestoretime": "26 20 14 8",
         "slow": "0.75",
         "slow_pct_tooltip": "100",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_ignore_backswing dota_ability_behavior_root_disables",
+        "abilityunittargetteam": "dota_unit_target_team_both",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
         "abilitycastrange": "600 700 800 900",
         "abilitycooldown": "0.1",
         "abilitymanacost": "50 55 60 65"
       },
       "valuesInfo": {
         "descriptions": {
+          "abilitycharges": "МАКС. ЗАРЯДОВ:",
+          "abilitychargerestoretime": "БАЗОВОЕ ВРЕМЯ ВОССТ. ЗАРЯДА:",
           "bonus_damage": "ДОП. УРОН:",
           "slow": "ДЛИТЕЛЬНОСТЬ ЗАМЕДЛЕНИЯ:"
         },
         "values": {
+          "abilitycharges": "1",
+          "abilitychargerestoretime": "26 / 20 / 14 / 8",
           "bonus_damage": "15 / 30 / 45 / 60",
           "slow": "0.75"
         }
@@ -864,6 +879,11 @@
         "attack_damage": "25 50 75 100",
         "interval_targets": "2",
         "speed_per_attack": "180",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_channelled",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "abilityunitdamagetype": "damage_type_physical",
         "abilitycastrange": "400",
         "abilitychanneltime": "2",
         "abilitymanacost": "65"
@@ -897,7 +917,11 @@
         "fade_delay": "4 3 2",
         "radius": "1000",
         "bonus_xp_kill": "65 130 195",
-        "bonus_xp_assist": "50"
+        "bonus_xp_assist": "50",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -913,32 +937,100 @@
           "bonus_xp_assist": "50"
         }
       }
-    },
-    "riki_backstab": {
-      "name": "Backstab",
-      "description": "Атакуя со спины, герой отдельно наносит дополнительный урон, пропорциональный ловкости.",
-      "lore": "Рики идёт за тобой.",
-      "fade_delay": "ЗАДЕРЖКА ДО НЕВИДИМОСТИ:",
-      "bonus_xp_kill": "ДОП. ОПЫТ ЗА УБИЙСТВО ГЕРОЯ:",
-      "bonus_xp_assist": "ДОП. ОПЫТ ЗА ПОМОЩЬ:",
-      "damage_multiplier": "МНОЖИТЕЛЬ ЛОВКОСТИ:",
-      "note0": "При добивании союзных существ работает с эффективностью в %ally_multiplier%%%.",
-      "note1": "У иллюзий также имеется анимация атак в спину, однако они не наносят дополнительного урона.",
+    }
+  },
+  "talent_abilities": {
+    "riki_frontstab": {
+      "name": "Frontstab",
+      "description": "Атакуя в лицо, герой наносит дополнительный физический урон, который зависит от силы.",
+      "note0": "Не увеличивает урон по союзным существам.",
+      "note1": "У иллюзий также имеется анимация атак в лицо, однако они не наносят дополнительного урона.",
+      "damage_multiplier": "УРОН ЗА ЕДИНИЦУ СИЛЫ:",
       "values": {
-        "damage_multiplier_hero_levelup": "0.01",
-        "damage_multiplier": "0.55",
-        "backstab_angle": "105",
-        "ally_multiplier": "25"
+        "damage_multiplier_damage_type": "damage_type_none",
+        "damage_multiplier": "0.7 1",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunitdamagetype": "damage_type_physical"
       },
       "valuesInfo": {
         "descriptions": {
-          "damage_multiplier": "МНОЖИТЕЛЬ ЛОВКОСТИ:"
+          "damage_multiplier": "УРОН ЗА ЕДИНИЦУ СИЛЫ:"
         },
         "values": {
-          "damage_multiplier": "0.55",
-          "damage_multiplier_hero_levelup": "0.01"
+          "damage_multiplier": "0.7 / 1"
         }
-      }
+      },
+      "talentIcon": "riki/3"
+    },
+    "riki_poison_dart": {
+      "name": "Sleeping Dart",
+      "description": "Герой стреляет дротиком в выбранного врага. Враг проснётся через %duration% секунды или получив %incoming_unsleep% урона. Проснувшись, цель получает магический урон и замедляется.",
+      "damage": "УРОН:",
+      "movement_slow": "%ЗАМЕДЛЕНИЕ ПЕРЕДВИЖЕНИЯ:",
+      "debuff_duration": "ДЛИТЕЛЬНОСТЬ ЗАМЕДЛЕНИЯ:",
+      "values": {
+        "duration": "4",
+        "incoming_unsleep": "200",
+        "damage": "150 300",
+        "movement_slow": "-30",
+        "debuff_duration": "3",
+        "projectile_speed": "1600",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycastrange": "600",
+        "abilitycooldown": "24",
+        "abilitymanacost": "75"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage": "УРОН:",
+          "movement_slow": "%ЗАМЕДЛЕНИЕ ПЕРЕДВИЖЕНИЯ:",
+          "debuff_duration": "ДЛИТЕЛЬНОСТЬ ЗАМЕДЛЕНИЯ:"
+        },
+        "values": {
+          "damage": "150 / 300",
+          "movement_slow": "30",
+          "debuff_duration": "3"
+        }
+      },
+      "talentIcon": "riki/16"
+    }
+  },
+  "talent_affects": {
+    "riki_backstab": {
+      "damage_multiplier": [
+        13
+      ]
+    },
+    "riki_blink_strike": {
+      "bonus_damage": [
+        2
+      ],
+      "slow": [
+        1
+      ]
+    },
+    "riki_permanent_invisibility": {
+      "radius": [
+        21
+      ]
+    },
+    "riki_smoke_screen": {
+      "radius": [
+        17
+      ]
+    },
+    "riki_tricks_of_the_trade": {
+      "attack_count": [
+        12
+      ],
+      "attack_damage": [
+        8
+      ]
     }
   },
   "characteristics": {
@@ -960,5 +1052,6 @@
     "armorphysical": "4.2",
     "baseattackspeed": "115",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Находится в невидимости, пока не решит нанести удар"
 }

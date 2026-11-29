@@ -1,0 +1,828 @@
+{
+  "hero": "bounty_hunter",
+  "patches": [
+    {
+      "version": "2.01",
+      "patch_number": "2.01",
+      "patch_name": "2.01",
+      "patch_timestamp": 1788823633,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_bounty_hunter_20",
+            "image": "bounty_hunter_20.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Now reduces Shuriken Toss cooldown by 1/2s instead of 5%/10% Spell Damage"
+              }
+            ],
+            "talent_text": "Shuriken Toss Cooldown Reduction: 1/2 sec.\n\nShuriken Toss Damage Increase: 1% of Total Net Worth\n\n<b><font color='#ff0000'> Maximum Damage Increase: 100/Unlimited </font></b>"
+          }
+        ]
+      }
+    },
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "bounty_hunter_big_game_hunter",
+          "name": "Big Game Hunter",
+          "image": "abilities/innate_icon.png",
+          "innate": true,
+          "description": [
+            "Bounty Hunter receives 10% more kill and assist gold if the dying enemy hero is Big Game. An enemy hero is considered Big Game if they are one of the top 3 net worth heroes on the enemy team."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "New innate ability. Passive."
+            }
+          ]
+        },
+        {
+          "ability_id": "bounty_hunter_shuriken_toss_custom",
+          "name": "Shuriken Toss",
+          "image": "bounty_hunter_shuriken_toss.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Shuriken Toss cooldown decreased from 8s to 7.5s"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Shuriken Toss mana cost increased from 50/60/70/80 to 75/85/95/105"
+            }
+          ]
+        },
+        {
+          "ability_id": "bounty_hunter_jinada_custom",
+          "name": "Jinada",
+          "image": "bounty_hunter_jinada.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Jinada cooldown decreased from 10/8/6/4s to 9/7/5/3s"
+            },
+            {
+              "parameter": "bonus_damage",
+              "note": "Jinada bonus damage increased from 60/90/120/150 to 70/105/140/175"
+            },
+            {
+              "parameter": "gold_steal",
+              "note": "Jinada gold steal decreased from 6/8/10/12 to 3/5/7/9"
+            }
+          ]
+        },
+        {
+          "ability_id": "bounty_hunter_wind_walk_custom",
+          "name": "Shadow Walk",
+          "image": "bounty_hunter_wind_walk.webp",
+          "ability_notes": [
+            {
+              "parameter": "SpellImmunityType",
+              "note": "Shadow Walk stun no longer pierces spell immunity"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Shadow Walk mana cost decreased from 65 to 50"
+            },
+            {
+              "parameter": "bonus_move_speed_pct",
+              "note": "Shadow Walk now grants 11%/14%/17%/20% movement speed"
+            },
+            {
+              "parameter": "incoming_damage",
+              "note": "Shadow Walk incoming damage reduction increased from 6%/10%/14%/18% to 8%/12%/16%/20%"
+            },
+            {
+              "parameter": "stun_duration",
+              "note": "Shadow Walk stun duration increased from 0.15/0.2/0.25/0.3s to 1/1.2/1.4/1.6s"
+            }
+          ]
+        },
+        {
+          "ability_id": "bounty_hunter_track_custom",
+          "name": "Track",
+          "image": "bounty_hunter_track.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Track cooldown decreased from 14/12/10s to 12/10/8s"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Track mana cost decreased from 60 to 50"
+            },
+            {
+              "parameter": "bonus_gold_hero",
+              "note": "Bonus gold for the caster changed from 60/120/180 to 65/112/160"
+            },
+            {
+              "parameter": "bonus_gold",
+              "note": "Bonus gold for allies decreased from 60/120/180 to 25/45/65"
+            },
+            {
+              "parameter": "bonus_move_speed_pct",
+              "note": "Track no longer grants Bounty Hunter 12%/16%/20% movement speed"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_bounty_hunter_17",
+            "image": "bounty_hunter_17.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "No longer increases Jinada gold by 3/6"
+              }
+            ],
+            "talent_text": "Jinada grants gold for creeps.\n\nIncreases Jinada bonus damage: 50/100"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_2",
+            "image": "bounty_hunter_2.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "No longer increases Shuriken Toss slow duration by 0/1/2s"
+              }
+            ],
+            "talent_text": "Shuriken Toss performs an attack on the main target.\n\nStrength: 0/8/16"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_bounty_hunter_8",
+            "image": "bounty_hunter_8.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "«Shadow Walk effect ends only after 2/3 Attacks. Agility: 5/10» replaced with «Increases Shadow Walk movement speed: 4%/8%. Agility: 5/10»"
+              }
+            ],
+            "talent_text": "Increases Shadow Walk movement speed: 4%/8%\n\nAgility: 5/10"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_11",
+            "image": "bounty_hunter_11.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "«Shadow Walk attack inflicts Silence for 0.5/1/1.5 sec. Works through magic immunity» replaced with «Shadow Walk stun works through magic immunity. Shadow Walk cooldown reduction: 2/4/6 sec»"
+              }
+            ],
+            "talent_text": "Shadow Walk stun works through Magic Immunity.\n\nReduces Shadow Walk cooldown: 2/4/6 sec."
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_10",
+            "image": "bounty_hunter_10.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "«Shadow Walk increases Movement Speed: 16%/32%. Agility: 5/10» replaced with «Increases Shadow Walk stun duration: 0.2/0.4 sec»"
+              }
+            ],
+            "talent_text": "Increases Shadow Walk stun duration: 0.2/0.4 sec."
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_13",
+            "image": "bounty_hunter_13.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "«Increase Shadow Walk Stun Duration: 0.05/0.10 seconds. Agility: 5/10» replaced with «Shadow Walk applies a Strong Dispel. Shadow Walk does not require Mana»"
+              }
+            ],
+            "talent_text": "Shadow Walk applies a Strong Dispel.\n\nShadow Walk does not require Mana."
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_12",
+            "image": "bounty_hunter_12.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "«Shadow Walk applies a Strong Dispel. Health Regeneration: 15» replaced with «Shadow Walk increases chance to evade all damage: 5%/10%/15%»"
+              }
+            ],
+            "talent_text": "Shadow Walk increases chance to evade all damage: 5%/10%/15%"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_9",
+            "image": "bounty_hunter_9.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "«Shadow Walk increases Chance to Avoid Any Damage: 4%/8%/12%» replaced with «Attack from Shadow Walk performs additional attacks: 1/2»"
+              }
+            ],
+            "talent_text": "Attack from Shadow Walk performs additional attacks: 1/2"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_14",
+            "image": "bounty_hunter_14.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "«When the damage you take reaches 40% of your max health, automatically casts Shadow Walk» replaced with «Upon taking lethal damage, the hero casts Shadow Walk and becomes fully invisible for 3 seconds. During this time they cannot attack or use abilities and items. When the effect ends, restores 20% of maximum health and mana. Cooldown: 120 sec»"
+              }
+            ],
+            "talent_text": "Upon receiving lethal damage, the hero casts Shadow Walk and becomes fully invisible for 3 seconds. During this time, they cannot attack, use abilities, or items. At the end of the effect, restores 20% of maximum Health and Mana.\n\nCooldown: 120 sec."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_bounty_hunter_19",
+            "image": "bounty_hunter_19.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "«Shuriken Toss no longer slows, instead stunning enemies for 0.4/0.8/1.2 sec» replaced with «Shuriken Toss slow duration increase: 0.5/1/1.5 sec»"
+              }
+            ],
+            "talent_text": "Increases Shuriken Toss slow duration: 0.5/1/1.5 sec.\n\nIntelligence: 7/14/21"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.09",
+      "patch_number": "1.09",
+      "patch_name": "1.09",
+      "patch_timestamp": 1767528000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_bounty_hunter_17",
+            "image": "bounty_hunter_17.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "Jinada bonus gold decreased from 6/12 to 3/6"
+              },
+              {
+                "note": "Jinada bonus damage decreased from 75/150 to 50/100"
+              }
+            ],
+            "talent_text": "Jinada grants Gold for Creeps.\n\nJinada Gold Increase: 3/6\n\nJinada Bonus Damage Increase: 50/100"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_6",
+            "image": "bounty_hunter_6.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Track hero health regen bonus decreased from 0.4%/0.8% to 0.3%/0.6%"
+              }
+            ],
+            "talent_text": "Track reduces enemy Health Regeneration: 20%/40%\n\nTrack increases hero's Health Regeneration: 0.3%/0.6%\n\nHealth Regeneration: 0.2%/0.4%"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_16",
+            "image": "bounty_hunter_16.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "Track bonus gold to allies decreased from 60/120 to 30/60"
+              },
+              {
+                "note": "Track damage increase decreased from 8%/16% to 4%/8%"
+              }
+            ],
+            "talent_text": "Track Ally Bonus Gold Increase: 30/60\n\nTrack Damage Increase: 4%/8%"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_2",
+            "image": "bounty_hunter_2.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "Strength bonus decreased from 10/20/30 to 0/8/16"
+              }
+            ],
+            "talent_text": "Shuriken Toss performs an Attack on the primary target.\n\nIncreased Slow Duration of Shuriken Toss: 0/1/2 sec.\n\nStrength: 0/8/16"
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.06",
+      "patch_number": "1.06",
+      "patch_name": "1.06",
+      "patch_timestamp": 1756382400,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_bounty_hunter_17",
+            "image": "bounty_hunter_17.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "No longer grants 20/40 movement speed"
+              },
+              {
+                "note": "Now also increases Jinada bonus damage by 75/150"
+              }
+            ],
+            "talent_text": "Jinada grants Gold for Creeps.\n\nJinada Gold Bonus: 6/12\n\nJinada Bonus Damage Increase: 75/150"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_7",
+            "image": "bounty_hunter_7.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "«Jinada Bonus Damage Increase: 150/300» replaced with «Attacks reduce Armor: 3/6. Duration: 4 sec»"
+              }
+            ],
+            "talent_text": "Attacks Reduce Armor: 3/6\n\nDuration: 4 sec."
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_6",
+            "image": "bounty_hunter_6.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "«Increased Bonus Gold to Allies from Track: 60. Increased Damage from Track: 8%/16%» replaced with «Track reduces enemy Health Regeneration: 20%/40%. Track increases hero's Health Regeneration: 0.4%/0.8%. Health Regeneration: 0.2%/0.4%»"
+              }
+            ],
+            "talent_text": "Track reduces enemy Health Regeneration: 20%/40%\n\nTrack increases hero's Health Regeneration: 0.4%/0.8%\n\nHealth Regeneration: 0.2%/0.4%"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_16",
+            "image": "bounty_hunter_16.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "«Track reduces enemy Health Regeneration: 20%/40%. Track increases hero's Health Regeneration: 0.4%/0.8%» replaced with «Increased Bonus Gold to Allies from Track: 60/120. Increased Damage from Track: 8%/16%»"
+              }
+            ],
+            "talent_text": "Increased Bonus Gold to Allies from Track: 60/120\n\nIncreased Damage from Track: 8%/16%"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_2",
+            "image": "bounty_hunter_2.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "Strength bonus increased from 7/14/21 to 10/20/30"
+              }
+            ],
+            "talent_text": "Shuriken Toss performs an Attack on the primary target.\n\nIncreased Slow Duration of Shuriken Toss: 0/1/2 sec.\n\nStrength: 10/20/30"
+          }
+        ],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_bounty_hunter_20",
+            "image": "bounty_hunter_20.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Now also grants 5%/10% spell damage"
+              }
+            ],
+            "talent_text": "Increased Shuriken Toss Damage: 1% of Net Worth\n\n<b><font color='#ff0000'> Max Damage Increase: 100/None </font></b>\n\nSpell Damage: 5%/10%"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_21",
+            "image": "bounty_hunter_21.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "Track can now be cast on creeps, but without the bonus gold"
+              }
+            ],
+            "talent_text": "Track can be used on Creeps, but without bonus gold.\n\nSpells deal 120% Critical Damage to Track targets."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.05b",
+      "patch_number": "1.05b",
+      "patch_name": "1.05b",
+      "patch_timestamp": 1754654400,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_bounty_hunter_17",
+            "image": "bounty_hunter_17.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "«Shuriken Toss does not slow down, but stuns: 0.4/0.8/1.2 seconds. Base Damage: 8/16/24» replaced with «Jinada grants Gold for Creeps. Bonus Jinada Gold: 6/12. Movement Speed: 20/40»"
+              }
+            ],
+            "talent_text": "Jinada grants Gold for Creeps.\n\nBonus Jinada Gold: 6/12\n\nMovement Speed: 20/40"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_16",
+            "image": "bounty_hunter_16.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "«Shuriken Toss applies the effect of Jinada. Strength: 7/14/21» replaced with «Increased Bonus Gold to Allies from Track: 60. Increased Damage from Track: 8%/16%»"
+              }
+            ],
+            "talent_text": "Increased Bonus Gold to Allies from Track: 60\n\nIncreased Damage from Track: 8%/16%"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_6",
+            "image": "bounty_hunter_6.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "Track enemy health regen reduction decreased from 25%/50% to 20%/40%"
+              },
+              {
+                "note": "Now also increases the hero's health regen by 0.4%/0.8%"
+              }
+            ],
+            "talent_text": "Track reduces enemy Health Regeneration: 20%/40%\n\nTrack increases hero's Health Regeneration: 0.4%/0.8%"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_2",
+            "image": "bounty_hunter_2.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "«Track gives Unobstructed View: 1400. Track cannot be dispelled» replaced with «Shuriken Toss performs an Attack on the primary target. Increased Slow Duration of Shuriken Toss: 0/1/2 sec. Strength: 7/14/21»"
+              }
+            ],
+            "talent_text": "Shuriken Toss performs an Attack on the primary target.\n\nIncreased Slow Duration of Shuriken Toss: 0/1/2 sec.\n\nPower: 7/14/21"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_5",
+            "image": "bounty_hunter_5.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "The Gold Bag is now created by Jinada instead of Shuriken Toss"
+              },
+              {
+                "note": "Shuriken Toss can no longer be cast on an area"
+              },
+              {
+                "note": "The Gold Bag no longer has the Track ability and can no longer be attacked or targeted by abilities"
+              },
+              {
+                "note": "The Gold Bag now grants 1000 vision radius"
+              },
+              {
+                "note": "Gold Bag duration decreased from 20s to 12s"
+              },
+              {
+                "note": "Track can no longer be dispelled"
+              }
+            ],
+            "talent_text": "Track cannot be dispelled.\n\nJinada creates an immortal Gold Pouch that increases the hero's damage and grants vision around itself.\n\nBonus Damage per Pouch: 100\nVision Radius: 1000\nDuration: 12 sec."
+          }
+        ],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_bounty_hunter_4",
+            "image": "bounty_hunter_4.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "Now also grants 100/200/300 mana"
+              }
+            ],
+            "talent_text": "Bonus Gold from Creep kills: 2/4/6\n\nHealth: 100/200/300\n\nMana: 100/200/300"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_20",
+            "image": "bounty_hunter_20.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Shuriken Toss maximum damage bonus changed from 100/200/unlimited to 100/unlimited"
+              }
+            ],
+            "talent_text": "Increased Shuriken Toss Damage: 1% of Total Cost\n\n<b><font color='#ff0000'> Max Damage Increase: 100/None </font></b>"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_3",
+            "image": "bounty_hunter_3.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "«Jinada grants Gold for Creeps. Jinada Bonus Gold: 6/12. Movement Speed: 20/40. Spell Damage: 4%/8%» replaced with «Track grants unobstructed Vision: 500/1000/1500. Bonus Cast Range: 50/100/150. Ability Cast Delay Reduction: 10%/20%/30%»"
+              }
+            ],
+            "talent_text": "Track grants unobstructed Vision: 500/1000/1500\n\nBonus Cast Range: 50/100/150\n\nAbility Cast Delay Reduction: 10%/20%/30%"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_21",
+            "image": "bounty_hunter_21.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "«Casting Track also triggers Shuriken Toss on the Target. Increase Shuriken Toss Slow Duration: 0/1/2 seconds» replaced with «Spells deal 120% Critical Damage to Track targets»"
+              }
+            ],
+            "talent_text": "Spells deal 120% Critical Damage to Track targets."
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_19",
+            "image": "bounty_hunter_19.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "«Increased Bonus Gold to Allies from Track: 60. Increased Damage from Track: 8%» replaced with «Shuriken Toss no longer slows. Shuriken Toss stuns enemies: 0.4/0.8/1.2 sec. Intelligence: 7/14/21»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Shuriken Toss no longer slows. </font></b>\n\nShuriken Toss stuns enemies: 0.4/0.8/1.2 sec.\n\nIntelligence: 7/14/21"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_18",
+            "image": "bounty_hunter_18.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "«Abilities deal 150% Critical Damage to Track targets» replaced with «Casting Track also launches Shuriken Toss at the Target»"
+              }
+            ],
+            "talent_text": "Casting Track also launches Shuriken Toss at the Target."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.05",
+      "patch_number": "1.05",
+      "patch_name": "1.05",
+      "patch_timestamp": 1753963200,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "bounty_hunter_track_custom",
+          "name": "Track",
+          "image": "bounty_hunter_track.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown decreased from 14s to 14/12/10s"
+            },
+            {
+              "parameter": "duration",
+              "note": "Duration increased from 18s to 25s"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_bounty_hunter_7",
+            "image": "bounty_hunter_7.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Jinada bonus damage increase raised from 100/200 to 150/300"
+              }
+            ],
+            "talent_text": "Jinada Extra Damage Increase: 150/300"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_2",
+            "image": "bounty_hunter_2.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Strength bonus increased from 0/8/16 to 7/14/21"
+              }
+            ],
+            "talent_text": "Shuriken Toss applies the effect of Jinada.\n\nStrength: 7/14/21"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_5",
+            "image": "bounty_hunter_5.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Damage bonus per living Gold Bag increased from 80 to 100"
+              }
+            ],
+            "talent_text": "Shuriken Toss can be cast on an area.\n\nShuriken Toss creates an immortal Gold Pouch with the Track ability, which can be attacked and targeted by abilities. Increases the hero's damage for each living pouch.\n\nDamage: 100\nDuration: 20 sec."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_bounty_hunter_9",
+            "image": "bounty_hunter_9.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "Now also grants 5/10 Agility"
+              }
+            ],
+            "talent_text": "Shadow Walk effect ends only after 2/3 Attacks.\n\nAgility: 5/10"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_13",
+            "image": "bounty_hunter_13.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "«Shadow Walk increases Chance to Avoid Any Damage: 4%/8%/12%» replaced with «Shadow Walk applies a Strong Dispel. Health Regeneration: 15»"
+              }
+            ],
+            "talent_text": "Shadow Walk applies a Strong Dispel.\n\nHealth Regeneration: 15"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_12",
+            "image": "bounty_hunter_12.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "«Shadow Walk applies a Strong Dispel» replaced with «Shadow Walk increases Chance to Avoid Any Damage: 4%/8%/12%»"
+              }
+            ],
+            "talent_text": "Shadow Walk increases Chance to Avoid Any Damage: 4%/8%/12%"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_bounty_hunter_17",
+            "image": "bounty_hunter_17.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Movement speed bonus increased from 15/30 to 20/40"
+              },
+              {
+                "note": "Now also grants 4%/8% spell damage"
+              }
+            ],
+            "talent_text": "Jinada grants Gold for Creeps.\n\nJinada Bonus Gold: 6/12\n\nMovement Speed: 20/40\n\nSpell Damage: 4%/8%"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_16",
+            "image": "bounty_hunter_16.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "Track damage increase raised from 6% to 8%"
+              }
+            ],
+            "talent_text": "Increase Extra Gold to Allies Track: 60\n\nIncrease Damage Track: 8%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.04",
+      "patch_number": "1.04",
+      "patch_name": "1.04",
+      "patch_timestamp": 1750680000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_bounty_hunter_5",
+            "image": "bounty_hunter_5.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Damage per gold bag increased from 40 to 80"
+              }
+            ],
+            "talent_text": "Shuriken Toss can be cast on an area.\n\nShuriken Toss creates an immortal Gold Pouch with the Track ability, which can be attacked and targeted by abilities. Increases the hero's damage for each living pouch.\n\nDamage: 80\nDuration: 20 sec."
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "bounty_hunter_track_custom",
+          "name": "Track",
+          "image": "bounty_hunter_track.webp",
+          "ability_notes": [
+            {
+              "parameter": "bonus_gold",
+              "note": "Bonus gold for allies decreased from 70/140/210 to 60/120/180"
+            },
+            {
+              "parameter": "bonus_move_speed_pct",
+              "note": "Movement speed bonus decreased from 16%/20%/24% to 12%/16%/20%"
+            },
+            {
+              "parameter": "target_damage_amp",
+              "note": "Damage amplification on the tracked target changed from 6%/12%/18% to 8%/12%/16%"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_bounty_hunter_12",
+            "image": "bounty_hunter_12.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Shadow Walk bonus changed from 21%/42%/63% evasion to a 4%/8%/12% chance to dodge any damage"
+              }
+            ],
+            "talent_text": "Shadow Walk increases Chance to Avoid Any Damage: 4%/8%/12%"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_bounty_hunter_20",
+            "image": "bounty_hunter_20.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Shuriken Toss damage increase changed from 8% of current gold (max at 3000/6000/9000 gold) to 1% of total cost (max increase 100/200/unlimited)"
+              }
+            ],
+            "talent_text": "Shuriken Toss Damage Increase: 1% of Total Cost\n\n<b><font color='#ff0000'> Max Damage Increase: 100/200/None </font></b>"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_16",
+            "image": "bounty_hunter_16.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "«If Current Gold is greater than 3000, then: Reduce Total Damage Received: 8%. Increase Total Damage Dealt: 8%» replaced with «Increase Extra Gold to Allies Track: 60. Increase Damage Track: 6%»"
+              }
+            ],
+            "talent_text": "Increase Extra Gold to Allies Track: 60\n\nIncrease Damage Track: 6%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.00",
+      "patch_number": "1.00",
+      "patch_name": "1.00",
+      "patch_timestamp": 1740398400,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_bounty_hunter_19",
+            "image": "bounty_hunter_19.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "Now also grants 8/16/24 base damage"
+              }
+            ],
+            "talent_text": "Shuriken Toss does not slow down, but stuns: 0.4/0.8/1.2 seconds\n\nBase Damage: 8/16/24"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_7",
+            "image": "bounty_hunter_7.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Jinada bonus damage increased from 75/150 to 100/200"
+              }
+            ],
+            "talent_text": "Jinada Extra Damage Increase: 100/200"
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    }
+  ]
+}

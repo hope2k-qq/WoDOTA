@@ -1,0 +1,691 @@
+{
+  "hero": "lone_druid",
+  "patches": [
+    {
+      "version": "2.01",
+      "patch_number": "2.01",
+      "patch_name": "2.01",
+      "patch_timestamp": 1788823633,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_lone_druid_19",
+            "image": "lone_druid_19.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Теперь True Form применяется моментально"
+              },
+              {
+                "note": "Теперь также увеличивает длительность True Form на 10 секунд"
+              },
+              {
+                "note": "Теперь также увеличивает перезарядку True Form на 20 секунд"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Увеличение Времени Перезарядки True Form: 20 сек. </font></b>\n\nTrue Form применяется моментально.\n\nУвеличение Длительности True Form: 10 сек.\n\nУменьшение Времени Перезарядки Moonlight во время True Form в 2 раза."
+          }
+        ]
+      }
+    },
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [
+        {
+          "parameter": "ProjectileSpeed",
+          "note": "Скорость снаряда увеличена с 900 до 1125"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "lone_druid_spirit_bear_custom",
+          "name": "Summon Spirit Bear",
+          "image": "lone_druid_spirit_bear.webp",
+          "innate": true,
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Теперь является врождённой способностью. Активная, не улучшаемая способность"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка увеличена с 50 до 60 секунд"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Расход маны увеличен с 75 до 100"
+            },
+            {
+              "parameter": "bear_hp",
+              "note": "Здоровье медведя изменено с 1100/1400/1700/2000 на 1500"
+            },
+            {
+              "parameter": "bear_regen_tooltip",
+              "note": "Восстановление здоровья медведя уменьшено с 5/6/7/8 до 3"
+            },
+            {
+              "parameter": "bear_armor",
+              "note": "Броня медведя уменьшена с 3/4/5/6 до 0"
+            },
+            {
+              "parameter": "bear_bat",
+              "note": "Базовое время атаки медведя изменено с 1,75/1,65/1,55/1,45 на 1,5"
+            },
+            {
+              "parameter": "movespeed_tooltip",
+              "note": "Скорость передвижения медведя изменена с 300/310/320/330 на 310"
+            }
+          ]
+        },
+        {
+          "ability_id": "lone_druid_entangle",
+          "name": "Entangle",
+          "image": "lone_druid_entangle.webp",
+          "description": [
+            "Врагов с 5 эффектами этой способности оплетают корни, которые накладывают оцепенение и наносят периодический урон. Применение накладывает по 2 эффекта на вражеских героев и мгновенно оплетает вражеских крипов, а также на 10 сек. зачаровывает атаки владельца, отчего они накладывают на героев по 1 эффекту. Оплетённые враги не могут получать новые эффекты этой способности. Имеет общий уровень со способностью Entangling Claws у духа-медведя. Радиус: 350. Время для сброса счётчика: 10. Длительность оцепенения: 1,2 / 1,6 / 2 / 2,4. Урон в секунду: 90. Перезарядка: 20 / 19 / 18 / 17. Дальность применения: 700. Расход маны: 60."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Новая базовая способность. Активная."
+            }
+          ]
+        },
+        {
+          "ability_id": "lone_druid_spirit_link_custom",
+          "name": "Spirit Link",
+          "image": "lone_druid_spirit_link.webp",
+          "ability_notes": [
+            {
+              "parameter": "bonus_movement_speed_druid",
+              "note": "Теперь даёт герою 10/20/30/40 к скорости передвижения"
+            },
+            {
+              "parameter": "bonus_movement_speed_bear",
+              "note": "Теперь даёт медведю 20/40/60/80 к скорости передвижения"
+            },
+            {
+              "parameter": "lifesteal_percent",
+              "note": "Вампиризм увеличен с 4%/8%/12%/16% до 10%/15%/20%/25%"
+            },
+            {
+              "parameter": "lifesteal_percent",
+              "note": "Теперь вампиризм общий"
+            },
+            {
+              "parameter": "bonus_attack_speed",
+              "note": "Больше не даёт 15/30/45/60 к скорости атаки"
+            }
+          ]
+        },
+        {
+          "ability_id": "lone_druid_savage_roar_custom",
+          "name": "Savage Roar",
+          "image": "lone_druid_savage_roar.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 38/32/26/20 до 29/26/23/20 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "lone_druid_true_form_custom",
+          "name": "True Form",
+          "image": "lone_druid_true_form.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 80 до 60/55/50 секунд"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Расход маны уменьшен с 200 до 80"
+            },
+            {
+              "parameter": "bonus_attack_damage",
+              "note": "Теперь также даёт 50/90/130 к урону от атак"
+            },
+            {
+              "parameter": "base_attack_time",
+              "note": "Больше не устанавливает базовое время атаки в 1,7"
+            },
+            {
+              "parameter": "bonus_armor",
+              "note": "Бонус к броне увеличен с 8/10/12 до 10/15/20"
+            },
+            {
+              "parameter": "duration",
+              "note": "Длительность уменьшена с 50 до 25 секунд"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_lone_druid_7",
+            "image": "lone_druid_7.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь можно изучить вместе с «Талант 1» из веток Ловкости и Интеллекта"
+              }
+            ],
+            "talent_text": "Скорость Атаки Spirit Bear: 0.5/1/1.5 за 1 Силы"
+          },
+          {
+            "talent_id": "modifier_lone_druid_3",
+            "image": "lone_druid_3.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Теперь даёт 5/10 к броне Spirit Bear вместо 15/30 к его скорости атаки"
+              }
+            ],
+            "talent_text": "Броня Spirit Bear: 5/10\n\nТочность Атак Spirit Bear: 100%"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_lone_druid_9",
+            "image": "lone_druid_9.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Теперь атаки героя всегда накладывают эффекты Entangle, а не оплетают корнями с вероятностью 30%"
+              },
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь можно изучить вместе с «Талант 2» из ветки Силы"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Убирает Summon Spirit Bear. </font></b>\n\nАтаки героя всегда накладывают эффекты Entangle."
+          },
+          {
+            "talent_id": "modifier_lone_druid_10",
+            "image": "lone_druid_10.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Теперь требует прокачки «Талант 1»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Убирает True Form.</font></b>\n\nБроня: 2/4/6\nЗдоровье: 200/300/400\nСопротивление Магии: 6%/9%/12%"
+          },
+          {
+            "talent_id": "modifier_lone_druid_8",
+            "image": "lone_druid_8.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "«Savage Roar телепортирует героя в точку применения. Savage Roar срабатывает в начальной и конечной точке телепортации. Дальность Применения: 600» заменено на «Убирает Spirit Link. Скорость Передвижения: 40/50/60. Вампиризм: 5%/10%/15%»"
+              },
+              {
+                "parameter": "talent_requires",
+                "note": "Теперь требует прокачки «Талант 2»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Убирает Spirit Link. </font></b>\n\nСкорость Передвижения: 40/50/60\n\nВампиризм: 5%/10%/15%"
+          },
+          {
+            "talent_id": "modifier_lone_druid_11",
+            "image": "lone_druid_11.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Убирает Spirit Link. Скорость Атаки: 75/90/105. Вампиризм: 20%/24%/28%» заменено на «Savage Roar телепортирует героя в точку применения. Savage Roar срабатывает в начальной и конечной точке телепортации. Дальность Применения: 600»"
+              },
+              {
+                "parameter": "talent_requires",
+                "note": "Теперь требует прокачки «Талант 3»",
+                "tooltip": "Раньше требовался для прокачки «Талант 2»"
+              }
+            ],
+            "talent_text": "Savage Roar телепортирует героя в точку применения. Savage Roar срабатывает в начальной и конечной точке телепортации.\n\nДальность Применения: 600"
+          },
+          {
+            "talent_id": "modifier_lone_druid_14",
+            "image": "lone_druid_14.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Магический урон Savage Roar изменён со 100%/150% на 100%/150%/200% от ловкости"
+              }
+            ],
+            "talent_text": "Savage Roar наносит Магический Урон: 100%/150%/200% от Ловкости"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_lone_druid_17",
+            "image": "lone_druid_17.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь можно изучить вместе с «Талант 2» из ветки Силы"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Убирает Summon Spirit Bear. </font></b>\n\nНовая Активная Способность: Moonlight\n\nЛуч лунного света обжигает противника нанося магический урон. Если в радиусе 300 от цели будут крипы, то Moonlight сработает на них ещё два раза. Способность имеет 4 уровня прокачки.\n\nУрон: 150\nДальность Применения: 650\nЗатраты Маны: 100\nВремя Перезарядки: 8 сек."
+          },
+          {
+            "talent_id": "modifier_lone_druid_20",
+            "image": "lone_druid_20.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Убирает Spirit Link. Новая Активная Способность: Entangling Roots Накладывает корни на противника, запрещяя ему двигаться и атаковать. Как только вы совершите Удар по противнику - эффект прервётся. Длительность: 3/6/9 сек. Дальность Применения: 650 Затраты Маны: 50 Время Перезарядки: 30 сек» заменено на «Убирает Spirit Link. Повышает число эффектов, накладываемых применением Entangle на вражеских героев, до 5. Увеличение Радиуса Entangle: 100 Увеличение Длительности Entangle: 0,4/0,8/1,2 сек»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Убирает Spirit Link. </font></b>\n\nПовышает число эффектов, накладываемых применением Entangle на вражеских героев, до 5.\n\nУвеличение Радиуса Entangle: 100\n\nУвеличение Длительности Entangle: 0.4/0.8/1.2 сек."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.10",
+      "patch_number": "1.10",
+      "patch_name": "1.10",
+      "patch_timestamp": 1771675200,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_lone_druid_6",
+            "image": "lone_druid_6.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "«Скорость Атаки Spirit Bear: 0,5/1/1,5 за 1 Силу Героя» заменено на «Урон Spirit Bear: 0,5/1 за 1 Силу»"
+              },
+              {
+                "parameter": "talent_requires",
+                "note": "Больше не требует прокачки других талантов"
+              }
+            ],
+            "talent_text": "Урон Spirit Bear: 0.5/1 за 1 Силу"
+          },
+          {
+            "talent_id": "modifier_lone_druid_7",
+            "image": "lone_druid_7.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "«Здоровье Spirit Bear: 5/10 за 1 Силу Героя» заменено на «Скорость Атаки Spirit Bear: 0,5/1/1,5 за 1 Силу»"
+              }
+            ],
+            "talent_text": "Скорость Атаки Spirit Bear: 0.5/1/1.5 за 1 Силу"
+          },
+          {
+            "talent_id": "modifier_lone_druid_5",
+            "image": "lone_druid_5.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "«Позволяет призвать сразу 2 Spirit Bear. Новая Активная Способность: Unity with Nature. Вы объеденяетесь с Spirit Bear» заменено на «Здоровье Spirit Bear: 5/10 за 1 Силу»"
+              },
+              {
+                "parameter": "talent_requires",
+                "note": "Больше не требует прокачки других талантов"
+              }
+            ],
+            "talent_text": "Здоровье Spirit Bear: 5/10 за 1 Силу"
+          },
+          {
+            "talent_id": "modifier_lone_druid_4",
+            "image": "lone_druid_4.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Урон Spirit Bear: 0,5/1 за 1 Силу Героя» заменено на «Позволяет призвать сразу 2 Spirit Bear. Новая Активная Способность: Unity with Nature. Вы объеденяетесь с Spirit Bear. Герой может использовать предметы не выходя из Spirit Bear. Здоровье героя всегда становится равно здоровью Spirit Bear в процентном соотношении. Дальность Применения: 150. Затраты Маны: 200. Время Перезарядки: 60 сек»"
+              },
+              {
+                "parameter": "talent_requires",
+                "note": "Больше не требует прокачки других талантов"
+              }
+            ],
+            "talent_text": "Позволяет призвать сразу 2 Spirit Bear.\n\n\nНовая Активная Способность: Unity with Nature\n\nВы объеденяетесь с Spirit Bear. Герой может использовать предметы не выходя из Spirit Bear. Здоровье героя всегда становится равно здоровью Spirit Bear в процентном соотношении.\n\nДальность Применения: 150\nЗатраты Маны: 200\nВремя Перезарядки: 60 сек."
+          },
+          {
+            "talent_id": "modifier_lone_druid_3",
+            "image": "lone_druid_3.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Больше не требует прокачки других талантов"
+              }
+            ],
+            "talent_text": "Скорость Атаки Spirit Bear: 15/30\n\nТочность Атак Spirit Bear: 100%"
+          },
+          {
+            "talent_id": "modifier_lone_druid_2",
+            "image": "lone_druid_2.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Больше не требует прокачки других талантов"
+              }
+            ],
+            "talent_text": "Урон Spirit Bear: 20/40/60\n\nСкорость Передвижения Spirit Bear: 20/40/60"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_lone_druid_9",
+            "image": "lone_druid_9.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить вместе с «Талант 2» из ветки Силы",
+                "tooltip": "Раньше нельзя было изучить вместе с «Талант 1» из ветки Силы"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Убирает Summon Spirit Bear.</font></b>\n\nАтаки Героя с вероятностью 30% могут наложить корни на противника.\n\nУрон в Секунду: 30/60\nДлительность: 1.4/2.2 сек.\nВремя Перезарядки: 5 сек."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_lone_druid_17",
+            "image": "lone_druid_17.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить вместе с «Талант 2» из ветки Силы",
+                "tooltip": "Раньше нельзя было изучить вместе с «Талант 1» из ветки Силы"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Убирает Summon Spirit Bear. </font></b>\n\nНовая Активная Способность: Moonlight\n\nЛуч лунного света обжигает противника нанося магический урон. Если в радиусе 300 от цели будут крипы, то Moonlight сработает на них ещё два раза. Способность имеет 4 уровня прокачки.\n\nУрон: 150\nДальность Применения: 650\nЗатраты Маны: 100\nВремя Перезарядки: 8 сек."
+          },
+          {
+            "talent_id": "modifier_lone_druid_20",
+            "image": "lone_druid_20.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Расход маны Entangling Roots уменьшен со 150 до 50"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Убирает Spirit Link. </font></b>\n\nНовая Активная Способность: Entangling Roots\n\nНакладывает корни на противника, запрещяя ему двигаться и атаковать. Как только вы совершите Удар по противнику - эффект прервётся.\n\nДлительность: 3/6/9 сек.\nДальность Применения: 650\nЗатраты Маны: 50\nВремя Перезарядки: 30 сек."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.09",
+      "patch_number": "1.09",
+      "patch_name": "1.09",
+      "patch_timestamp": 1767528000,
+      "hero_notes": [
+        {
+          "parameter": "AttackDamageMin",
+          "note": "Базовый урон увеличен на 4",
+          "icon": "/icon_damage.png"
+        },
+        {
+          "parameter": "MovementSpeed",
+          "note": "Скорость передвижения уменьшена с 325 до 300",
+          "icon": "/icon_movement_speed.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_lone_druid_3",
+            "image": "lone_druid_3.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Бонус к скорости атаки Spirit Bear уменьшен с 20/40 до 15/30"
+              }
+            ],
+            "talent_text": "Скорость Атаки Spirit Bear: 15/30\n\nТочность Атак Spirit Bear: 100%"
+          },
+          {
+            "talent_id": "modifier_lone_druid_2",
+            "image": "lone_druid_2.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Бонус к урону Spirit Bear уменьшен с 30/60/90 до 20/40/60"
+              },
+              {
+                "note": "Бонус к скорости передвижения Spirit Bear уменьшен с 30/60/90 до 20/40/60"
+              }
+            ],
+            "talent_text": "Урон Spirit Bear: 20/40/60\n\nСкорость Передвижения Spirit Bear: 20/40/60"
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.05",
+      "patch_number": "1.05",
+      "patch_name": "1.05",
+      "patch_timestamp": 1753963200,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_lone_druid_12",
+            "image": "lone_druid_12.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Уменьшение перезарядки Savage Roar ослаблено с 5/10 до 4/8 секунд"
+              }
+            ],
+            "talent_text": "Уменьшение Времени Перезарядки Savage Roar: 4/8 сек."
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.02",
+      "patch_number": "1.02",
+      "patch_name": "1.02",
+      "patch_timestamp": 1746446400,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "lone_druid_spirit_bear_custom",
+          "name": "Summon Spirit Bear",
+          "image": "lone_druid_spirit_bear.webp",
+          "description": [
+            "Призывает могучего духа-медведя. Он не может атаковать, если расстояние до владельца больше 1100. У медведя есть способности Savage Roar и Entangling Claws. Здоровье медведя: 1100 / 1400 / 1700 / 2000. Восстановление здоровья медведя: 5 / 6 / 7 / 8. Броня медведя: 3 / 4 / 5 / 6. Базовый интервал атак: 1,75 / 1,65 / 1,55 / 1,45. Скорость передвижения медведя: 300 / 310 / 320 / 330. Перезарядка: 50. Расход маны: 75."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Новая базовая способность. Активная."
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_lone_druid_7",
+            "image": "lone_druid_7.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "«Этот талант не работает если вы уже изучили Moonlight. Новая Активная Способность: Summon Spirit Bear. Призывает могучего духа-медведя. Он не может атаковать, если расстояние до владельца больше 1100. У медведя есть способности Savage Roar и Entangling Claws. Время Перезарядки: 50 сек» заменено на «Скорость Атаки Spirit Bear: 0,5/1/1,5 за 1 Силу Героя»"
+              },
+              {
+                "parameter": "talent_requires",
+                "note": "Больше не требует прокачки других талантов"
+              },
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить вместе с «Талант 1» из веток Ловкости и Интеллекта"
+              }
+            ],
+            "talent_text": "Скорость Атаки Spirit Bear: 0.5/1/1.5 за 1 Силу Героя"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_lone_druid_9",
+            "image": "lone_druid_9.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Теперь убирает Summon Spirit Bear"
+              },
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить вместе с «Талант 1» из ветки Силы"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Убирает Summon Spirit Bear.</font></b>\n\nАтаки Героя с вероятностью 30% могут наложить корни на противника.\n\nУрон в Секунду: 30/60\nДлительность: 1.4/2.2 сек.\nВремя Перезарядки: 5 сек."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_lone_druid_17",
+            "image": "lone_druid_17.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Теперь убирает Summon Spirit Bear, а не перестаёт работать, если изучена Summon Spirit Bear"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Убирает Summon Spirit Bear.</font></b>\n\nНовая Активная Способность: Moonlight\n\nЛуч лунного света обжигает противника нанося магический урон. Если в радиусе 300 от цели будут крипы, то Moonlight сработает на них ещё два раза. Способность имеет 4 уровня прокачки.\n\nУрон: 150\nДальность Применения: 650\nВремя Перезарядки: 8 сек."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_lone_druid_10",
+            "image": "lone_druid_10.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Броня изменена с 3/6 на 2/4/6"
+              },
+              {
+                "parameter": null,
+                "note": "Здоровье изменено с 200/400 на 200/300/400"
+              },
+              {
+                "parameter": null,
+                "note": "Сопротивление магии изменено с 6%/12% на 6%/9%/12%"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Убирает True Form.</font></b>\n\nБроня: 2/4/6\nЗдоровье: 200/300/400\nСопротивление Магии: 6%/9%/12%"
+          },
+          {
+            "talent_id": "modifier_lone_druid_13",
+            "image": "lone_druid_13.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Удалён талант: «Применение Savage Roar Увеличивает Скорость Передвижения: 10%/20%. Скорость Атаки: 25/50. Длительность: 3 сек»"
+              }
+            ],
+            "talent_text": "Применение Savage Roar Увеличивает Скорость Передвижения: 10%/20%\nСкорость Атаки: 25/50\n\nДлительность: 3 сек."
+          },
+          {
+            "talent_id": "modifier_lone_druid_14",
+            "image": "lone_druid_14.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Урон Savage Roar изменён с 120% на 100%/150% от ловкости"
+              }
+            ],
+            "talent_text": "Savage Roar наносит Магический Урон: 100%/150% от Ловкости"
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.00",
+      "patch_number": "1.00",
+      "patch_name": "1.00",
+      "patch_timestamp": 1740398400,
+      "hero_notes": [
+        {
+          "parameter": "AttributePrimary",
+          "note": "Теперь является героем ловкости",
+          "icon": "/agi.png"
+        },
+        {
+          "parameter": "AttributeBaseStrength",
+          "note": "Базовая сила уменьшена с 22 до 20",
+          "icon": "/str.png"
+        },
+        {
+          "parameter": "AttributeStrengthGain",
+          "note": "Прирост силы уменьшен с 2,2 до 2",
+          "icon": "/str.png"
+        },
+        {
+          "parameter": "AttributeBaseAgility",
+          "note": "Базовая ловкость увеличена с 22 до 25",
+          "icon": "/agi.png"
+        },
+        {
+          "parameter": "AttributeAgilityGain",
+          "note": "Прирост ловкости увеличен с 2,2 до 2,5",
+          "icon": "/agi.png"
+        },
+        {
+          "parameter": "AttributeBaseIntelligence",
+          "note": "Базовый интеллект уменьшен с 22 до 20",
+          "icon": "/int.png"
+        },
+        {
+          "parameter": "AttributeIntelligenceGain",
+          "note": "Прирост интеллекта уменьшен с 2,2 до 2",
+          "icon": "/int.png"
+        },
+        {
+          "parameter": "AttackDamageMin",
+          "note": "Базовый урон увеличен на 10",
+          "icon": "/icon_damage.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    }
+  ]
+}

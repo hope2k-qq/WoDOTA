@@ -726,8 +726,8 @@
     "modifier_wraith_king_16_0": "The hero gains an Aura for Attack Speed and Movement Speed: 10/20 \n\n Radius: 1200",
     "modifier_wraith_king_16_1": "The hero gains an Aura for Attack Speed and Movement Speed: <b><font color='#eabe10'>10</font></b>/20 \n\n Radius: 1200",
     "modifier_wraith_king_16_2": "The hero gains an Aura for Attack Speed and Movement Speed: 10/<b><font color='#eabe10'>20</font></b> \n\n Radius: 1200",
-    "modifier_wraith_king_17_0": "Reduce Damage Taken of all Controlled Creatures: 1% per 55 Maximum Mana",
-    "modifier_wraith_king_17_1": "Reduce Damage Taken of all Controlled Creatures: <b><font color='#eabe10'>1%</font></b> per 55 Maximum Mana",
+    "modifier_wraith_king_17_0": "Reduce Damage Taken of all Controlled Creatures: 1% per 55 Maximum Mana \n\n <b><font color='#ff0000'>The maximum bonus is reached at 5445 Mana.</font></b>",
+    "modifier_wraith_king_17_1": "Reduce Damage Taken of all Controlled Creatures: <b><font color='#eabe10'>1%</font></b> per 55 Maximum Mana \n\n <b><font color='#ff0000'>The maximum bonus is reached at 5445 Mana.</font></b>",
     "modifier_wraith_king_18_0": "Increase Damage Dealt for all Controlled Creatures: 1%/2%/3% per 2% Spell Damage",
     "modifier_wraith_king_18_1": "Increase Damage Dealt for all Controlled Creatures: <b><font color='#eabe10'>1%</font></b>/2%/3% per 2% Spell Damage",
     "modifier_wraith_king_18_2": "Increase Damage Dealt for all Controlled Creatures: 1%/<b><font color='#eabe10'>2%</font></b>/3% per 2% Spell Damage",
@@ -761,7 +761,9 @@
         "duration_levelup_interval": "6",
         "duration": "1.75",
         "scepter_attack_speed": "55",
-        "scepter_move_speed_pct": "20"
+        "scepter_move_speed_pct": "20",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_not_learnable",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -800,8 +802,15 @@
         "blast_dot_damage": "20 40 60 80",
         "bonus_move_speed": "25",
         "bonus_attack_speed": "25",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
         "abilitycastrange": "525",
         "abilitycooldown": "17 14 11 8",
+        "abilitydamage": "75 90 105 120",
         "abilitymanacost": "95 110 125 140"
       },
       "valuesInfo": {
@@ -814,47 +823,53 @@
         "values": {
           "blast_stun_duration": "1 / 1.2 / 1.4 / 1.6",
           "blast_dot_duration": "2",
-          "blast_slow": "-20",
+          "blast_slow": "20",
           "blast_dot_damage": "20 / 40 / 60 / 80"
         }
       }
     },
-    "wraith_king_vampiric_aura": {
-      "name": "Vampiric Spirit",
-      "description": "Grants Wraith King Lifesteal. When slain Wraith King turns into a free pathing Wraith with Bonus Attack and Movement Speed for a short duration, delaying his death. Wraith King cannot reincarnate after being a Wraith.",
-      "vampiric_aura": "%LIFESTEAL:",
-      "duration": "WRAITH DURATION:",
-      "scepter_attack_speed": "BONUS ATTACK SPEED:",
-      "scepter_move_speed_pct": "%BONUS MOVE SPEED:",
-      "scepter_aura_radius": "AURA RADIUS:",
-      "note0": "Credit for allies whose death was delayed will go to whoever struck the original killing blow.",
-      "note1": "Does not affect Reincarnate deaths.",
-      "note2": "Break only disables the passive lifesteal component.",
-      "note3": "Respawn timer is reduced by Wraith duration.",
+    "wraith_king_bone_guard": {
+      "name": "Bone Guard",
+      "description": "Summons skeletons that resurrect once. Skeletons benefit from lifesteal from the Vampiric Spirit ability.",
+      "lore": "Wraith King's blade drains his enemy's essence to feed his aura.",
+      "note0": "Break disables the gaining of new stacks.",
+      "note1": "Casting Wraithfire Blast on an enemy causes the skeletons to attack that enemy.",
+      "max_skeleton_charges": "MAX CHARGES:",
+      "skeleton_duration": "SKELETON DURATION:",
+      "skeleton_damage_tooltip": "SKELETON DAMAGE:",
+      "skeleton_building_damage_reduction": "%SKELETON BUILDING DAMAGE REDUCTION:",
+      "skeleton_bonus_hero_damage": "%SKELETON HERO BONUS DAMAGE:",
       "values": {
-        "vampiric_aura_hero_levelup": "0.5",
-        "vampiric_aura": "14",
-        "duration_hero_levelup": "0.25",
-        "duration_levelup_interval": "6",
-        "duration": "1.75",
-        "scepter_attack_speed": "55",
-        "scepter_move_speed_pct": "20"
+        "skeleton_duration": "40",
+        "max_skeleton_charges": "1 2 3 4",
+        "min_skeleton_spawn": "0",
+        "spawn_interval": "0.25",
+        "reincarnate_time": "3",
+        "gold_bounty": "5",
+        "xp_bounty": "5",
+        "skeleton_damage_tooltip": "34 39 43 49",
+        "skeleton_bonus_hero_damage": "25",
+        "skeleton_charges_per_hero_multiplier": "4",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_show_in_guides",
+        "abilityunitdamagetype": "damage_type_physical",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "isbreakable": "1",
+        "abilitymanacost": "70 80 90 100",
+        "abilitycooldown": "42"
       },
       "valuesInfo": {
         "descriptions": {
-          "vampiric_aura": "%LIFESTEAL:",
-          "duration": "WRAITH DURATION:",
-          "scepter_attack_speed": "BONUS ATTACK SPEED:",
-          "scepter_move_speed_pct": "%BONUS MOVE SPEED:"
+          "skeleton_duration": "SKELETON DURATION:",
+          "max_skeleton_charges": "MAX CHARGES:",
+          "skeleton_damage_tooltip": "SKELETON DAMAGE:",
+          "skeleton_bonus_hero_damage": "%SKELETON HERO BONUS DAMAGE:"
         },
         "values": {
-          "vampiric_aura": "14",
-          "vampiric_aura_hero_levelup": "0.5",
-          "duration": "1.75",
-          "duration_hero_levelup": "0.25",
-          "duration_levelup_interval": "6",
-          "scepter_attack_speed": "55",
-          "scepter_move_speed_pct": "20"
+          "skeleton_duration": "40",
+          "max_skeleton_charges": "1 / 2 / 3 / 4",
+          "skeleton_damage_tooltip": "34 / 39 / 43 / 49",
+          "skeleton_bonus_hero_damage": "25"
         }
       }
     },
@@ -865,6 +880,9 @@
       "crit_mult": "%CRITICAL DAMAGE:",
       "values": {
         "crit_mult": "160 200 240 280",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero",
         "abilitycooldown": "5"
       },
       "valuesInfo": {
@@ -897,6 +915,11 @@
         "attackslow": "-75",
         "slow_duration": "4",
         "shard_skeleton_count": "1 2 3",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_can_self_cast",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitymanacost": "220 110 0",
         "abilitycastrange": "600",
         "abilitycooldown": "180 150 120"
@@ -911,12 +934,57 @@
         },
         "values": {
           "reincarnate_time": "3 / 3 / 3",
-          "movespeed": "-75",
-          "attackslow": "-75",
+          "movespeed": "75",
+          "attackslow": "75",
           "slow_duration": "4",
           "shard_skeleton_count": "1 / 2 / 3"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "wraith_king_reincarnation_blink": {
+      "name": "Reincarnation Blink",
+      "description": "Can be used to move to the target point and instantly refresh the cooldown of Wraithfire Blast.",
+      "abilitycastrange": "CAST RANGE:",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilitymanacost": "0",
+        "abilitycooldown": "26 18",
+        "abilitycastrange": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "abilitycastrange": "CAST RANGE:"
+        },
+        "values": {
+          "abilitycastrange": "600"
+        }
+      },
+      "talentIcon": "wraith_king/5"
+    }
+  },
+  "talent_affects": {
+    "wraith_king_hellfire_blast": {
+      "blast_stun_duration": [
+        6
+      ],
+      "blast_dot_duration": [
+        3
+      ],
+      "blast_dot_damage": [
+        1
+      ]
+    },
+    "wraith_king_reincarnation": {
+      "slow_radius": [
+        8
+      ]
+    },
+    "wraith_king_vampiric_aura": {
+      "duration": [
+        14
+      ]
     }
   },
   "characteristics": {
@@ -938,5 +1006,6 @@
     "armorphysical": "3.3",
     "baseattackspeed": "120",
     "attackrate": "1.8"
-  }
+  },
+  "description": "Je schopen okamžitě vstát z mrtvých"
 }

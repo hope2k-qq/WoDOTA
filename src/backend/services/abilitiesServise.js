@@ -9,7 +9,8 @@ const abilitiesService = {
 
             heroes[hero] = {
                 innate: heroData.innate,
-                abilities: Object.values(heroData.abilities)
+                abilities: Object.values(heroData.abilities),
+                talentAbilities: heroData.talentAbilities || {}
             };
         }
 

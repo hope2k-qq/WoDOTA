@@ -753,7 +753,9 @@
       "description": "Англійською: <b><font color='#F2A93E'>Unstable Current</font></b>\\nПасивно збільшує швидкість руху героя.",
       "movespeed_pct": "%ШВИДКІСТЬ РУХУ:",
       "values": {
-        "movespeed_pct_hero_levelup": "1"
+        "movespeed_pct_hero_levelup": "1",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_innate_ui",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -787,11 +789,17 @@
         "slow_duration": "1.5",
         "abilitycharges": "1",
         "abilitychargerestoretime": "13 12 11 10",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "0",
         "abilitymanacost": "125"
       },
       "valuesInfo": {
         "descriptions": {
+          "abilitycharges": "МАКСИМУМ ЗАРЯДІВ:",
+          "abilitychargerestoretime": "БАЗОВИЙ ЧАС ВІДНОВЛЕННЯ ЗАРЯДУ:",
           "damage_min": "МІН. ШКОДА:",
           "damage_max": "МАКС. ШКОДА:",
           "radius": "РАДІУС:",
@@ -800,6 +808,8 @@
           "slow_duration": "ТРИВАЛІСТЬ СПОВІЛЬНЕННЯ:"
         },
         "values": {
+          "abilitycharges": "1",
+          "abilitychargerestoretime": "13 / 12 / 11 / 10",
           "damage_min": "35 / 40 / 45 / 50",
           "damage_max": "80 / 115 / 150 / 185",
           "radius": "700",
@@ -827,6 +837,11 @@
         "speed": "900",
         "vision_duration": "3.34",
         "abilitycastrange": "550",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_ignore_backswing",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "44 36 28 20",
         "abilitymanacost": "65"
       },
@@ -863,7 +878,10 @@
         "strike_move_slow_pct": "-25 -30 -35 -40",
         "strike_slow_duration": "1",
         "strike_search_radius": "700",
-        "strike_internal_cd": "2.5"
+        "strike_internal_cd": "2.5",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "abilityunitdamagetype": "damage_type_magical",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -879,7 +897,7 @@
           "strike_pct_chance": "20",
           "strike_target_count": "3",
           "strike_damage": "50 / 90 / 130 / 170",
-          "strike_move_slow_pct": "-25 / -30 / -35 / -40",
+          "strike_move_slow_pct": "25 / 30 / 35 / 40",
           "strike_slow_duration": "1",
           "strike_search_radius": "700",
           "strike_internal_cd": "2.5"
@@ -906,6 +924,12 @@
         "armor_reduction": "-1",
         "damage": "60 75 90",
         "max_debuffs": "25",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
         "abilitycooldown": "80 70 60",
         "abilitymanacost": "100 150 200"
       },
@@ -921,10 +945,226 @@
           "radius": "500",
           "duration": "30",
           "strike_interval": "0.7 / 0.6 / 0.5",
-          "armor_reduction": "-1",
+          "armor_reduction": "1",
           "damage": "60 / 75 / 90"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "razor_magic_link": {
+      "name": "Magic Link",
+      "description": "Створює електричний зв’язок із вибраним ворожим героєм, передаючи його опір до магії власнику здібності. Поки зв’язок активний, атаки не переривають рух. Повторне використання здібності перериває попередній зв’язок.",
+      "lore": "Полярність примари блискавок притягує електрику, висмоктуючи силу з протилежностей.",
+      "note0": "Зв’язок розірветься раніше, якщо ціль помре або відійде на відстань понад %drain_range_buffer% від дальності застосування.",
+      "drain_rate": "%ШВИДКІСТЬ ЗМІНИ ОПОРУ ДО МАГІЇ:",
+      "drain_length": "ТРИВАЛІСТЬ ЗВ’ЯЗКУ:",
+      "drain_duration": "ТРИВАЛІСТЬ ЕФЕКТУ:",
+      "values": {
+        "drain_length": "10",
+        "drain_duration": "10",
+        "drain_rate": "1 1.5 2",
+        "drain_range_buffer": "250",
+        "radius": "200",
+        "speed": "900",
+        "vision_duration": "3.34",
+        "abilitycastrange": "550",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_ignore_backswing dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitycooldown": "40 30 20",
+        "abilitymanacost": "65"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "drain_length": "ТРИВАЛІСТЬ ЗВ’ЯЗКУ:",
+          "drain_duration": "ТРИВАЛІСТЬ ЕФЕКТУ:",
+          "drain_rate": "%ШВИДКІСТЬ ЗМІНИ ОПОРУ ДО МАГІЇ:"
+        },
+        "values": {
+          "drain_length": "10",
+          "drain_duration": "10",
+          "drain_rate": "1 / 1.5 / 2"
+        }
+      },
+      "talentIcon": "razor/9"
+    },
+    "razor_spell_link": {
+      "name": "Spell Link",
+      "description": "Створює електричний зв’язок із вибраним ворожим героєм, передаючи його шкоду від заклять власнику здібності. Поки зв’язок активний, атаки не переривають рух. Повторне використання здібності перериває попередній зв’язок.",
+      "lore": "Полярність примари блискавок притягує електрику, висмоктуючи силу з протилежностей.",
+      "note0": "Зв’язок розірветься раніше, якщо ціль помре або відійде на відстань понад %drain_range_buffer% від дальності застосування.",
+      "drain_rate": "%ШВИДКІСТЬ ЗМІНИ ШКОДИ ВІД ЗАКЛЯТЬ:",
+      "drain_length": "ТРИВАЛІСТЬ ЗВ’ЯЗКУ:",
+      "drain_duration": "ТРИВАЛІСТЬ ЕФЕКТУ:",
+      "values": {
+        "drain_length": "10",
+        "drain_duration": "10",
+        "drain_rate": "1 1.5 2",
+        "drain_range_buffer": "250",
+        "radius": "200",
+        "speed": "900",
+        "vision_duration": "3.34",
+        "abilitycastrange": "550",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_ignore_backswing dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitycooldown": "40 30 20",
+        "abilitymanacost": "65"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "drain_length": "ТРИВАЛІСТЬ ЗВ’ЯЗКУ:",
+          "drain_duration": "ТРИВАЛІСТЬ ЕФЕКТУ:",
+          "drain_rate": "%ШВИДКІСТЬ ЗМІНИ ШКОДИ ВІД ЗАКЛЯТЬ:"
+        },
+        "values": {
+          "drain_length": "10",
+          "drain_duration": "10",
+          "drain_rate": "1 / 1.5 / 2"
+        }
+      },
+      "talentIcon": "razor/12"
+    },
+    "razor_armor_link": {
+      "name": "Armor Link",
+      "description": "Створює електричний зв’язок із вибраним ворожим героєм, передаючи його броню власнику здібності. Поки зв’язок активний, атаки не переривають рух. Повторне використання здібності перериває поточний зв’язок.",
+      "lore": "Полярність примари блискавок притягує електрику, висмоктуючи силу з протилежностей.",
+      "note0": "Зв’язок розірветься раніше, якщо ціль помре або відійде на відстань понад %drain_range_buffer% від дальності застосування.",
+      "drain_rate": "ШВИДКІСТЬ ЗМІНИ БРОНІ:",
+      "drain_length": "ТРИВАЛІСТЬ ЗВ’ЯЗКУ:",
+      "drain_duration": "ТРИВАЛІСТЬ ЕФЕКТУ:",
+      "values": {
+        "drain_length": "10",
+        "drain_duration": "10",
+        "drain_rate": "0.5 0.75 1",
+        "drain_range_buffer": "250",
+        "radius": "200",
+        "speed": "900",
+        "vision_duration": "3.34",
+        "abilitycastrange": "550",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_ignore_backswing dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitycooldown": "40 30 20",
+        "abilitymanacost": "65"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "drain_length": "ТРИВАЛІСТЬ ЗВ’ЯЗКУ:",
+          "drain_duration": "ТРИВАЛІСТЬ ЕФЕКТУ:",
+          "drain_rate": "ШВИДКІСТЬ ЗМІНИ БРОНІ:"
+        },
+        "values": {
+          "drain_length": "10",
+          "drain_duration": "10",
+          "drain_rate": "0.5 / 0.75 / 1"
+        }
+      },
+      "talentIcon": "razor/10"
+    },
+    "razor_striders": {
+      "name": "Razor Striders",
+      "description": "Герой залишає по собі слід радіусом %radius%, який існує %duration% сек., сповільнює ворогів і завдає магічної шкоди.",
+      "duration": "ТРИВАЛІСТЬ:",
+      "damage": "ШКОДА:",
+      "slow": "%СПОВІЛЬНЕННЯ РУХУ:",
+      "values": {
+        "radius": "150",
+        "duration": "7",
+        "damage": "40 80 120",
+        "slow": "-20 -30 -40",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycastrange": "0",
+        "abilitymanacost": "50",
+        "abilitycooldown": "14"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "ТРИВАЛІСТЬ:",
+          "damage": "ШКОДА:",
+          "slow": "%СПОВІЛЬНЕННЯ РУХУ:"
+        },
+        "values": {
+          "duration": "7",
+          "damage": "40 / 80 / 120",
+          "slow": "20 / 30 / 40"
+        }
+      },
+      "talentIcon": "razor/16"
+    }
+  },
+  "talent_affects": {
+    "razor_armor_link": {
+      "drain_length": [
+        8
+      ],
+      "drain_duration": [
+        13
+      ]
+    },
+    "razor_eye_of_the_storm": {
+      "strike_interval": [
+        7
+      ],
+      "damage": [
+        18
+      ]
+    },
+    "razor_magic_link": {
+      "drain_length": [
+        8
+      ],
+      "drain_duration": [
+        13
+      ]
+    },
+    "razor_plasma_field": {
+      "slow_min": [
+        19
+      ],
+      "radius": [
+        19
+      ],
+      "slow_max": [
+        19
+      ]
+    },
+    "razor_spell_link": {
+      "drain_length": [
+        8
+      ],
+      "drain_duration": [
+        13
+      ]
+    },
+    "razor_static_link": {
+      "drain_length": [
+        8
+      ],
+      "drain_duration": [
+        13
+      ]
+    },
+    "razor_storm_surge": {
+      "strike_internal_cd": [
+        6
+      ],
+      "strike_damage": [
+        5
+      ],
+      "strike_pct_chance": [
+        6
+      ]
     }
   },
   "characteristics": {
@@ -946,5 +1186,6 @@
     "armorphysical": "4.2",
     "baseattackspeed": "135",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Викрадає для себе шкоду ворога"
 }

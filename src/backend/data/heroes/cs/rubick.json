@@ -767,7 +767,9 @@
         "curiosity_per_kill": "1",
         "grace_period": "3",
         "curiosity_factor": "0",
-        "charge_radius": "1200"
+        "charge_radius": "1200",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_force_no_innate_ui dota_ability_behavior_hidden",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -809,6 +811,11 @@
         "stun_duration": "0.9 1.1 1.3 1.5",
         "max_land_distance": "375",
         "fall_duration": "0.3",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
         "abilitymanacost": "110",
         "abilitycastrange": "550 575 600 625",
         "abilitycooldown": "22 19 16 13"
@@ -840,11 +847,19 @@
       "attack_damage_reduction": "%DAMAGE REDUCTION:",
       "values": {
         "damage": "100 175 250 325",
+        "jump_damage_reduction_pct_damage_type": "damage_type_none",
         "jump_damage_reduction_pct": "6",
+        "attack_damage_reduction_damage_type": "damage_type_none",
         "attack_damage_reduction": "-6 -12 -18 -24",
         "duration": "10",
         "radius": "440",
         "jump_delay": "0.25",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycooldown": "16 14 12 10",
         "abilitymanacost": "110 125 140 155",
         "abilitycastrange": "800"
@@ -859,7 +874,7 @@
         "values": {
           "damage": "100 / 175 / 250 / 325",
           "jump_damage_reduction_pct": "6",
-          "attack_damage_reduction": "-6 / -12 / -18 / -24",
+          "attack_damage_reduction": "6 / 12 / 18 / 24",
           "duration": "10"
         }
       }
@@ -875,7 +890,9 @@
       "spell_amp": "%SPELL AMP:",
       "values": {
         "cast_range": "60 120 180 240",
-        "spell_amp": "11 16 21 26"
+        "spell_amp": "11 16 21 26",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -908,6 +925,11 @@
         "stolen_debuff_amp": "0",
         "duration": "180 240 300",
         "stolen_spell_cooldown_percent": "10 20 30",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_both",
+        "abilityunittargettype": "dota_unit_target_hero",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "32 20 8",
         "abilitymanacost": "25",
         "abilitycastrange": "1000"
@@ -924,6 +946,107 @@
           "stolen_spell_cooldown_percent": "10 / 20 / 30"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "rubick_fade_lightning": {
+      "name": "Fade Lightning",
+      "description": "Electrocutes random enemies within %radius% with a weakened Fade Bolt that does not debuff or bounce.",
+      "max_atacks": "NUMBER OF HIT:",
+      "damage_percent": "%DAMAGE:",
+      "interval": "HIT INTERVAL:",
+      "values": {
+        "radius": "700",
+        "max_atacks": "1 2",
+        "damage_percent": "50",
+        "interval": "12",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycooldown": "12",
+        "abilitycastrange": "700"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "max_atacks": "NUMBER OF HIT:",
+          "damage_percent": "%DAMAGE:",
+          "interval": "HIT INTERVAL:"
+        },
+        "values": {
+          "max_atacks": "1 / 2",
+          "damage_percent": "50",
+          "interval": "12"
+        }
+      },
+      "talentIcon": "rubick/2"
+    },
+    "rubick_flash_bolt": {
+      "name": "Flash Bolt",
+      "description": "The hero dashes to the cast point, hitting all enemies around him with a weakened Fade Bolt ability that does not apply a debuff and does not bounce.",
+      "radius": "HIIT RADIUS:",
+      "damage_percent": "%DAMAGE:",
+      "cast_range": "CAST RANGE:",
+      "values": {
+        "radius": "700",
+        "damage_percent": "120",
+        "cast_range": "400",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_hidden dota_ability_behavior_not_learnable dota_ability_behavior_root_disables",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycooldown": "9",
+        "abilitymanacost": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "HIIT RADIUS:",
+          "damage_percent": "%DAMAGE:",
+          "cast_range": "CAST RANGE:"
+        },
+        "values": {
+          "radius": "700",
+          "damage_percent": "120",
+          "cast_range": "400"
+        }
+      },
+      "talentIcon": "rubick/7"
+    }
+  },
+  "talent_affects": {
+    "rubick_fade_bolt": {
+      "duration": [
+        18
+      ],
+      "damage": [
+        4
+      ]
+    },
+    "rubick_fade_lightning": {
+      "interval": [
+        6
+      ]
+    },
+    "rubick_spell_steal": {
+      "stolen_spell_cooldown_percent": [
+        20
+      ]
+    },
+    "rubick_telekinesis": {
+      "fall_duration": [
+        10
+      ],
+      "lift_duration": [
+        10
+      ],
+      "max_land_distance": [
+        10,
+        14
+      ]
     }
   },
   "characteristics": {
@@ -945,5 +1068,6 @@
     "armorphysical": "4.3",
     "baseattackspeed": "120",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Krade kouzla nepřátel a používá je proti nim"
 }

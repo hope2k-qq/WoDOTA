@@ -746,7 +746,9 @@
       "name": "Retribution",
       "description": "Vengeful Spirit is considered both a ranged and a melee attacker to gain the respective bonuses.<br><br>When killed by an enemy hero, Vengeful Spirit deals %bonus_damage%%% bonus damage to her killer until their next death. Only one debuff can exist at a time.",
       "values": {
-        "bonus_damage": "10"
+        "bonus_damage": "10",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_skip_for_keybinds dota_ability_behavior_not_learnable dota_ability_behavior_innate_ui",
+        "spelldispellabletype": "spell_dispellable_no"
       },
       "valuesInfo": {
         "descriptions": {},
@@ -765,6 +767,12 @@
       "values": {
         "magic_missile_stun": "1.2 1.4 1.6 1.8",
         "magic_missile_damage": "85 170 255 340",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
         "abilitycooldown": "14 13 12 11",
         "abilitymanacost": "90 95 100 105",
         "abilitycastrange": "650"
@@ -797,9 +805,16 @@
         "duration": "8",
         "vision_aoe": "350",
         "vision_duration": "4",
+        "abilitybehavior": "dota_ability_behavior_point",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
         "abilitycastrange": "1400",
         "abilitycooldown": "16 14 12 10",
         "abilityduration": "8",
+        "abilitydamage": "60 80 100 120",
         "abilitymanacost": "40"
       },
       "valuesInfo": {
@@ -810,8 +825,8 @@
           "abilityduration": "DEBUFF DURATION:"
         },
         "values": {
-          "armor_reduction": "-3 / -4 / -5 / -6",
-          "attack_reduction": "-10 / -15 / -20 / -25",
+          "armor_reduction": "3 / 4 / 5 / 6",
+          "attack_reduction": "10 / 15 / 20 / 25",
           "vision_duration": "4",
           "abilityduration": "8"
         }
@@ -828,6 +843,9 @@
         "bonus_base_damage": "5 7.5 10 12.5",
         "aura_radius": "1200",
         "self_multiplier": "25",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_aura",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "spellimmunitytype": "spell_immunity_allies_yes",
         "abilitycastrange": "1200"
       },
       "valuesInfo": {
@@ -856,6 +874,12 @@
         "damage_reduction": "0",
         "damage_reduction_duration": "10",
         "damage": "150 300 450",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_custom",
+        "abilityunittargettype": "dota_unit_target_custom",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "800 950 1100",
         "abilitycooldown": "46 38 30",
         "abilitymanacost": "100 150 200"
@@ -870,6 +894,80 @@
           "damage": "150 / 300 / 450"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "vengeful_spirit_magic_meteor": {
+      "name": "Magic Meteor",
+      "description": "After a short delay, hits an area with a meteorite that deals 150% Magic Missile damage to all enemies in the area and stuns them for 150% Magic Missile. Ignores status resistance.",
+      "lore": "Great spell of Shendel.",
+      "radius": "RADIUS:",
+      "land_time": "CAST DELAY:",
+      "stun_missile": "STUN DURATION:",
+      "damage_missile": "%DAMAGE:",
+      "values": {
+        "radius": "400",
+        "land_time": "0.5",
+        "stun_missile": "150",
+        "damage_missile": "150",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_hidden",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitycastrange": "800",
+        "abilitycooldown": "45",
+        "abilitymanacost": "200"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "RADIUS:",
+          "land_time": "CAST DELAY:",
+          "stun_missile": "STUN DURATION:",
+          "damage_missile": "%DAMAGE:"
+        },
+        "values": {
+          "radius": "400",
+          "land_time": "0.5",
+          "stun_missile": "150",
+          "damage_missile": "150"
+        }
+      },
+      "talentIcon": "vengeful_spirit/21"
+    }
+  },
+  "talent_affects": {
+    "vengeful_spirit_command_aura": {
+      "self_multiplier": [
+        5
+      ]
+    },
+    "vengeful_spirit_magic_meteor": {
+      "damage_missile": [
+        18
+      ]
+    },
+    "vengeful_spirit_magic_missile": {
+      "magic_missile_damage": [
+        18
+      ]
+    },
+    "vengeful_spirit_nether_swap": {
+      "damage": [
+        11
+      ]
+    },
+    "vengeful_spirit_wave_of_terror": {
+      "damage": [
+        18
+      ],
+      "attack_reduction": [
+        9
+      ],
+      "armor_reduction": [
+        8
+      ]
     }
   },
   "characteristics": {
@@ -891,5 +989,6 @@
     "armorphysical": "4.2",
     "baseattackspeed": "125",
     "attackrate": "1.5"
-  }
+  },
+  "description": "Can swap herself with any nearby hero"
 }

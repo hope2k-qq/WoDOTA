@@ -747,7 +747,7 @@
   "innate": {
     "roshan_strength_of_the_immortal": {
       "name": "Strength of the Immortal",
-      "description": "У Рошана множество способностей, он получает бонусы, увеличивающиеся со временем. Время перезарядки фиксированно.",
+      "description": "У Рошана множество способностей, он получает бонусы, увеличивающиеся со временем. Время перезарядки фиксированно. В режиме Arena бонусы начисляются за каждый пройденный раунд, а не по интервалу.",
       "bonus_armor": "БРОНЯ ЗА ИНТЕРВАЛ:",
       "bonus_health": "ЗДОРОВЬЕ ЗА ИНТЕРВАЛ:",
       "bonus_damage": "УРОН ЗА ИНТЕРВАЛ:",
@@ -757,6 +757,7 @@
         "bonus_armor": "0.35",
         "bonus_health": "30",
         "bonus_damage": "3",
+        "abilitybehavior": "dota_ability_behavior_not_learnable | dota_ability_behavior_passive",
         "abilitycooldown": "60"
       },
       "valuesInfo": {
@@ -793,7 +794,10 @@
         "slow": "-25",
         "attack_speed": "-50",
         "duration": "2",
-        "abilitycooldown": "10"
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycooldown": "10",
+        "abilityunitdamagetype": "damage_type_magical"
       },
       "valuesInfo": {
         "descriptions": {
@@ -806,8 +810,8 @@
         "values": {
           "radius": "350",
           "damage": "60 / 120 / 180 / 240",
-          "slow": "-25",
-          "attack_speed": "-50",
+          "slow": "25",
+          "attack_speed": "50",
           "duration": "2"
         }
       }
@@ -818,6 +822,7 @@
       "status_resistance": "%СОПРОТИВЛЕНИЕ ЭФФЕКТАМ:",
       "values": {
         "status_resistance": "10 15 20 25",
+        "abilitybehavior": "dota_ability_behavior_passive",
         "abilitycooldown": "40"
       },
       "valuesInfo": {
@@ -841,7 +846,12 @@
         "chance": "15",
         "damage": "50 75 100 125",
         "stun_duration": "1",
-        "abilitycastrange": "900"
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "abilitycastrange": "900",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_yes"
       },
       "valuesInfo": {
         "descriptions": {
@@ -858,7 +868,7 @@
     },
     "roshan_strength_of_the_immortal": {
       "name": "Strength of the Immortal",
-      "description": "У Рошана множество способностей, он получает бонусы, увеличивающиеся со временем. Время перезарядки фиксированно.",
+      "description": "У Рошана множество способностей, он получает бонусы, увеличивающиеся со временем. Время перезарядки фиксированно. В режиме Arena бонусы начисляются за каждый пройденный раунд, а не по интервалу.",
       "bonus_armor": "БРОНЯ ЗА ИНТЕРВАЛ:",
       "bonus_health": "ЗДОРОВЬЕ ЗА ИНТЕРВАЛ:",
       "bonus_damage": "УРОН ЗА ИНТЕРВАЛ:",
@@ -868,6 +878,7 @@
         "bonus_armor": "0.35",
         "bonus_health": "30",
         "bonus_damage": "3",
+        "abilitybehavior": "dota_ability_behavior_not_learnable | dota_ability_behavior_passive",
         "abilitycooldown": "60"
       },
       "valuesInfo": {
@@ -884,6 +895,116 @@
           "bonus_damage": "3"
         }
       }
+    },
+    "roshan_throw_enemy": {
+      "name": "Immortal Throw",
+      "description": "Roshan бросает выбранное вражеское существо от себя. Проходит сквозь невосприимчивость к эффектам.",
+      "damage": "УРОН:",
+      "distance": "ДАЛЬНОСТЬ БРОСКА:",
+      "values": {
+        "damage": "200 300 400",
+        "distance": "400 600 800",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_pure",
+        "abilitycastrange": "150",
+        "abilitycooldown": "60"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage": "УРОН:",
+          "distance": "ДАЛЬНОСТЬ БРОСКА:"
+        },
+        "values": {
+          "damage": "200 / 300 / 400",
+          "distance": "400 / 600 / 800"
+        }
+      }
+    }
+  },
+  "talent_abilities": {
+    "roshan_roshpit": {
+      "name": "Roshpit",
+      "description": "После небольшой подготовки герой призывает каменное логово, которое блокирует передвижение противников и ограничивает их обзор. Ускоряет героя внутри логова.",
+      "radius": "РАДИУС:",
+      "duration": "ДЛИТЕЛЬНОСТЬ:",
+      "bonus_speed": "%СКОРОСТЬ ПЕРЕДВИЖЕНИЯ:",
+      "values": {
+        "radius": "550",
+        "duration": "6",
+        "delay": "0.25",
+        "bonus_speed": "30",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_hidden",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycooldown": "30",
+        "abilitycastrange": "400"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "РАДИУС:",
+          "duration": "ДЛИТЕЛЬНОСТЬ:",
+          "bonus_speed": "%СКОРОСТЬ ПЕРЕДВИЖЕНИЯ:"
+        },
+        "values": {
+          "radius": "550",
+          "duration": "6",
+          "bonus_speed": "30"
+        }
+      },
+      "talentIcon": "roshan/10"
+    },
+    "roshan_roar_retribution": {
+      "name": "Roar of Retribution",
+      "description": "Герой издаёт слышный на всю карту рык, наносит магический урон всем существам в радиусе и увеличивает получаемый ими урон. Дарует Беспрепятственный обзор в точке применения.",
+      "duration": "ДЛИТЕЛЬНОСТЬ:",
+      "damage_strength": "%УРОН В СЕКУНДУ ОТ СИЛЫ:",
+      "radius": "РАДИУС:",
+      "incoming_damage": "%УВЕЛИЧЕНИЕ ПОЛУЧАЕМОГО УРОНА:",
+      "values": {
+        "duration": "7",
+        "damage_strength": "75",
+        "radius": "1200",
+        "incoming_damage": "15",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitycooldown": "20",
+        "abilityunitdamagetype": "damage_type_magical"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "ДЛИТЕЛЬНОСТЬ:",
+          "damage_strength": "%УРОН В СЕКУНДУ ОТ СИЛЫ:",
+          "radius": "РАДИУС:",
+          "incoming_damage": "%УВЕЛИЧЕНИЕ ПОЛУЧАЕМОГО УРОНА:"
+        },
+        "values": {
+          "duration": "7",
+          "damage_strength": "75",
+          "radius": "1200",
+          "incoming_damage": "15"
+        }
+      },
+      "talentIcon": "roshan/7"
+    }
+  },
+  "talent_affects": {
+    "roshan_bash": {
+      "chance": [
+        9
+      ],
+      "damage": [
+        2
+      ]
+    },
+    "roshan_slam": {
+      "damage": [
+        15
+      ],
+      "radius": [
+        19
+      ]
     }
   },
   "characteristics": {
@@ -905,5 +1026,6 @@
     "armorphysical": "3.7",
     "baseattackspeed": "132",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Копирует себя, чтобы вести войну на два фронта"
 }

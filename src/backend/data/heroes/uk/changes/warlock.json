@@ -1,0 +1,686 @@
+{
+  "hero": "warlock",
+  "patches": [
+    {
+      "version": "2.01c",
+      "patch_number": "2.01c",
+      "patch_name": "2.01c",
+      "patch_timestamp": 1789841919,
+      "hero_notes": [
+        {
+          "parameter": "BaseAttackSpeed",
+          "note": "Базову швидкість атаки збільшено з 90 до 95",
+          "icon": "/icon_base_attack_speed.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "2.01b",
+      "patch_number": "2.01b",
+      "patch_name": "2.01b",
+      "patch_timestamp": 1788741500,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_warlock_8",
+            "image": "warlock_8.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Базову швидкість атаки збільшено з 1,5 до 1,6"
+              },
+              {
+                "note": "Опір сповільненню зменшено з 60% до 40%"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Прибирає Fatal Bonds, Shadow Word, Upheaval. </font></b>\n\nНова Пасивна Здатність: Self Immolation\n\nЗмінює вигляд. Змінює тип атаки героя на ближній, збільшує характеристики.\n\nЗдоров'я: 15%\nВтрата: 30\nБазова Швидкість Атаки: 1.6\nОпір Уповільненням: 40%\nВідновлення Здоров'я: 1%"
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "2.01a",
+      "patch_number": "2.01a",
+      "patch_name": "2.01a",
+      "patch_timestamp": 1788784572,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_warlock_10",
+            "image": "warlock_10.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Бонус до шкоди Flaming Fists від спритності зменшено з 10% до 5%"
+              }
+            ],
+            "talent_text": "Нова пасивна здатність: Flaming Fists\n\nЗавдає додаткової чистої шкоди ворогам навколо цілі атаки.\n\nШкода: 10/20/30 + 5% від спритності\nРадіус: 300"
+          },
+          {
+            "talent_id": "modifier_warlock_19",
+            "image": "warlock_19.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Збільшення тривалості оглушення Chaotic Offering ослаблено з 1,2 до 1 секунди"
+              }
+            ],
+            "talent_text": "Збільшення тривалості оглушення при виклику Chaotic Offering: 1 сек."
+          },
+          {
+            "talent_id": "modifier_warlock_13",
+            "image": "warlock_13.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Зменшення перезарядки Chaotic Offering ослаблено з 115/135/155 до 100/125/150 секунд"
+              }
+            ],
+            "talent_text": "Chaotic Offering спрацьовує миттєво.\n\nЗменшення часу перезарядки Chaotic Offering: 100/125/150 с.\n\nChaotic Offering створить додаткового Голема, якщо герой має понад 300 Спритності."
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "warlock_eldritch_summoning_custom",
+          "name": "Eldritch Summoning",
+          "image": "abilities/innate_icon.png",
+          "innate": true,
+          "description": [
+            "Щоразу, коли ворожа істота помирає під дією здібностей Warlock, прикликається мале чортеня, що існує 15 с і вибухає після смерті. Чортенята автоматично шукатимуть істот поблизу з пріоритетом на героїв під дією Fatal Bonds і вибухатимуть, якщо досягнуть своєї здобичі. Здоров'я чортеняти: 5 + 15 за рівень. Шкода від вибуху: 20 + 20 за рівень."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Нова вроджена здібність. Пасивна."
+            }
+          ]
+        },
+        {
+          "ability_id": "warlock_fatal_bonds_custom",
+          "name": "Fatal Bonds",
+          "image": "warlock_fatal_bonds.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "Fatal Bonds тепер зв'язує лише видимих ворогів"
+            }
+          ]
+        },
+        {
+          "ability_id": "warlock_upheaval_custom",
+          "name": "Upheaval",
+          "image": "warlock_upheaval.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityChannelTime",
+              "note": "Максимальний час застосування збільшено з 10 до 10/12/14/16 секунд"
+            },
+            {
+              "parameter": "max_slow",
+              "note": "Максимальне сповільнення ослаблено з 33%/42%/51%/60% до 22,5%/30%/42,5%/50%"
+            }
+          ]
+        },
+        {
+          "ability_id": "warlock_rain_of_chaos_custom",
+          "name": "Chaotic Offering",
+          "image": "warlock_rain_of_chaos.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку збільшено зі 100 до 165 секунд"
+            },
+            {
+              "parameter": "golem_duration",
+              "note": "Тривалість життя голема збільшено з 40 до 60 секунд"
+            },
+            {
+              "parameter": "golem_dmg",
+              "note": "Шкоду голема збільшено з 50/100/150 до 100/150/200"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_warlock_1",
+            "image": "warlock_1.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Тепер також прибирає Eldritch Summoning"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Видаляє Eldritch Summoning. </font></b>\n\nFatal Bonds щосекунди завдає ворогам фізичної шкоди: 50% від шкоди атаки"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_warlock_9",
+            "image": "warlock_9.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Тепер шкода Permanent Immolation додатково збільшується на 10% від спритності"
+              }
+            ],
+            "talent_text": "Нова пасивна здатність: Permanent Immolation\n\nОбпалює ворогів поруч із големом, завдаючи періодичної магічної шкоди.\n\nШкода: 30/50/70 + 10% від спритності\nРадіус: 300"
+          },
+          {
+            "talent_id": "modifier_warlock_10",
+            "image": "warlock_10.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Тепер шкода Flaming Fists додатково збільшується на 10% від спритності"
+              }
+            ],
+            "talent_text": "Нова пасивна здатність: Flaming Fists\n\nЗавдає додаткової чистої шкоди ворогам навколо цілі атаки.\n\nШкода: 10/20/30 + 10% від спритності\nРадіус: 300"
+          },
+          {
+            "talent_id": "modifier_warlock_19",
+            "image": "warlock_19.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Збільшення Втрат Permanent Immolation і Flaming Fists у Героя і Големів: 10% від Спритності» замінено на «Збільшення тривалості оглушення при виклику Chaotic Offering: 1,2 сек»"
+              }
+            ],
+            "talent_text": "Збільшення тривалості оглушення при виклику Chaotic Offering: 1.2 сек."
+          },
+          {
+            "talent_id": "modifier_warlock_13",
+            "image": "warlock_13.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Зменшення перезарядки Chaotic Offering посилено з 60/75/90 до 115/135/155 секунд"
+              }
+            ],
+            "talent_text": "Chaotic Offering спрацьовує миттєво.\n\nЗменшення часу перезарядки Chaotic Offering: 115/135/155 сек.\n\nChaotic Offering створює додаткового голема, якщо герой має понад 300 спритності."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_warlock_15",
+            "image": "warlock_15.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "«Новий активний предмет Black Grimoire, що заповнює смугу талантів за вбивства Кріпа Чемпіона, Ice Frog або Golden Pig» замінено на «Кожні 2,5 сек. застосування Upheaval створюється один малий біс Eldritch Summoning, що живе 15 секунд»"
+              }
+            ],
+            "talent_text": "Кожні 2.5 сек. застосування Upheaval створюється один малий біс Eldritch Summoning, що живе 15 секунд."
+          },
+          {
+            "talent_id": "modifier_warlock_16",
+            "image": "warlock_16.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Тривалість Upheaval тепер скорочується до 5 секунд, а не на 5 секунд"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Тривалість Upheaval зменшено до 5 сек. </font></b>\n\nUpheaval більше не потрібно підтримувати.\n\nЗменшення часу перезарядки Upheaval: 10/20 сек."
+          },
+          {
+            "talent_id": "modifier_warlock_11",
+            "image": "warlock_11.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "«Збільшення Тривалості Оглушення при заклику Chaotic Offering: 0,8/1,6 сек. Смерть Голему Chaotic Offering також Оглушує супротивників» замінено на «Біси Eldritch Summoning завжди Невразливі. Збільшення швидкості пересування бісів Eldritch Summoning: 0/30»"
+              },
+              {
+                "parameter": "talent_requires",
+                "note": "Більше не потребує прокачування інших талантів"
+              }
+            ],
+            "talent_text": "Біси Eldritch Summoning завжди Невразливі.\n\nЗбільшення швидкості пересування бісів Eldritch Summoning: 0/30"
+          },
+          {
+            "talent_id": "modifier_warlock_14",
+            "image": "warlock_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "«Зменшення всієї отримуваної шкоди голема Chaotic Offering: 70%. Голем Chaotic Offering зменшує поповнення здоров'я ворогів: 70%. Радіус: 900» замінено на «Збільшення шкоди вибуху біса Eldritch Summoning: 100% від відновлення мани. Голем Chaotic Offering при смерті вибухає та завдає магічної шкоди: 500% від відновлення мани»"
+              }
+            ],
+            "talent_text": "Збільшення шкоди вибуху біса Eldritch Summoning: 100% від відновлення мани\n\nГолем Chaotic Offering при смерті вибухає та завдає магічної шкоди: 500% від відновлення мани"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.05",
+      "patch_number": "1.05",
+      "patch_name": "1.05",
+      "patch_timestamp": 1753963200,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_warlock_7",
+            "image": "warlock_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Збільшення шкоди за кожну ціль Fatal Bonds посилено зі 100 до 150"
+              }
+            ],
+            "talent_text": "Збільшення збитків на 150 за кожну мету Fatal Bonds."
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.04",
+      "patch_number": "1.04",
+      "patch_name": "1.04",
+      "patch_timestamp": 1750680000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_warlock_4",
+            "image": "warlock_4.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Тепер також дає 2/4/6 до броні"
+              }
+            ],
+            "talent_text": "Шкода: 10%/20%/30%\n\nБроня: 2/4/6"
+          },
+          {
+            "talent_id": "modifier_warlock_3",
+            "image": "warlock_3.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Бонус до радіуса Shadow Word збільшено зі 150/300 до 200/400"
+              }
+            ],
+            "talent_text": "Збільшення Радіуса Shadow Word: 200/400"
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.03",
+      "patch_number": "1.03",
+      "patch_name": "1.03",
+      "patch_timestamp": 1748174400,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "warlock_shadow_word_custom",
+          "name": "Shadow Word",
+          "image": "warlock_shadow_word.webp",
+          "ability_notes": [
+            {
+              "parameter": "spell_aoe",
+              "note": "Радіус ефекту зменшено з 300 до 225"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.02",
+      "patch_number": "1.02",
+      "patch_name": "1.02",
+      "patch_timestamp": 1746446400,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_warlock_1",
+            "image": "warlock_1.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Фізичну шкоду Fatal Bonds за секунду збільшено з 30% до 50% від шкоди атаки"
+              }
+            ],
+            "talent_text": "Fatal Bonds кожну секунду завдає противникам Фізичний Втрата: 50% від Втрати Атаки"
+          }
+        ],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_warlock_17",
+            "image": "warlock_17.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Збільшення збитків Upheaval: 50%/75%/100% від Відновлення Здоров'я і Мани» замінено на «Збільшення Відновлення Здоров'я та Мани у союзників усередині Upheaval: 15/30»"
+              }
+            ],
+            "talent_text": "Збільшення Відновлення Здоров'я та Мани у союзників усередині Upheaval: 15/30"
+          },
+          {
+            "talent_id": "modifier_warlock_18",
+            "image": "warlock_18.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Збільшення Відновлення Здоров'я та Мани у союзників усередині Upheaval: 15/30» замінено на «Збільшення збитків Upheaval: 100%/150%/200% від Відновлення Здоров'я і Мани»"
+              }
+            ],
+            "talent_text": "Збільшення збитків Upheaval: 100%/150%/200% від Відновлення Здоров'я і Мани"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "warlock_upheaval_custom",
+          "name": "Upheaval",
+          "image": "warlock_upheaval.webp",
+          "ability_notes": [
+            {
+              "parameter": "duration",
+              "note": "Тривалість сповільнення зменшено з 2 до 1 секунди"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_warlock_1",
+            "image": "warlock_1.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Фізичну шкоду Fatal Bonds за секунду збільшено з 15% до 30% від шкоди атаки"
+              }
+            ],
+            "talent_text": "Fatal Bonds кожну секунду завдає противникам Фізичний Втрата: 30% від Втрати Атаки"
+          },
+          {
+            "talent_id": "modifier_warlock_5",
+            "image": "warlock_5.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "«Збільшення Радіуса Shadow Word: 150/300» замінено на «Збільшення лікування та шкоди Shadow Word: 10%/20%/30% від шкоди атаки»"
+              }
+            ],
+            "talent_text": "Збільшення лікування та шкоди Shadow Word: 10%/20%/30% від шкоди атаки"
+          },
+          {
+            "talent_id": "modifier_warlock_4",
+            "image": "warlock_4.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Шкоду збільшено з 8%/16%/24% до 10%/20%/30%"
+              }
+            ],
+            "talent_text": "Втрата: 10%/20%/30%"
+          },
+          {
+            "talent_id": "modifier_warlock_3",
+            "image": "warlock_3.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Збільшення лікування та шкоди Shadow Word: 10%/20%/30% від шкоди атаки» замінено на «Збільшення Радіуса Shadow Word: 150/300»"
+              }
+            ],
+            "talent_text": "Збільшення Радіуса Shadow Word: 150/300"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_warlock_13",
+            "image": "warlock_13.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Зменшення перезарядки Chaotic Offering посилено з 20/40/60 до 60/75/90 секунд"
+              }
+            ],
+            "talent_text": "Chaotic Offering спрацьовує миттєво.\n\nЗменшення Часу Перезаряджання Chaotic Offering: 60/75/90 сек.\n\nChaotic Offering створить додатковий голем, якщо у героя більше 300 Спритності."
+          },
+          {
+            "talent_id": "modifier_warlock_21",
+            "image": "warlock_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "«Збільшення Броні та Опору Магії Големів Chaotic Offering: 30% від Броні та Опору Магії Героя. Збільшення Швидкості Атаки Големів Chaotic Offering: 20% від Швидкості Атаки Героя» замінено на «Час життя Голему Chaotic Offering: 7 секунд. Големи Chaotic Offering завжди Невразливі. Заклик Голему Chaotic Offering наносить Магічний Втрата: 250% від Спритності. Збільшення Швидкості Атаки Големів Chaotic Offering: 25% від Спритності»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Час життя Голему Chaotic Offering: 7 секунд </font></b>\n\nГолеми Chaotic Offering завжди Невразливі.\n\nЗаклик Голему Chaotic Offering наносить Магічний Втрата: 250% від Спритності\n\nЗбільшення Швидкості Атаки Големів Chaotic Offering: 25% від Спритності"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_warlock_20",
+            "image": "warlock_20.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "«Зменшення Тривалості Upheaval: 5 сек. Upheaval не потрібно підтримувати. Зменшення часу Перезарядки Upheaval: 0/10/20 сек» замінено на «Upheaval відразу працює з максимальною силою. Кожне 5/4/3 застосування здібності створює Upheaval навколо героя. Тривалість: 5 сек»"
+              }
+            ],
+            "talent_text": "Upheaval відразу працює з максимальною силою.\n\nКожне 5/4/3 застосування здібності створює Upheaval навколо героя.\n\nТривалість: 5 сек."
+          },
+          {
+            "talent_id": "modifier_warlock_16",
+            "image": "warlock_16.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "«Upheaval відразу працює з максимальною силою» замінено на «Зменшення Тривалості Upheaval: 5 сек. Upheaval не потрібно підтримувати. Зменшення часу Перезарядки Upheaval: 10/20 сек»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Зменшення Тривалості Upheaval: 5 сек.</font></b>\n\nUpheaval не потрібно підтримувати.\n\nЗменшення часу Перезарядки Upheaval: 10/20 сек."
+          },
+          {
+            "talent_id": "modifier_warlock_17",
+            "image": "warlock_17.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Збільшення Тривалості Оглушення при заклику Chaotic Offering: 0,8/1,6 сек. Смерть Голему Chaotic Offering також Оглушує супротивників» замінено на «Збільшення Відновлення Здоров'я та Мани у союзників усередині Upheaval: 15/30»"
+              }
+            ],
+            "talent_text": "Збільшення Відновлення Здоров'я та Мани у союзників усередині Upheaval: 15/30"
+          },
+          {
+            "talent_id": "modifier_warlock_19",
+            "image": "warlock_19.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "«Кожне 6/5/4 застосування здібності створює Upheaval навколо героя. Тривалість: 5 сек» замінено на «Збільшення Тривалості Оглушення при заклику Chaotic Offering: 0,8/1,6 сек. Смерть Голему Chaotic Offering також Оглушує супротивників»"
+              }
+            ],
+            "talent_text": "Збільшення Тривалості Оглушення при заклику Chaotic Offering: 0.8/1.6 сек.\n\nСмерть Голему Chaotic Offering також Оглушує супротивників."
+          },
+          {
+            "talent_id": "modifier_warlock_14",
+            "image": "warlock_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "«Час Життя Голему Chaotic Offering: 7 сек. Големи Chaotic Offering завжди Невразливі. Заклик та Смерть Голема Chaotic Offering наносить Магічний Втрата: 700» замінено на «Зменшення всієї отримуваної шкоди у Голема Chaotic Offering: 70%. Голем Chaotic Offering зменшує лікування, відновлення здоров'я, вампіризм і вампіризм здібностями у противників: 70%. Радіус: 900»"
+              }
+            ],
+            "talent_text": "Зменшення Усього Урону, що виходить, у Голема Chaotic Offering: 70%\n\nГолем Chaotic Offering зменшує лікування, відновлення здоров'я, вампіризм і вампіризм здібностями у противників: 70%\n\nРадіус: 900"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.00",
+      "patch_number": "1.00",
+      "patch_name": "1.00",
+      "patch_timestamp": 1740398400,
+      "hero_notes": [
+        {
+          "parameter": "AttackDamageMin",
+          "note": "Базову шкоду збільшено на 3",
+          "icon": "/icon_damage.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_warlock_1",
+            "image": "warlock_1.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Фізичну шкоду Fatal Bonds збільшено з 10% до 15% від шкоди атаки"
+              }
+            ],
+            "talent_text": "Fatal Bonds кожну секунду завдає противникам Фізичний Втрата: 15% від Втрати Атаки"
+          },
+          {
+            "talent_id": "modifier_warlock_4",
+            "image": "warlock_4.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Шкоду збільшено з 5%/10%/15% до 8%/16%/24%"
+              }
+            ],
+            "talent_text": "Базова Втрата: 8%/16%/24%"
+          },
+          {
+            "talent_id": "modifier_warlock_5",
+            "image": "warlock_5.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Лікування і шкоду Shadow Word збільшено з 4%/8%/12% до 10%/20%/30% від шкоди атаки"
+              }
+            ],
+            "talent_text": "Збільшення лікування та шкоди Shadow Word: 10%/20%/30% від шкоди атаки"
+          },
+          {
+            "talent_id": "modifier_warlock_7",
+            "image": "warlock_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Бонус до шкоди за кожну ціль Fatal Bonds збільшено з 50 до 100"
+              }
+            ],
+            "talent_text": "Збільшення збитків на 100 за кожну мету Fatal Bonds."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_warlock_12",
+            "image": "warlock_12.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Тепер під дією аури швидкості пересування можна проходити крізь істот"
+              }
+            ],
+            "talent_text": "Герой отримує Ауру на Швидкість Пересування: 30/60\n\nРадіус: 1200\n\nПід дією цієї Аури можна ходити крізь істот."
+          },
+          {
+            "talent_id": "modifier_warlock_13",
+            "image": "warlock_13.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Chaotic Offering тепер спрацьовує миттєво"
+              }
+            ],
+            "talent_text": "Chaotic Offering спрацьовує миттєво.\n\nЗменшення Часу Перезаряджання Chaotic Offering: 20/40/60 сек.\n\nChaotic Offering створить додатковий голем, якщо у героя більше 300 Спритності."
+          },
+          {
+            "talent_id": "modifier_warlock_14",
+            "image": "warlock_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Броню й опір магії големів Chaotic Offering збільшено з 20% до 30% від броні й опору магії героя"
+              }
+            ],
+            "talent_text": "Збільшення Броні та Опору Магії Големів Chaotic Offering: 30% від Броні та Опору Магії Героя\n\nЗбільшення Швидкості Атаки Големів Chaotic Offering: 20% від Швидкості Атаки Героя"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_warlock_18",
+            "image": "warlock_18.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Шкоду Upheaval збільшено з 20%/40%/60% до 50%/75%/100% від відновлення здоров'я і мани"
+              }
+            ],
+            "talent_text": "Збільшення збитків Upheaval: 50%/75%/100% від Відновлення Здоров'я і Мани"
+          },
+          {
+            "talent_id": "modifier_warlock_21",
+            "image": "warlock_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Магічну шкоду при призові й смерті голема Chaotic Offering збільшено з 500 до 700"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Час Життя Голему Chaotic Offering: 7 сек.</font></b>\n\nГолеми Chaotic Offering завжди Невразливі.\n\nЗаклик та Смерть Голема Chaotic Offering наносить Магічний Втрата: 700"
+          }
+        ]
+      }
+    }
+  ]
+}

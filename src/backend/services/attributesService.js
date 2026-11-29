@@ -173,16 +173,27 @@ function processAttributes(baseAttributes, additionalAttributes) {
 
 
 
+function readValveHeroFile(originalHeroName) {
+    const assets = path.join(__dirname, '../assets');
+    const ownFile = path.join(assets, `npc_dota_hero_${originalHeroName}.txt`);
+
+    if (fs.existsSync(ownFile)) return fs.readFileSync(ownFile, 'utf-8');
+
+    const shared = path.join(assets, 'npc_heroes.txt');
+    if (fs.existsSync(shared)) return fs.readFileSync(shared, 'utf-8');
+
+    throw new Error(`Нет файла героя: npc_dota_hero_${originalHeroName}.txt`);
+}
+
 // Объединённый функционал
 function getHeroAttributes(heroName) {
     try {
         const mainFilePath = path.join(__dirname, '../assets', 'npc_heroes_custom.txt');
         const mainFileContent = fs.readFileSync(mainFilePath, 'utf-8');
 
-        const additionalFilePath = path.join(__dirname, '../assets', 'npc_heroes.txt');
-        const additionalFileContent = fs.readFileSync(additionalFilePath, 'utf-8');
-
         const originalHeroName = reverseHeroReplacements(heroName);
+
+        const additionalFileContent = readValveHeroFile(originalHeroName);
 
         const baseAttributes = parseHeroAttributes(mainFileContent, originalHeroName);
 

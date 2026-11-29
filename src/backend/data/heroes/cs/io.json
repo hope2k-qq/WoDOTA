@@ -765,7 +765,9 @@
         "damage_amplification_hero_levelup": "0.2",
         "damage_amplification": "2",
         "heal_amplification_hero_levelup": "0.2",
-        "heal_amplification": "2"
+        "heal_amplification": "2",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_force_no_innate_ui dota_ability_behavior_hidden",
+        "spelldispellabletype": "spell_dispellable_no"
       },
       "valuesInfo": {
         "descriptions": {
@@ -809,6 +811,11 @@
         "slow": "-15 -30 -45 -60",
         "slow_duration": "0.2",
         "tick_rate": "0.5",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_both",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_allies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "12",
         "abilitymanacost": "40",
         "abilitycastrange": "1600"
@@ -824,7 +831,7 @@
           "radius": "1000",
           "movespeed": "6 / 8 / 10 / 12",
           "tether_heal_amp": "55 / 75 / 95 / 115",
-          "slow": "-15 / -30 / -45 / -60"
+          "slow": "15 / 30 / 45 / 60"
         }
       }
     },
@@ -856,6 +863,10 @@
         "spirit_amount": "5",
         "abilitymanacost": "90 100 110 120",
         "abilitycooldown": "15",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilityduration": "15"
       },
       "valuesInfo": {
@@ -888,6 +899,8 @@
         "duration": "8",
         "bonus_attack_speed": "35 60 85 110",
         "bonus_spell_amp": "8 10 12 14",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "25 22 19 16",
         "abilitymanacost": "40 60 80 100"
       },
@@ -919,6 +932,8 @@
       "values": {
         "cast_delay": "3.5 3.25 3",
         "return_time": "12",
+        "abilitybehavior": "dota_ability_behavior_point",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "90 80 70",
         "abilitymanacost": "175"
       },
@@ -932,6 +947,36 @@
           "return_time": "12 / 12 / 12"
         }
       }
+    }
+  },
+  "talent_abilities": {},
+  "talent_affects": {
+    "io_overcharge": {
+      "duration": [
+        5
+      ],
+      "hp_regen": [
+        5
+      ],
+      "bonus_attack_speed": [
+        9
+      ],
+      "bonus_spell_amp": [
+        9
+      ]
+    },
+    "io_relocate": {
+      "cast_delay": [
+        20
+      ]
+    },
+    "io_spirits": {
+      "creep_damage": [
+        15
+      ],
+      "hero_damage": [
+        15
+      ]
     }
   },
   "characteristics": {
@@ -953,5 +998,6 @@
     "armorphysical": "4.7",
     "baseattackspeed": "122",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Připojuje se ke svým spojencům a poskytuje jim bonusy"
 }

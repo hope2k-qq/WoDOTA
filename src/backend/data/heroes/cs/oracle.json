@@ -748,7 +748,9 @@
     "oracle_prognosticate": {
       "name": "Prognosticate",
       "description": "The hero is able to see and reveal the location of all active runes on the map to allies.",
-      "values": {},
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_skip_for_keybinds dota_ability_behavior_innate_ui"
+      },
       "valuesInfo": {
         "descriptions": {},
         "values": {}
@@ -773,6 +775,12 @@
         "minimum_purge_duration": "0.75",
         "maximum_purge_duration": "2.75",
         "radius": "350",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_aoe dota_ability_behavior_channelled dota_ability_behavior_dont_cancel_channel",
+        "abilityunittargetteam": "dota_unit_target_team_both",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "850",
         "abilitycooldown": "18 14 10 6",
         "abilitymanacost": "80"
@@ -803,6 +811,11 @@
       "values": {
         "duration": "3 3.5 4 4.5",
         "magic_damage_resistance_pct_tooltip": "100",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy | dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_allies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "700",
         "abilitycooldown": "34 28 22 16",
         "abilitymanacost": "70"
@@ -834,6 +847,12 @@
         "total_heal_tooltip": "150 250 350 450",
         "duration": "10",
         "tick_rate": "1",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_friendly | dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "850",
         "abilitycooldown": "2.5",
         "abilitymanacost": "75"
@@ -866,6 +885,11 @@
         "duration": "3.5 4.25 5",
         "radius": "400",
         "heal_amp_pct": "100",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero",
+        "spellimmunitytype": "spell_immunity_allies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "700 850 1000",
         "abilitymanacost": "100 150 200",
         "abilitycooldown": "110 85 60"
@@ -882,6 +906,122 @@
           "abilitycastrange": "700 / 850 / 1000"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "oracle_change_of_fate": {
+      "name": "Change of Fate's",
+      "description": "Warps the fate of the selected target, while the effect is active, all Healing Received deals Pure Damage, and all Damage Taken - Heals.",
+      "lore": "Returning from their universal wanderings, the prophets broadcast fiery words with the tongues of the flesh.",
+      "abilitycastrange": "CAST RANGE:",
+      "duration": "DURATION:",
+      "values": {
+        "duration": "5",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_hidden",
+        "abilityunittargetteam": "dota_unit_target_team_enemy | dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitycastrange": "500 600 700 800",
+        "abilitycooldown": "18",
+        "abilitymanacost": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "DURATION:",
+          "abilitycastrange": "CAST RANGE:"
+        },
+        "values": {
+          "duration": "5",
+          "abilitycastrange": "500 / 600 / 700 / 800"
+        }
+      },
+      "talentIcon": "oracle/7"
+    },
+    "oracle_rain_of_destiny": {
+      "name": "Rain of Destiny",
+      "description": "Summons rain around you, damaging enemies and healing allies. All healing received in the rain is reduced for enemies and increased for allies.",
+      "lore": "Through mixture of the astral and the atmospheric, Nerif bends a single reality into paradoxical alignment.",
+      "radius": "RADIUS:",
+      "duration": "DURATION:",
+      "damage": "DAMAGE/HEAL PER SECOND:",
+      "heal_amp": "%HEAL AMPLIFICATION:",
+      "base": "DAMAGE/HEAL PER SECOND:",
+      "percent": "%DAMAGE/HEAL PER SECOND FROM MANA REGENERATION:",
+      "values": {
+        "radius": "650",
+        "duration": "10",
+        "heal_amp": "15",
+        "base": "30",
+        "percent": "80",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden dota_ability_behavior_immediate",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilitycastrange": "650",
+        "abilitycooldown": "40",
+        "abilitymanacost": "150"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "RADIUS:",
+          "duration": "DURATION:",
+          "heal_amp": "%HEAL AMPLIFICATION:",
+          "base": "DAMAGE/HEAL PER SECOND:",
+          "percent": "%DAMAGE/HEAL PER SECOND FROM MANA REGENERATION:"
+        },
+        "values": {
+          "radius": "650",
+          "duration": "10",
+          "heal_amp": "15",
+          "base": "30",
+          "percent": "80"
+        }
+      },
+      "talentIcon": "oracle/17"
+    },
+    "oracle_diviners_deck": {
+      "name": "Diviner's Deck",
+      "description": "Oracle pulls a random Tarot Card now and every %duration% seconds to receives its buff for %duration% seconds. Oracle always knows the next Tarot Card.<br><br><b>Death</b>: %spell_amplification%%% Spell Amplification<br><b>The Fool</b>: %gold_bonus_pct%%% Increased Gold Gain<br><b>The World</b>: %int_bonus_pct%%% Increased Intelligence<br><b>The Lovers</b>: %heal_amplification%%% Heal Amplification<br><b>The Tower</b>: %barrier_amount% All Damage Barrier (regenerates after not taking damage for %barrier_restore_time%s)",
+      "values": {
+        "enabled": "0",
+        "duration": "90",
+        "spell_amplification": "40",
+        "gold_bonus_pct": "20",
+        "int_bonus_pct": "40",
+        "heal_amplification": "40",
+        "barrier_amount": "400",
+        "barrier_restore_time": "7",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden",
+        "spelldispellabletype": "spell_dispellable_no"
+      },
+      "valuesInfo": {
+        "descriptions": {},
+        "values": {}
+      },
+      "talentIcon": "oracle/14"
+    }
+  },
+  "talent_affects": {
+    "oracle_fates_edict": {
+      "duration": [
+        12
+      ]
+    },
+    "oracle_fortunes_end": {
+      "channel_time": [
+        10
+      ],
+      "damage": [
+        11
+      ]
+    },
+    "oracle_purifying_flames": {
+      "damage": [
+        20
+      ],
+      "heal_per_second": [
+        6
+      ]
     }
   },
   "characteristics": {
@@ -903,5 +1043,6 @@
     "armorphysical": "4.3",
     "baseattackspeed": "120",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Svými buffy a drtivými schopnostmi mění osudy hrdinů"
 }

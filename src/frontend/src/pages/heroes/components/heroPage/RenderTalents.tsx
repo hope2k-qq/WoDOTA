@@ -1,7 +1,8 @@
 import React, {useEffect, useRef, useState} from 'react';
+import {createPortal} from 'react-dom';
 import { getImageUrl } from '../../../../utils/r2Storage';
 import { Talent, AddonData, RenderTalentsProps } from '../../../../types/heroes';
-import { useUser  } from '../../../../context/UserContext';
+import { useUser, DEFAULT_MAX_TALENTS, MIN_MAX_TALENTS, MAX_MAX_TALENTS } from '../../../../context/UserContext';
 import styles from './render_talents.module.scss';
 import html2canvas from "html2canvas";
 import { ReactComponent as UpdateIcon } from "../../../../assets/icons/UpdateIcon.svg";
@@ -15,6 +16,36 @@ import { ReactComponent as SuccessIcon } from "../../../../assets/icons/SuccessI
 import {useTranslation} from "react-i18next";
 import {useMyData} from "../../../../context/HeroesDataContext";
 import { TalentPreview, TalentPreviewAlign, TalentPreviewVertical } from "../../../../widgets/talentPreview/TalentPreview";
+
+const scrollerOf = (node: HTMLElement) => {
+    for (let parent = node.parentElement; parent; parent = parent.parentElement) {
+        const overflow = getComputedStyle(parent).overflowY;
+        if ((overflow === 'auto' || overflow === 'scroll') && parent.scrollHeight > parent.clientHeight) {
+            return parent;
+        }
+    }
+    return null;
+};
+
+const glideTo = (node: HTMLElement) => {
+    const scroller = scrollerOf(node);
+    if (!scroller) {
+        node.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+    }
+
+    const shift = node.getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+    const target = scroller.scrollTop + shift - (scroller.clientHeight - node.offsetHeight) / 2;
+    const before = scroller.scrollTop;
+
+    scroller.scrollTo({ top: target, behavior: 'smooth' });
+
+    setTimeout(() => {
+        if (Math.abs(scroller.scrollTop - before) < 2) {
+            scroller.scrollTop = target;
+        }
+    }, 320);
+};
 
 const previewPlacement = (rowIndex: number, colIndex: number, text: string | null):
     { vertical: TalentPreviewVertical; align: TalentPreviewAlign } => {
@@ -43,9 +74,10 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
     const [isUpgradeMode, setIsUpgradeMode] = useState(false);
     const [currentTalentLevels, setCurrentTalentLevels] = useState<{ [key: string]: { [key: string]: number } }>({});
     const [upgradeOrder, setUpgradeOrder] = useState<string[]>([]);
-    const { user, showNumbers: ctxShowNumbers, showText: ctxShowText } = useUser();
+    const { user, showNumbers: ctxShowNumbers, showText: ctxShowText, maxTalents: ctxMaxTalents } = useUser();
     const [showNumbers, setShowNumbers] = useState(true);
     const [showText, setShowText] = useState(true);
+    const [maxTalents, setMaxTalents] = useState(DEFAULT_MAX_TALENTS);
     const sectionsRef = useRef<(HTMLDivElement | null)[]>([]);
     const [rotation, setRotation] = useState(0);
     const [isSettingsOpen, setIsSettingsOpen] = useState(false);
@@ -62,19 +94,58 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
     const [loadedImages, setLoadedImages] = useState<Record<string, boolean>>({});
 
     const [hydrated, setHydrated] = useState(false);
+    const [spotlight, setSpotlight] = useState<string[]>([]);
 
     useEffect(() => {
         setHydrated(true);
+    }, []);
+
+    useEffect(() => {
+        const timers: NodeJS.Timeout[] = [];
+
+        const onSpotlight = (event: Event) => {
+            const numbers = (event as CustomEvent<{ talents: number[] }>).detail?.talents ?? [];
+            const match = /^modifier_[a-z_-]+_(\d+)$/;
+
+            const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-talent]'))
+                .filter(element => {
+                    const found = match.exec(element.dataset.talent ?? '');
+                    return found ? numbers.includes(Number(found[1])) : false;
+                });
+
+            if (!nodes.length) return;
+
+            const grid = nodes[0].closest('[class*="render_talents_container"]') as HTMLElement | null;
+            const viewport = scrollerOf(nodes[0])?.clientHeight ?? window.innerHeight;
+            const anchor = grid && grid.offsetHeight <= viewport ? grid : nodes[0];
+
+            glideTo(anchor);
+            setSpotlight(nodes.map(element => element.dataset.talent ?? ''));
+
+            setTimeout(() => glideTo(anchor), 450);
+
+            timers.splice(0).forEach(clearTimeout);
+            timers.push(setTimeout(() => setSpotlight([]), 5100));
+        };
+
+        window.addEventListener('wodota:spotlight-talent', onSpotlight);
+
+        return () => {
+            window.removeEventListener('wodota:spotlight-talent', onSpotlight);
+            timers.forEach(clearTimeout);
+        };
     }, []);
     useEffect(() => {
         if (user) {
             setShowNumbers(ctxShowNumbers);
             setShowText(ctxShowText);
+            setMaxTalents(ctxMaxTalents);
         } else {
             setShowNumbers(true);
             setShowText(true);
+            setMaxTalents(DEFAULT_MAX_TALENTS);
         }
-    }, [user, ctxShowNumbers, ctxShowText]);
+    }, [user, ctxShowNumbers, ctxShowText, ctxMaxTalents]);
 
     const saveGridAsImage = async () => {
         setIsLoading(true);
@@ -403,7 +474,8 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
     const toggleNumbersVisibility = () => {
         setShowNumbers(prevState => !prevState);
     };
-    const updateSettingsOnServer = (settings: { showText?: boolean; showNumbers?: boolean }) => {
+    const updateSettingsOnServer = (settings: { showText?: boolean; showNumbers?: boolean; maxTalents?: number }) => {
+        if (!user) return;
         fetch(`${API_URL}/account/settings`, {
             method: 'POST',
             credentials: 'include',
@@ -644,8 +716,7 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
 
         const totalUpgradedCount = getTotalUpgradedTalentCount();
 
-        if (totalUpgradedCount >= 40) {
-            //console.log("Достигнут максимальный лимит талантов (40)");
+        if (totalUpgradedCount >= maxTalents) {
             return false;
         }
 
@@ -759,6 +830,41 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
         setRotation((prev) => prev + 180);
         setCurrentTalentLevels({});
         setUpgradeOrder([]);
+    };
+
+    const trimUpgradesToLimit = (limit: number) => {
+        const total = getTotalUpgradedTalentCount();
+        const excess = total - limit;
+        if (excess <= 0) return 0;
+
+        const removed = upgradeOrder.slice(-excess);
+        setUpgradeOrder((prevOrder) => prevOrder.slice(0, prevOrder.length - excess));
+
+        setCurrentTalentLevels((prev) => {
+            const next: { [key: string]: { [key: string]: number } } = {};
+            Object.keys(prev).forEach((part) => {
+                next[part] = { ...prev[part] };
+            });
+
+            removed.forEach((step) => {
+                const firstDashIndex = step.indexOf("-");
+                const lastDashIndex = step.lastIndexOf("-");
+                const part = step.slice(0, firstDashIndex);
+                const baseKey = step.slice(firstDashIndex + 1, lastDashIndex);
+                if (!next[part]) return;
+
+                const newLevel = Math.max((next[part][baseKey] ?? 1) - 1, 0);
+                if (newLevel === 0) {
+                    delete next[part][baseKey];
+                } else {
+                    next[part][baseKey] = newLevel;
+                }
+            });
+
+            return next;
+        });
+
+        return excess;
     };
 
     const removeLastUpgrade = () => {
@@ -970,7 +1076,8 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
                                         const { vertical, align } = previewPlacement(rowIndex, colIndex, text);
                                         return (
                                             <TalentPreview key={`${rowIndex}-${colIndex}`}
-                                                 className={styles.square}
+                                                 data-talent={item?.id}
+                                                 className={`${styles.square} ${item && spotlight.includes(item.id) ? styles.spotlight : ''}`}
                                                  text={text}
                                                  vertical={vertical}
                                                  align={align}
@@ -981,18 +1088,22 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
                                                         <div
                                                             className={styles.imageContainer}>
                                                             <div style={{display: "flex"}}
-                                                                 className={`${isUpgradeMode && !isBuild && borderClass && isUpgradeAllowed ? styles.withBorder : ''}`}>
+                                                                 className={`${isUpgradeMode && !isBuild && borderClass && isUpgradeAllowed && !spotlight.length ? styles.withBorder : ''}`}>
                                                                 {hydrated && !isLoaded && (
                                                                     <div className={styles.loaderContainer}>
                                                                         <div className={styles.loader}></div>
                                                                     </div>
                                                                 )}
                                                                 <img
-                                                                    className={`${styles.square_img} ${(!isBuild ? isUpgradeMode : true) && item
-                                                                        ? (currentTalentLevels?.[part]?.[item.talentInfo.substring(1)] ?? -1) === -1
-                                                                            ? `${styles.grayscale} grayscale`
-                                                                            : `${styles.noFilter}`
-                                                                        : `${styles.noFilter}`}`}
+                                                                    className={`${styles.square_img} ${spotlight.length
+                                                                        ? (item && spotlight.includes(item.id)
+                                                                            ? `${styles.noFilter}`
+                                                                            : `${styles.grayscale} grayscale`)
+                                                                        : (!isBuild ? isUpgradeMode : true) && item
+                                                                            ? (currentTalentLevels?.[part]?.[item.talentInfo.substring(1)] ?? -1) === -1
+                                                                                ? `${styles.grayscale} grayscale`
+                                                                                : `${styles.noFilter}`
+                                                                            : `${styles.noFilter}`}`}
                                                                     src={src}
                                                                     alt="item"
                                                                     loading="lazy"
@@ -1005,11 +1116,13 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
                                                                 />
                                                             </div>
 
-                                                            {item && (!isBuild ? isUpgradeMode : true) && currentTalentLevels?.[part]?.[item.talentInfo.substring(1)] > 0 && (
+                                                            {item && (!isBuild ? isUpgradeMode : true) && !spotlight.length && (
                                                                 <>
                                                                     <div className={styles.progressBar}
-                                                                         style={{width: calculateProgressBarWidth(item.talentInfo, part)}}/>
-                                                                    {(isBuild || (showNumbers && isUpgradeMode)) && (
+                                                                         style={{width: currentTalentLevels?.[part]?.[item.talentInfo.substring(1)] > 0
+                                                                                 ? calculateProgressBarWidth(item.talentInfo, part)
+                                                                                 : 0}}/>
+                                                                    {currentTalentLevels?.[part]?.[item.talentInfo.substring(1)] > 0 && (isBuild || (showNumbers && isUpgradeMode)) && (
                                                                         <div className={styles.upgradeNumber}>
                                                                             {getTalentUpgradeNumbers(part, item.talentInfo.substring(1))}
                                                                         </div>
@@ -1026,7 +1139,7 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
                             </div>
                             {part === partInfo && (!isBuild ? isUpgradeMode : true) && (
                                 <div className={styles.talentSection_info} >
-                                    <div>{t('available_distribution')} {40 - getTotalUpgradedTalentCount()}</div>
+                                    <div>{t('available_distribution')} {Math.max(0, maxTalents - getTotalUpgradedTalentCount())}</div>
                                     <div>{t('total_talents')} {getTotalUpgradedTalentCount()}</div>
                                 </div>
                             )}
@@ -1076,7 +1189,7 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
                                 <div className={styles.settings} onClick={() => setIsSettingsOpen(true)}>
                                     <SettingsIcon/>
                                 </div>
-                                {isSaveModalOpen && (
+                                {isSaveModalOpen && createPortal(
                                     <div className={styles.modalOverlay}>
                                         <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
                                             <div className={styles.cross} onClick={handleCloseModal}>
@@ -1129,6 +1242,10 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
                                                                     onClick={createHeroBuild}>
                                                                 {t('save_build')}
                                                             </button>
+                                                            <button className={styles.button_cancel}
+                                                                    onClick={toggleFormShare}>
+                                                                {t('cancel')}
+                                                            </button>
                                                         </div>
                                                     </div>
                                                 )}
@@ -1140,9 +1257,9 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
                                             </button>
                                         </div>
                                     </div>
-                                )}
+                                , document.body)}
 
-                                {isSettingsOpen && (
+                                {isSettingsOpen && createPortal(
                                     <div className={styles.modalOverlay} onClick={() => setIsSettingsOpen(false)}>
                                         <div className={styles.modalContent} onClick={(e) => e.stopPropagation()}>
                                             <div className={styles.settings_tittle}>{t('settings')}</div>
@@ -1164,7 +1281,7 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
                                                 </div>
                                                 <div className={styles['container-attribute']}>
                                                     <div className={styles['slider-label']}>
-                                                        {t('about_talents')}
+                                                        {t('about_talents_setting')}
                                                     </div>
                                                     <div className={styles['switch-container']}>
                                                         <label className={styles['switch']}>
@@ -1177,9 +1294,30 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
                                                         </label>
                                                     </div>
                                                 </div>
+                                                <div className={styles['container-attribute']}>
+                                                    <div className={styles['slider-label']}>
+                                                        {t('max_talents')}
+                                                    </div>
+                                                    <div className={styles.rangeControl}>
+                                                        <input
+                                                            type="range"
+                                                            className={styles.rangeInput}
+                                                            min={MIN_MAX_TALENTS}
+                                                            max={MAX_MAX_TALENTS}
+                                                            step={1}
+                                                            value={maxTalents}
+                                                            style={{
+                                                                '--range-fill': `${((maxTalents - MIN_MAX_TALENTS) / (MAX_MAX_TALENTS - MIN_MAX_TALENTS)) * 100}%`,
+                                                            } as React.CSSProperties}
+                                                            onChange={(e) => setMaxTalents(Number(e.target.value))}
+                                                        />
+                                                        <div className={styles.rangeValue}>{maxTalents}</div>
+                                                    </div>
+                                                </div>
                                             </div>
                                             <button onClick={() => {
-                                                updateSettingsOnServer({ showText, showNumbers });
+                                                updateSettingsOnServer({ showText, showNumbers, maxTalents });
+                                                trimUpgradesToLimit(maxTalents);
                                                 setIsSettingsOpen(false);
                                             }}
                                                     className={styles.closeButton}>
@@ -1187,7 +1325,7 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
                                             </button>
                                         </div>
                                     </div>
-                                )}
+                                , document.body)}
                             </div>
                         )}
                     </div>

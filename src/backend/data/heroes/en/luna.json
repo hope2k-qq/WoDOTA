@@ -751,7 +751,11 @@
         "bonus_damage_hero_levelup": "1",
         "self_bonus_damage_hero_levelup": "2",
         "bonus_night_vision_hero_levelup": "25",
-        "bonus_night_vision": "225"
+        "bonus_night_vision": "225",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_creep",
+        "spellimmunitytype": "spell_immunity_enemies_yes"
       },
       "valuesInfo": {
         "descriptions": {
@@ -783,6 +787,12 @@
       "values": {
         "beam_damage": "75 150 225 300",
         "stun_duration": "0.6",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
         "abilitycastrange": "800",
         "abilitycooldown": "9 8 7 6",
         "abilitymanacost": "90 100 110 120"
@@ -816,6 +826,9 @@
         "rotating_glaives_collision_damage": "21 25 27 30",
         "rotating_glaives_speed": "160",
         "rotating_glaives_damage_reduction": "-2 -3 -4 -5",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate dota_ability_behavior_dont_cancel_movement",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "40 35 30 25",
         "abilitymanacost": "65 70 75 80"
       },
@@ -830,7 +843,7 @@
           "rotating_glaives_duration": "5 / 6 / 7 / 8",
           "rotating_glaives_hit_radius": "200",
           "rotating_glaives_collision_damage": "21 / 25 / 27 / 30",
-          "rotating_glaives_damage_reduction": "-2 / -3 / -4 / -5"
+          "rotating_glaives_damage_reduction": "2 / 3 / 4 / 5"
         }
       }
     },
@@ -846,7 +859,10 @@
       "values": {
         "range": "500",
         "bounces": "3 4 5 6",
-        "damage_reduction_percent": "62.5 56.25 50 43.75"
+        "damage_reduction_percent": "62.5 56.25 50 43.75",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -884,6 +900,12 @@
         "hit_count": "5",
         "duration": "2.4 4.2 6",
         "night_duration": "10",
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitymanacost": "150 200 250",
         "abilitycooldown": "105"
       },
@@ -905,6 +927,79 @@
       }
     }
   },
+  "talent_abilities": {
+    "luna_lunar_field": {
+      "name": "Lunar Field",
+      "description": "Creates a Lunar Orbit at the target location.",
+      "duration": "DURATION:",
+      "abilitycastrange": "CAST RANGE:",
+      "values": {
+        "duration": "8",
+        "radius": "250",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_creep",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "abilitycastrange": "800",
+        "abilitycooldown": "24 18",
+        "abilitymanacost": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "DURATION:",
+          "abilitycastrange": "CAST RANGE:"
+        },
+        "values": {
+          "duration": "8",
+          "abilitycastrange": "800"
+        }
+      },
+      "talentIcon": "luna/10"
+    }
+  },
+  "talent_affects": {
+    "luna_eclipse": {
+      "radius": [
+        21
+      ],
+      "beam_interval": [
+        21
+      ],
+      "beams": [
+        21
+      ]
+    },
+    "luna_lucent_beam": {
+      "stun_duration": [
+        6
+      ],
+      "beam_damage": [
+        17
+      ]
+    },
+    "luna_lunar_blessing": {
+      "bonus_damage": [
+        9
+      ],
+      "self_bonus_damage": [
+        9
+      ]
+    },
+    "luna_lunar_orbit": {
+      "rotating_glaives": [
+        12,
+        14
+      ]
+    },
+    "luna_moon_glaive": {
+      "range": [
+        7
+      ],
+      "damage_reduction_percent": [
+        3
+      ]
+    }
+  },
   "characteristics": {
     "attackrange": "330",
     "attributeprimary": "DOTA_ATTRIBUTE_AGILITY",
@@ -924,5 +1019,6 @@
     "armorphysical": "6.2",
     "baseattackspeed": "125",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Tears into her enemies with bouncing attacks"
 }

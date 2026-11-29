@@ -355,6 +355,36 @@ function buildBasicTalents(rawLua, heroTalents, localization) {
     return out;
 }
 
+function parseRunes(raw) {
+    if (!raw) return {};
+    const block = /RUNE_VALUES\s*=\s*\{([\s\S]*?)\n\s*\}/.exec(raw);
+    if (!block) return {};
+
+    const listOf = (body, key) => {
+        const hit = new RegExp(`\\b${key}\\s*:\\s*\\[([^\\]]*)\\]`).exec(body);
+        if (!hit) return null;
+        const items = hit[1].split(',').map((s) => s.trim()).filter((s) => s !== '');
+        return items.length ? items : null;
+    };
+
+    const out = {};
+    const entryRe = /([A-Za-z_][\w]*)\s*:\s*\{([^{}]*)\}/g;
+    let m;
+    while ((m = entryRe.exec(block[1]))) {
+        const [, id, body] = m;
+        const values = listOf(body, 'values');
+        if (!values) continue;
+        const ranged = listOf(body, 'values_ranged');
+        const suffix = /\bsuffix\s*:\s*"([^"]*)"/.exec(body);
+        out[id] = {
+            values,
+            ...(ranged && { values_ranged: ranged }),
+            ...(suffix && suffix[1] && { suffix: suffix[1] }),
+        };
+    }
+    return out;
+}
+
 function buildSnapshot(patchDir, version) {
     const activelist = parseKVSection(patchDir, 'activelist.txt', 'Whitelist');
     const abilities = buildAbilities(patchDir);
@@ -398,11 +428,22 @@ function buildSnapshot(patchDir, version) {
         }
     }
     
+    let runes = {};
+    const runesRaw = readIfExists(patchDir, 'util.js');
+    if (runesRaw) {
+        try {
+            runes = parseRunes(runesRaw);
+        } catch (err) {
+            runes = { _error: `Не удалось разобрать RUNE_VALUES из util.js: ${err.message}` };
+        }
+    }
+
     const exists = (file) => fs.existsSync(path.join(patchDir, file));
     const present = {
         neutrals: exists('npc_neutral_items_custom.txt'),
         shops: exists('shops.txt'),
         talents: !!talentsRaw,
+        runes: !!runesRaw,
         heroesAbilities: exists('heroesAbilities.json'),
         itemsBase: exists('items.txt'),
         heroesBase: exists('npc_heroes.txt'),
@@ -417,6 +458,7 @@ function buildSnapshot(patchDir, version) {
             abilities: Object.keys(abilities).length,
             heroes: Object.keys(heroes).length,
             talents: Object.keys(talents).length,
+            runes: Object.keys(runes).length,
         },
         present,
         items,
@@ -434,6 +476,7 @@ function buildSnapshot(patchDir, version) {
         talents,
         basicTalents,
         lockedTalents,
+        runes,
     };
 }
 

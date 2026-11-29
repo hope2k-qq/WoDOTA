@@ -26,7 +26,7 @@ export const TopBar = () => {
     const [logoSrc, setLogoSrc] = useState(
         typeof window !== "undefined" && window.innerWidth <= 1200 ? "/3logo.png" : "/logo1.png"
     );
-    const { unreadNewsCount } = useUnreadNews();
+    const { hasUnreadNews } = useUnreadNews();
     const [isSettingsOpen, setIsSettingsOpen] = useState(false);
     const currentLang = location.pathname.split('/')[1];
     const { user, loading } = useUser();
@@ -227,9 +227,7 @@ export const TopBar = () => {
                     <div className={styles.topbar_right}>
                         <Link className={styles.news_container} to={buildPath('/news')}>
                             <NewsIcon className={styles.news_icon}/>
-                            {unreadNewsCount > 0 && (
-                                <div className={styles.news_badge}>{unreadNewsCount}</div>
-                            )}
+                            {hasUnreadNews && <div className={styles.news_dot}/>}
                         </Link>
                         {!user ? (
                             <a href={loginUrl} className={styles.container_steam}>

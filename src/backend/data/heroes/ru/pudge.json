@@ -429,7 +429,10 @@
           "talentInfo": "#modifier_pudge_13",
           "level": "1",
           "imagePath": "pudge/13",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_pudge_20"
+          ]
         }
       ],
       "7": [
@@ -656,7 +659,10 @@
           "talentInfo": "#modifier_pudge_20",
           "level": "1",
           "imagePath": "pudge/20",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_pudge_13"
+          ]
         }
       ],
       "7": [
@@ -754,7 +760,8 @@
       "note0": "Бонус также даётся за вражеских героев, погибших в радиусе %flesh_heap_range% по любой причине.",
       "values": {
         "flesh_heap_strength_buff_amount": "1",
-        "flesh_heap_range": "450"
+        "flesh_heap_range": "450",
+        "abilitybehavior": "dota_ability_behavior_hidden | dota_ability_behavior_passive dota_ability_behavior_force_no_innate_ui"
       },
       "valuesInfo": {
         "descriptions": {},
@@ -785,6 +792,9 @@
         "hook_distance": "1300",
         "vision_radius": "500",
         "vision_duration": "4",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_ignore_backswing",
+        "abilityunitdamagetype": "damage_type_pure",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
         "abilitycastrange": "1300",
         "abilitymanacost": "120",
         "abilitycooldown": "18 16 14 12"
@@ -825,7 +835,10 @@
         "rot_radius": "250",
         "rot_tick": "0.2",
         "rot_slow": "-14 -20 -26 -32",
-        "rot_damage": "30 60 90 120"
+        "rot_damage": "30 60 90 120",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_toggle dota_ability_behavior_ignore_channel dota_ability_behavior_ignore_backswing",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no"
       },
       "valuesInfo": {
         "descriptions": {
@@ -835,7 +848,7 @@
         },
         "values": {
           "rot_radius": "250",
-          "rot_slow": "-14 / -20 / -26 / -32",
+          "rot_slow": "14 / 20 / 26 / 32",
           "rot_damage": "30 / 60 / 90 / 120"
         }
       }
@@ -849,6 +862,8 @@
       "values": {
         "damage_block": "8 14 20 26",
         "duration": "4 5 6 7",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_ignore_channel dota_ability_behavior_immediate dota_ability_behavior_ignore_backswing",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "20 19 18 17",
         "abilitymanacost": "35 50 65 80"
       },
@@ -885,6 +900,12 @@
         "pull_units_per_second": "75",
         "pull_distance_limit": "125",
         "animation_rate": "1.5",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_channelled dota_ability_behavior_ignore_backswing",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
+        "abilityunitdamagetype": "damage_type_magical",
         "abilitycastrange": "200",
         "abilitychanneltime": "2.75",
         "abilitycooldown": "30 25 20",
@@ -906,6 +927,78 @@
       }
     }
   },
+  "talent_abilities": {
+    "pudge_rot_bomb": {
+      "name": "Rot Bomb",
+      "description": "Герой бросает сгусток вони, который применяет Rot в указанной точке.",
+      "lore": "Я как шаверма - если не повезло, будешь страдать.",
+      "duration": "ДЛИТЕЛЬНОСТЬ:",
+      "values": {
+        "duration": "5",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_hidden",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilitycastrange": "750",
+        "abilitycooldown": "30"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "ДЛИТЕЛЬНОСТЬ:"
+        },
+        "values": {
+          "duration": "5"
+        }
+      },
+      "talentIcon": "pudge/3"
+    },
+    "pudge_chain_binding": {
+      "name": "Chain Binding",
+      "description": "Бросает окровавленный крюк в указанную область. Крюк зацепится за землю и подтянет владельца способности. Герой совершает атаки по всем целям на своём пути.",
+      "lore": "Фарш не провернуть назад, и мясо из котлет не восстановишь.",
+      "cast_range": "ДАЛЬНОСТЬ ПРИМЕНЕНИЯ:",
+      "values": {
+        "cast_range": "1200",
+        "speed": "2200",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_not_learnable dota_ability_behavior_hidden dota_ability_behavior_root_disables",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "abilitycastrange": "1200",
+        "abilitymanacost": "50",
+        "abilitycooldown": "8"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "cast_range": "ДАЛЬНОСТЬ ПРИМЕНЕНИЯ:"
+        },
+        "values": {
+          "cast_range": "1200 / 1200"
+        }
+      },
+      "talentIcon": "pudge/9"
+    }
+  },
+  "talent_affects": {
+    "pudge_dismember": {
+      "duration": [
+        11
+      ],
+      "creep_duration": [
+        7
+      ],
+      "ticks": [
+        11
+      ]
+    },
+    "pudge_rot": {
+      "rot_radius": [
+        2
+      ],
+      "rot_damage": [
+        4,
+        16
+      ]
+    }
+  },
   "characteristics": {
     "attackrange": "175",
     "attributeprimary": "DOTA_ATTRIBUTE_STRENGTH",
@@ -925,5 +1018,6 @@
     "armorphysical": "3.3",
     "baseattackspeed": "120",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Притягивает врагов своим крюком"
 }

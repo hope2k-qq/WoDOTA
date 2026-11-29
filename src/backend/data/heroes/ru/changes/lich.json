@@ -1,0 +1,209 @@
+{
+  "hero": "lich",
+  "patches": [
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [
+        {
+          "parameter": "StatusManaRegen",
+          "note": "Базовое восстановление маны уменьшено на 1,75",
+          "icon": "/mana_regen.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "lich_death_charge_custom",
+          "name": "Sacrifice",
+          "image": "lich_death_charge.webp",
+          "innate": true,
+          "description": [
+            "Герой приносит вражеского крипа в жертву, преобразуя его текущее здоровье в ману для себя и получая опыт за его убийство. Нельзя применить на древних крипов. Мана от текущего здоровья крипа: 15% + 0,5% за уровень. Опыт за крипа: 70% + 3% за уровень. Восстановление заряда: 120. Дальность применения: 700."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Новая врождённая способность. Активная."
+            }
+          ]
+        },
+        {
+          "ability_id": "lich_frost_shield_custom",
+          "name": "Frost Shield",
+          "image": "lich_frost_shield.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage_reduction",
+              "note": "Уменьшение урона усилено с 15%/20%/25%/30% до 22,5%/25%/27,5%/30%"
+            },
+            {
+              "parameter": "movement_slow",
+              "note": "Замедление изменено с 9%/12%/15%/18% на 10%/12,5%/15%/17,5%"
+            },
+            {
+              "parameter": "damage",
+              "note": "Урон изменён с 20/30/40/50 на 18/32/46/60"
+            },
+            {
+              "parameter": "duration",
+              "note": "Длительность эффекта уменьшена с 5/6/7/8 до 4/5/6/7 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "lich_sinister_gaze_custom",
+          "name": "Sinister Gaze",
+          "image": "lich_sinister_gaze.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "Применение на крипа больше не длится в 2 раза дольше и не наносит ему 150 урона в секунду"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Расход маны уменьшен с 50/60/70/80 до 25"
+            },
+            {
+              "parameter": "mana_drain",
+              "note": "Кража маны в секунду увеличена с 20% до 25%"
+            }
+          ]
+        },
+        {
+          "ability_id": "lich_chain_frost_custom",
+          "name": "Chain Frost",
+          "image": "lich_chain_frost.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка увеличена с 80/70/60 до 100/80/60 секунд"
+            },
+            {
+              "parameter": "frostbound_duration",
+              "note": "Если снаряду не в кого отскочить, он теперь кружит вокруг последней цели 2 секунды и отскакивает, как только в радиусе появится новая цель"
+            },
+            {
+              "parameter": "damage",
+              "note": "Урон за отскок увеличен с 250/350/450 до 250/400/550"
+            },
+            {
+              "parameter": "jump_range",
+              "note": "Радиус отскока уменьшен с 600 до 550"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_lich_5",
+            "image": "lich_5.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Талант теперь увеличивает длительность ожидания Chain Frost на 0,5/1/1,5 секунды вместо кружения снаряда вокруг последней цели в течение 3 секунд"
+              }
+            ],
+            "talent_text": "Увеличение Урона за Отскок Chain Frost: 2%/4%/6% от Максимального Здоровья\n\nУвеличение Длительности Ожидания Chain Frost: 0.5/1/1.5 сек."
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.05a",
+      "patch_number": "1.05a",
+      "patch_name": "1.05a",
+      "patch_timestamp": 1754222400,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_lich_8",
+            "image": "lich_8.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить вместе с «Талант 4» из ветки Интеллекта"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Вы не можете атаковать.</font></b>\n\nFrost Shield становится Пассивной Способностью на Герое. Скорость нанесения урона зависит от Скорости Атаки.\n\nДобавляет 1 Уровень к способности Frost Shield."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_lich_16",
+            "image": "lich_16.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить вместе с «Талант 1» из ветки Ловкости"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Убирает Frost Shield.</font></b>\n\nНовая Активная Способность: Frost Blast Ring\n\nПосле небольшой задержки применяет способность Frost Blast по кругу вокруг героя.\n\nРадиус: 500\n\nВремя Перезарядки: 7 сек.\nЗатраты Маны: 140"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.04",
+      "patch_number": "1.04",
+      "patch_name": "1.04",
+      "patch_timestamp": 1750680000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_lich_21",
+            "image": "lich_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Увеличение расхода и потери маны ослаблено с 45% до 40%"
+              },
+              {
+                "note": "Увеличение урона от заклинаний усилено с 60% до 80%"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Увеличение Расхода и Потери Маны: 40%</font></b>\n\nУвеличение Урона от Заклинаний: 80%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.03",
+      "patch_number": "1.03",
+      "patch_name": "1.03",
+      "patch_timestamp": 1748174400,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "lich_sinister_gaze_custom",
+          "name": "Sinister Gaze",
+          "image": "lich_sinister_gaze.webp",
+          "ability_notes": [
+            {
+              "parameter": "mana_drain",
+              "note": "Кража маны в секунду увеличена с 10% до 20%"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    }
+  ]
+}

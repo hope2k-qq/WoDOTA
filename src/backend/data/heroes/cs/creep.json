@@ -713,8 +713,8 @@
     }
   },
   "talents_description": {
-    "modifier_creep_1_0": "<b><font color='#ff0000'>This talent chain does not work if you have already learned Path of Anti-Creep or Path of Ranged Creep.</font></b> \n\n Base Damage: 16 \n\n Health Regeneration: 4 \n\n\n New Passive Ability: Path of Mega Creep \n\n Changes appearance, gains bonuses that increase over time. Cooldown is fixed. \n\n Interval: 42 sec. \n Strength per Interval: 1",
-    "modifier_creep_1_1": "<b><font color='#ff0000'>This talent chain does not work if you have already learned Path of Anti-Creep or Path of Ranged Creep.</font></b> \n\n Base Damage: <b><font color='#eabe10'>16</font></b> \n\n Health Regeneration: <b><font color='#eabe10'>4</font></b> \n\n\n New Passive Ability: <b><font color='#eabe10'>Path of Mega Creep</font></b> \n\n Changes appearance, gains bonuses that increase over time. Cooldown is fixed. \n\n Interval: 42 sec. \n Strength per Interval: <b><font color='#eabe10'>1</font></b>",
+    "modifier_creep_1_0": "<b><font color='#ff0000'>This talent chain does not work if you have already learned Path of Anti-Creep or Path of Ranged Creep.</font></b> \n\n Base Damage: 16 \n\n Health Regeneration: 4 \n\n\n New Passive Ability: Path of Mega Creep \n\n Changes appearance, gains bonuses that increase over time. Cooldown is fixed. \n\n Interval: 42 sec. \n Strength per Interval: 1 \n\n In Arena mode, Strength is granted for each completed round instead of on an interval.",
+    "modifier_creep_1_1": "<b><font color='#ff0000'>This talent chain does not work if you have already learned Path of Anti-Creep or Path of Ranged Creep.</font></b> \n\n Base Damage: <b><font color='#eabe10'>16</font></b> \n\n Health Regeneration: <b><font color='#eabe10'>4</font></b> \n\n\n New Passive Ability: <b><font color='#eabe10'>Path of Mega Creep</font></b> \n\n Changes appearance, gains bonuses that increase over time. Cooldown is fixed. \n\n Interval: 42 sec. \n Strength per Interval: <b><font color='#eabe10'>1</font></b> \n\n In Arena mode, Strength is granted for each completed round instead of on an interval.",
     "modifier_creep_2_0": "Increase Duration of Negative Effects: 10%/20% \n\n Resistance to Effects: 10%/20%",
     "modifier_creep_2_1": "Increase Duration of Negative Effects: <b><font color='#eabe10'>10%</font></b>/20% \n\n Resistance to Effects: <b><font color='#eabe10'>10%</font></b>/20%",
     "modifier_creep_2_2": "Increase Duration of Negative Effects: 10%/<b><font color='#eabe10'>20%</font></b> \n\n Resistance to Effects: 10%/<b><font color='#eabe10'>20%</font></b>",
@@ -785,7 +785,10 @@
       "damage_outgoing": "%INCREASE OF ALL DAMAGE DEALT TO NON-HEROES:",
       "values": {
         "damage_incoming": "-8",
-        "damage_outgoing": "8"
+        "damage_outgoing": "8",
+        "abilitybehavior": "dota_ability_behavior_hidden | dota_ability_behavior_passive dota_ability_behavior_force_no_innate_ui",
+        "spelldispellabletype": "spell_dispellable_no",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -793,13 +796,304 @@
           "damage_outgoing": "%INCREASE OF ALL DAMAGE DEALT TO NON-HEROES:"
         },
         "values": {
-          "damage_incoming": "-8",
+          "damage_incoming": "8",
           "damage_outgoing": "8"
         }
       }
     }
   },
   "abilities": {},
+  "talent_abilities": {
+    "creep_creep_visual_mega": {
+      "name": "Path of Mega Creep",
+      "description": "Changes appearance, receives bonuses that increase over time. Cooldown time is fixed. In Arena mode, bonuses are granted for each completed round instead of on an interval.",
+      "strength": "STRENGTH FOR INTERVAL:",
+      "values": {
+        "interval": "40",
+        "strength": "1",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden dota_ability_behavior_not_learnable"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "strength": "STRENGTH FOR INTERVAL:"
+        },
+        "values": {
+          "strength": "1"
+        }
+      },
+      "talentIcon": "creep/1"
+    },
+    "creep_creep_counterspell": {
+      "name": "Counterspell",
+      "description": "Passively increases resistance to magic damage. Can be cast to create an anti-magic shield around yourself that completely blocks and reflects all targeted spells back at the enemy.",
+      "magic_resistance": "%MAGIC RESISTANCE:",
+      "duration": "DURATION:",
+      "values": {
+        "magic_resistance": "15 20 25",
+        "duration": "2",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycooldown": "14",
+        "abilitymanacost": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "magic_resistance": "%MAGIC RESISTANCE:",
+          "duration": "DURATION:"
+        },
+        "values": {
+          "magic_resistance": "15 / 20 / 25",
+          "duration": "2"
+        }
+      },
+      "talentIcon": "creep/10"
+    },
+    "creep_creep_manta_style": {
+      "name": "Manta Style",
+      "description": "Creates 2 illusions of your hero.",
+      "illusion_damage": "%DAMAGE TO ILLUSION:",
+      "illusion_incoming_damage": "%ILLUSION DAMAGE TAKEN:",
+      "duration": "ILLUSION DURATION:",
+      "values": {
+        "illusion_count": "2",
+        "illusion_damage": "40",
+        "illusion_incoming_damage": "200",
+        "duration": "20",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycooldown": "45",
+        "abilitymanacost": "125"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "illusion_damage": "%DAMAGE TO ILLUSION:",
+          "illusion_incoming_damage": "%ILLUSION DAMAGE TAKEN:",
+          "duration": "ILLUSION DURATION:"
+        },
+        "values": {
+          "illusion_damage": "40",
+          "illusion_incoming_damage": "200",
+          "duration": "20"
+        }
+      },
+      "talentIcon": "creep/11"
+    },
+    "creep_creep_shockwave": {
+      "name": "Shockwave",
+      "description": "Creates an unstable rift into the underworld, causing a shock wave that travels in a straight line and deals magic damage to all enemies hit.",
+      "damage": "DAMAGE:",
+      "damage_intellect": "%DAMAGE FROM INTELLIGENCE:",
+      "range": "RANGE OF FLIGHT:",
+      "radius": "RADIUS:",
+      "values": {
+        "damage": "100 200",
+        "damage_intellect": "200",
+        "range": "1200",
+        "radius": "200",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunitdamagetype": "damage_type_magical",
+        "abilitycooldown": "8",
+        "abilitycastrange": "900",
+        "abilitymanacost": "100"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage": "DAMAGE:",
+          "damage_intellect": "%DAMAGE FROM INTELLIGENCE:",
+          "range": "RANGE OF FLIGHT:",
+          "radius": "RADIUS:"
+        },
+        "values": {
+          "damage": "100 / 200",
+          "damage_intellect": "200",
+          "range": "1200",
+          "radius": "200"
+        }
+      },
+      "talentIcon": "creep/15"
+    },
+    "creep_creep_visual_ranged": {
+      "name": "Path of Ranged Creep",
+      "description": "Changes the hero's appearance and attack type to Ranged.",
+      "range": "EXTRA ATTACK RANGE:",
+      "range_speed": "SPEED OF PROJECTILES ATTACKS:",
+      "values": {
+        "range": "450",
+        "range_speed": "1200",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden dota_ability_behavior_not_learnable"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "range": "EXTRA ATTACK RANGE:",
+          "range_speed": "SPEED OF PROJECTILES ATTACKS:"
+        },
+        "values": {
+          "range": "450",
+          "range_speed": "1200"
+        }
+      },
+      "talentIcon": "creep/15"
+    },
+    "creep_creep_purge": {
+      "name": "Purge",
+      "description": "Creep is able to remove negative effects from an ally or positive effects from an enemy. Slows down the movement of the enemy target.",
+      "duration": "DURATION:",
+      "slow": "%MOVEMENT SLOW:",
+      "damage": "DAMAGE:",
+      "values": {
+        "duration": "2 4",
+        "slow": "-40",
+        "damage": "50",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_both",
+        "abilityunitdamagetype": "damage_type_magical",
+        "abilitycooldown": "14",
+        "abilitycastrange": "1200",
+        "abilitymanacost": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "DURATION:",
+          "slow": "%MOVEMENT SLOW:",
+          "damage": "DAMAGE:"
+        },
+        "values": {
+          "duration": "2 / 4",
+          "slow": "40",
+          "damage": "50"
+        }
+      },
+      "talentIcon": "creep/16"
+    },
+    "creep_creep_time_warp": {
+      "name": "Time Warp Aura",
+      "description": "This creature, coming from another era, is able to manipulate time, speeding up the recharge of nearby allies.",
+      "cooldown_reduction": "%COOLDOWN REDUCTION:",
+      "radius": "RADIUS:",
+      "values": {
+        "cooldown_reduction": "4 8 12",
+        "radius": "1200",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "cooldown_reduction": "%COOLDOWN REDUCTION:",
+          "radius": "RADIUS:"
+        },
+        "values": {
+          "cooldown_reduction": "4 / 8 / 12",
+          "radius": "1200"
+        }
+      },
+      "talentIcon": "creep/17"
+    },
+    "creep_creep_petrify": {
+      "name": "Petrify",
+      "description": "The next attack will root the enemy, dealing magic damage every second.",
+      "damage_intellect": "%DAMAGE PER SECOND FROM INTELLECT:",
+      "duration": "DURATION:",
+      "values": {
+        "damage_intellect": "110",
+        "duration": "2",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_hidden dota_ability_behavior_not_learnable dota_ability_behavior_autocast dota_ability_behavior_attack",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilitycooldown": "8"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage_intellect": "%DAMAGE PER SECOND FROM INTELLECT:",
+          "duration": "DURATION:"
+        },
+        "values": {
+          "damage_intellect": "110",
+          "duration": "2"
+        }
+      },
+      "talentIcon": "creep/18"
+    },
+    "creep_creep_mana_break": {
+      "name": "Mana Break",
+      "description": "Each attack burns the target's mana and deals damage equal to a fraction of the mana burned.",
+      "percent_damage_per_burn": "%DAMAGE FROM BURNED MANA:",
+      "mana_per_hit": "MANA BURN PER ATTACK:",
+      "illusion_percentage": "%ABILITY POWER OF ILLUSIONS:",
+      "values": {
+        "percent_damage_per_burn": "50",
+        "mana_per_hit": "20 40 60",
+        "illusion_percentage": "30",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_no"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "percent_damage_per_burn": "%DAMAGE FROM BURNED MANA:",
+          "mana_per_hit": "MANA BURN PER ATTACK:",
+          "illusion_percentage": "%ABILITY POWER OF ILLUSIONS:"
+        },
+        "values": {
+          "percent_damage_per_burn": "50",
+          "mana_per_hit": "20 / 40 / 60",
+          "illusion_percentage": "30 / 30 / 30"
+        }
+      },
+      "talentIcon": "creep/8"
+    },
+    "creep_creep_visual_antimage": {
+      "name": "Path of Anti-Creep",
+      "description": "Your family inspires and motivates you, and attacks hit multiple targets at once.",
+      "cleave": "%CLEAVE DAMAGE:",
+      "values": {
+        "cleave": "25",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden dota_ability_behavior_not_learnable"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "cleave": "%CLEAVE DAMAGE:"
+        },
+        "values": {
+          "cleave": "25"
+        }
+      },
+      "talentIcon": "creep/8"
+    },
+    "creep_creep_blink": {
+      "name": "Blink",
+      "description": "Moves over a short distance, allowing you to rush into combat or quickly escape from it.",
+      "blink_range": "USE RANGE:",
+      "values": {
+        "blink_range": "1200",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_root_disables dota_ability_behavior_overshoot dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilitymanacost": "50",
+        "abilitycooldown": "15 10",
+        "abilitycastrange": "1200"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "blink_range": "USE RANGE:"
+        },
+        "values": {
+          "blink_range": "1200"
+        }
+      },
+      "talentIcon": "creep/9"
+    }
+  },
+  "talent_affects": null,
   "characteristics": {
     "attackrange": "150",
     "attributeprimary": "DOTA_ATTRIBUTE_AGILITY",
@@ -819,5 +1113,6 @@
     "armorphysical": "3.2",
     "baseattackspeed": "125",
     "attackrate": "1.5"
-  }
+  },
+  "description": "Konvertuje creepy na svoji stranu a buduje z nich armády"
 }

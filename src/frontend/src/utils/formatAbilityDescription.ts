@@ -9,14 +9,21 @@ export const formatAbilityDescription = (
     formattedDescription = formattedDescription.replace(/\n\n/g, '<br /><br />');
     formattedDescription = formattedDescription.replace(/\n/g, '<br />');
 
-    formattedDescription = formattedDescription.replace(/%([a-zA-Z0-9_]+)%%?/g, (match, placeholder) => {
+    formattedDescription = formattedDescription.replace(/([+-])?%([a-zA-Z0-9_]+)%%?/g, (match, sign, placeholder) => {
         const key = placeholder.toLowerCase();
         const value = abilityValues[key];
 
         if (value !== undefined) {
             const isPercent = match.endsWith('%%');
-            const displayValue = isPercent ? `${value}%` : value;
-            return `<span style="color: #ffcc00; font-weight: bold;">${displayValue}</span>`;
+            const displayValue = String(value)
+                .trim()
+                .split(/\s+/)
+                .map(part => {
+                    const signed = sign && !/^[+-]/.test(part) ? `${sign}${part}` : part;
+                    return isPercent ? `${signed}%` : signed;
+                })
+                .join(' / ');
+            return `<span class="ability_value">${displayValue}</span>`;
         }
 
         return match;

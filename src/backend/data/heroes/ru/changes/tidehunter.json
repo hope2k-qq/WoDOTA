@@ -1,0 +1,356 @@
+{
+  "hero": "tidehunter",
+  "patches": [
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [
+        {
+          "parameter": "StatusManaRegen",
+          "note": "Базовое восстановление маны уменьшено на 0,5",
+          "icon": "/mana_regen.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "tidehunter_leviathans_catch",
+          "name": "Leviathan's Catch",
+          "image": "tidehunter_leviathans_catch.webp",
+          "innate": true,
+          "description": [
+            "Вражеские герои, убитые владельцем этой способности или погибшие под действием его отрицательных эффектов, оставляют за собой рыбку. Съев её, владелец способности получит +3 к здоровью, +2 к дальности атаки и +1 к дополнительному блоку урона. С каждым чётным уровнем также съедается одна рыбка."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Новая врождённая способность. Пассивная."
+            }
+          ]
+        },
+        {
+          "ability_id": "tidehunter_gush_custom",
+          "name": "Gush",
+          "image": "tidehunter_gush.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityChargeRestoreTime",
+              "note": "Время восстановления заряда увеличено с 10 до 12 секунд"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Расход маны уменьшен со 100/105/110/115 до 100"
+            },
+            {
+              "parameter": "gush_damage",
+              "note": "Урон изменён со 110/160/210/260 на 100/160/220/280"
+            },
+            {
+              "parameter": "movement_speed",
+              "note": "Замедление усилено с 30% до 40%"
+            }
+          ]
+        },
+        {
+          "ability_id": "tidehunter_kraken_shell_custom",
+          "name": "Kraken Shell",
+          "image": "tidehunter_kraken_shell.webp",
+          "ability_notes": [
+            {
+              "parameter": "active_pct_effectiveness",
+              "note": "Теперь способность можно активировать, чтобы на 4 секунды удвоить блокируемый урон ценой 40% скорости передвижения"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Теперь расходует 45 маны"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Теперь имеет перезарядку 30 секунд"
+            },
+            {
+              "parameter": "creep_reduction_penalty_pct",
+              "note": "Теперь блокирует на 50% меньше урона от атак крипов"
+            },
+            {
+              "parameter": "damage_reduction",
+              "note": "Блок урона увеличен с 12/18/24/30 до 15/35/55/75"
+            },
+            {
+              "parameter": "cooldown_purge",
+              "note": "Снятие отрицательных эффектов больше не имеет перезарядки в 7 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "tidehunter_anchor_smash_custom",
+          "name": "Anchor Smash",
+          "image": "tidehunter_anchor_smash.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 8/7/6/5 до 7/6/5/4 секунд"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Расход маны уменьшен с 45/50/55/60 до 40/45/50/55"
+            },
+            {
+              "parameter": "attack_damage",
+              "note": "Дополнительный урон уменьшен с 40/60/80/100 до 25/50/75/100"
+            },
+            {
+              "parameter": "damage_reduction",
+              "note": "Снижение урона изменено с 10%/20%/30%/40% на 12,5%/15%/17,5%/20%"
+            },
+            {
+              "parameter": "radius",
+              "note": "Радиус изменён с 375 на дальность атаки владельца плюс 225"
+            }
+          ]
+        },
+        {
+          "ability_id": "tidehunter_ravage_custom",
+          "name": "Ravage",
+          "image": "tidehunter_ravage.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityDamage",
+              "note": "Урон увеличен с 250/350/450 до 275/375/475"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_tidehunter_16",
+            "image": "tidehunter_16.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "«Каждая Атака по герою может создать рядом с противником Щупальце Ravage. Урон: 50% от Ravage. Оглушение: 50% от Ravage. Шанс: 20%/40%/60%. Время Перезарядки: 10/9/8 сек. Если Ravage не изучен, то:. Урон: 75. Оглушение: 1 сек» заменено на «Увеличение Замедления Gush: 10%/20%/30%»"
+              }
+            ],
+            "talent_text": "Увеличение Замедления Gush: 10%/20%/30%"
+          },
+          {
+            "talent_id": "modifier_tidehunter_3",
+            "image": "tidehunter_3.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Расход маны Tendrils of the Deep уменьшен с 80 до 50"
+              },
+              {
+                "note": "Перезарядка Tendrils of the Deep уменьшена с 20 до 15 секунд"
+              }
+            ],
+            "talent_text": "Новая Активная Способность: Tendrils of the deep\n\nГерой выпускает в указанном напралении волну Щупалец Ravage, оглушающую врагов и наносящую им урон.\n\nУрон: 75% от Ravage\nОглушение: 75% от Ravage\nДальность Применения: 75% от Ravage\nЗатраты Маны: 50\nВремя Перезарядки: 15 сек."
+          },
+          {
+            "talent_id": "modifier_tidehunter_6",
+            "image": "tidehunter_6.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Увеличение Блока Урона Kraken Shell: 8/16» заменено на «Увеличение Урона Ravage: 150%/250% от Силы»"
+              }
+            ],
+            "talent_text": "Увеличение Урона Ravage: 150%/250% от Силы"
+          },
+          {
+            "talent_id": "modifier_tidehunter_5",
+            "image": "tidehunter_5.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Теперь постоянно даёт 0,3%/0,6% к восстановлению здоровья, а не 0,2%/0,4% на 15 секунд после достижения предела урона Kraken Shell"
+              }
+            ],
+            "talent_text": "Восстановление Здоровья: 0.3%/0.6%"
+          },
+          {
+            "talent_id": "modifier_tidehunter_4",
+            "image": "tidehunter_4.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "«Увеличение Урона Ravage: 80%/160% от Силы» заменено на «Увеличение Блока Урона Kraken Shell: 15/30»"
+              }
+            ],
+            "talent_text": "Увеличение Блока Урона Kraken Shell: 15/30"
+          },
+          {
+            "talent_id": "modifier_tidehunter_7",
+            "image": "tidehunter_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Увеличение длительности оглушения Ravage усилено с 0,6 до 1 секунды"
+              }
+            ],
+            "talent_text": "Уменьшение Времени Перезарядки Ravage: 50 сек.\n\nУвеличение Длительности Оглушения Ravage: 1 сек."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_tidehunter_12",
+            "image": "tidehunter_12.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "«Увеличение Урона Anchor Smash: 30/60/90» заменено на «Скорость Передвижения: 4%/8%/12%. Скорость Атаки: 20/40/60»"
+              }
+            ],
+            "talent_text": "Скорость Передвижения: 4%/8%/12%\n\nСкорость Атаки: 20/40/60"
+          },
+          {
+            "talent_id": "modifier_tidehunter_11",
+            "image": "tidehunter_11.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Скорость Передвижения: 4%/8%/12%. Скорость Атаки: 20/40/60» заменено на «Увеличение Дополнительного Урона Anchor Smash: 25/50/75»"
+              }
+            ],
+            "talent_text": "Увеличение Дополнительного Урона Anchor Smash: 25/50/75"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_tidehunter_18",
+            "image": "tidehunter_18.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "«Kraken Shell становится активной способностью: герой ускоряется и не может быть замедлен, но не может атаковать. Скорость передвижения: 20%. Длительность: 3 сек. Время перезарядки: 10 сек» заменено на «Уменьшение времени перезарядки Kraken Shell: 3/6/9 сек. Применение Kraken Shell не замедляет передвижение, герой не может атаковать, ускоряется и не может быть замедлен. Kraken Shell увеличивает скорость передвижения: 5%/10%/15%»"
+              }
+            ],
+            "talent_text": "Уменьшение Времени Перезарядки Kraken Shell: 3/6/9 сек.\n\nПрименение Kraken Shell не замедляет передвижение, герой не может атаковать, ускоряется и не может быть замедлен.\n\nKraken Shell увеличивает Скорость Передвижения: 5%/10%/15%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.10",
+      "patch_number": "1.10",
+      "patch_name": "1.10",
+      "patch_timestamp": 1771675200,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_tidehunter_9",
+            "image": "tidehunter_9.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "parameter": "AbilityDamage",
+                "note": "Dead in the Water больше не наносит 100 урона"
+              }
+            ],
+            "talent_text": "Новая Активная Способность: Dead in the Water\n\nГерой бросает во вражеского героя цепь, которая приковывает к нему тяжёлый якорь. Если жертва попытается отойти от якоря на расстояние больше 350, её скорость уменьшится до 100, а якорь потянется за ней. Якорь можно уничтожить 5 атаками героев. В момент попадания цепь наносит 200 магического урона. Цепь летит со скоростью 100, и её можно сбить с цели. Способность даёт обзор по цели.\n\nДальность применения: 350\nДлительность: 10 секунд\nРасход маны: 80\nПерезарядка: 25 секунд"
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.05",
+      "patch_number": "1.05",
+      "patch_name": "1.05",
+      "patch_timestamp": 1753963200,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_tidehunter_2",
+            "image": "tidehunter_2.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Шанс создания Щупальца Ravage увеличен с 20%/30%/40% до 20%/40%/60%"
+              }
+            ],
+            "talent_text": "Каждая Атака по герою может создать рядом с противником Щупальце Ravage.\n\nУрон: 50% от Ravage\nОглушение: 50% от Ravage\nШанс: 20%/40%/60%\nВремя Перезарядки: 10/9/8 сек.\n\nЕсли Ravage не изучен, то:\nУрон: 75\nОглушение: 1 сек."
+          },
+          {
+            "talent_id": "modifier_tidehunter_3",
+            "image": "tidehunter_3.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Урон Tendrils of the Deep увеличен с 50% до 75% от урона Ravage"
+              },
+              {
+                "note": "Длительность оглушения Tendrils of the Deep увеличена с 50% до 75% от оглушения Ravage"
+              }
+            ],
+            "talent_text": "Новая Активная Способность: Tendrils of the deep\n\nГерой выпускает в указанном напралении волну Щупалец Ravage, оглушающую врагов и наносящую им урон.\n\nУрон: 75% от Ravage\nОглушение: 75% от Ravage\nЗатраты Маны: 80\nВремя Перезарядки: 20 сек."
+          },
+          {
+            "talent_id": "modifier_tidehunter_4",
+            "image": "tidehunter_4.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Увеличение блока урона Kraken Shell усилено с 6/12 до 8/16"
+              }
+            ],
+            "talent_text": "Увеличение Блока Урона Kraken Shell: 8/16"
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_tidehunter_2",
+            "image": "tidehunter_2.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Шанс создать Щупальце Ravage уменьшен с 25%/50%/75% до 20%/30%/40%"
+              },
+              {
+                "parameter": null,
+                "note": "Перезарядка увеличена с 7 до 10/9/8 секунд"
+              }
+            ],
+            "talent_text": "Каждая Атака по герою может создать рядом с противником Щупальце Ravage.\n\nУрон: 50% от Ravage\nОглушение: 50% от Ravage\nШанс: 20%/30%/40%\nВремя Перезарядки: 10/9/8 сек.\n\nЕсли Ravage не изучен, то:\nУрон: 75\nОглушение: 1 сек."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_tidehunter_9",
+            "image": "tidehunter_9.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "parameter": "AbilityDamage",
+                "note": "Урон Dead in the Water уменьшен с 200 до 100"
+              }
+            ],
+            "talent_text": "Новая Активная Способность: Dead in the Water\n\nГерой бросает во вражеского героя цепь, которая приковывает к нему тяжёлый якорь. Если жертва попытается отойти от якоря на расстояние больше 350, её скорость уменьшится до 100, а якорь потянется за ней. Якорь можно уничтожить 5 атаками героев. В момент попадания цепь наносит 200 магического урона. Цепь летит со скоростью 100, и её можно сбить с цели. Способность даёт обзор по цели.\n\nДальность применения: 350\nДлительность: 10 секунд\nРасход маны: 80\nПерезарядка: 25 секунд"
+          }
+        ],
+        "intelligence": []
+      }
+    }
+  ]
+}

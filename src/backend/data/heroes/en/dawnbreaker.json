@@ -753,7 +753,8 @@
       "values": {
         "max_dmg_pct_hero_levelup": "0.5",
         "max_dmg_pct": "4",
-        "max_vision_pct": "20"
+        "max_vision_pct": "20",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_show_in_guides dota_ability_behavior_not_learnable"
       },
       "valuesInfo": {
         "descriptions": {
@@ -802,6 +803,11 @@
         "smash_distance_from_hero": "120",
         "animation_rate": "0",
         "turn_rate": "90",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_can_self_cast dota_ability_behavior_dont_resume_movement",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
         "abilitymanacost": "100"
       },
       "valuesInfo": {
@@ -853,6 +859,10 @@
         "hammer_solar_guardian_radius": "0",
         "hammer_solar_guardian_effectiveness_pct": "0",
         "fire_trail_health_regen": "0",
+        "abilitybehavior": "dota_ability_behavior_point",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycooldown": "18 16 14 12",
         "abilitymanacost": "100 110 120 130"
       },
@@ -895,11 +905,16 @@
         "heal_radius": "650",
         "heal_pct": "25 30 35 40",
         "heal_from_creeps": "40",
+        "bonus_damage_damage_type": "damage_type_none",
         "bonus_damage": "125 150 175 200",
         "proc_cooldown": "0",
         "allied_healing_pct": "50",
         "cooldown_reduction": "0",
-        "triggered_by_celestial_hammer": "0"
+        "triggered_by_celestial_hammer": "0",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "spellimmunitytype": "spell_immunity_allies_yes",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -945,6 +960,11 @@
         "airtime_scepter_movement_speed": "200",
         "airtime_duration": "0.8",
         "daytime_duration": "6",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_channelled",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
         "abilitycastrange": "0",
         "abilitychanneltime": "1.7",
         "abilitymanacost": "150 200 250"
@@ -971,6 +991,56 @@
       }
     }
   },
+  "talent_abilities": {},
+  "talent_affects": {
+    "dawnbreaker_celestial_hammer": {
+      "projectile_speed": [
+        20
+      ],
+      "hammer_damage": [
+        21
+      ],
+      "flare_debuff_duration": [
+        18
+      ],
+      "burn_damage": [
+        16
+      ]
+    },
+    "dawnbreaker_fire_wreath": {
+      "swipe_damage": [
+        1
+      ],
+      "smash_damage": [
+        1
+      ],
+      "swipe_radius": [
+        3
+      ],
+      "smash_radius": [
+        3
+      ]
+    },
+    "dawnbreaker_luminosity": {
+      "bonus_damage": [
+        5
+      ]
+    },
+    "dawnbreaker_solar_guardian": {
+      "max_offset_distance": [
+        8
+      ],
+      "airtime_duration": [
+        12
+      ],
+      "base_damage": [
+        10
+      ],
+      "base_heal": [
+        11
+      ]
+    }
+  },
   "characteristics": {
     "attackrange": "150",
     "attributeprimary": "DOTA_ATTRIBUTE_STRENGTH",
@@ -990,5 +1060,6 @@
     "armorphysical": "5.3",
     "baseattackspeed": "120",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Leaps to aid her allies, wherever they are on the map"
 }

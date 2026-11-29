@@ -214,7 +214,10 @@
           "talentInfo": "#modifier_slark_7",
           "level": "1",
           "imagePath": "slark/7",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_slark_12"
+          ]
         },
         {
           "id": "empty_20"
@@ -384,7 +387,10 @@
           "talentInfo": "#modifier_slark_12",
           "level": "2",
           "imagePath": "slark/12",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_slark_7"
+          ]
         },
         {
           "id": "modifier_woda_talent_agi5",
@@ -760,7 +766,11 @@
         "duration_hero_levelup": "0.15",
         "duration": "4",
         "steal_radius": "300",
-        "max_stacks_per_hero": "0"
+        "max_stacks_per_hero": "0",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_aura dota_ability_behavior_not_learnable dota_ability_behavior_hidden dota_ability_behavior_force_no_innate_ui",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -795,6 +805,9 @@
         "total_pulses": "10",
         "pulse_interval": "0.1",
         "self_damage_pct": "30",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitycooldown": "9 8 7 6",
         "abilitymanacost": "65"
       },
@@ -847,16 +860,25 @@
         "leash_duration": "2.2 2.45 2.7 2.95",
         "leash_radius": "400",
         "essence_stacks": "1 2 3 4",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_root_disables",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitychargerestoretime": "24 20 16 12",
         "abilitymanacost": "75"
       },
       "valuesInfo": {
         "descriptions": {
+          "abilitycharges": "МАКС. ЗАРЯДОВ:",
+          "abilitychargerestoretime": "БАЗОВОЕ ВРЕМЯ ВОССТ. ЗАРЯДА:",
           "pounce_distance": "ДАЛЬНОСТЬ:",
           "leash_duration": "ДЛИТЕЛЬНОСТЬ ПРИВЯЗКИ:",
           "leash_radius": "РАДИУС ПРИВЯЗКИ:",
           "essence_stacks": "ЭФФЕКТЫ ESSENCE SHIFT:"
         },
         "values": {
+          "abilitycharges": "1",
+          "abilitychargerestoretime": "24 / 20 / 16 / 12",
           "pounce_distance": "700",
           "leash_duration": "2.2 / 2.45 / 2.7 / 2.95",
           "leash_radius": "400",
@@ -879,6 +901,12 @@
         "regen_steal": "1 2 3 4",
         "ms_steal": "1 2 3 4",
         "melee_range_buffer": "0",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_autocast dota_ability_behavior_attack dota_ability_behavior_ignore_backswing",
+        "abilityunitdamagetype": "damage_type_physical",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycooldown": "14 12 10 8",
         "abilitymanacost": "25 30 35 40",
         "abilitycastrange": "150"
@@ -914,6 +942,8 @@
         "bonus_regen": "60 90 120",
         "activation_delay": "0.5",
         "neutral_disable": "2",
+        "abilitybehavior": "dota_ability_behavior_immediate | dota_ability_behavior_no_target",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "50 40 30",
         "abilitymanacost": "100"
       },
@@ -929,6 +959,96 @@
           "bonus_regen": "60 / 90 / 120"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "slark_fish_bait": {
+      "name": "Fish Bait",
+      "description": "Снижает скорость передвижения врага, обеспечивает обзор над ним и наносит Магический Урон от Интеллекта.",
+      "lore": "Мало кому из жителей суши известно о Темном рифе.",
+      "abilitycastrange": "ДАЛЬНОСТЬ ПРИМЕНЕНИЯ:",
+      "duration": "ДЛИТЕЛЬНОСТЬ:",
+      "movement_speed": "%ЗАМЕДЛЕНИЕ ПЕРЕДВИЖЕНИЯ:",
+      "damage_intellect": "%УРОН В СЕКУНДУ ОТ ИНТЕЛЛЕКТА:",
+      "values": {
+        "duration": "3 5 7",
+        "movement_speed": "-15",
+        "damage_intellect": "70",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycastrange": "1100",
+        "abilitycooldown": "18",
+        "abilitymanacost": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "ДЛИТЕЛЬНОСТЬ:",
+          "movement_speed": "%ЗАМЕДЛЕНИЕ ПЕРЕДВИЖЕНИЯ:",
+          "damage_intellect": "%УРОН В СЕКУНДУ ОТ ИНТЕЛЛЕКТА:",
+          "abilitycastrange": "ДАЛЬНОСТЬ ПРИМЕНЕНИЯ:"
+        },
+        "values": {
+          "duration": "3 / 5 / 7",
+          "movement_speed": "15",
+          "damage_intellect": "70",
+          "abilitycastrange": "1100"
+        }
+      },
+      "talentIcon": "slark/18"
+    },
+    "slark_depth_shroud": {
+      "name": "Depth Shroud",
+      "description": "Создаёт в указанной области облако, которое скрывает союзников и применяет на них эффект способности Shadow Dance.",
+      "lore": "Что может быть хуже, чем запороть дельце из-за топотыги-подельника?",
+      "duration": "ДЛИТЕЛЬНОСТЬ:",
+      "radius": "РАДИУС:",
+      "abilitycastrange": "ДАЛЬНОСТЬ ПРИМЕНЕНИЯ:",
+      "values": {
+        "duration": "1 2 3",
+        "radius": "250",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_hidden dota_ability_behavior_show_in_guides dota_ability_behavior_not_learnable",
+        "abilitycastrange": "600",
+        "abilitycooldown": "75",
+        "abilitymanacost": "75"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "ДЛИТЕЛЬНОСТЬ:",
+          "radius": "РАДИУС:",
+          "abilitycastrange": "ДАЛЬНОСТЬ ПРИМЕНЕНИЯ:"
+        },
+        "values": {
+          "duration": "1 / 2 / 3",
+          "radius": "250",
+          "abilitycastrange": "600"
+        }
+      },
+      "talentIcon": "slark/19"
+    }
+  },
+  "talent_affects": {
+    "slark_dark_pact": {
+      "radius": [
+        5
+      ],
+      "total_damage": [
+        6
+      ]
+    },
+    "slark_pounce": {
+      "pounce_distance": [
+        10
+      ],
+      "leash_duration": [
+        13
+      ],
+      "essence_stacks": [
+        10
+      ]
     }
   },
   "characteristics": {
@@ -950,5 +1070,6 @@
     "armorphysical": "4.2",
     "baseattackspeed": "145",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Ловко выскальзывает из любой передряги"
 }

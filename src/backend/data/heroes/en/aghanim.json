@@ -752,7 +752,9 @@
       "bonus_scepter": "ADDITIONAL BONUS WITH AGHANIM:",
       "values": {
         "bonus_stats": "0.3",
-        "bonus_scepter": "0.3"
+        "bonus_scepter": "0.3",
+        "abilitybehavior": "dota_ability_behavior_hidden | dota_ability_behavior_passive dota_ability_behavior_force_no_innate_ui",
+        "spelldispellabletype": "spell_dispellable_no"
       },
       "valuesInfo": {
         "descriptions": {
@@ -779,6 +781,7 @@
         "radius": "500",
         "slow": "-50",
         "slow_duration": "4",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_root_disables",
         "abilitymanacost": "40",
         "abilitycooldown": "18 15 12 9"
       },
@@ -792,7 +795,7 @@
         "values": {
           "distance": "500",
           "radius": "500",
-          "slow": "-50",
+          "slow": "50",
           "slow_duration": "4"
         }
       }
@@ -821,6 +824,9 @@
         "radius": "300",
         "debuff_duration": "1",
         "damage_outgoing": "-100",
+        "abilitybehavior": "dota_ability_behavior_point",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitycastrange": "800",
         "abilitycooldown": "9",
         "abilitymanacost": "80 90 100 110"
@@ -840,7 +846,7 @@
           "orb_speed": "900",
           "radius": "300",
           "debuff_duration": "1",
-          "damage_outgoing": "-100"
+          "damage_outgoing": "100"
         }
       }
     },
@@ -864,6 +870,9 @@
         "duration": "6",
         "radius": "150",
         "min_distance": "200",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilitybehavior": "dota_ability_behavior_point",
         "abilitymanacost": "100 110 120 130",
         "abilitycooldown": "16",
         "abilitycastrange": "1400"
@@ -896,6 +905,11 @@
       "values": {
         "duration": "3",
         "damage": "300 400 500",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilityunittargetteam": "dota_unit_target_team_both",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
         "abilitycooldown": "80 70 60",
         "abilitymanacost": "250",
         "abilitycastrange": "900"
@@ -912,6 +926,145 @@
           "abilitycastrange": "900"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "aghanim_shard_charge": {
+      "name": "Shard Blast",
+      "description": "Launches a shard in a direction that explodes on impact with an enemy, dealing damage and inflicting a debuff that briefly reduces all outgoing damage.",
+      "debuff_duration": "EFFECT DURATION:",
+      "damage": "DAMAGE:",
+      "max_distance": "MAXIMUM DISTANCE:",
+      "orb_speed": "SHARD SPEED:",
+      "radius": "RADIUS:",
+      "damage_outgoing": "%DAMAGE REDUCTION:",
+      "values": {
+        "damage": "100 160 220 280",
+        "max_distance": "800",
+        "orb_speed": "900",
+        "radius": "300",
+        "debuff_duration": "1",
+        "damage_outgoing": "-100",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_hidden",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilitycastrange": "800",
+        "abilitycharges": "2",
+        "abilitychargerestoretime": "9",
+        "abilitymanacost": "80 90 100 110"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "abilitycharges": "MAX CHARGES:",
+          "abilitychargerestoretime": "BASE CHARGE RESTORE TIME:",
+          "damage": "DAMAGE:",
+          "max_distance": "MAXIMUM DISTANCE:",
+          "orb_speed": "SHARD SPEED:",
+          "radius": "RADIUS:",
+          "debuff_duration": "EFFECT DURATION:",
+          "damage_outgoing": "%DAMAGE REDUCTION:"
+        },
+        "values": {
+          "abilitycharges": "2",
+          "abilitychargerestoretime": "9",
+          "damage": "100 / 160 / 220 / 280",
+          "max_distance": "800",
+          "orb_speed": "900",
+          "radius": "300",
+          "debuff_duration": "1",
+          "damage_outgoing": "100"
+        }
+      },
+      "talentIcon": "aghanim/3"
+    },
+    "aghanim_time_attack": {
+      "name": "Time Attack",
+      "description": "The hero attacks all enemies in the selected direction, which greatly slows down.",
+      "attacks": "AMOUNT OF ATTACKS:",
+      "slow_movespeed": "MOVEMENT SLOW:",
+      "slow_attackspeed": "ATTACK SLOW:",
+      "slow_duration": "SLOW DURATION:",
+      "range": "RANGE:",
+      "values": {
+        "attacks": "1 2",
+        "slow_movespeed": "-30",
+        "slow_attackspeed": "-50",
+        "slow_duration": "3",
+        "range": "800",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilitycooldown": "9",
+        "abilitycastrange": "800"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "attacks": "AMOUNT OF ATTACKS:",
+          "slow_movespeed": "MOVEMENT SLOW:",
+          "slow_attackspeed": "ATTACK SLOW:",
+          "slow_duration": "SLOW DURATION:",
+          "range": "RANGE:"
+        },
+        "values": {
+          "attacks": "1 / 2",
+          "slow_movespeed": "30",
+          "slow_attackspeed": "50",
+          "slow_duration": "3",
+          "range": "800"
+        }
+      },
+      "talentIcon": "aghanim/9"
+    },
+    "aghanim_blast": {
+      "name": "Aghanim Blast",
+      "description": "Creates a powerful explosion around the hero that stuns enemies and casts Shard Blast on them.",
+      "radius": "RADIUS:",
+      "stun_duration": "STUN DURATION:",
+      "values": {
+        "stun_duration": "2.2",
+        "radius": "900",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilitycooldown": "18"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "stun_duration": "STUN DURATION:",
+          "radius": "RADIUS:"
+        },
+        "values": {
+          "stun_duration": "2.2",
+          "radius": "900"
+        }
+      },
+      "talentIcon": "aghanim/7"
+    }
+  },
+  "talent_affects": {
+    "aghanim_ray": {
+      "duration": [
+        4,
+        6
+      ],
+      "ray_speed": [
+        17
+      ],
+      "health_aver": [
+        19
+      ],
+      "damage": [
+        2,
+        20
+      ],
+      "damage_multiple": [
+        2
+      ]
+    },
+    "aghanim_shard": {
+      "damage": [
+        5
+      ]
     }
   },
   "characteristics": {
@@ -933,5 +1086,6 @@
     "armorphysical": "3.3",
     "baseattackspeed": "120",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Five are stronger than one"
 }

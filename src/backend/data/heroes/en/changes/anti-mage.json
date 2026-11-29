@@ -1,0 +1,361 @@
+{
+  "hero": "anti-mage",
+  "patches": [
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [
+        {
+          "parameter": "ArmorPhysical",
+          "note": "Base armor increased by 1",
+          "icon": "/icon_armor.png"
+        },
+        {
+          "parameter": "StatusHealthRegen",
+          "note": "Base health regen increased by 0.5",
+          "icon": "/health_regen.png"
+        },
+        {
+          "parameter": "MovementSpeed",
+          "note": "Movement speed increased from 310 to 315",
+          "icon": "/icon_movement_speed.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "anti-mage_persectur_custom",
+          "name": "Persecutor",
+          "image": "abilities/innate_icon.png",
+          "innate": true,
+          "description": [
+            "Attacks slow enemies based on how much mana they are missing. Min slow at 60% mana, up to max slow at 0% mana. No effect if enemy is above 60% mana. Min movement slow: 12% + 0.5% per level. Max movement slow: 24% + 1% per level. Slow duration: 0.75."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "New innate ability. Passive."
+            }
+          ]
+        },
+        {
+          "ability_id": "anti-mage_mana_break_custom",
+          "name": "Mana Break",
+          "image": "anti-mage_mana_break.webp",
+          "ability_notes": [
+            {
+              "parameter": "mana_per_hit_pct",
+              "note": "Mana Break now also burns 0.9%/1.35%/1.8%/2.25% of max mana per hit"
+            },
+            {
+              "parameter": "move_slow",
+              "note": "Mana Break no longer slows movement by 25%/30%/35%/40%"
+            },
+            {
+              "parameter": "percent_damage_per_burn",
+              "note": "Mana Break damage per mana burned increased from 50% to 60%"
+            },
+            {
+              "parameter": "mana_per_hit",
+              "note": "Mana Break mana burned per hit changed from 20/29/38/47 to 25/30/35/40"
+            }
+          ]
+        },
+        {
+          "ability_id": "anti-mage_blink_custom",
+          "name": "Blink",
+          "image": "anti-mage_blink.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Blink mana cost increased from 45 to 65/60/55/50"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Blink cooldown increased from 14/12/10/8s to 15.75/13.5/11.25/9s"
+            },
+            {
+              "parameter": "AbilityCastRange",
+              "note": "Blink cast range increased from 700/800/900/1000 to 875/950/1025/1100"
+            }
+          ]
+        },
+        {
+          "ability_id": "anti-mage_counterspell_custom",
+          "name": "Counterspell",
+          "image": "anti-mage_counterspell.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Counterspell cooldown changed from 15/13/11/9s to 30/22/14/6s"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Counterspell mana cost increased from 45 to 50"
+            },
+            {
+              "parameter": "magic_resistance",
+              "note": "Counterspell Magic Resistance bonus changed from 15%/20%/25%/30% to 14%/21%/28%/35%"
+            },
+            {
+              "parameter": "duration",
+              "note": "Counterspell duration increased from 1.2s to 1.3s"
+            }
+          ]
+        },
+        {
+          "ability_id": "anti-mage_mana_void_custom",
+          "name": "Mana Void",
+          "image": "anti-mage_mana_void.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana Void mana cost decreased from 100/200/300 to 100/150/200"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Mana Void cooldown increased from 70s to 100/85/70s"
+            },
+            {
+              "parameter": "mana_void_damage_per_mana",
+              "note": "Mana Void damage per point of missing mana changed from 0.8/0.95/1.1 to 1"
+            },
+            {
+              "parameter": "mana_void_aoe_radius",
+              "note": "Mana Void radius decreased from 500 to 400/450/500"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_anti-mage_4",
+            "image": "anti-mage_4.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "«Strength: 5/10/15» replaced with «Increases minimum mana threshold of Persecutor: 10%/20%/30%. Increases movement slow of Persecutor: 2%/4%/6%»"
+              }
+            ],
+            "talent_text": "Increases minimum mana threshold of Persecutor: 10%/20%/30%\n\nIncreases movement slow of Persecutor: 2%/4%/6%"
+          },
+          {
+            "talent_id": "modifier_anti-mage_1",
+            "image": "anti-mage_1.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "«Mana Break can be activated. The hero attacks all nearby enemies. Radius: 200/400. Cooldown: 11 sec» replaced with «Strength: 5/10/15»"
+              }
+            ],
+            "talent_text": "Strength: 5/10/15"
+          },
+          {
+            "talent_id": "modifier_anti-mage_5",
+            "image": "anti-mage_5.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "«Mana Burn Damage Increase Mana Break: 25%/50%» replaced with «Mana Break can be activated. The hero attacks all nearby enemies. Radius: 200/400. Cooldown: 15 sec»"
+              }
+            ],
+            "talent_text": "Mana Break can be activated.\n\nThe hero attacks all nearby enemies.\n\nRadius: 200/400\nCooldown: 15 sec."
+          },
+          {
+            "talent_id": "modifier_anti-mage_2",
+            "image": "anti-mage_2.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "«Mana Break Increase Mana Burn: 18/36» replaced with «Increases damage from burned mana of Mana Break: 20%/40%»"
+              }
+            ],
+            "talent_text": "Increases damage from burned mana of Mana Break: 20%/40%"
+          },
+          {
+            "talent_id": "modifier_anti-mage_3",
+            "image": "anti-mage_3.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "«The Mana Break slow starts at 20%/40%/60% of the Enemy's Mana» replaced with «Mana Break Increase Mana Burn: 12/24»"
+              },
+              {
+                "parameter": "talent_requires",
+                "note": "No longer requires upgrading other talents"
+              }
+            ],
+            "talent_text": "Mana Break Increase Mana Burn: 12/24"
+          },
+          {
+            "talent_id": "modifier_anti-mage_7",
+            "image": "anti-mage_7.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Attack speed is now increased by 1 for every 3 Strength instead of 2"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>You cannot use active abilities of items, only toggled ones.</font></b>\n\nCounterspell becomes a Passive Ability and triggers automatically.\n\nIncrease Attack Speed by 1 for every 3 Strength."
+          }
+        ],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_anti-mage_16",
+            "image": "anti-mage_16.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "«Burned mana from Mana Break increases your current and maximum mana. Duration: 6/12/18 sec» replaced with «Removes Mana Break. Each attack increases current and maximum mana: 30/45/60. Duration: 10/15/20 sec»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Removes Mana Break. </font></b>\n\nDamage: 2% of Current Mana\n\nEach attack increases Current and Maximum Mana: 30/45/60\n\nDuration: 10/15/20 sec."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.07",
+      "patch_number": "1.07",
+      "patch_name": "1.07",
+      "patch_timestamp": 1758974400,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_anti-mage_5",
+            "image": "anti-mage_5.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "Activated Mana Break cooldown increased from 9s to 11s"
+              }
+            ],
+            "talent_text": "Mana Break can be activated.\n\nThe hero attacks all nearby enemies.\n\nRadius: 200/400\nCooldown: 11 sec."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_anti-mage_9",
+            "image": "anti-mage_9.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "«Counterspell passively reduces enemy spell damage. Spell Damage Reduction: 5%/10%. Radius: 900» replaced with «Blink Cast Range Increase: 100/200»"
+              }
+            ],
+            "talent_text": "Increased Blink Cast Range: 100/200"
+          },
+          {
+            "talent_id": "modifier_anti-mage_10",
+            "image": "anti-mage_10.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "No longer requires upgrading other talents"
+              }
+            ],
+            "talent_text": "Counterspell Passively Reduces Spell Damage from opponents.\n\nSpell Damage Reduction: 10%/20%\nRadius: 300"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_anti-mage_18",
+            "image": "anti-mage_18.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "Attack speed bonus increased from 7/14/21 to 10/20/30"
+              },
+              {
+                "note": "Attack damage taken reduction at full mana decreased from 7%/14%/21% to 5%/10%/15%"
+              }
+            ],
+            "talent_text": "Attack Speed: 10/20/30\n\nIf the hero has Maximum Mana:\nReduces Incoming Attack Damage: 5%/10%/15%"
+          },
+          {
+            "talent_id": "modifier_anti-mage_15",
+            "image": "anti-mage_15.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "«Mana Loss Reduction: 18%/36%. Health: 125/250. Mana: 125/250» replaced with «Blink restores Health: 10%/20% of Current Mana»"
+              }
+            ],
+            "talent_text": "Blink restores Health: 10%/20% of Current Mana"
+          },
+          {
+            "talent_id": "modifier_anti-mage_17",
+            "image": "anti-mage_17.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "«Blink Restores Health: 8%/16% of Current Mana» replaced with «Mana Loss Reduction: 18%/36%. Health: 125/250. Mana: 125/250»"
+              }
+            ],
+            "talent_text": "Mana Loss Reduction: 18%/36%\n\nHealth: 125/250\n\nMana: 125/250"
+          },
+          {
+            "talent_id": "modifier_anti-mage_20",
+            "image": "anti-mage_20.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "Spell immunity duration after Blink increased from 0.1s to 0.3s"
+              }
+            ],
+            "talent_text": "Basic Dispel and Magic Immunity after Blink: 0.3 sec."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_anti-mage_1",
+            "image": "anti-mage_1.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Counterspell no longer reflects spells"
+              },
+              {
+                "parameter": null,
+                "note": "Strength decreased from 6/12/18 to 5/10/15"
+              }
+            ],
+            "talent_text": "Strength: 5/10/15"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_anti-mage_14",
+            "image": "anti-mage_14.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Outgoing damage increase for all illusions decreased from 20% to 15%"
+              }
+            ],
+            "talent_text": "Increasing Outgoing Damage of all Illusions: 15%"
+          }
+        ],
+        "intelligence": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "hero": "kunkka",
+  "patches": [
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "kunkka_admirals_rum_custom",
+          "name": "Admiral's Rum",
+          "image": "kunkka_admirals_rum.webp",
+          "innate": true,
+          "description": [
+            "Если урон от героя, постройки или Рошана опускает здоровье владельца способности ниже 65%, он окатывает себя адмиральским ромом, отчего передвигается быстрее, а 18% получаемого им урона наносится с задержкой в 5 сек. Доп. скорость передвижения: 7,75% + 0,25% за уровень. Перезарядка: 50,5 - 0,5 за уровень."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Новая врождённая способность. Пассивная."
+            }
+          ]
+        },
+        {
+          "ability_id": "kunkka_torrent_custom",
+          "name": "Torrent",
+          "image": "kunkka_torrent.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 18/17/16/15 до 16/14/12/10 секунд"
+            },
+            {
+              "parameter": "radius",
+              "note": "Радиус увеличен с 225 до 250"
+            },
+            {
+              "parameter": "slow_duration",
+              "note": "Длительность замедления увеличена с 1/1,5/2/2,5 до 1/2/3/4 секунд"
+            },
+            {
+              "parameter": "stun_duration",
+              "note": "Длительность оглушения уменьшена с 1,6 до 1,4 секунды"
+            },
+            {
+              "parameter": "torrent_damage",
+              "note": "Урон увеличен с 80/160/240/320 до 110/180/250/320"
+            }
+          ]
+        },
+        {
+          "ability_id": "kunkka_tidebringer_custom",
+          "name": "Tidebringer",
+          "image": "kunkka_tidebringer.webp",
+          "ability_notes": [
+            {
+              "parameter": "cleave_distance",
+              "note": "Дальность прорубания уменьшена с 650/800/950/1100 до 650/775/900/1025"
+            },
+            {
+              "parameter": "damage_bonus",
+              "note": "Дополнительный урон увеличен с 30/60/90/120 до 35/70/105/140"
+            }
+          ]
+        },
+        {
+          "ability_id": "kunkka_x_marks_the_spot_custom",
+          "name": "X Marks the Spot",
+          "image": "kunkka_x_marks_the_spot.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 30/24/18/12 до 24/20/16/12 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "kunkka_ghostship_custom",
+          "name": "Ghostship",
+          "image": "kunkka_ghostship.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка увеличена с 80/70/60 до 90/80/70 секунд"
+            },
+            {
+              "parameter": "rum_factor",
+              "note": "Ром от Admiral's Rum теперь действует на задетых кораблём союзников в 2 раза сильнее"
+            },
+            {
+              "parameter": "damage",
+              "note": "Урон уменьшен с 400/500/600 до 350/475/600"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_kunkka_16",
+            "image": "kunkka_16.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Урон Tidal Wave изменён со 100 + 80%/160%/240% от интеллекта на 160"
+              },
+              {
+                "note": "Перезарядка Tidal Wave увеличена с 12 до 15 секунд"
+              }
+            ],
+            "talent_text": "Новая Активная Способность: Tidal Wave\n\nГерой выпускает из-за себя приливную волну, которая наносит врагам Магический Урон и толкает их в выбранном направлении, не давая им атаковать.\n\nУрон: 160\nДальность Толчка: 600\nВремя Перезарядки: 15 сек.\nЗатраты Маны: 75"
+          },
+          {
+            "talent_id": "modifier_kunkka_19",
+            "image": "kunkka_19.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "«Tidebringer отталкивает задетые цели: 250/500. Урон от Заклинаний: 8%/16%» заменено на «Увеличение Урона Tidal Wave: 100%/200%/300% от Интеллекта»"
+              },
+              {
+                "parameter": "talent_requires",
+                "note": "Теперь требует прокачки «Талант 1»"
+              }
+            ],
+            "talent_text": "Увеличение Урона Tidal Wave: 100%/200%/300% от Интеллекта"
+          },
+          {
+            "talent_id": "modifier_kunkka_18",
+            "image": "kunkka_18.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Бонус к броне изменён с 6/12 на 3/6/9"
+              },
+              {
+                "note": "Теперь также даёт 5%/10%/15% к урону от заклинаний"
+              }
+            ],
+            "talent_text": "Броня: 3/6/9\n\nУрон от Заклинаний: 5%/10%/15%"
+          },
+          {
+            "talent_id": "modifier_kunkka_20",
+            "image": "kunkka_20.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Уменьшение Времени Перезарядки X Marks the Spot: 2/4 сек. Интеллект: 10/20» заменено на «Ghostship даёт 3 залпа из пушек с каждого борта, нанося 80% урона от способности врагам, сквозь которых пролетели ядра»"
+              }
+            ],
+            "talent_text": "Ghostship даёт 3 залпа из пушек с каждого борта, нанося 80% урона от способности врагам, сквозь которых пролетели ядра."
+          },
+          {
+            "talent_id": "modifier_kunkka_17",
+            "image": "kunkka_17.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Теперь Ghostship запускает в то же место дополнительно 1/2 корабля, а не 3, а интервал между кораблями уменьшен с 3,5 до 2,5 секунды"
+              }
+            ],
+            "talent_text": "Ghostship запускает в одно и то же место дополнительно 1/2 корабля с интервалом 2.5 сек."
+          },
+          {
+            "talent_id": "modifier_kunkka_21",
+            "image": "kunkka_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "«Новая Пассивная Способность: Damn Good Rum. Использование любого заклинания накладывает на героя положительный эффект, который увеличивает скорость передвижения и урон от заклинаний. Скорость Передвижения: 20%. Урон от Заклинаний: 40%. Длительность: 3 сек» заменено на «Admiral's Rum увеличивает Урон от Заклинаний: 30%»"
+              }
+            ],
+            "talent_text": "Admiral's Rum увеличивает Урон от Заклинаний: 30%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.08",
+      "patch_number": "1.08",
+      "patch_name": "1.08",
+      "patch_timestamp": 1762776000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_kunkka_4",
+            "image": "kunkka_4.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "«Увеличение Урона Torrent: 80%/120%/160% от Восстановления Здоровья» заменено на «Увеличение Урона Tidebringer: 120%/180%/240% от Восстановления Здоровья»"
+              }
+            ],
+            "talent_text": "Увеличение Урона Tidebringer: 120%/180%/240% от Восстановления Здоровья"
+          },
+          {
+            "talent_id": "modifier_kunkka_2",
+            "image": "kunkka_2.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Увеличение Урона Tidebringer: 80%/120%/160% от Восстановления Здоровья» заменено на «Увеличение Урона Torrent: 80%/120%/160% от Восстановления Здоровья»"
+              }
+            ],
+            "talent_text": "Увеличение Урона Torrent: 80%/120%/160% от Восстановления Здоровья"
+          },
+          {
+            "talent_id": "modifier_kunkka_5",
+            "image": "kunkka_5.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Расход маны Torrent Storm уменьшен с 250 до 100"
+              },
+              {
+                "note": "Перезарядка Torrent Storm уменьшена с 70 до 60 секунд"
+              }
+            ],
+            "talent_text": "Новая Активная Способность: Torrent Storm\n\nПрименяет способность Torrent в случайной области вокруг владельца каждые 0.3 сек.\n\nРадиус действия: 1100\nДлительность: 5 сек.\nЗатраты Маны: 100\nВремя Перезарядки: 60 сек."
+          },
+          {
+            "talent_id": "modifier_kunkka_7",
+            "image": "kunkka_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Усиление восстановления здоровья в луже Torrent усилено с 70% до 80%"
+              }
+            ],
+            "talent_text": "Увеличение Радиуса Torrent: 80\n\nTorrent оставляет на земле небольшую лужу в которой союзные существа имеют Усиление Восстановления Здоровья: 80%\n\nДлительность Лужи: 5 сек."
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.05",
+      "patch_number": "1.05",
+      "patch_name": "1.05",
+      "patch_timestamp": 1753963200,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_kunkka_2",
+            "image": "kunkka_2.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Увеличение урона Torrent усилено с 40%/80%/120% до 80%/120%/160% от восстановления здоровья"
+              }
+            ],
+            "talent_text": "Увеличение Урона Torrent: 80%/120%/160% от Восстановления Здоровья"
+          },
+          {
+            "talent_id": "modifier_kunkka_4",
+            "image": "kunkka_4.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Увеличение урона Tidebringer усилено с 40%/80%/120% до 80%/120%/160% от восстановления здоровья"
+              }
+            ],
+            "talent_text": "Увеличение Урона Tidebringer: 80%/120%/160% от Восстановления Здоровья"
+          },
+          {
+            "talent_id": "modifier_kunkka_7",
+            "image": "kunkka_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Усиление восстановления здоровья в луже Torrent усилено с 50% до 70%"
+              }
+            ],
+            "talent_text": "Увеличение Радиуса Torrent: 80\n\nTorrent оставляет на земле небольшую лужу в которой союзные существа имеют Усиление Восстановления Здоровья: 70%\n\nДлительность Лужи: 5 сек."
+          }
+        ],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_kunkka_19",
+            "image": "kunkka_19.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "«X Marks the Spot применяется моментально. X Marks the Spot каждую секунду Исцеляет союзников или наносит Магический Урон противникам: 30%/45%/60% от Преодолённого Расстояния» заменено на «Tidebringer отталкивает задетые цели: 250/500. Урон от Заклинаний: 8%/16%»"
+              }
+            ],
+            "talent_text": "Tidebringer отталкивает задетые цели: 250/500\n\nУрон от Заклинаний: 8%/16%"
+          },
+          {
+            "talent_id": "modifier_kunkka_15",
+            "image": "kunkka_15.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "«Tidebringer отталкивает задетые цели на 225/450. Урон от Заклинаний: 8%/16%» заменено на «X Marks the Spot применяется моментально. X Marks the Spot каждую секунду Исцеляет союзников или наносит Магический Урон противникам: 30%/45%/60% от Преодолённого Расстояния»"
+              }
+            ],
+            "talent_text": "X Marks the Spot применяется моментально.\n\nX Marks the Spot каждую секунду Исцеляет союзников или наносит Магический Урон противникам: 30%/45%/60% от Преодолённого Расстояния."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.03",
+      "patch_number": "1.03",
+      "patch_name": "1.03",
+      "patch_timestamp": 1748174400,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "kunkka_x_marks_the_spot_custom",
+          "name": "X Marks the Spot",
+          "image": "kunkka_x_marks_the_spot.webp",
+          "ability_notes": [
+            {
+              "parameter": "duration",
+              "note": "Задержка для врагов уменьшена с 4 до 3 секунд"
+            },
+            {
+              "parameter": "allied_duration",
+              "note": "Задержка для союзников уменьшена с 8 до 6 секунд"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.02",
+      "patch_number": "1.02",
+      "patch_name": "1.02",
+      "patch_timestamp": 1746446400,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "kunkka_torrent_custom",
+          "name": "Torrent",
+          "image": "kunkka_torrent.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Расход маны уменьшен с 100 до 90"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    }
+  ]
+}

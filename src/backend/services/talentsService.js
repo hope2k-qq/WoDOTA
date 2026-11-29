@@ -7,20 +7,29 @@ let herotalents = null;
 
 const filePath2 = path.join(__dirname, '../assets', 'talents_list.lua');
 
+const findLuaTable = (parsed, name) => {
+    for (const node of parsed.body) {
+        const variables = node.type === 'LocalStatement' || node.type === 'AssignmentStatement'
+            ? node.variables
+            : [];
+
+        const found = variables.some(variable => (
+            variable.name === name
+            || (variable.type === 'MemberExpression' && variable.identifier
+                && variable.identifier.name === name)
+        ));
+
+        if (found) return node.init[0];
+    }
+
+    return null;
+};
+
 const loadHeroTalents = () => {
     try {
         const data = fs.readFileSync(filePath2, 'utf8');
-        const parsedLua = luaparse.parse(data);
 
-        parsedLua.body.forEach(node => {
-            if (node.type === 'LocalStatement') {
-                node.variables.forEach(variable => {
-                    if (variable.name === 'herotalents') {
-                        herotalents = node.init[0];
-                    }
-                });
-            }
-        });
+        herotalents = findLuaTable(luaparse.parse(data), 'herotalents');
 
         if (!herotalents) {
             throw new Error('No herotalents found in talents.lua');
@@ -103,19 +112,7 @@ const replaceWords = (input, replacements_heroes) => {
 const loadHeroTalentByName = (heroName) => {
     try {
         const data = fs.readFileSync(filePath2, 'utf8');
-        const parsedLua = luaparse.parse(data);
-
-        let herotalents = null;
-
-        parsedLua.body.forEach(node => {
-            if (node.type === 'LocalStatement') {
-                node.variables.forEach(variable => {
-                    if (variable.name === 'herotalents') {
-                        herotalents = node.init[0];
-                    }
-                });
-            }
-        });
+        const herotalents = findLuaTable(luaparse.parse(data), 'herotalents');
 
         if (!herotalents) {
             throw new Error('No herotalents found in talents.lua');

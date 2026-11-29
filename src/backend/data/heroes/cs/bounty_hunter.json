@@ -743,7 +743,8 @@
       "name": "Big Game Hunter",
       "description": "Bounty Hunter receives %kill_assist_gold_bonus_percent%%% more kill and assist gold if the dying enemy hero is Big Game. An enemy hero is considered Big Game if they are one of the top 3 net worth heroes on the enemy team.",
       "values": {
-        "kill_assist_gold_bonus_percent": "10"
+        "kill_assist_gold_bonus_percent": "10",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_innate_ui"
       },
       "valuesInfo": {
         "descriptions": {},
@@ -769,6 +770,11 @@
         "bounce_aoe": "1200",
         "slow_duration": "0.35",
         "slow": "-100",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitycastrange": "375 425 475 525",
         "abilitycooldown": "7.5",
         "abilitymanacost": "75 85 95 105"
@@ -783,7 +789,7 @@
         "values": {
           "bonus_damage": "100 / 170 / 240 / 310",
           "slow_duration": "0.35",
-          "slow": "-100",
+          "slow": "100",
           "abilitycastrange": "375 / 425 / 475 / 525"
         }
       }
@@ -797,6 +803,11 @@
       "values": {
         "bonus_damage": "70 105 140 175",
         "gold_steal": "3 5 7 9",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_autocast dota_ability_behavior_attack",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "abilityunitdamagetype": "damage_type_physical",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic dota_unit_target_building",
         "abilitycastrange": "150",
         "abilitycooldown": "9 7 5 3"
       },
@@ -830,6 +841,10 @@
         "incoming_damage": "-8 -12 -16 -20",
         "stun_duration": "1 1.2 1.4 1.6",
         "bonus_move_speed_pct": "11 14 17 20",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate dota_ability_behavior_ignore_channel",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "650",
         "abilitymanacost": "50",
         "abilitycooldown": "18 17 16 15"
@@ -845,7 +860,7 @@
         "values": {
           "duration": "20 / 25 / 30 / 35",
           "fade_time": "1 / 0.75 / 0.5 / 0.25",
-          "incoming_damage": "-8 / -12 / -16 / -20",
+          "incoming_damage": "8 / 12 / 16 / 20",
           "stun_duration": "1 / 1.2 / 1.4 / 1.6",
           "bonus_move_speed_pct": "11 / 14 / 17 / 20"
         }
@@ -872,6 +887,11 @@
         "duration": "25",
         "bonus_move_speed_pct": "0",
         "target_damage_amp": "8 12 16",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
         "abilitycastrange": "1000",
         "abilitycooldown": "12 10 8",
         "abilitymanacost": "50"
@@ -894,6 +914,35 @@
       }
     }
   },
+  "talent_abilities": {},
+  "talent_affects": {
+    "bounty_hunter_jinada": {
+      "gold_steal": [
+        17
+      ],
+      "bonus_damage": [
+        1
+      ]
+    },
+    "bounty_hunter_shuriken_toss": {
+      "bonus_damage": [
+        20
+      ]
+    },
+    "bounty_hunter_track": {
+      "bonus_gold_hero": [
+        16
+      ]
+    },
+    "bounty_hunter_wind_walk": {
+      "bonus_move_speed_pct": [
+        8
+      ],
+      "stun_duration": [
+        10
+      ]
+    }
+  },
   "characteristics": {
     "attackrange": "150",
     "attributeprimary": "DOTA_ATTRIBUTE_AGILITY",
@@ -913,5 +962,6 @@
     "armorphysical": "9.2",
     "baseattackspeed": "125",
     "attackrate": "1.5"
-  }
+  },
+  "description": "Dostává vyšší peněžní odměnu za zabíjení"
 }

@@ -1,0 +1,247 @@
+{
+  "hero": "huskar",
+  "patches": [
+    {
+      "version": "2.01",
+      "patch_number": "2.01",
+      "patch_name": "2.01",
+      "patch_timestamp": 1788823633,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_huskar_16",
+            "image": "huskar_16.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Теперь также увеличивает максимум эффектов Burning Spear до 7"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Максимум Эффектов Burning Spear: 7 </font></b>\n\nBurning Spear дополнительно поджигает случайного противника в радиусе 300 вокруг цели.\n\nУвеличение Урона от Горения Burning Spear: 5/10/15"
+          },
+          {
+            "talent_id": "modifier_huskar_18",
+            "image": "huskar_18.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Больше не увеличивает максимум эффектов Burning Spear до 7"
+              },
+              {
+                "parameter": "talent_requires",
+                "note": "Теперь требует прокачки «Талант 3»"
+              }
+            ],
+            "talent_text": "Эффекты Burning Spear обновляют время действия друг друга."
+          },
+          {
+            "talent_id": "modifier_huskar_19",
+            "image": "huskar_19.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Уменьшение сопротивления магии от Burning Spear ослаблено с 1%/2%/3% до 1%/1,5%/2%"
+              }
+            ],
+            "talent_text": "Каждый Эффект Burning Spear уменьшает Сопротивление Магии противников: 1%/1.5%/2%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [
+        {
+          "parameter": "StatusHealthRegen",
+          "note": "Базовое восстановление здоровья уменьшено на 0,25",
+          "icon": "/health_regen.png"
+        },
+        {
+          "parameter": "MovementSpeed",
+          "note": "Скорость передвижения уменьшена с 295 до 290",
+          "icon": "/icon_movement_speed.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "huskar_inner_fire_custom",
+          "name": "Inner Fire",
+          "image": "huskar_inner_fire.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage",
+              "note": "Урон изменён со 120/180/240/300 на 110/180/250/320"
+            }
+          ]
+        },
+        {
+          "ability_id": "huskar_burning_spear_custom",
+          "name": "Burning Spear",
+          "image": "huskar_burning_spear.webp",
+          "ability_notes": [
+            {
+              "parameter": "burn_damage_max_pct",
+              "note": "Теперь горение также наносит 0,25% от максимального здоровья цели"
+            },
+            {
+              "parameter": "health_cost",
+              "note": "Расход здоровья изменён с 4% от текущего здоровья на 2% от максимального здоровья"
+            }
+          ]
+        },
+        {
+          "ability_id": "huskar_berserkers_blood_custom",
+          "name": "Berserker's Blood",
+          "image": "huskar_berserkers_blood.webp",
+          "ability_notes": [
+            {
+              "parameter": "maximum_attack_speed",
+              "note": "Максимальная скорость атаки увеличена с 75/100/125/150 до 85/110/135/160"
+            },
+            {
+              "parameter": "maximum_health_regen",
+              "note": "Максимальное восстановление здоровья от силы усилено с 10%/15%/20%/25% до 12,5%/20%/27,5%/35%"
+            },
+            {
+              "parameter": "maximum_magic_resist",
+              "note": "Максимальное сопротивление магии уменьшено с 10%/15%/20%/25% до 7,5%/10%/12,5%/15%"
+            },
+            {
+              "parameter": "hp_threshold_max",
+              "note": "Порог здоровья для максимального эффекта уменьшен с 12% до 10%"
+            }
+          ]
+        },
+        {
+          "ability_id": "huskar_life_break_custom",
+          "name": "Life Break",
+          "image": "huskar_life_break.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 24/20/16 до 16/14/12 секунд"
+            },
+            {
+              "parameter": "Description",
+              "note": "В режиме Arena больше не наносит только 25% урона"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_huskar_6",
+            "image": "huskar_6.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "«Увеличение всего наносимого урона на 1% за каждое убийство вражеского героя, максимальный бонус 6%/12%/18%» заменено на «Увеличение урона Life Break по цели на 1% за каждое убийство вражеского героя, включая убийства до изучения таланта, максимальный бонус 7%/14%/21%»"
+              }
+            ],
+            "talent_text": "Увеличивает Урон Life Break по Цели на 1% за каждое Убийство вражеского героя.\n\nУбийства до изучения таланта также учитываются.\n\n<b><font color='#ff0000'>Максимальный бонус: 7%/14%/21% </font></b>"
+          },
+          {
+            "talent_id": "modifier_huskar_7",
+            "image": "huskar_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Длительность провокации от Life Break уменьшена с 4 до 3 секунд"
+              },
+              {
+                "note": "Теперь также даёт 250 к дальности применения Life Break"
+              }
+            ],
+            "talent_text": "Увеличение Дальности Применения Life Break: 250\n\nLife Break провоцирует противника.\n\nДлительность: 3 сек.\n\nУвеличивает Скорость Передвижения противников под действием Life Break до 550."
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "huskar_inner_fire_custom",
+          "name": "Inner Fire",
+          "image": "huskar_inner_fire.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCastPoint",
+              "note": "Задержка перед применением уменьшена с 0,5 до 0,35 секунды"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_huskar_2",
+            "image": "huskar_2.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Теперь также применяет обычное развеивание"
+              }
+            ],
+            "talent_text": "Berserker's Blood можно активировать.\n\nЗдоровье героя мгновенно устанавливается на отметку в 15% от Максимального Здоровья. Применяет Нормальное Развеивание.\n\nВремя Перезарядки: 30 сек."
+          },
+          {
+            "talent_id": "modifier_huskar_5",
+            "image": "huskar_5.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Теперь также даёт 25/50 к базовому урону"
+              }
+            ],
+            "talent_text": "Если Текущее Здоровье меньше 30%, то:\n\nБроня: 6/12\n\nБазовый Урон: 25/50"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_huskar_14",
+            "image": "huskar_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Лечение от расхода здоровья или маны увеличено с 30% до 100%"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Убирает Burning Spear.</font></b>\n\nСпособности и Предметы не расходуют Здоровье, а Исцеляют: 100% от Расхода Здоровья или Маны"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_huskar_21",
+            "image": "huskar_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Скорость передвижения уменьшена с 120 до 100"
+              }
+            ],
+            "talent_text": "Скорость Передвижения: 100"
+          }
+        ]
+      }
+    }
+  ]
+}

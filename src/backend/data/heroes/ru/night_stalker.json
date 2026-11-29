@@ -217,7 +217,10 @@
           "talentInfo": "#modifier_night_stalker_7",
           "level": "1",
           "imagePath": "night_stalker/7",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_night_stalker_14"
+          ]
         },
         {
           "id": "empty_20"
@@ -447,7 +450,10 @@
           "talentInfo": "#modifier_night_stalker_14",
           "level": "1",
           "imagePath": "night_stalker/14",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_night_stalker_7"
+          ]
         },
         {
           "id": "empty_20"
@@ -768,7 +774,11 @@
         "bonus_movement_speed_pct_night_custom_levelup_interval": "3",
         "bonus_movement_speed_pct_night_custom": "12",
         "bonus_attack_speed_night_custom_hero_levelup": "2",
-        "bonus_attack_speed_night_custom": "18"
+        "bonus_attack_speed_night_custom": "18",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_force_no_innate_ui dota_ability_behavior_hidden",
+        "isbreakable": "1",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_basic"
       },
       "valuesInfo": {
         "descriptions": {
@@ -808,6 +818,12 @@
         "duration_night": "1.6 2.2 2.8 3.4",
         "movespeed_slow": "-50",
         "attackspeed_slow": "-50",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "525",
         "abilitycooldown": "11 10 9 8",
         "abilitymanacost": "90 95 100 105"
@@ -824,8 +840,8 @@
           "damage": "80 / 160 / 240 / 320",
           "duration_day": "1.25",
           "duration_night": "1.6 / 2.2 / 2.8 / 3.4",
-          "movespeed_slow": "-50",
-          "attackspeed_slow": "-50"
+          "movespeed_slow": "50",
+          "attackspeed_slow": "50"
         }
       }
     },
@@ -844,6 +860,10 @@
         "radius": "375",
         "dps": "25 30 35 40",
         "tick_rate": "0.4",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunitdamagetype": "damage_type_magical",
         "abilitycooldown": "30 25 20 15",
         "abilitymanacost": "50"
       },
@@ -862,39 +882,39 @@
         }
       }
     },
-    "night_stalker_hunter_in_the_night": {
-      "name": "Hunter in the Night",
-      "description": "Ночью герой оказывается в своей стихии: он атакует и передвигается увеличенной скоростью.",
-      "scepter_description": "Увеличивает доп. скорость передвижения на %bonus_bonus_movement_speed_pct_night%%%, а доп. скорость атаки — на %bonus_bonus_attack_speed_night%. Сбрасывает перезарядки всех базовых способностей владельца, когда тот убивает вражеского героя.",
-      "shard_description": "Позволяет применить эту способность, чтобы мгновенно сожрать выбранного крипа и восстановить себе долю от максимального здоровья и маны. Днём нельзя применять на древних крипов.",
-      "facet_night_stalker_dayswap": "Герой начинает игру с первым уровнем этой способности. Увеличивает её максимальный уровень до %max_level_tooltip%-го.",
-      "lore": "Охотничье мастерство Баланара возрастает с наступлением ночи.",
-      "bonus_movement_speed_pct_night": "%ДОП. СКОРОСТЬ ПЕРЕДВИЖЕНИЯ:",
-      "bonus_attack_speed_night": "ДОП. СКОРОСТЬ АТАКИ:",
-      "shard_hp_restore_pct": "%ВОССТАНОВЛЕНИЕ ОТ МАКС. ЗДОРОВЬЯ:",
-      "shard_mana_restore_pct": "%ВОССТАНОВЛЕНИЕ ОТ МАКС. МАНЫ:",
-      "shard_cooldown": "ПЕРЕЗАРЯДКА:",
-      "shard_cast_range": "ДАЛЬНОСТЬ ПРИМЕНЕНИЯ:",
-      "bonus_movement_speed_pct_night_custom": "%СКОРОСТЬ ПЕРЕДВИЖЕНИЯ:",
-      "bonus_attack_speed_night_custom": "СКОРОСТЬ АТАКИ:",
+    "night_stalker_midnight_feast": {
+      "1": "Breakfeast",
+      "2": "Afternoon Feast",
+      "3": "Evening Feast",
+      "name": "Midnight Feast",
+      "description": "Герой излечивается, атакуя вражеских существ. Ночью эту способность можно применить на недревнего крипа, чтобы мгновенно убить его и восстановить себе часть максимального здоровья и маны.",
+      "note0": "На объём лечения от атак влияет пополнение здоровья. Атаки не по героям лечат слабее.",
+      "attack_heal": "ВАМПИРИЗМ:",
+      "hp_restore": "%ВОССТАНОВЛЕНИЕ ОТ МАКС. ЗДОРОВЬЯ:",
+      "mp_restore": "%ВОССТАНОВЛЕНИЕ ОТ МАКС. МАНЫ:",
       "values": {
-        "bonus_movement_speed_pct_night_custom_hero_levelup": "2",
-        "bonus_movement_speed_pct_night_custom_levelup_interval": "3",
-        "bonus_movement_speed_pct_night_custom": "12",
-        "bonus_attack_speed_night_custom_hero_levelup": "2",
-        "bonus_attack_speed_night_custom": "18"
+        "attack_heal": "12 16 20 24",
+        "hp_restore": "10 15 20 25",
+        "mp_restore": "10 12 14 16",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilitymanacost": "0",
+        "abilitycooldown": "39 36 33 30",
+        "abilitycastrange": "125"
       },
       "valuesInfo": {
         "descriptions": {
-          "bonus_movement_speed_pct_night_custom": "%СКОРОСТЬ ПЕРЕДВИЖЕНИЯ:",
-          "bonus_attack_speed_night_custom": "СКОРОСТЬ АТАКИ:"
+          "attack_heal": "ВАМПИРИЗМ:",
+          "hp_restore": "%ВОССТАНОВЛЕНИЕ ОТ МАКС. ЗДОРОВЬЯ:",
+          "mp_restore": "%ВОССТАНОВЛЕНИЕ ОТ МАКС. МАНЫ:"
         },
         "values": {
-          "bonus_movement_speed_pct_night_custom": "12",
-          "bonus_movement_speed_pct_night_custom_hero_levelup": "2",
-          "bonus_movement_speed_pct_night_custom_levelup_interval": "3",
-          "bonus_attack_speed_night_custom": "18",
-          "bonus_attack_speed_night_custom_hero_levelup": "2"
+          "attack_heal": "12 / 16 / 20 / 24",
+          "hp_restore": "10 / 15 / 20 / 25",
+          "mp_restore": "10 / 12 / 14 / 16"
         }
       }
     },
@@ -907,6 +927,9 @@
       "values": {
         "duration": "30",
         "bonus_damage": "50 100 150",
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "140 135 130",
         "abilitymanacost": "125 175 225"
       },
@@ -920,6 +943,155 @@
           "bonus_damage": "50 / 100 / 150"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "night_stalker_hunter_in_the_day": {
+      "name": "Hunter In The Day",
+      "description": "Днём герой оказывается в своей стихии: он атакует сильнее и передвигается с увеличенной скоростью.",
+      "movement_speed": "СКОРОСТЬ ПЕРЕДВИЖЕНИЯ:",
+      "cleave_damage": "%ПРОРУБАЮЩИЙ УРОН:",
+      "values": {
+        "movement_speed": "40 80 120",
+        "cleave_damage": "30 40 50",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_not_learnable dota_ability_behavior_force_no_innate_ui",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_basic"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "movement_speed": "СКОРОСТЬ ПЕРЕДВИЖЕНИЯ:",
+          "cleave_damage": "%ПРОРУБАЮЩИЙ УРОН:"
+        },
+        "values": {
+          "movement_speed": "40 / 80 / 120",
+          "cleave_damage": "30 / 40 / 50"
+        }
+      },
+      "talentIcon": "night_stalker/8"
+    },
+    "night_stalker_revelation": {
+      "name": "Revelation",
+      "description": "Создаёт сияющий свет, который ускоряет героя и исцеляет. Днём так же отменяет все замедления, а способность длится дольше.",
+      "heal": "ИСЦЕЛЕНИЕ:",
+      "duration_night": "ДЛИТЕЛЬНОСТЬ НОЧЬЮ:",
+      "duration_day": "ДЛИТЕЛЬНОСТЬ ДНЁМ:",
+      "movement_speed": "%СКОРОСТЬ ПЕРЕДВИЖЕНИЯ:",
+      "attack_speed": "СКОРОСТЬ АТАКИ:",
+      "values": {
+        "heal": "400",
+        "duration_night": "2",
+        "duration_day": "3",
+        "movement_speed": "20",
+        "attack_speed": "50",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilitycooldown": "12 8",
+        "abilitymanacost": "55"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "heal": "ИСЦЕЛЕНИЕ:",
+          "duration_night": "ДЛИТЕЛЬНОСТЬ НОЧЬЮ:",
+          "duration_day": "ДЛИТЕЛЬНОСТЬ ДНЁМ:",
+          "movement_speed": "%СКОРОСТЬ ПЕРЕДВИЖЕНИЯ:",
+          "attack_speed": "СКОРОСТЬ АТАКИ:"
+        },
+        "values": {
+          "heal": "400",
+          "duration_night": "2",
+          "duration_day": "3",
+          "movement_speed": "20",
+          "attack_speed": "50"
+        }
+      },
+      "talentIcon": "night_stalker/9"
+    },
+    "night_stalker_creaping_smile": {
+      "name": "Crippling Smile",
+      "description": "Герой смешит врагов рядом с собой, накладывая на них обезоруживание и нанося им периодический урон. Днём эффект длится дольше.",
+      "duration_day": "ДЛИТЕЛЬНОСТЬ ДНЁМ:",
+      "duration_night": "ДЛИТЕЛЬНОСТЬ НОЧЬЮ:",
+      "radius": "РАДИУС:",
+      "damage_per_second": "УРОН В СЕКУНДУ:",
+      "values": {
+        "duration_day": "4",
+        "duration_night": "2",
+        "radius": "375",
+        "damage_per_second": "60",
+        "tick_rate": "0.4",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilitycooldown": "15",
+        "abilitymanacost": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration_day": "ДЛИТЕЛЬНОСТЬ ДНЁМ:",
+          "duration_night": "ДЛИТЕЛЬНОСТЬ НОЧЬЮ:",
+          "radius": "РАДИУС:",
+          "damage_per_second": "УРОН В СЕКУНДУ:"
+        },
+        "values": {
+          "duration_day": "4",
+          "duration_night": "2",
+          "radius": "375",
+          "damage_per_second": "60"
+        }
+      },
+      "talentIcon": "night_stalker/11"
+    },
+    "night_stalker_day_walker": {
+      "name": "Day Walker",
+      "description": "Подавляет тьму, создавая ясный свет, раскрывая силы героя в полной мере. Он получает беспрепятственный обзор с ночным радиусом, полёт, а его атаки выжигают ману и наносят равное количество физического урона. Сбрасывает перезарядки всех остальных способностей.",
+      "duration": "ДЛИТЕЛЬНОСТЬ:",
+      "mana_purge": "ВЫЖИГАНИЕ МАНЫ:",
+      "values": {
+        "duration": "30",
+        "mana_purge": "80",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilitycooldown": "95",
+        "abilitymanacost": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "ДЛИТЕЛЬНОСТЬ:",
+          "mana_purge": "ВЫЖИГАНИЕ МАНЫ:"
+        },
+        "values": {
+          "duration": "30",
+          "mana_purge": "80"
+        }
+      },
+      "talentIcon": "night_stalker/12"
+    }
+  },
+  "talent_affects": {
+    "night_stalker_creaping_smile": {
+      "duration_day": [
+        14
+      ],
+      "damage_per_second": [
+        15,
+        19
+      ]
+    },
+    "night_stalker_crippling_fear": {
+      "duration_night": [
+        7
+      ],
+      "dps": [
+        15,
+        19
+      ]
+    },
+    "night_stalker_revelation": {
+      "duration_day": [
+        14
+      ]
+    },
+    "night_stalker_void": {
+      "duration_night": [
+        7
+      ]
     }
   },
   "characteristics": {
@@ -941,5 +1113,6 @@
     "armorphysical": "5.3",
     "baseattackspeed": "120",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Становится сильнее под покровом ночи"
 }

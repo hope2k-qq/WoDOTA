@@ -1,0 +1,458 @@
+{
+  "hero": "juggernaut",
+  "patches": [
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [
+        {
+          "parameter": "MovementSpeed",
+          "note": "Movement speed increased from 300 to 305",
+          "icon": "/icon_movement_speed.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "juggernaut_bladeform",
+          "name": "Bladeform",
+          "image": "abilities/innate_icon.png",
+          "innate": true,
+          "description": [
+            "Juggernaut gains a stack of Bladeform every 2s that Juggernaut does not take damage. Each stack grants bonus base Agility and Movement Speed. Stacks fade after 2s upon taking any damage. Max stacks: 10. Base agility per stack: 1.5% + 0.03% per level. Movement speed per stack: 1%. Linger duration: 2."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "New innate ability. Passive."
+            }
+          ]
+        },
+        {
+          "ability_id": "juggernaut_blade_fury_custom",
+          "name": "Blade Fury",
+          "image": "juggernaut_blade_fury.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown decreased from 36/30/24/18s to 30/26/22/18s"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana cost increased from 120/110/100/90 to 120"
+            },
+            {
+              "parameter": "blade_fury_damage",
+              "note": "Damage per second increased from 80/110/140/170 to 85/115/145/175"
+            }
+          ]
+        },
+        {
+          "ability_id": "juggernaut_healing_ward_custom",
+          "name": "Healing Ward",
+          "image": "juggernaut_healing_ward.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana cost changed from 140/130/120/110 to 120"
+            },
+            {
+              "parameter": "healing_ward_heal_amount",
+              "note": "Healing per second increased from 1.4%/1.8%/2.2%/2.6% to 1.5%/2.25%/3%/3.75% of max health"
+            },
+            {
+              "parameter": "duration",
+              "note": "Duration decreased from 25s to 18s"
+            }
+          ]
+        },
+        {
+          "ability_id": "juggernaut_blade_dance_custom",
+          "name": "Blade Dance",
+          "image": "juggernaut_blade_dance.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "Can now also deal critical damage with Blade Fury"
+            },
+            {
+              "parameter": "blade_dance_crit_mult",
+              "note": "Critical damage increased from 130%/140%/150%/160% to 130%/145%/160%/175%"
+            }
+          ]
+        },
+        {
+          "ability_id": "juggernaut_omni_slash_custom",
+          "name": "Omnislash",
+          "image": "juggernaut_omni_slash.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown increased from 120/110/100s to 120s"
+            },
+            {
+              "parameter": "AbilityCastRange",
+              "note": "Cast range increased from 350 to 450"
+            },
+            {
+              "parameter": "duration",
+              "note": "Duration increased from 2.5s to 2.5/2.75/3s"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_juggernaut_14",
+            "image": "juggernaut_14.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Swift Slash mana cost increased from 125 to 150"
+              },
+              {
+                "note": "Swift Slash cast range decreased from 550 to 450"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Removes Blade Fury. </font></b>\n\nNew Active Ability: Swift Slash\n\nPerforms a short version of Omnislash lasting 1 sec.\n\nCooldown: 25 sec.\nMana Cost: 150\nCast Range: 450"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_juggernaut_18",
+            "image": "juggernaut_18.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "«Using Blade Fury grants the hero a Barrier that absorbs all damage. Barrier Strength: 8% of Maximum Mana. While under Blade Fury, the hero performs an attack on the nearest target every 1 sec» replaced with «Increase Blade Fury Damage: 10%/20%/30% of Intellect»"
+              }
+            ],
+            "talent_text": "Increase Blade Fury Damage: 10%/20%/30% of Intellect"
+          },
+          {
+            "talent_id": "modifier_juggernaut_19",
+            "image": "juggernaut_19.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "«Blade Fury does not provide Strong Dispel at the end. Blade Fury cooldown finishes instantly if you did not take health damage during Blade Fury» replaced with «Blade Fury Radius Increase: 50/100»"
+              }
+            ],
+            "talent_text": "Blade Fury Radius Increase: 50/100"
+          },
+          {
+            "talent_id": "modifier_juggernaut_21",
+            "image": "juggernaut_21.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "«Increase Blade Fury Damage: 10%/20%/30% of Intellect» replaced with «Using Blade Fury grants the hero a Barrier that absorbs all damage. Barrier Strength: 8% of Maximum Mana. While under Blade Fury, the hero performs an attack on the nearest target every 1 sec»"
+              }
+            ],
+            "talent_text": "Using Blade Fury grants the hero a Barrier that absorbs all damage.\n\nBarrier Strength: 8% of Maximum Mana\n\nWhile under Blade Fury, the hero performs an attack on the nearest target every 1 sec."
+          },
+          {
+            "talent_id": "modifier_juggernaut_17",
+            "image": "juggernaut_17.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "«Increase Blade Fury Range: 75/150» replaced with «Blade Fury does not provide Strong Dispel at the end. Blade Fury cooldown finishes instantly if you did not take health damage during Blade Fury»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Blade Fury does not provide Strong Dispel at the end. </font></b>\n\nBlade Fury cooldown finishes instantly if you did not take health damage during Blade Fury."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.08",
+      "patch_number": "1.08",
+      "patch_name": "1.08",
+      "patch_timestamp": 1762776000,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "juggernaut_omni_slash_custom",
+          "name": "Omnislash",
+          "image": "juggernaut_omni_slash.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown increased from 100s to 120/110/100s"
+            },
+            {
+              "parameter": "duration",
+              "note": "Duration decreased from 2.5/2.75/3s to 2.5s"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_juggernaut_21",
+            "image": "juggernaut_21.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "Blade Fury shield strength decreased from 9% to 8% of max mana"
+              }
+            ],
+            "talent_text": "Using Blade Fury grants the hero a Barrier that absorbs all damage.\n\nBarrier Strength: 8% of Maximum Mana\n\nWhile under Blade Fury, the hero performs an attack on the nearest target every 1 sec."
+          },
+          {
+            "talent_id": "modifier_juggernaut_18",
+            "image": "juggernaut_18.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Blade Fury damage bonus decreased from 15%/30%/45% to 10%/20%/30% of Intelligence"
+              }
+            ],
+            "talent_text": "Increase Blade Fury Damage: 10%/20%/30% of Intellect"
+          },
+          {
+            "talent_id": "modifier_juggernaut_16",
+            "image": "juggernaut_16.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "Blade Fury movement speed bonus decreased from 30/60/90 to 25/50/75"
+              }
+            ],
+            "talent_text": "Blade Fury Increases Movement Speed: 25/50/75\n\nBlade Fury Slows Enemies: 5%/10%/15%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.07",
+      "patch_number": "1.07",
+      "patch_name": "1.07",
+      "patch_timestamp": 1758974400,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "juggernaut_blade_dance_custom",
+          "name": "Blade Dance",
+          "image": "juggernaut_blade_dance.webp",
+          "ability_notes": [
+            {
+              "parameter": "blade_dance_crit_chance",
+              "note": "Critical strike chance increased from 20%/25%/30%/35% to 35%"
+            },
+            {
+              "parameter": "blade_dance_crit_mult",
+              "note": "Critical damage decreased from 180% to 130%/140%/150%/160%"
+            }
+          ]
+        },
+        {
+          "ability_id": "juggernaut_omni_slash_custom",
+          "name": "Omnislash",
+          "image": "juggernaut_omni_slash.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown increased from 80s to 100s"
+            },
+            {
+              "parameter": "bonus_damage",
+              "note": "Bonus damage increased from 20/25/30 to 25/30/35"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_juggernaut_4",
+            "image": "juggernaut_4.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Wind Ward attack speed change increased from 30/60 to 40/80"
+              },
+              {
+                "note": "Wind Ward destruction attack speed change increased from 120/240 to 160/320"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Totem.\n\nRemoves Blade Dance.</font></b>\n\nNew Active Ability: Wind Ward\n\nSummons a totem that increases allies' attack speed and decreases enemies' attack speed. Moves at a speed of 325. Upon destruction grants an enhanced effect for 2 sec. Lasts 25 sec.\n\nAttack Speed Change: 40/80\nAttack Speed Change on Destruction: 160/320\nRadius: 400\nAttacks to Destroy: 1"
+          }
+        ],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_juggernaut_17",
+            "image": "juggernaut_17.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Blade Fury no longer applies a strong dispel when it ends"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Blade Fury does not provide Strong Dispel at the end. </font></b>\n\nBlade Fury cooldown finishes instantly if you did not take health damage during Blade Fury."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.06b",
+      "patch_number": "1.06b",
+      "patch_name": "1.06b",
+      "patch_timestamp": 1757592000,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "juggernaut_omni_slash_custom",
+          "name": "Omnislash",
+          "image": "juggernaut_omni_slash.webp",
+          "ability_notes": [
+            {
+              "parameter": "duration",
+              "note": "Duration increased from 2.5s to 2.5/2.75/3s"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.05b",
+      "patch_number": "1.05b",
+      "patch_name": "1.05b",
+      "patch_timestamp": 1754654400,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_juggernaut_2",
+            "image": "juggernaut_2.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "Fire Ward damage per second increased from 50 + 15%/30% to 80 + 40%/60%/80% of Strength"
+              },
+              {
+                "note": "Fire Ward destruction damage changed from 150 + 150%/300% to 160 + 160%/240%/320% of Strength"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Totem.\n\nRemoves Blade Fury.</font></b>\n\nNew Active Ability: Fire Ward\n\nSummons a totem that deals magical damage to nearby enemies and moves at a speed of 325. Explodes upon destruction. Lasts 25 sec.\n\nDamage per Second: 80 + 40%/60%/80% of Strength\nExplosion Damage: 160 + 160%/240%/320% of Strength\nRadius: 400\nHits to Destroy: 1"
+          },
+          {
+            "talent_id": "modifier_juggernaut_3",
+            "image": "juggernaut_3.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "All bonuses now take one talent point instead of two: totems move at the hero speed right away"
+              }
+            ],
+            "talent_text": "Mana Cost Reduction for Totem Creation: 100%\n\nTotem Movement Speed equals Hero's Movement Speed."
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.03",
+      "patch_number": "1.03",
+      "patch_name": "1.03",
+      "patch_timestamp": 1748174400,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "juggernaut_blade_fury_custom",
+          "name": "Blade Fury",
+          "image": "juggernaut_blade_fury.webp",
+          "ability_notes": [
+            {
+              "parameter": "blade_fury_damage",
+              "note": "Damage changed from 45/50/55/60 per hit at an interval based on attack speed to 80/110/140/170 per second"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_juggernaut_18",
+            "image": "juggernaut_18.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Blade Fury damage increase raised from 6%/9%/12% to 15%/30%/45% of Intelligence"
+              }
+            ],
+            "talent_text": "Increase Blade Fury Damage: 15%/30%/45% of Intellect"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_juggernaut_2",
+            "image": "juggernaut_2.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Fire Ward base damage per second increased from 40 to 50 (+ 15%/30% of Strength)"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Removes Blade Fury.</font></b>\n\nNew Active Ability: Fire Ward\n\nSummons a Fire Ward that deals magic damage to nearby enemies and moving at a speed of 325. Explodes when destroyed. Duration 25 seconds.\n\nDamage per Second: 50 + 15%/30% of Strength\nDamage on Destroy: 150 + 150%/300% of Strength\nRadius: 400\nHit to Destroy: 1"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_juggernaut_12",
+            "image": "juggernaut_12.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "«Blade Dance Attacks have Lifesteal: 7%/14%/21%» replaced with «Blade Dance Critical Damage Increase: 10%/20%/30%»"
+              }
+            ],
+            "talent_text": "Blade Dance Critical Damage Increase: 10%/20%/30%"
+          },
+          {
+            "talent_id": "modifier_juggernaut_14",
+            "image": "juggernaut_14.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Swift Slash cooldown increased from 18s to 25s"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Removes Blade Fury.</font></b>\n\nNew Active Ability: Swift Slash\n\nPerforms a short Omnislash for 1 seconds.\n\nCooldown: 25 seconds"
+          }
+        ],
+        "intelligence": []
+      }
+    }
+  ]
+}

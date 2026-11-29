@@ -1,0 +1,450 @@
+{
+  "hero": "io",
+  "patches": [
+    {
+      "version": "2.01",
+      "patch_number": "2.01",
+      "patch_name": "2.01",
+      "patch_timestamp": 1788823633,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_io_2",
+            "image": "io_2.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "Health regen decreased from 8/16 to 5/10"
+              }
+            ],
+            "talent_text": "Tether connection works on all affected enemies.\n\nHealth Regeneration: 5/10"
+          },
+          {
+            "talent_id": "modifier_io_4",
+            "image": "io_4.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Health restoration decreased from 6%/12%/18% to 5%/10%/15%"
+              }
+            ],
+            "talent_text": "Health Restoration: 5%/10%/15%"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_io_11",
+            "image": "io_11.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "Proc chance decreased from 20%/40% to 15%/30%"
+              }
+            ],
+            "talent_text": "Attacks by the Hero and their Controlled Units have a 15%/30% chance to create an explosion that deals 50 Magical Damage.\n\nRadius: 250"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_io_18",
+            "image": "io_18.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Spirit area duration decreased from 12 to 9 seconds"
+              }
+            ],
+            "talent_text": "Relocate creates a Spirit Zone at the destination point. Enemies entering it are silenced.\n\nSilence Duration: 3 sec.\nRadius: 650\nZone Duration: 9 sec.\n\nCooldown per target: 6 sec."
+          },
+          {
+            "talent_id": "modifier_io_19",
+            "image": "io_19.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "Total damage amplification decreased from 10%/20%/30% to 8%/16%/24%"
+              }
+            ],
+            "talent_text": "Total Damage dealt by the hero and allied heroes in the Spirit Zone is increased by: 8%/16%/24%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "io_equilibrium",
+          "name": "Equilibrium",
+          "image": "io_equilibrium.webp",
+          "innate": true,
+          "description": [
+            "Io gains outgoing damage amplification the closer it is to full health, and Health Restoration and Healing Amplification the closer it is to zero health. Max damage amp: 2% + 0.2% per level. Max heal amp: 2% + 0.2% per level."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "New innate ability. Passive."
+            }
+          ]
+        },
+        {
+          "ability_id": "io_tether_custom",
+          "name": "Tether",
+          "image": "io_tether.webp",
+          "ability_notes": [
+            {
+              "parameter": "tether_heal_amp",
+              "note": "Transferred health and mana decreased from 60%/80%/100%/120% to 55%/75%/95%/115%"
+            },
+            {
+              "parameter": "slow",
+              "note": "Enemy movement and attack slow increased from 10%/20%/30%/40% to 15%/30%/45%/60%"
+            }
+          ]
+        },
+        {
+          "ability_id": "io_spirits_custom",
+          "name": "Spirits",
+          "image": "io_spirits.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityDuration",
+              "note": "Duration decreased from 19s to 15s"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana cost decreased from 100/110/120/130 to 90/100/110/120"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown decreased from 26/24/22/20s to 15s"
+            }
+          ]
+        },
+        {
+          "ability_id": "io_overcharge_custom",
+          "name": "Overcharge",
+          "image": "io_overcharge.webp",
+          "ability_notes": [
+            {
+              "parameter": "bonus_attack_speed",
+              "note": "Now grants 35/60/85/110 attack speed"
+            },
+            {
+              "parameter": "bonus_spell_amp",
+              "note": "Now grants 8%/10%/12%/14% spell damage"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_io_3",
+            "image": "io_3.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "«Overcharge grants 3/6 armor and 7%/14% magic resistance to both the owner and the tethered ally» replaced with «On cast, Overcharge reduces the attributes of the enemy linked by Tether by 50%/100% of this ability bonuses»"
+              },
+              {
+                "parameter": "talent_requires",
+                "note": "Now requires upgrading «Talent 2»"
+              }
+            ],
+            "talent_text": "Overcharge reduces the attributes of the enemy linked by Tether on activation by 50%/100% of this ability's bonuses."
+          },
+          {
+            "talent_id": "modifier_io_4",
+            "image": "io_4.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "«All of the owner's healing spells restore 10%/20%/30% more health» replaced with «Health Restoration: 6%/12%/18%»"
+              }
+            ],
+            "talent_text": "Health Regeneration: 6%/12%/18%"
+          },
+          {
+            "talent_id": "modifier_io_5",
+            "image": "io_5.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "Overcharge duration bonus decreased from 1/2/3s to 0.5/1/1.5s"
+              }
+            ],
+            "talent_text": "Overcharge Duration Increase: 0.5/1/1.5 sec.\n\nOvercharge Health Regeneration Increase: 0.1%/0.2%/0.3%"
+          },
+          {
+            "talent_id": "modifier_io_6",
+            "image": "io_6.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Now requires upgrading «Talent 3»",
+                "tooltip": "Previously required upgrading «Talent 2»"
+              }
+            ],
+            "talent_text": "Relocate does not Return, but the teleport preparation cannot be interrupted.\n\nRelocate also moves enemies, applying an effect that reduces their armor. The effect cannot be dispelled.\n\nArmor Reduction: 10/20\nDuration: 8 sec."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_io_9",
+            "image": "io_9.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "Overcharge bonus spell damage increase decreased from 5%/10%/15% to 2%/4%/6%"
+              }
+            ],
+            "talent_text": "Overcharge Bonus Attack Speed Increase: 15/30/45\n\nOvercharge Bonus Spell Damage Increase: 2%/4%/6%"
+          },
+          {
+            "talent_id": "modifier_io_12",
+            "image": "io_12.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Strength bonus decreased from 7/14 to 5/10"
+              }
+            ],
+            "talent_text": "Reduction of Total Damage Taken by All Controlled Units: 20%/40%\n\nStrength: 5/10"
+          },
+          {
+            "talent_id": "modifier_io_13",
+            "image": "io_13.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "Now grants status immunity and 65% magic resistance instead of magic immunity"
+              }
+            ],
+            "talent_text": "Casting Overcharge grants status immunity and 65% magic resistance to both the caster and the ally linked by Tether: 0.8/1.6 sec."
+          },
+          {
+            "talent_id": "modifier_io_14",
+            "image": "io_14.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Damage of the joint attacks with the tethered ally decreased from 20% to 15% of attack damage"
+              }
+            ],
+            "talent_text": "Attacks together with the allied Tether target: 15% of Attack Damage"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_io_17",
+            "image": "io_17.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Barrier restore rate decreased from 70% to 50% of mana regen"
+              }
+            ],
+            "talent_text": "Permanently grants a barrier that absorbs all damage. The barrier regenerates based on Mana Regeneration and only while the hero's mana is full.\n\nBarrier Restore Rate: 50% of Mana Regeneration\nMaximum Barrier Strength: 7%/14% of Max Mana"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.10",
+      "patch_number": "1.10",
+      "patch_name": "1.10",
+      "patch_timestamp": 1771675200,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_io_17",
+            "image": "io_17.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Barrier replenish rate decreased from 100% to 70% of mana regen"
+              }
+            ],
+            "talent_text": "Permanently grants a barrier that absorbs any damage. The barrier regenerates at the rate of Mana Regeneration and only when the hero's mana is full.\n\nBarrier Regeneration Rate: 70% of Mana Regeneration\nMaximum Barrier Strength: 7%/14% of Maximum Mana"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.06",
+      "patch_number": "1.06",
+      "patch_name": "1.06",
+      "patch_timestamp": 1756382400,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_io_1",
+            "image": "io_1.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "The tethered enemy is now slowed by the same amount as the hero is hastened"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Removes Spirits. </font></b>\n\n<b><font color='#ff0000'> Tether cannot be used on allies. </font></b>\n\nTether can be used on enemies. Does not increase or copy their movement speed. The slow on the tethered enemy equals the hero's bonus speed. Drains enemy health per second: 30 + 2 per Hero Level\n\nHealth Regeneration and all received Healing drain the tethered enemy's health: 40%"
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.04c",
+      "patch_number": "1.04c",
+      "patch_name": "1.04c",
+      "patch_timestamp": 1752840000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_io_1",
+            "image": "io_1.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "Health drained per second from the tethered enemy increased from 30 to 30 + 2 per hero level"
+              },
+              {
+                "note": "Share of health regeneration and received healing drained from the tethered enemy decreased from 45% to 40%"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Removes Spirits. </font></b>\n\n<b><font color='#ff0000'> Tether cannot be used on allies. </font></b>\n\nTether can be used on enemies. Does not increase or copy their movement speed. Drains enemy health per second: 30 + 2 per Hero Level\n\nHealth Regeneration and all received Healing drain health from the tethered enemy: 40%"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_io_12",
+            "image": "io_12.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Now also grants 7/14 Strength"
+              }
+            ],
+            "talent_text": "Reduction of Total Damage Taken by All Controlled Units: 20%/40%\n\nStrength: 7/14"
+          },
+          {
+            "talent_id": "modifier_io_14",
+            "image": "io_14.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Damage of attacks alongside the allied Tether target decreased from 30% to 20% of attack damage"
+              }
+            ],
+            "talent_text": "Attacks together with the allied Tether target: 20% of Attack Damage"
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.04b",
+      "patch_number": "1.04b",
+      "patch_name": "1.04b",
+      "patch_timestamp": 1750852800,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_io_1",
+            "image": "io_1.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "Share of health regeneration and received healing drained from the tethered enemy decreased from 60% to 45%"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Removes Spirits. </font></b>\n\n<b><font color='#ff0000'> Tether cannot be used on allies. </font></b>\n\nTether can be used on enemies. Does not increase or copy their movement speed. Drains 30 health per second from the enemy.\n\nHealth regeneration and all received healing drain the tethered enemy's health: 45%."
+          },
+          {
+            "talent_id": "modifier_io_2",
+            "image": "io_2.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "Health regeneration increased from 5/10 to 8/16"
+              }
+            ],
+            "talent_text": "Tether connection works on all affected enemies.\n\nHealth Regeneration: 8/16"
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.04a",
+      "patch_number": "1.04a",
+      "patch_name": "1.04a",
+      "patch_timestamp": 1750766400,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_io_1",
+            "image": "io_1.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "Now also drains 30 health per second from the tethered enemy"
+              },
+              {
+                "note": "Share of health regeneration and received healing drained from the tethered enemy decreased from 100% to 60%"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Removes Spirits. </font></b>\n\n<b><font color='#ff0000'> Tether cannot be used on allies. </font></b>\n\nTether can be used on enemies. Does not increase or copy their movement speed. Drains 30 health per second from the enemy.\n\nHealth regeneration and all received healing drain the tethered enemy's health: 60%."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_io_12",
+            "image": "io_12.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Controlled units' damage taken reduction decreased from 25%/50% to 20%/40%"
+              }
+            ],
+            "talent_text": "Reduction of Total Damage Taken by all Controlled Units: 20%/40%"
+          },
+          {
+            "talent_id": "modifier_io_11",
+            "image": "io_11.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "Explosion chance on attacks from the hero and its controlled units decreased from 25%/50% to 20%/40%"
+              }
+            ],
+            "talent_text": "Hero and its Controlled Units attacks have a 20%/40% chance to create an explosion dealing Magical Damage: 50\n\nRadius: 250"
+          }
+        ],
+        "intelligence": []
+      }
+    }
+  ]
+}

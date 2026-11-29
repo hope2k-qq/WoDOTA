@@ -1,0 +1,458 @@
+{
+  "hero": "juggernaut",
+  "patches": [
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [
+        {
+          "parameter": "MovementSpeed",
+          "note": "Швидкість пересування збільшено з 300 до 305",
+          "icon": "/icon_movement_speed.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "juggernaut_bladeform",
+          "name": "Bladeform",
+          "image": "abilities/innate_icon.png",
+          "innate": true,
+          "description": [
+            "Juggernaut отримує заряд Bladeform кожні 2 с, поки не зазнає шкоди. Кожен заряд дає додаткову базову спритність і швидкість руху. Заряди скидаються через 2 с після зазнавання будь-якої шкоди. Макс. поєднань: 10. Базова спритність за заряд: 1,5% + 0,03% за рівень. Швидкість руху за заряд: 1%. Час затримання ефекту: 2."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Нова вроджена здібність. Пасивна."
+            }
+          ]
+        },
+        {
+          "ability_id": "juggernaut_blade_fury_custom",
+          "name": "Blade Fury",
+          "image": "juggernaut_blade_fury.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку зменшено з 36/30/24/18 до 30/26/22/18 секунд"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Витрати мани збільшено зі 120/110/100/90 до 120"
+            },
+            {
+              "parameter": "blade_fury_damage",
+              "note": "Шкоду за секунду збільшено з 80/110/140/170 до 85/115/145/175"
+            }
+          ]
+        },
+        {
+          "ability_id": "juggernaut_healing_ward_custom",
+          "name": "Healing Ward",
+          "image": "juggernaut_healing_ward.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Витрати мани змінено зі 140/130/120/110 на 120"
+            },
+            {
+              "parameter": "healing_ward_heal_amount",
+              "note": "Лікування за секунду збільшено з 1,4%/1,8%/2,2%/2,6% до 1,5%/2,25%/3%/3,75% від максимального здоров'я"
+            },
+            {
+              "parameter": "duration",
+              "note": "Тривалість зменшено з 25 до 18 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "juggernaut_blade_dance_custom",
+          "name": "Blade Dance",
+          "image": "juggernaut_blade_dance.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "Тепер також може завдати критичної шкоди здібністю Blade Fury"
+            },
+            {
+              "parameter": "blade_dance_crit_mult",
+              "note": "Критичну шкоду збільшено зі 130%/140%/150%/160% до 130%/145%/160%/175%"
+            }
+          ]
+        },
+        {
+          "ability_id": "juggernaut_omni_slash_custom",
+          "name": "Omnislash",
+          "image": "juggernaut_omni_slash.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку збільшено зі 120/110/100 до 120 секунд"
+            },
+            {
+              "parameter": "AbilityCastRange",
+              "note": "Дальність застосування збільшено з 350 до 450"
+            },
+            {
+              "parameter": "duration",
+              "note": "Тривалість збільшено з 2,5 до 2,5/2,75/3 секунд"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_juggernaut_14",
+            "image": "juggernaut_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Витрати мани Swift Slash збільшено зі 125 до 150"
+              },
+              {
+                "note": "Дальність застосування Swift Slash зменшено з 550 до 450"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Видаляє Blade Fury. </font></b>\n\nНова активна здібність: Swift Slash\n\nВикористовує коротку версію Omnislash тривалістю 1 сек.\n\nПерезарядка: 25 сек.\nВитрати мани: 150\nДальність застосування: 450"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_juggernaut_18",
+            "image": "juggernaut_18.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "«Використання Blade Fury накладає на героя Щит, що поглинає весь урон. Міцність Щита: 8% від Максимальної Мани. Під дією Blade Fury герой завдає атаку найближчій цілі кожні 1 сек» замінено на «Збільшення втрати Blade Fury: 10%/20%/30% від Інтелекту»"
+              }
+            ],
+            "talent_text": "Збільшення втрати Blade Fury: 10%/20%/30% від Інтелекту"
+          },
+          {
+            "talent_id": "modifier_juggernaut_19",
+            "image": "juggernaut_19.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "«Blade Fury не надає Сильного Розсіювання наприкінці. Перезарядка Blade Fury завершується миттєво, якщо ви не отримували шкоди по здоров'ю під час дії Blade Fury» замінено на «Збільшення радіуса Blade Fury: 50/100»"
+              }
+            ],
+            "talent_text": "Збільшення радіуса Blade Fury: 50/100"
+          },
+          {
+            "talent_id": "modifier_juggernaut_21",
+            "image": "juggernaut_21.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Збільшення втрати Blade Fury: 10%/20%/30% від Інтелекту» замінено на «Використання Blade Fury накладає на героя Щит, що поглинає весь урон. Міцність Щита: 8% від Максимальної Мани. Під дією Blade Fury герой завдає атаку найближчій цілі кожні 1 сек»"
+              }
+            ],
+            "talent_text": "Використання Blade Fury накладає на героя Щит, що поглинає весь урон.\n\nМіцність Щита: 8% від Максимальної Мани\n\nПід дією Blade Fury герой завдає атаку найближчій цілі кожні 1 сек."
+          },
+          {
+            "talent_id": "modifier_juggernaut_17",
+            "image": "juggernaut_17.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Збільшення Радіуса Blade Fury: 75/150» замінено на «Blade Fury не надає Сильного Розсіювання наприкінці. Перезарядка Blade Fury завершується миттєво, якщо ви не отримували шкоди по здоров'ю під час дії Blade Fury»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Blade Fury не надає Сильного Розсіювання наприкінці. </font></b>\n\nПерезарядка Blade Fury завершується миттєво, якщо ви не отримували шкоди по здоров’ю під час дії Blade Fury."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.08",
+      "patch_number": "1.08",
+      "patch_name": "1.08",
+      "patch_timestamp": 1762776000,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "juggernaut_omni_slash_custom",
+          "name": "Omnislash",
+          "image": "juggernaut_omni_slash.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку збільшено зі 100 до 120/110/100 секунд"
+            },
+            {
+              "parameter": "duration",
+              "note": "Тривалість зменшено з 2,5/2,75/3 до 2,5 секунд"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_juggernaut_21",
+            "image": "juggernaut_21.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Міцність щита від Blade Fury зменшено з 9% до 8% від максимальної мани"
+              }
+            ],
+            "talent_text": "Використання Blade Fury накладає на героя Щит, що поглинає весь урон.\n\nМіцність Щита: 8% від Максимальної Мани\n\nПід дією Blade Fury герой завдає атаку найближчій цілі кожні 1 сек."
+          },
+          {
+            "talent_id": "modifier_juggernaut_18",
+            "image": "juggernaut_18.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Збільшення шкоди Blade Fury ослаблено з 15%/30%/45% до 10%/20%/30% від інтелекту"
+              }
+            ],
+            "talent_text": "Збільшення втрати Blade Fury: 10%/20%/30% від Інтелекту"
+          },
+          {
+            "talent_id": "modifier_juggernaut_16",
+            "image": "juggernaut_16.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Збільшення швидкості пересування Blade Fury ослаблено з 30/60/90 до 25/50/75"
+              }
+            ],
+            "talent_text": "Blade Fury Збільшує Швидкість Руху: 25/50/75\n\nBlade Fury Сповільнює Противників: 5%/10%/15%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.07",
+      "patch_number": "1.07",
+      "patch_name": "1.07",
+      "patch_timestamp": 1758974400,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "juggernaut_blade_dance_custom",
+          "name": "Blade Dance",
+          "image": "juggernaut_blade_dance.webp",
+          "ability_notes": [
+            {
+              "parameter": "blade_dance_crit_chance",
+              "note": "Шанс критичного удару збільшено з 20%/25%/30%/35% до 35%"
+            },
+            {
+              "parameter": "blade_dance_crit_mult",
+              "note": "Критичну шкоду зменшено зі 180% до 130%/140%/150%/160%"
+            }
+          ]
+        },
+        {
+          "ability_id": "juggernaut_omni_slash_custom",
+          "name": "Omnislash",
+          "image": "juggernaut_omni_slash.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку збільшено з 80 до 100 секунд"
+            },
+            {
+              "parameter": "bonus_damage",
+              "note": "Додаткову шкоду збільшено з 20/25/30 до 25/30/35"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_juggernaut_4",
+            "image": "juggernaut_4.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Зміну швидкості атаки Wind Ward посилено з 30/60 до 40/80"
+              },
+              {
+                "note": "Зміну швидкості атаки при знищенні Wind Ward посилено зі 120/240 до 160/320"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Тотем.\n\nПрибирає Blade Dance.</font></b>\n\nНова Активна Здібність: Wind Ward\n\nВикликає тотем, що збільшує швидкість атаки союзників і зменшує швидкість атаки ворогів. Пересувається зі швидкістю 325. При знищенні дарує посилений ефект на 2 с. Діє 25 с.\n\nЗміна Швидкості Атаки: 40/80\nЗміна Швидкості Атаки при Знищенні: 160/320\nРадіус: 400\nАтак для Знищення: 1"
+          }
+        ],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_juggernaut_17",
+            "image": "juggernaut_17.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Тепер Blade Fury більше не дає сильне розвіювання наприкінці дії"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Blade Fury не надає Сильного Розсіювання наприкінці. </font></b>\n\nПерезарядка Blade Fury завершується миттєво, якщо ви не отримували шкоди по здоров’ю під час дії Blade Fury."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.06b",
+      "patch_number": "1.06b",
+      "patch_name": "1.06b",
+      "patch_timestamp": 1757592000,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "juggernaut_omni_slash_custom",
+          "name": "Omnislash",
+          "image": "juggernaut_omni_slash.webp",
+          "ability_notes": [
+            {
+              "parameter": "duration",
+              "note": "Тривалість збільшено з 2,5 до 2,5/2,75/3 секунд"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.05b",
+      "patch_number": "1.05b",
+      "patch_name": "1.05b",
+      "patch_timestamp": 1754654400,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_juggernaut_2",
+            "image": "juggernaut_2.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Шкоду за секунду Fire Ward збільшено з 50 + 15%/30% до 80 + 40%/60%/80% від сили"
+              },
+              {
+                "note": "Шкоду при знищенні Fire Ward змінено зі 150 + 150%/300% на 160 + 160%/240%/320% від сили"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Тотем.\n\nВидаляє Blade Fury.</font></b>\n\nНова Активна Здібність: Fire Ward\n\nВикликає тотем, що завдає магічної шкоди ворогам поблизу та рухається зі швидкістю 325. Вибухає при знищенні. Діє 25 сек.\n\nШкода за секунду: 80 + 40%/60%/80% від Сили\nШкода при знищенні: 160 + 160%/240%/320% від Сили\nРадіус: 400\nУдарів для знищення: 1"
+          },
+          {
+            "talent_id": "modifier_juggernaut_3",
+            "image": "juggernaut_3.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Тепер усі бонуси дає одна прокачка замість двох: тотеми одразу рухаються зі швидкістю героя"
+              }
+            ],
+            "talent_text": "Зменшення Витрати Мани на створення Тотемів: 100%\n\nШвидкість Руху Тотемів дорівнює Швидкості Руху Героя."
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.03",
+      "patch_number": "1.03",
+      "patch_name": "1.03",
+      "patch_timestamp": 1748174400,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "juggernaut_blade_fury_custom",
+          "name": "Blade Fury",
+          "image": "juggernaut_blade_fury.webp",
+          "ability_notes": [
+            {
+              "parameter": "blade_fury_damage",
+              "note": "Шкоду змінено з 45/50/55/60 за удар з інтервалом, що залежить від швидкості атаки, на 80/110/140/170 за секунду"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_juggernaut_18",
+            "image": "juggernaut_18.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Збільшення шкоди Blade Fury посилено з 6%/9%/12% до 15%/30%/45% від інтелекту"
+              }
+            ],
+            "talent_text": "Збільшення втрати Blade Fury: 15%/30%/45% від Інтелекту"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_juggernaut_2",
+            "image": "juggernaut_2.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Базову шкоду за секунду Fire Ward збільшено з 40 до 50 (+ 15%/30% від сили)"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Прибирає Blade Fury.</font></b>\n\nНова Активна Здатність: Fire Ward\n\nЗакликає тотем, що завдає магічної шкоди противникам неподалік і пересувається зі швидкістю 325. При знищенні вибухає. Діє 25 сек.\n\nВтрата в Секунду: 50 + 15%/30% від Сили\nВтрата при Знищенні: 150 + 150%/300% від Сили\nРадіус: 400\nЗнищення: 1"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_juggernaut_12",
+            "image": "juggernaut_12.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "«Атаки Blade Dance мають Вампіризм: 7%/14%/21%» замінено на «Збільшення Критичної шкоди Blade Dance: 10%/20%/30%»"
+              }
+            ],
+            "talent_text": "Збільшення Критичної шкоди Blade Dance: 10%/20%/30%"
+          },
+          {
+            "talent_id": "modifier_juggernaut_14",
+            "image": "juggernaut_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Перезарядку Swift Slash збільшено з 18 до 25 секунд"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Прибирає Blade Fury.</font></b>\n\nНова Активна Здатність: Swift Slash\n\nЗастосовує коротку версію здатності Omnislash, що діє 1 сек.\n\nЧас Перезарядки: 25 сек."
+          }
+        ],
+        "intelligence": []
+      }
+    }
+  ]
+}

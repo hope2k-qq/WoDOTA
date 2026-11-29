@@ -195,6 +195,50 @@ function listPublishedVersions() {
     return listPatchVersions().filter((v) => fs.existsSync(publishedFile(v)));
 }
 
+const publishedLang = (lang) => (lang === 'cs' ? 'cs' : lang);
+
+function readHeroPatch(version, lang) {
+    return readPublished(version, publishedLang(lang))
+        || (lang === 'cs' ? readPublished(version, 'en') : null);
+}
+
+const hasTalentChanges = (talents) =>
+    Object.values(talents || {}).some((cards) => (cards || []).length > 0);
+
+function collectHeroChanges(lang) {
+    const byHero = {};
+
+    for (const version of listPublishedVersions()) {
+        const patch = readHeroPatch(version, lang);
+        if (!patch) continue;
+
+        for (const hero of patch.heroes || []) {
+            if (hero.is_new) continue;
+
+            const heroNotes = hero.hero_notes || [];
+            const abilities = (hero.abilities || []).filter(
+                (ability) => (ability.ability_notes || []).length > 0 || ability.description
+            );
+            const talents = hero.talents || { strength: [], agility: [], intelligence: [] };
+
+            if (!heroNotes.length && !abilities.length && !hasTalentChanges(talents)) continue;
+
+            (byHero[hero.hero_id] = byHero[hero.hero_id] || []).push({
+                version,
+                patch_number: patch.patch_number,
+                patch_name: patch.patch_name,
+                patch_timestamp: patch.patch_timestamp,
+                hero_notes: heroNotes,
+                abilities,
+                talents,
+            });
+        }
+    }
+
+    Object.values(byHero).forEach((list) => list.reverse());
+    return byHero;
+}
+
 function stripRawValues(node) {
     if (Array.isArray(node)) {
         node.forEach(stripRawValues);
@@ -336,6 +380,7 @@ module.exports = {
     readPatch,
     readPublished,
     listPublishedVersions,
+    collectHeroChanges,
     publishPatch,
     listPatchVersions,
     hasPatch,

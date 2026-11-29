@@ -57,13 +57,21 @@ router.get('/account', authenticateJWT, async (req, res) => {
 router.post('/account/settings', authenticateJWT, async (req, res) => {
     const usersCollection = req.app.locals.steam_users;
     const { steamId } = req.user;
-    const { language, showNumbers, showText, readNews  } = req.body;
+    const { language, showNumbers, showText, readNews, maxTalents  } = req.body;
 
     const updateFields = {};
-    if (language !== undefined) updateFields.language = language;
+    if (language !== undefined) updateFields['settings.language'] = language;
     if (showNumbers !== undefined) updateFields['settings.showNumbers'] = showNumbers;
     if (showText !== undefined) updateFields['settings.showText'] = showText;
     if (readNews !== undefined) updateFields['settings.readNews'] = readNews;
+
+    if (maxTalents !== undefined) {
+        const limit = Number(maxTalents);
+        if (!Number.isInteger(limit) || limit < 40 || limit > 60) {
+            return res.status(400).json({ error: 'maxTalents must be an integer between 40 and 60' });
+        }
+        updateFields['settings.maxTalents'] = limit;
+    }
 
     try {
         await usersCollection.updateOne(

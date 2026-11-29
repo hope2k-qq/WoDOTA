@@ -1,0 +1,470 @@
+{
+  "hero": "slardar",
+  "patches": [
+    {
+      "version": "2.01c",
+      "patch_number": "2.01c",
+      "patch_name": "2.01c",
+      "patch_timestamp": 1789841919,
+      "hero_notes": [
+        {
+          "parameter": "StatusHealthRegen",
+          "note": "Base health regen decreased by 0.25",
+          "icon": "/health_regen.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "slardar_seaborn_sentinel_custom",
+          "name": "Seaborn Sentinel",
+          "image": "abilities/innate_icon.png",
+          "innate": true,
+          "description": [
+            "Slardar gains bonus movement speed, health regeneration, attack damage, and armor while in a puddle, trail, or river. Bonus move speed: 18%. Hp regen: 1.75 + 0.25 per level. Bonus armor: 1.8 + 0.2 per level. Bonus attack damage: 11.4% + 0.6% per level."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "New innate ability. Passive."
+            }
+          ]
+        },
+        {
+          "ability_id": "slardar_sprint_custom",
+          "name": "Guardian Sprint",
+          "image": "slardar_sprint.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown increased from 29/25/21/17s to 33/28/23/18s"
+            },
+            {
+              "parameter": "speed_burst_max_duration",
+              "note": "Now grants 100% Slow Resistance for the first 2.5s, after which the bonus gradually fades to zero over the remaining duration"
+            },
+            {
+              "parameter": "river_speed",
+              "note": "No longer grants 18% movement speed, 2/4/6/8 health regeneration and 1/2/3/4 armor while in a river or puddle"
+            },
+            {
+              "parameter": "bonus_speed",
+              "note": "Movement speed bonus rescaled from 15%/20%/25%/30% to 10%/18%/26%/34%"
+            }
+          ]
+        },
+        {
+          "ability_id": "slardar_slithereen_crush_custom",
+          "name": "Slithereen Crush",
+          "image": "slardar_slithereen_crush.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityChargeRestoreTime",
+              "note": "Charge restore time rescaled from 8s to 8.5/8/7.5/7s"
+            },
+            {
+              "parameter": "crush_radius",
+              "note": "Radius decreased from 350 to 325"
+            },
+            {
+              "parameter": "crush_extra_slow",
+              "note": "Movement slow increased from 10%/15%/20%/25% to 20%/25%/30%/35%"
+            },
+            {
+              "parameter": "puddle_duration",
+              "note": "Puddle duration increased from 3/4/5/6s to 7s"
+            },
+            {
+              "parameter": "crush_damage",
+              "note": "Damage increased from 70/140/210/280 to 75/150/225/300"
+            }
+          ]
+        },
+        {
+          "ability_id": "slardar_bash_custom",
+          "name": "Bash of the Deep",
+          "image": "slardar_bash.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "No longer deals double damage to creeps"
+            },
+            {
+              "parameter": "bonus_damage",
+              "note": "Bonus damage decreased from 50/100/150/200 to 35/90/145/200"
+            },
+            {
+              "parameter": "duration",
+              "note": "Stun duration decreased from 1.1s to 1s"
+            },
+            {
+              "parameter": "attack_count",
+              "note": "Attacks required to trigger decreased from 6 to 5"
+            }
+          ]
+        },
+        {
+          "ability_id": "slardar_amplify_damage_custom",
+          "name": "Corrosive Haze",
+          "image": "slardar_amplify_damage.webp",
+          "ability_notes": [
+            {
+              "parameter": "armor_reduction",
+              "note": "Armor reduction decreased from 8/12/16 to 7.5/11.25/15"
+            },
+            {
+              "parameter": "duration",
+              "note": "Duration increased from 15s to 18s"
+            },
+            {
+              "parameter": "puddle_duration",
+              "note": "Water trail duration decreased from 8s to 7s"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_slardar_6",
+            "image": "slardar_6.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "No longer removes Bash of the Deep, effect duration decreased from 4/8s to 2/3s, and the 60 Armor cap is replaced with a maximum of 15 stacks"
+              }
+            ],
+            "talent_text": "Each attack on a hero increases their Armor: 1\n\nEffect Duration: 2/3 sec.\nMax Stacks: 15"
+          },
+          {
+            "talent_id": "modifier_slardar_7",
+            "image": "slardar_7.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "No longer grants 80 damage"
+              },
+              {
+                "note": "Health regeneration in water decreased from 40 to 22"
+              },
+              {
+                "note": "Status Resistance in water increased from 20% to 40%"
+              }
+            ],
+            "talent_text": "The hero gains additional bonuses while in water:\n\nHealth Regeneration: 22\nStatus Resistance: 40%\nArmor: 10"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_slardar_9",
+            "image": "slardar_9.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "«Guardian Sprint health regeneration in river increase: 5/10, Guardian Sprint armor in river increase: 3/6» replaced with «Health: 200/400»"
+              }
+            ],
+            "talent_text": "Health: 200/400"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_slardar_12",
+            "image": "slardar_12.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "«Increase Slithereen Crush Damage: 50/100/150» replaced with «Guardian Sprint increases Intelligence: 10/20/30. Increases Guardian Sprint duration: 1/2/3 sec»"
+              }
+            ],
+            "talent_text": "Guardian Sprint increases Intelligence: 10/20/30\n\nIncreases Guardian Sprint duration: 1/2/3 sec."
+          },
+          {
+            "talent_id": "modifier_slardar_20",
+            "image": "slardar_20.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "«Slithereen Crush can be cast on an area. Cast Range: 250/500» replaced with «Bash of the Deep Damage Increase: 70%/140%/210% of Intelligence»"
+              }
+            ],
+            "talent_text": "Bash of the Deep Damage Increase: 70%/140%/210% of Intelligence"
+          },
+          {
+            "talent_id": "modifier_slardar_19",
+            "image": "slardar_19.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "«Bash of the Deep Damage Increase: 70%/140%/210% of Intelligence» replaced with «Increases Slithereen Crush Charges: 1. Increases Slithereen Crush Cooldown: 2 sec»"
+              }
+            ],
+            "talent_text": "Increases Slithereen Crush Charges: 1\n\n<b><font color='#ff0000'>Increases Slithereen Crush Cooldown: 2 sec.</font></b>"
+          },
+          {
+            "talent_id": "modifier_slardar_16",
+            "image": "slardar_16.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "«Increases Slithereen Crush Charges: 1. Increases Slithereen Crush Cooldown: 2 sec» replaced with «Slithereen Crush can be cast on an area. Cast Range: 250/500»"
+              }
+            ],
+            "talent_text": "Slithereen Crush can be cast on an area.\n\nCast Range: 250/500"
+          },
+          {
+            "talent_id": "modifier_slardar_15",
+            "image": "slardar_15.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "«Guardian Sprint Increases Intellect: 9%/18%/27%» replaced with «Increase Slithereen Crush Damage: 50/100/150»"
+              }
+            ],
+            "talent_text": "Increase Slithereen Crush Damage: 50/100/150"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.09",
+      "patch_number": "1.09",
+      "patch_name": "1.09",
+      "patch_timestamp": 1767528000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_slardar_21",
+            "image": "slardar_21.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Corrosive Haze spell damage amplification decreased from 65% to 50%"
+              }
+            ],
+            "talent_text": "Corrosive Haze Increases All Spell Damage Taken: 50%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.08",
+      "patch_number": "1.08",
+      "patch_name": "1.08",
+      "patch_timestamp": 1762776000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_slardar_19",
+            "image": "slardar_19.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "Slithereen Crush cooldown increase decreased from 3s to 2s"
+              }
+            ],
+            "talent_text": "Increases Slithereen Crush Charges: 1\n\n<b><font color='#ff0000'>Increases Slithereen Crush Cooldown: 2 sec.</font></b>"
+          },
+          {
+            "talent_id": "modifier_slardar_21",
+            "image": "slardar_21.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Corrosive Haze spell damage amplification increased from 50% to 65%"
+              }
+            ],
+            "talent_text": "Corrosive Haze Increases All Spell Damage Taken: 65%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.05",
+      "patch_number": "1.05",
+      "patch_name": "1.05",
+      "patch_timestamp": 1753963200,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_slardar_5",
+            "image": "slardar_5.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Corrosive Haze armor reduction bonus increased from 5 to 8"
+              }
+            ],
+            "talent_text": "Increases Corrosive Haze Armor Reduction: 8"
+          },
+          {
+            "talent_id": "modifier_slardar_3",
+            "image": "slardar_3.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "Slithereen Crush stun duration bonus increased from 0.3/0.6s to 0.4/0.8s"
+              }
+            ],
+            "talent_text": "Slithereen Crush Increase Stun Duration: 0.4/0.8 seconds"
+          }
+        ],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_slardar_21",
+            "image": "slardar_21.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Corrosive Haze spell damage amplification increased from 40% to 50%"
+              }
+            ],
+            "talent_text": "Corrosive Haze Increases All Damage Received from Spells: 50%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.04",
+      "patch_number": "1.04",
+      "patch_name": "1.04",
+      "patch_timestamp": 1750680000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_slardar_2",
+            "image": "slardar_2.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "Pond damage per second increased from 100%/150%/200% to 150%/200%/250% of armor"
+              }
+            ],
+            "talent_text": "Slithereen Crush pool deals Physical Damage per Second: 25 + 150%/200%/250% of Armor"
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.03",
+      "patch_number": "1.03",
+      "patch_name": "1.03",
+      "patch_timestamp": 1748174400,
+      "hero_notes": [
+        {
+          "parameter": "ArmorPhysical",
+          "note": "Base armor decreased by 1",
+          "icon": "/icon_armor.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_slardar_16",
+            "image": "slardar_16.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Slithereen Crush cast range decreased from 350/700 to 250/500"
+              }
+            ],
+            "talent_text": "Slithereen Crush can be cast on an area.\n\nCast Range: 250/500"
+          },
+          {
+            "talent_id": "modifier_slardar_17",
+            "image": "slardar_17.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Corrosive Haze duration from Slithereen Crush decreased from 5s to 3s"
+              }
+            ],
+            "talent_text": "Slithereen Crush makes an Attack against all targets hit and applies Corrosive Haze for 3 seconds."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.00",
+      "patch_number": "1.00",
+      "patch_name": "1.00",
+      "patch_timestamp": 1740398400,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_slardar_7",
+            "image": "slardar_7.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Now also grants 80 damage"
+              }
+            ],
+            "talent_text": "Damage: 80\n\nHero gains Additional Bonuses in Water:\n\nHealth Regeneration: 40\nStatus Resistance: 20%\nArmor: 10"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_slardar_11",
+            "image": "slardar_11.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Slithereen Crush attack speed duration increased from 3s to 4s"
+              }
+            ],
+            "talent_text": "Slithereen Crush does not require Mana.\n\nSlithereen Crush Increases Attack Speed: 50/100/150\n\nDuration: 4 seconds"
+          }
+        ],
+        "intelligence": []
+      }
+    }
+  ]
+}

@@ -744,7 +744,8 @@
       "description": "Дарует владельцу расходуемый предмет Eldwurm's Edda. Его можно применить, чтобы увеличить текущий и максимальный уровень выбранной базовой способности на 1, а базовый интеллект владельца — на %tooltip_int_pct%%% от значения в момент применения.",
       "values": {
         "tooltip_seconds": "600",
-        "tooltip_int_pct": "15"
+        "tooltip_int_pct": "15",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_force_no_innate_ui dota_ability_behavior_hidden"
       },
       "valuesInfo": {
         "descriptions": {},
@@ -775,12 +776,17 @@
         "attack_range_bonus": "250 275 300 325 350",
         "percent_damage": "2 3 4 5 6",
         "tick_rate": "0.5",
+        "damage_duration_damage_type": "damage_type_none",
         "damage_duration": "3",
         "move_slow": "-15 -20 -25 -30 -35",
         "projectile_speed_bonus": "500",
         "tree_destruction_radius": "175",
         "attack_point": "0.1",
         "max_attacks": "5",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "26 24 22 20 18",
         "abilitymanacost": "100"
       },
@@ -797,7 +803,7 @@
           "attack_range_bonus": "250 / 275 / 300 / 325 / 350",
           "percent_damage": "2 / 3 / 4 / 5 / 6",
           "damage_duration": "3",
-          "move_slow": "-15 / -20 / -25 / -30 / -35"
+          "move_slow": "15 / 20 / 25 / 30 / 35"
         }
       }
     },
@@ -820,6 +826,12 @@
         "slow_duration": "4",
         "secondary_projectile_speed": "1000",
         "damage": "80 160 240 320 400",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_aoe",
+        "abilityunittargetteam": "dota_unit_target_team_both",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "1150",
         "abilitycooldown": "6",
         "abilitymanacost": "105 115 125 135 145"
@@ -856,6 +868,11 @@
         "heal_additive": "40 45 50 55 60",
         "heal_percentage": "2.25 3 3.75 4.5 5.25",
         "tick_interval": "0.25",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_creep",
+        "spellimmunitytype": "spell_immunity_allies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "850 900 950 1000 1050",
         "abilitycooldown": "24 21 18 15 12",
         "abilitymanacost": "50 60 70 80 90"
@@ -894,6 +911,10 @@
         "max_duration": "4.5",
         "bonus_duration_per_hero": "1.5",
         "bonus_duration_per_creep": "0.5",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_aoe dota_ability_behavior_dont_proc_other_abilities",
+        "abilityunittargetteam": "dota_unit_target_team_both",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_creep",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
         "abilitycastrange": "800",
         "abilitycooldown": "100 90 80",
         "abilitymanacost": "150 200 250"
@@ -920,6 +941,81 @@
       }
     }
   },
+  "talent_abilities": {
+    "winter_wyvern_force_staff": {
+      "name": "Frozen Staff",
+      "description": "Толкает выбранное существо в направлении его взгляда.",
+      "abilitycastrange": "ДАЛЬНОСТЬ ПРИМЕНЕНИЯ:",
+      "push_length": "РАССТОЯНИЕ ТОЛЧКА:",
+      "values": {
+        "push_duration": "0.5",
+        "push_length": "600",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_hidden",
+        "abilityunittargetteam": "dota_unit_target_team_both",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_creep",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "abilitycastrange": "1200",
+        "abilitycooldown": "16",
+        "abilitymanacost": "150"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "push_length": "РАССТОЯНИЕ ТОЛЧКА:",
+          "abilitycastrange": "ДАЛЬНОСТЬ ПРИМЕНЕНИЯ:"
+        },
+        "values": {
+          "push_length": "600",
+          "abilitycastrange": "1200"
+        }
+      },
+      "talentIcon": "winter_wyvern/11"
+    },
+    "winter_wyvern_frozen_cemetery": {
+      "name": "Frozen Cemetery",
+      "description": "Создаёт ледяное кладбище в указанной точке. Противники попавшие в него получают магический урон каждую секунду, а их скорость передвижения всегда равна %low_ms% и не может быть изменена. Замедление работает сквозь невосприимчивость к магии.",
+      "damage_percent": "%УРОН ОТ СОПРОТИВЛЕНИЯ МАГИИ:",
+      "radius": "РАДИУС:",
+      "duration": "ДЛИТЕЛЬНОСТЬ:",
+      "values": {
+        "low_ms": "100",
+        "damage_percent": "600",
+        "radius": "575",
+        "duration": "10",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_hidden",
+        "abilityunittargetteam": "dota_unit_target_team_both",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_creep",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "abilitycastrange": "800",
+        "abilitycooldown": "30",
+        "abilitymanacost": "250"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage_percent": "%УРОН ОТ СОПРОТИВЛЕНИЯ МАГИИ:",
+          "radius": "РАДИУС:",
+          "duration": "ДЛИТЕЛЬНОСТЬ:"
+        },
+        "values": {
+          "damage_percent": "600",
+          "radius": "575",
+          "duration": "10"
+        }
+      },
+      "talentIcon": "winter_wyvern/21"
+    }
+  },
+  "talent_affects": {
+    "winter_wyvern_splinter_blast": {
+      "damage": [
+        16
+      ]
+    },
+    "winter_wyvern_winters_curse": {
+      "duration": [
+        7
+      ]
+    }
+  },
   "characteristics": {
     "attackrange": "450",
     "attributeprimary": "DOTA_ATTRIBUTE_INTELLECT",
@@ -939,5 +1035,6 @@
     "armorphysical": "4.3",
     "baseattackspeed": "120",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Вынуждает врагов атаковать их же соратника"
 }

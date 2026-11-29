@@ -217,7 +217,11 @@
           "talentInfo": "#modifier_dragon_knight_7",
           "level": "1",
           "imagePath": "dragon_knight/7",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_dragon_knight_14",
+            "modifier_dragon_knight_21"
+          ]
         },
         {
           "id": "empty_20"
@@ -444,7 +448,11 @@
           "talentInfo": "#modifier_dragon_knight_14",
           "level": "1",
           "imagePath": "dragon_knight/14",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_dragon_knight_7",
+            "modifier_dragon_knight_21"
+          ]
         },
         {
           "id": "empty_20"
@@ -668,7 +676,11 @@
           "talentInfo": "#modifier_dragon_knight_21",
           "level": "1",
           "imagePath": "dragon_knight/21",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_dragon_knight_7",
+            "modifier_dragon_knight_14"
+          ]
         },
         {
           "id": "empty_20"
@@ -770,7 +782,9 @@
         "bonus_health_regen": "2",
         "bonus_armor_hero_levelup": "0.25",
         "bonus_armor": "2",
-        "regen_and_armor_multiplier_during_dragon_form": "50"
+        "regen_and_armor_multiplier_during_dragon_form": "50",
+        "abilitybehavior": "dota_ability_behavior_passive  | dota_ability_behavior_show_in_guides dota_ability_behavior_not_learnable",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -807,6 +821,12 @@
         "damage": "80 160 240 320",
         "reduction": "-20 -24 -28 -32",
         "duration": "11",
+        "abilitybehavior": "dota_ability_behavior_directional | dota_ability_behavior_point dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunitdamagetype": "damage_type_magical",
         "abilitycooldown": "14 13 12 11",
         "abilitymanacost": "90 95 100 105"
       },
@@ -822,7 +842,7 @@
           "start_radius": "150 / 150 / 150 / 150",
           "end_radius": "250 / 250 / 250 / 250",
           "damage": "80 / 160 / 240 / 320",
-          "reduction": "-20 / -24 / -28 / -32",
+          "reduction": "20 / 24 / 28 / 32",
           "duration": "11"
         }
       }
@@ -841,6 +861,12 @@
         "dragon_cast_range": "150",
         "projectile_speed": "1600",
         "aoe": "25",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
         "abilitycastrange": "200",
         "abilitycooldown": "16 14 12 10",
         "abilitymanacost": "70 80 90 100"
@@ -858,43 +884,27 @@
         }
       }
     },
-    "dragon_knight_dragon_blood": {
-      "name": "Кров дракона",
-      "description": "Англійською: <b><font color='#F2A93E'>Dragon Blood</font></b>\\nДраконяча кров посилює регенерацію здоров’я та броню Лицаря-Дракона.\n\nРегенерацію та броню збільшено на %regen_and_armor_multiplier_during_dragon_form%%% під час Форми старшого дракона.",
-      "armor": "ДОДАТКОВА БРОНЯ:",
-      "health_regen": "ДОД. РЕГЕН. ЗДОРОВ’Я:",
-      "facet_dragon_knight_corrosive_dragon": "Атаки насичені смертельною отрутою, що діє на ворожих істот і споруди, зменшує їхню броню та завдає періодичної фізичної шкоди.",
-      "facet_dragon_knight_fire_dragon": "Атаки завдають додаткової магічної шкоди ворогам, а здібності та предмети мають збільшену область дії.",
-      "facet_dragon_knight_frost_dragon": "Атаки насичені морозом, що діє на ворожих істот, сповільнює їхню швидкість руху, швидкість атаки та зменшує відновлення здоров’я.",
-      "lore": "Кров Слайрака все ще тече у венах Девіона, роблячи його набагато витривалішим за інших лицарів.",
-      "corrosive_breath_damage": "ЯДУЧА ШКОДА ЗА СЕКУНДУ:",
-      "corrosive_breath_duration": "ТРИВАЛІСТЬ ЯДУЧОСТІ:",
-      "corrosive_breath_armor_reduction": "ЯДУЧЕ ЗМЕНШЕННЯ БРОНІ:",
+    "dragon_knight_wyrms_wrath": {
+      "name": "Гнів дракона",
+      "description": "Англійською: <b><font color='#F2A93E'>Wyrm's Wrath</font></b>\\nДраконяча кров посилює здібності та предмети Лицаря-Дракона збільшеною областю дії ефектів. Також його атаки завдають додаткову магічну шкоду ворожим істотам.",
+      "lore": "У жилах Девіона досі тече кров Слайрака, що робить його вдвічі міцнішим за будь-якого іншого лицаря.",
       "magic_damage": "МАГІЧНА ШКОДА:",
       "bonus_aoe": "ДОД. ОБЛАСТЬ ДІЇ:",
-      "frost_bonus_movement_speed": "%СПОВІЛЬНЕННЯ РУХУ ВІД МОРОЗУ:",
-      "frost_bonus_attack_speed": "СПОВІЛЬНЕННЯ АТАКИ ВІД МОРОЗУ:",
-      "frost_duration": "ТРИВАЛІСТЬ МОРОЗУ:",
-      "frost_healing_reduction": "%ЗМЕНШ. ВІДНОВЛЕННЯ ЗДОРОВ’Я ВІД МОРОЗУ:",
-      "bonus_health_regen": "ВІДНОВЛЕННЯ ЗДОРОВ'Я:",
-      "bonus_armor": "БРОНЯ:",
       "values": {
-        "bonus_health_regen_hero_levelup": "0.25",
-        "bonus_health_regen": "2",
-        "bonus_armor_hero_levelup": "0.25",
-        "bonus_armor": "2",
-        "regen_and_armor_multiplier_during_dragon_form": "50"
+        "magic_damage": "10 20 30 40",
+        "bonus_aoe": "30 60 90 120",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "abilityunitdamagetype": "damage_type_magical",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
-          "bonus_health_regen": "ВІДНОВЛЕННЯ ЗДОРОВ'Я:",
-          "bonus_armor": "БРОНЯ:"
+          "magic_damage": "МАГІЧНА ШКОДА:",
+          "bonus_aoe": "ДОД. ОБЛАСТЬ ДІЇ:"
         },
         "values": {
-          "bonus_health_regen": "2",
-          "bonus_health_regen_hero_levelup": "0.25",
-          "bonus_armor": "2",
-          "bonus_armor_hero_levelup": "0.25"
+          "magic_damage": "10 / 20 / 30 / 40",
+          "bonus_aoe": "30 / 60 / 90 / 120"
         }
       }
     },
@@ -933,6 +943,10 @@
         "frost_duration": "0 3",
         "frost_bonus_movement_speed": "0 -30 -45",
         "frost_bonus_attack_speed": "0 -50 -65",
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "spellimmunitytype": "spell_immunity_allies_yes_enemies_no",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycooldown": "100",
         "abilitymanacost": "50"
       },
@@ -960,10 +974,158 @@
           "ranged_splash_damage_pct": "0 / 25 / 25 / 50",
           "ranged_splash_radius": "0 / 275 / 275 / 350",
           "frost_duration": "0 / 0 / 3 / 3",
-          "frost_bonus_movement_speed": "0 / 0 / -30 / -45",
-          "frost_bonus_attack_speed": "0 / 0 / -50 / -65"
+          "frost_bonus_movement_speed": "0 / 0 / 30 / 45",
+          "frost_bonus_attack_speed": "0 / 0 / 50 / 65"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "dragon_knight_fireball": {
+      "name": "Вогняна куля",
+      "description": "Англійською: <b><font color='#F2A93E'>Fireball</font></b>\\nПідпалює область і завдає періодичної шкоди ворогам, які там знаходяться. У ближньому бою має зменшену дальність чаклування.",
+      "lore": "Більшість лицарів-драконів не назвуть більшого жаху, ніж полум’я дракона.",
+      "facet_dragon_knight_corrosive_dragon": "Тип шкоди змінено на фізичну.",
+      "radius": "РАДІУС:",
+      "duration": "ТРИВАЛІСТЬ:",
+      "damage": "ШКОДА ЗА СЕКУНДУ:",
+      "linger_duration": "ЧАС ЗАТРИМАННЯ ЕФЕКТУ:",
+      "dragon_form_cast_range": "ДАЛЬНІСТЬ ЧАКЛУВАННЯ У ФОРМІ ДРАКОНА:",
+      "melee_cast_range": "ДАЛЬНІСТЬ ЧАКЛУВАННЯ ДЛЯ БЛИЖНЬОГО БОЮ:",
+      "values": {
+        "radius": "275",
+        "damage": "60 120 180",
+        "duration": "6",
+        "burn_interval": "0.5",
+        "linger_duration": "2",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilitycooldown": "20",
+        "abilitymanacost": "80",
+        "abilitycastrange": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "РАДІУС:",
+          "damage": "ШКОДА ЗА СЕКУНДУ:",
+          "duration": "ТРИВАЛІСТЬ:",
+          "linger_duration": "ЧАС ЗАТРИМАННЯ ЕФЕКТУ:"
+        },
+        "values": {
+          "radius": "275",
+          "damage": "60 / 120 / 180",
+          "duration": "6",
+          "linger_duration": "2"
+        }
+      },
+      "talentIcon": "dragon_knight/4"
+    },
+    "dragon_knight_dragon_toxic": {
+      "name": "Dragon Toxic",
+      "description": "Герой покриває землю токсином. Противники в отруєній ділянці отримують магічну шкоду кожну секунду, а їх пасивні здібності не працюють.",
+      "damage_agility": "%УРОН ВІД спритності В СЕКУНДУ:",
+      "radius": "РАДІУС:",
+      "duration": "ТРИВАЛЬНІСТЬ:",
+      "values": {
+        "damage_agility": "50",
+        "duration": "4 6 8",
+        "radius": "350",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitycooldown": "24 20 16",
+        "abilitymanacost": "120",
+        "abilitycastrange": "900"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage_agility": "%УРОН ВІД спритності В СЕКУНДУ:",
+          "duration": "ТРИВАЛЬНІСТЬ:",
+          "radius": "РАДІУС:"
+        },
+        "values": {
+          "damage_agility": "50 / 50 / 50",
+          "duration": "4 / 6 / 8",
+          "radius": "350"
+        }
+      },
+      "talentIcon": "dragon_knight/11"
+    },
+    "dragon_knight_ice_ball": {
+      "name": "Iceball",
+      "description": "Герой охолоджує область, через що вороги в ній отримують магічну шкоду кожну секунду і сповільнюються. Охолодження триває ще 2 секунди, після того як противник залишив область.",
+      "damage": "УРОН У СЕКУНДУ:",
+      "intellect_mult": "%УРОН У СЕКУНДУ ВІД ІНТЕЛЕКТУ:",
+      "attack_speed_slow": "ЗАУВАГА АТАКИ:",
+      "movespeed_slow": "%ЗАУВАЖЕННЯ ПЕРЕДВИЖЕННЯ:",
+      "radius": "РАДІУС:",
+      "duration": "ТРИВАЛЬНІСТЬ:",
+      "values": {
+        "damage": "25",
+        "attack_speed_slow": "-40",
+        "movespeed_slow": "-20",
+        "radius": "350",
+        "duration": "8",
+        "intellect_mult": "50",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_hidden",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitycooldown": "20",
+        "abilitymanacost": "120",
+        "abilitycastrange": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage": "УРОН У СЕКУНДУ:",
+          "attack_speed_slow": "ЗАУВАГА АТАКИ:",
+          "movespeed_slow": "%ЗАУВАЖЕННЯ ПЕРЕДВИЖЕННЯ:",
+          "radius": "РАДІУС:",
+          "duration": "ТРИВАЛЬНІСТЬ:",
+          "intellect_mult": "%УРОН У СЕКУНДУ ВІД ІНТЕЛЕКТУ:"
+        },
+        "values": {
+          "damage": "25",
+          "attack_speed_slow": "40",
+          "movespeed_slow": "20",
+          "radius": "350",
+          "duration": "8",
+          "intellect_mult": "50"
+        }
+      },
+      "talentIcon": "dragon_knight/17"
+    }
+  },
+  "talent_affects": {
+    "dragon_knight_breathe_fire": {
+      "range": [
+        9
+      ],
+      "damage": [
+        16
+      ]
+    },
+    "dragon_knight_dragon_tail": {
+      "aoe": [
+        7
+      ],
+      "stun_duration": [
+        7
+      ]
+    },
+    "dragon_knight_elder_dragon_form": {
+      "ranged_splash_damage_pct": [
+        1
+      ],
+      "corrosive_damage_per_second": [
+        8
+      ],
+      "frost_bonus_movement_speed": [
+        15
+      ],
+      "frost_bonus_attack_speed": [
+        15
+      ]
     }
   },
   "characteristics": {
@@ -985,5 +1147,6 @@
     "armorphysical": "3.3",
     "baseattackspeed": "120",
     "attackrate": "1.6"
-  }
+  },
+  "description": "Перевтілюється в загрозливого дракона з дальньою атакою"
 }

@@ -1,0 +1,508 @@
+{
+  "hero": "drow_ranger",
+  "patches": [
+    {
+      "version": "2.01",
+      "patch_number": "2.01",
+      "patch_name": "2.01",
+      "patch_timestamp": 1788823633,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_drow_ranger_15",
+            "image": "drow_ranger_15.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "«Gust teleports the hero to the point of application. The maximum teleportation range is equal to the range of Gust. Teleport Delay: 0.5 seconds» replaced with «Armor: 1/2/3. Gust increases Movement Speed by: 12%/24%/36%»"
+              }
+            ],
+            "talent_text": "Armor: 1/2/3\n\nGust increases Movement Speed by: 12%/24%/36%"
+          },
+          {
+            "talent_id": "modifier_drow_ranger_19",
+            "image": "drow_ranger_19.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "«Gust Movement Speed Increase: 12%/24%/36%» replaced with «Gust teleports the hero to the point of application. The maximum teleportation range is equal to the range of Gust. Teleport Delay: 0.5 seconds»"
+              }
+            ],
+            "talent_text": "Gust teleports the hero to the point of application. The maximum teleportation range is equal to the range of Gust.\n\nTeleport Delay: 0.5 seconds"
+          },
+          {
+            "talent_id": "modifier_drow_ranger_22",
+            "image": "drow_ranger_22.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Mana bonus increased from 10% to 15%"
+              }
+            ],
+            "talent_text": "Gust works in all directions around the hero.\n\nMana: 15%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [
+        {
+          "parameter": "AttackDamageMin",
+          "note": "Base damage decreased by 2",
+          "icon": "/icon_damage.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "drow_ranger_trueshot_custom",
+          "name": "Precision Aura",
+          "image": "drow_ranger_trueshot.webp",
+          "innate": true,
+          "description": [
+            "Grants the owner bonus Agility based on their level and current Agility. Nearby ranged heroes receive 50% of the bonus. Radius: 1200. Bonus agility: 4% + 0.4% per level."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "New innate ability. Passive."
+            }
+          ]
+        },
+        {
+          "ability_id": "drow_ranger_frost_arrows_custom",
+          "name": "Frost Arrows",
+          "image": "drow_ranger_frost_arrows.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana cost increased from 8/9/10/11 to 9/10/11/12"
+            },
+            {
+              "parameter": "frost_arrows_movement_speed",
+              "note": "Movement slow increased from 10%/20%/30%/40% to 15%/25%/35%/45%"
+            },
+            {
+              "parameter": "damage",
+              "note": "Bonus damage increased from 6/12/18/24 to 12/18/24/30"
+            }
+          ]
+        },
+        {
+          "ability_id": "drow_ranger_wave_of_silence_custom",
+          "name": "Gust",
+          "image": "drow_ranger_wave_of_silence.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "Now also reveals invisible units"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown changed from 14s to 19/17/15/13s"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana cost decreased from 70 to 55"
+            },
+            {
+              "parameter": "bonus_movespeed",
+              "note": "No longer grants the owner 10% movement speed"
+            }
+          ]
+        },
+        {
+          "ability_id": "drow_ranger_multishot_custom",
+          "name": "Multishot",
+          "image": "drow_ranger_multishot.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown decreased from 27/25/23/21s to 24/21/18/15s"
+            },
+            {
+              "parameter": "multishot_movespeed",
+              "note": "The hero can now move while channeling, but movement speed is slowed by 35%"
+            },
+            {
+              "parameter": "arrow_slow_duration",
+              "note": "Arrow slow duration changed from 1.25/2/2.75/3.5s to 1.5s"
+            }
+          ]
+        },
+        {
+          "ability_id": "drow_ranger_marksmanship_custom",
+          "name": "Marksmanship",
+          "image": "drow_ranger_marksmanship.webp",
+          "ability_notes": [
+            {
+              "parameter": "agility_multiplier",
+              "note": "No longer grants 8%/12%/16% agility"
+            },
+            {
+              "parameter": "chance",
+              "note": "Proc chance increased from 15% to 15%/17.5%/20%"
+            },
+            {
+              "parameter": "bonus_damage",
+              "note": "Bonus damage on proc decreased from 50/70/90 to 25/35/45"
+            },
+            {
+              "parameter": "disable_range",
+              "note": "The range at which enemy heroes disable the ability decreased from 350 to 300"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_drow_ranger_7",
+            "image": "drow_ranger_7.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "The Strength instead of Agility bonus now applies to Precision Aura instead of Marksmanship"
+              }
+            ],
+            "talent_text": "Precision Aura grants bonus Strength instead of Agility."
+          }
+        ],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_drow_ranger_17",
+            "image": "drow_ranger_17.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "No longer grants 3/6/9 Strength, Agility and Intelligence"
+              }
+            ],
+            "talent_text": "Gust deals Magical Damage: 150 + 10%/15%/20% of Current Mana"
+          },
+          {
+            "talent_id": "modifier_drow_ranger_18",
+            "image": "drow_ranger_18.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "Gust cooldown reduction decreased from 3/6s to 2/4s"
+              },
+              {
+                "note": "The talent now also grants 4/8 Strength and Intelligence"
+              }
+            ],
+            "talent_text": "Reduces Gust cooldown: 2/4 sec.\n\nStrength, Intelligence: 4/8"
+          },
+          {
+            "talent_id": "modifier_drow_ranger_19",
+            "image": "drow_ranger_19.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "No longer requires upgrading other talents"
+              }
+            ],
+            "talent_text": "Gust teleports the hero to the point of application. The maximum teleportation range is equal to the range of Gust.\n\nTeleport Delay: 0.5 seconds"
+          },
+          {
+            "talent_id": "modifier_drow_ranger_15",
+            "image": "drow_ranger_15.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "No longer requires upgrading other talents"
+              }
+            ],
+            "talent_text": "Gust Movement Speed Increase: 12%/24%/36%"
+          },
+          {
+            "talent_id": "modifier_drow_ranger_22",
+            "image": "drow_ranger_22.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Mana bonus decreased from 20% to 10%"
+              }
+            ],
+            "talent_text": "Gust works in all directions around the hero.\n\nMana: 10%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.09",
+      "patch_number": "1.09",
+      "patch_name": "1.09",
+      "patch_timestamp": 1767528000,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "drow_ranger_marksmanship_custom",
+          "name": "Marksmanship",
+          "image": "drow_ranger_marksmanship.webp",
+          "ability_notes": [
+            {
+              "parameter": "chance",
+              "note": "Proc chance decreased from 20% to 15%"
+            },
+            {
+              "parameter": "bonus_damage",
+              "note": "Bonus damage on proc increased from 25/35/45 to 50/70/90"
+            },
+            {
+              "parameter": "agility_multiplier",
+              "note": "Agility bonus decreased from 17%/20%/23% to 8%/12%/16%"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.04b",
+      "patch_number": "1.04b",
+      "patch_name": "1.04b",
+      "patch_timestamp": 1750852800,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_drow_ranger_5",
+            "image": "drow_ranger_5.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "«New Passive Ability: Hypothermia. Frost Arrows apply stacks of Hypothermia, which reduce health restoration by 5%. If an enemy dies under the effect of Hypothermia, they will explode and deal Frost Arrow Magic Damage to all nearby enemies for each stack. Max stacks: 6» replaced with «The hero's arrows split when they hit an enemy and hit a random nearby target for 50% damage. Each such arrow counts as a normal attack. Number of targets: 1/2»"
+              }
+            ],
+            "talent_text": "The hero's arrows split when they hit an enemy and hit a random nearby target for 50% damage. Each such arrow counts as a normal attack.\n\nNumber of targets: 1/2"
+          },
+          {
+            "talent_id": "modifier_drow_ranger_4",
+            "image": "drow_ranger_4.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "«The hero's arrows split when they hit an enemy and hit a random nearby target for 50% damage. Each such arrow counts as a normal attack. Number of targets: 1/2» replaced with «New Passive Ability: Hypothermia. Frost Arrows apply stacks of Hypothermia, which reduce health restoration by 5%. If an enemy dies under the effect of Hypothermia, they will explode and deal Frost Arrow Magic Damage to all nearby enemies for each stack. Max stacks: 6»"
+              }
+            ],
+            "talent_text": "New Passive Ability: Hypothermia\n\nFrost Arrows apply stacks of Hypothermia, which reduce health restoration by 5%. If an enemy dies under the effect of Hypothermia, they will explode and deal Frost Arrow Magic Damage to all nearby enemies for each stack.\n\nMax stacks: 6"
+          },
+          {
+            "talent_id": "modifier_drow_ranger_6",
+            "image": "drow_ranger_6.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Now requires upgrading «Talent 5»",
+                "tooltip": "Previously required upgrading «Talent 4»"
+              }
+            ],
+            "talent_text": "An explosion from Hypothermia occurs when the target gains maximum stacks.\n\nExplosion Damage Increase: 25%/50% of Strength"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_drow_ranger_13",
+            "image": "drow_ranger_13.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "«Marksmanship works even if there is an enemy near you» replaced with «Multishot applies Attack Modifiers»"
+              }
+            ],
+            "talent_text": "Multishot applies Attack Modifiers"
+          },
+          {
+            "talent_id": "modifier_drow_ranger_16",
+            "image": "drow_ranger_16.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "«Multishot applies Attack Modifiers» replaced with «Marksmanship works even if there is an enemy near you»"
+              }
+            ],
+            "talent_text": "Marksmanship works even if there is an enemy near you."
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.04",
+      "patch_number": "1.04",
+      "patch_name": "1.04",
+      "patch_timestamp": 1750680000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_drow_ranger_2",
+            "image": "drow_ranger_2.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "«Frost Arrow Damage Increase: 6/12/18» replaced with «Attack Speed: 15/30/45»"
+              }
+            ],
+            "talent_text": "Attack Speed: 15/30/45"
+          },
+          {
+            "talent_id": "modifier_drow_ranger_1",
+            "image": "drow_ranger_1.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "«Attack Speed: 20/40/60» replaced with «Frost Arrow Damage Increase: 10/20/30»"
+              }
+            ],
+            "talent_text": "Frost Arrow Damage Increase: 10/20/30"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_drow_ranger_8",
+            "image": "drow_ranger_8.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "Agility bonus decreased from 6/12/18 to 5/10/15"
+              }
+            ],
+            "talent_text": "Agility: 5/10/15"
+          },
+          {
+            "talent_id": "modifier_drow_ranger_14",
+            "image": "drow_ranger_14.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "«Marksmanship works even if there is an enemy near you» replaced with «Multishot becomes a vector ability. At the point of application, an Invulnerable Turret is installed that applies Multishot»"
+              }
+            ],
+            "talent_text": "Multishot becomes a vector ability.\n\nAt the point of application, an Invulnerable Turret is installed that applies Multishot."
+          },
+          {
+            "talent_id": "modifier_drow_ranger_16",
+            "image": "drow_ranger_16.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "«Multishot applies Attack Modifiers» replaced with «Marksmanship works even if there is an enemy near you»"
+              }
+            ],
+            "talent_text": "Marksmanship works even if there is an enemy near you."
+          },
+          {
+            "talent_id": "modifier_drow_ranger_13",
+            "image": "drow_ranger_13.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "«Multishot becomes a vector ability. At the point of application, an Invulnerable Turret is installed that applies Multishot» replaced with «Multishot applies Attack Modifiers»"
+              }
+            ],
+            "talent_text": "Multishot applies Attack Modifiers"
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "drow_ranger_wave_of_silence_custom",
+          "name": "Gust",
+          "image": "drow_ranger_wave_of_silence.webp",
+          "ability_notes": [
+            {
+              "parameter": "silence_duration",
+              "note": "Silence duration changed from 3/3.3/3.6/3.9s to 2.5/3/3.5/4s"
+            }
+          ]
+        },
+        {
+          "ability_id": "drow_ranger_marksmanship_custom",
+          "name": "Marksmanship",
+          "image": "drow_ranger_marksmanship.webp",
+          "ability_notes": [
+            {
+              "parameter": "chance",
+              "note": "Proc chance decreased from 25% to 20%"
+            },
+            {
+              "parameter": "agility_multiplier",
+              "note": "Bonus damage from agility increased from 16%/18%/20% to 17%/20%/23%"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_drow_ranger_7",
+            "image": "drow_ranger_7.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Marksmanship can no longer be activated to attack all targets in attack range"
+              }
+            ],
+            "talent_text": "Marksmanship grants Strength, not Agility."
+          }
+        ],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_drow_ranger_18",
+            "image": "drow_ranger_18.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Gust cooldown reduction increased from 2.5/5s to 3/6s"
+              }
+            ],
+            "talent_text": "Gust Cooldown Reduction: 3/6 seconds"
+          },
+          {
+            "talent_id": "modifier_drow_ranger_22",
+            "image": "drow_ranger_22.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Mana bonus increased from 17% to 20%"
+              }
+            ],
+            "talent_text": "Gust works in all directions around the hero.\n\nMana: 20%"
+          }
+        ]
+      }
+    }
+  ]
+}

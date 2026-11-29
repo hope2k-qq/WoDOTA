@@ -1,0 +1,657 @@
+{
+  "hero": "kez",
+  "patches": [
+    {
+      "version": "2.01c",
+      "patch_number": "2.01c",
+      "patch_name": "2.01c",
+      "patch_timestamp": 1789841919,
+      "hero_notes": [
+        {
+          "parameter": "AttackDamageMin",
+          "note": "Базову шкоду зменшено на 1",
+          "icon": "/icon_damage.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "2.01",
+      "patch_number": "2.01",
+      "patch_name": "2.01",
+      "patch_timestamp": 1788823633,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_kez_1",
+            "image": "kez_1.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Тепер застосування Raptor Dance активує бонус додаткової шкоди від Катани"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Цей талант не працює, якщо ви вже вивчили Sai.</font></b>\n\nSwitch Discipline стає Пасивною Здібністю, і герой завжди використовує <b>Катану</b>.\n\nБазовий Інтервал Атак Катаною: 1.7\n\nДодаткова Шкода масштабується від <b>Сили</b>, а не від Спритності.\n\nЗастосування Raptor Dance активує додаткову шкоду Катани."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_kez_8",
+            "image": "kez_8.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Тепер застосування Raven's Veil активує бонус додаткової швидкості пересування від Сай"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Цей талант не працює, якщо ви вже вивчили Katana.</font></b>\n\nSwitch Discipline стає Пасивною Здібністю, і герой завжди використовує <b>Sai</b>.\n\nЗбільшення Шансу Критичної Атаки Shodo Sai: 5%\n\nЗастосування Raven's Veil активує бонус додаткової швидкості пересування від Sai."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_kez_15",
+            "image": "kez_15.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Тепер Talon Toss завдає шкоди в радіусі 175"
+              }
+            ],
+            "talent_text": "Збільшення Шкоди Talon Toss: 50%/100% від Інтелекту\n\nTalon Toss завдає шкоди в радіусі 175"
+          },
+          {
+            "talent_id": "modifier_kez_21",
+            "image": "kez_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "«Switch Discipline миттєво перезаряджається при застосуванні інших здібностей у вибраного стилю бою. Перша здатність, застосована протягом 3 сек. після перемикання стилю бою, не почне перезарядки її альтернативної версії в іншого стилю» замінено на «Здібності в різних стійках Switch Discipline мають окремі часи перезарядки»"
+              }
+            ],
+            "talent_text": "Здібності в різних стійках Switch Discipline мають окремі часи перезарядки."
+          }
+        ]
+      }
+    },
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [
+        {
+          "parameter": "MovementSpeed",
+          "note": "Швидкість пересування зменшено з 315 до 310",
+          "icon": "/icon_movement_speed.png"
+        },
+        {
+          "parameter": "BaseAttackSpeed",
+          "note": "Базову швидкість атаки зменшено зі 110 до 100",
+          "icon": "/icon_base_attack_speed.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "kez_switch_weapons_custom",
+          "name": "Switch Discipline",
+          "image": "kez_switch_weapons_sai.webp",
+          "innate": true,
+          "ability_notes": [
+            {
+              "parameter": "sai_swap_bonus_movement_speed",
+              "note": "При зміні на саї тепер дає 12% до швидкості пересування на 2 секунди"
+            },
+            {
+              "parameter": "katana_swap_bonus_damage",
+              "note": "При зміні на катану наступна атака або здібність тепер завдає на 12% більше шкоди"
+            },
+            {
+              "parameter": "katana_agility_bonus_base_damage",
+              "note": "Додаткову шкоду катани змінено з 20% на 16% від спритності"
+            },
+            {
+              "parameter": "katana_base_attack_time",
+              "note": "Базовий час атаки з катаною зменшено з 2 до 1,9"
+            },
+            {
+              "parameter": "cooldown_reduction_per_level",
+              "note": "Зменшення перезарядки за рівень героя посилено з 0,2 до 0,25 секунди"
+            }
+          ]
+        },
+        {
+          "ability_id": "kez_echo_slash_custom",
+          "name": "Echo Slash",
+          "image": "kez_echo_slash.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Витрати мани зменшено з 85/100/115/130 до 75/90/105/120"
+            },
+            {
+              "parameter": "katana_echo_damage",
+              "note": "Шкоду від атаки збільшено з 60%/70%/80%/90% до 70%/80%/90%/100%"
+            },
+            {
+              "parameter": "echo_hero_damage",
+              "note": "Додаткову шкоду героям збільшено з 15/30/45/60 до 20/40/60/80"
+            }
+          ]
+        },
+        {
+          "ability_id": "kez_kazurai_katana_custom",
+          "name": "Kazurai Katana",
+          "image": "kez_kazurai_katana.webp",
+          "ability_notes": [
+            {
+              "parameter": "impale_duration",
+              "note": "Тепер здібність можна застосувати на ворога, щоб проштрикнути його катаною на 0,5 секунди, заборонивши йому пересуватися та повертатися"
+            },
+            {
+              "parameter": "AbilityCastRange",
+              "note": "Тепер має дальність застосування 200"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Тепер витрачає 40 мани"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Тепер має перезарядку 20/15/10/5 секунд"
+            },
+            {
+              "parameter": "AbilityCastPoint",
+              "note": "Затримку перед застосуванням зменшено з 0,2 до 0 секунд"
+            },
+            {
+              "parameter": "bleed_as_rupture_pct",
+              "note": "Проштрикування тепер миттєво завдає шкоду від 50% накладених ефектів"
+            },
+            {
+              "parameter": "max_stacks",
+              "note": "Максимальна шкода від проштрикування тепер становить 500"
+            },
+            {
+              "parameter": "katana_bleed_attack_damage_pct",
+              "note": "Шкоду за секунду збільшено з 3%/4%/5%/6% до 3%/6%/9%/12%"
+            }
+          ]
+        },
+        {
+          "ability_id": "kez_raptor_dance_custom",
+          "name": "Raptor Dance",
+          "image": "kez_raptor_dance.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "Шкода по босах більше не зменшується до 25%"
+            },
+            {
+              "parameter": "base_damage",
+              "note": "Базову шкоду збільшено з 30/60/90 до 40/70/100"
+            }
+          ]
+        },
+        {
+          "ability_id": "kez_falcon_rush_custom",
+          "name": "Falcon Rush",
+          "image": "kez_falcon_rush.webp",
+          "ability_notes": [
+            {
+              "parameter": "base_echo_damage",
+              "note": "Шкоду повторних атак зменшено зі 100% до 30%/35%/40%/45%"
+            },
+            {
+              "parameter": "slow_resist",
+              "note": "Тепер дає 15%/30%/45%/60% опору сповільненню"
+            },
+            {
+              "parameter": "echo_proc_chance_reduction",
+              "note": "Імовірність спрацювання ефектів від повторних атак тепер зменшено на 50%"
+            },
+            {
+              "parameter": "base_attack_rate_katana",
+              "note": "Більше не задає власний базовий час атаки і не послаблює вплив додаткової швидкості атаки"
+            },
+            {
+              "parameter": "duration",
+              "note": "Тривалість збільшено з 3/4/5/6 до 3,75/4,5/5,25/6 секунд"
+            },
+            {
+              "parameter": "rush_range",
+              "note": "Максимальну дальність зближення зменшено з 575 до 525"
+            },
+            {
+              "parameter": "rush_speed",
+              "note": "Швидкість зближення зменшено з 1000 до 850"
+            }
+          ]
+        },
+        {
+          "ability_id": "kez_talon_toss_custom",
+          "name": "Talon Toss",
+          "image": "kez_talon_toss.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Витрати мани зменшено з 75 до 60/65/70/75"
+            },
+            {
+              "parameter": "damage",
+              "note": "Шкоду змінено з 75/125/175/225 на 60/120/180/240"
+            },
+            {
+              "parameter": "silence_duration",
+              "note": "Тривалість безмовності збільшено з 1,75/2/2,25/2,5 до 2/2,25/2,5/2,75 секунди"
+            }
+          ]
+        },
+        {
+          "ability_id": "kez_shodo_sai_custom",
+          "name": "Shodo Sai",
+          "image": "kez_shodo_sai.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "Атаки тепер завдають критичної шкоди напряму, а не накладають на ворогів мітку"
+            },
+            {
+              "parameter": "stun_duration",
+              "note": "Тривалість оглушення від мітки збільшено з 0,4 до 0,5/0,6/0,7/0,8 секунди"
+            },
+            {
+              "parameter": "sai_proc_vuln_chance",
+              "note": "Шанс критичної атаки збільшено з 14% до 20%"
+            },
+            {
+              "parameter": "vuln_slow",
+              "note": "Мітка більше не сповільнює пересування на 10%"
+            },
+            {
+              "parameter": "base_crit_pct",
+              "note": "Критичну шкоду збільшено зі 110%/120%/130%/140% до 118,75%/137,5%/156,25%/175%"
+            },
+            {
+              "parameter": "parry_bonus_crit",
+              "note": "Мітка після парирування більше не дає 10%/20%/30%/40% додаткової критичної шкоди"
+            },
+            {
+              "parameter": "parry_stun_duration",
+              "note": "Тривалість оглушення при парируванні зменшено з 0,5 до 0,4 секунди"
+            }
+          ]
+        },
+        {
+          "ability_id": "kez_ravens_veil_custom",
+          "name": "Raven's Veil",
+          "image": "kez_ravens_veil.webp",
+          "ability_notes": [
+            {
+              "parameter": "buff_duration",
+              "note": "Тривалість збільшено з 7/8/9 до 8/10/12 секунд"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_kez_1",
+            "image": "kez_1.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "«Збільшення Числа Випадів Echo Slash: 1» замінено на «Базовий Інтервал Атак Катани: 1,7. Додаткова Шкода залежить від Сили, а не від Спритності»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Цей талант не працює, якщо ви вже вивчили Сай.</font></b>\n\nSwitch Discipline стає пасивною здібністю, і герой завжди використовує Катану.\n\nБазовий інтервал атак Катани: 1.7\n\nДодаткова шкода залежить від Сили, а не від Спритності."
+          },
+          {
+            "talent_id": "modifier_kez_7",
+            "image": "kez_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "«Kazurai Katana можна активувати: герой пронизує катаною ворога, ненадовго оглушуючи його і себе, після чого з жертви знімаються всі накладені нею ефекти, миттєво завдаючи всю шкоду, що залишилася. Тривалість Оглушення: 0,6 сек. Шкода від Ефектів: 100%. Витрати Мани: 50. Час Перезарядки: 7 сек» замінено на «Збільшення кількості випадів Echo Slash: 1. Проштрикування Kazurai Katana дає 100% вампіризму. Збільшення максимальної шкоди від проштрикування Kazurai Katana: 500. Якщо ціль повернута спиною, здібність оглушить її на 0,5 сек. і миттєво завдасть усю відкладену шкоду»"
+              }
+            ],
+            "talent_text": "Збільшення кількості випадів Echo Slash: 1\n\nДодає 100% вампіризму до пронизування Kazurai Katana.\n\nЗбільшує максимальну шкоду від пронизування Kazurai Katana: 500\n\nЯкщо ціль повернута спиною, здібність оглушить її на 0.5 сек. і миттєво завдасть усю відкладену шкоду."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_kez_8",
+            "image": "kez_8.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "«Збільшення Шансу накласти мітку Shodo Sai: 3%» замінено на «Збільшення шансу критичної атаки Shodo Sai: 5%»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Цей талант не працює, якщо ви вже вивчили катану.</font></b>\n\nSwitch Discipline стає пасивною здібністю, герой завжди використовує саї.\n\nЗбільшує шанс критичної атаки Shodo Sai: 5%"
+          },
+          {
+            "talent_id": "modifier_kez_12",
+            "image": "kez_12.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Збільшення критичної шкоди Shodo Sai посилено з 8%/16%/24% до 10%/20%/30%"
+              }
+            ],
+            "talent_text": "Збільшує критичний урон Shodo Sai: 10%/20%/30%"
+          },
+          {
+            "talent_id": "modifier_kez_14",
+            "image": "kez_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Тепер під час Shodo Sai герой також може повертатися"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Збільшення часу перезарядки Shodo Sai: 2 сек. </font></b>\n\nГерой не сповільнюється і може атакувати та повертатися під час Shodo Sai."
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.10",
+      "patch_number": "1.10",
+      "patch_name": "1.10",
+      "patch_timestamp": 1771675200,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "kez_switch_weapons_custom",
+          "name": "Switch Discipline",
+          "image": "kez_switch_weapons_sai.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityBehavior",
+              "note": "Тепер можна використовувати під час безмовності"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.09",
+      "patch_number": "1.09",
+      "patch_name": "1.09",
+      "patch_timestamp": 1767528000,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "kez_shodo_sai_custom",
+          "name": "Shodo Sai",
+          "image": "kez_shodo_sai.webp",
+          "ability_notes": [
+            {
+              "parameter": "base_crit_pct",
+              "note": "Базову критичну шкоду позначки зменшено зі 120%/130%/140%/150% до 110%/120%/130%/140%"
+            },
+            {
+              "parameter": "parry_bonus_crit",
+              "note": "Додаткову критичну шкоду після парирування зменшено з 15%/30%/45%/60% до 10%/20%/30%/40%"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.08",
+      "patch_number": "1.08",
+      "patch_name": "1.08",
+      "patch_timestamp": 1762776000,
+      "hero_notes": [
+        {
+          "parameter": "StatusManaRegen",
+          "note": "Базове відновлення мани збільшено на 0,25",
+          "icon": "/mana_regen.png"
+        },
+        {
+          "parameter": "AttackRate",
+          "note": "Базовий час атаки зменшено з 2 до 1,9",
+          "icon": "/icon_attack_time.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "kez_raptor_dance_custom",
+          "name": "Raptor Dance",
+          "image": "kez_raptor_dance.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityChannelTime",
+              "note": "Більше не потребує підтримання: застосування тривалістю 1 секунда замінено на підготовку в 1 секунду"
+            },
+            {
+              "parameter": "invuln_period",
+              "note": "Тепер застосування здібності дає невразливість на 0,2 секунди"
+            },
+            {
+              "parameter": "max_health_damage_pct",
+              "note": "Шкоду від максимального здоров'я зменшено з 3% до 2,5%"
+            }
+          ]
+        },
+        {
+          "ability_id": "kez_falcon_rush_custom",
+          "name": "Falcon Rush",
+          "image": "kez_falcon_rush.webp",
+          "ability_notes": [
+            {
+              "parameter": "attack_speed_factor",
+              "note": "Вплив додаткової швидкості атаки збільшено з 6%/7%/8%/9% до 9%"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.05",
+      "patch_number": "1.05",
+      "patch_name": "1.05",
+      "patch_timestamp": 1753963200,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "kez_kazurai_katana_custom",
+          "name": "Kazurai Katana",
+          "image": "kez_kazurai_katana.webp",
+          "ability_notes": [
+            {
+              "parameter": "heal_reduction_pct",
+              "note": "Більше не зменшує лікування на 10%/15%/20%/25%"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.03a",
+      "patch_number": "1.03a",
+      "patch_name": "1.03a",
+      "patch_timestamp": 1748520000,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "kez_talon_toss_custom",
+          "name": "Talon Toss",
+          "image": "kez_talon_toss.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityUnitDamageType",
+              "note": "Тип шкоди змінено з магічної на фізичну"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.03",
+      "patch_number": "1.03",
+      "patch_name": "1.03",
+      "patch_timestamp": 1748174400,
+      "hero_notes": [
+        {
+          "parameter": "BaseAttackSpeed",
+          "note": "Базову швидкість атаки збільшено з 100 до 110",
+          "icon": "/icon_base_attack_speed.png"
+        },
+        {
+          "parameter": "StatusHealthRegen",
+          "note": "Базове відновлення здоров'я збільшено на 0,5",
+          "icon": "/health_regen.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "kez_echo_slash_custom",
+          "name": "Echo Slash",
+          "image": "kez_echo_slash.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку змінено з 20/18/16/14 на 21/18/15/12 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "kez_grappling_claw_custom",
+          "name": "Grappling Claw",
+          "image": "kez_grappling_claw.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Витрати мани зменшено з 50 до 40"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку зменшено з 16/14/12/10 до 13/11/9/7 секунд"
+            },
+            {
+              "parameter": "debuff_duration",
+              "note": "Тривалість сповільнення тепер становить 0,7/0,8/0,9/1 секунди"
+            },
+            {
+              "parameter": "bonus_flat_lifesteal",
+              "note": "Атака після притягування більше не відновлює здоров'я"
+            },
+            {
+              "parameter": "katana_ms_slow_pct",
+              "note": "Сповільнення змінено з 80% на 70%/80%/90%/100%"
+            }
+          ]
+        },
+        {
+          "ability_id": "kez_kazurai_katana_custom",
+          "name": "Kazurai Katana",
+          "image": "kez_kazurai_katana.webp",
+          "ability_notes": [
+            {
+              "parameter": "katana_bleed_duration",
+              "note": "Тривалість ефекту збільшено з 4/5/6/7 до 7 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "kez_raptor_dance_custom",
+          "name": "Raptor Dance",
+          "image": "kez_raptor_dance.webp",
+          "ability_notes": [
+            {
+              "parameter": "strikes",
+              "note": "Кількість ударів збільшено з 2/3/4 до 4"
+            },
+            {
+              "parameter": "base_damage",
+              "note": "Базову шкоду змінено з 75 на 30/60/90"
+            }
+          ]
+        },
+        {
+          "ability_id": "kez_falcon_rush_custom",
+          "name": "Falcon Rush",
+          "image": "kez_falcon_rush.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку змінено з 20/18/16/14 на 21/18/15/12 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "kez_talon_toss_custom",
+          "name": "Talon Toss",
+          "image": "kez_talon_toss.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "Тепер застосовує атаку з істинним ударом та фіксованою шкодою замість простого завдавання магічної шкоди"
+            },
+            {
+              "parameter": "AbilityBehavior",
+              "note": "Шкода та безмовність тепер діють лише на вибрану ціль, а не на всіх ворогів навколо неї"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку зменшено з 16/14/12/10 до 13/11/9/7 секунд"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_kez_19",
+            "image": "kez_19.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Grappling Claw завжди лікує та накладає заціпеніння на 1/2 сек» замінено на «Збільшення тривалості сповільнення Grappling Claw: 1/2 сек»"
+              }
+            ],
+            "talent_text": "Збільшення Тривалості Уповільнення Grappling Claw: 1/2 сек.\n\nЗдоров’я: 200/400"
+          }
+        ]
+      }
+    }
+  ]
+}

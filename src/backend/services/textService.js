@@ -70,14 +70,15 @@ function parseAddonFileForHero(filePath, heroName, abilityNames = [], innateName
             ) {
                 const abilityKey = key.replace('dota_tooltip_ability_', '');
 
-                // apply replacements
+                const prefix = 'dota_tooltip_ability_';
                 let normalizedKey = key;
+
                 for (const [original, replacement] of Object.entries(replacements_heroes)) {
-                    if (normalizedKey.includes(original.toLowerCase())) {
-                        normalizedKey = normalizedKey.replace(
-                            original.toLowerCase(),
-                            replacement.toLowerCase()
-                        );
+                    const from = `${prefix}${original.toLowerCase()}_`;
+
+                    if (normalizedKey.startsWith(from)) {
+                        normalizedKey =
+                            prefix + replacement.toLowerCase() + '_' + normalizedKey.slice(from.length);
                         break;
                     }
                 }

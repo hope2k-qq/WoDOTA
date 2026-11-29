@@ -1,0 +1,394 @@
+{
+  "hero": "morphling",
+  "patches": [
+    {
+      "version": "2.01",
+      "patch_number": "2.01",
+      "patch_name": "2.01",
+      "patch_timestamp": 1788823633,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_morphling_15",
+            "image": "morphling_15.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "Waterraze max stacks decreased from 15 to 9"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Removes Waveform, Adaptive Strike, and Attribute Shift.</font></b>\n\n3 New Active Abilities: Waterraze\n\nThe hero creates a geyser directly in front of themselves, damaging all enemies in the area. Applies a stacking effect that increases this ability's damage with each hit while also reducing movement speed and turn rate. Maximum Stacks: 9\n\nBase Damage: 80/160/240\nBonus Damage per Hit: 2% of Current Mana\nMovement Slow: 12%\nTurn Rate Slow: 30%\nEffect Duration: 8 sec.\nCooldown: 13 sec."
+          },
+          {
+            "talent_id": "modifier_morphling_18",
+            "image": "morphling_18.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Cooldown decreased from 5 to 3 seconds"
+              }
+            ],
+            "talent_text": "Each enemy ability cast during Morph creates a weakened Waterraze on the nearest target, prioritizing Heroes. Goes on a 3 sec. cooldown after triggering three times.\n\nDamage: 50% of Waterraze Damage\nRadius: 900"
+          },
+          {
+            "talent_id": "modifier_morphling_20",
+            "image": "morphling_20.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "Now also grants 5%/10%/15% Spell Damage"
+              }
+            ],
+            "talent_text": "Spell Damage: 5%/10%/15%\n\nCasting Waterraze increases Max Mana: 3%/4.5%/6%\n\nEffect Duration: 15 sec."
+          }
+        ]
+      }
+    },
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "morphling_ebb_and_flow",
+          "name": "Ebb and Flow",
+          "image": "morphling_ebb_and_flow.webp",
+          "innate": true,
+          "description": [
+            "Morphling receives bonus cast range and slow resistance based on his current Strength, and attack range and movement speed based on his current Agility. These bonuses persist if he is morphed into another hero. Agility to attack range: 20%. Agility to movement speed: 15%. Strength to cast range: 20%. Strength to slow resistance: 10%."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "New innate ability. Passive."
+            }
+          ]
+        },
+        {
+          "ability_id": "morphling_waveform_custom",
+          "name": "Waveform",
+          "image": "morphling_waveform.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana cost decreased from 130 to 115"
+            }
+          ]
+        },
+        {
+          "ability_id": "morphling_adaptive_strike_agi_custom",
+          "name": "Adaptive Strike",
+          "image": "morphling_adaptive_strike_agi.webp",
+          "ability_notes": [
+            {
+              "parameter": "stun_max",
+              "note": "Now stuns the target for 0.5s, up to 1.4/1.8/2.2/2.6s when strength is 50% higher than agility"
+            },
+            {
+              "parameter": "knockback_max",
+              "note": "Now knocks the target back 50, up to 350 when strength is 50% higher than agility"
+            },
+            {
+              "parameter": "bonus_attributes",
+              "note": "No longer grants 3/5/7/9 Agility"
+            },
+            {
+              "parameter": "damage_base",
+              "note": "Base damage changed from 55/65/75/85 to 50/70/90/110"
+            }
+          ]
+        },
+        {
+          "ability_id": "morphling_morph_agi_custom",
+          "name": "Attribute Shift (Agility Gain)",
+          "image": "morphling_morph_agi.webp",
+          "ability_notes": [
+            {
+              "parameter": "morph_rate",
+              "note": "Morph rate decreased from 5/10/15/20 to 4/8/12/16"
+            }
+          ]
+        },
+        {
+          "ability_id": "morphling_morph_str_custom",
+          "name": "Attribute Shift (Strength Gain)",
+          "image": "morphling_morph_str.webp",
+          "ability_notes": [
+            {
+              "parameter": "morph_rate",
+              "note": "Morph rate decreased from 5/10/15/20 to 4/8/12/16"
+            }
+          ]
+        },
+        {
+          "ability_id": "morphling_replicate_custom",
+          "name": "Morph",
+          "image": "morphling_replicate.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "The hero now also takes on the primary attribute of the targeted enemy"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown increased from 80/70/60s to 140/100/60s"
+            },
+            {
+              "parameter": "duration",
+              "note": "Duration increased from 20s to 24s"
+            }
+          ]
+        },
+        {
+          "ability_id": "morphling_adaptive_strike_str_custom",
+          "name": "Adaptive Strike (Strength)",
+          "image": "morphling_adaptive_strike_str.webp",
+          "ability_notes": [
+            {
+              "note": "Ability removed"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_morphling_3",
+            "image": "morphling_3.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Adaptive Strike now affects all units around the target instead of only creeps"
+              },
+              {
+                "note": "No longer grants 14 Strength"
+              }
+            ],
+            "talent_text": "Adaptive Strike affects all units around the target.\n\nRadius: 300"
+          },
+          {
+            "talent_id": "modifier_morphling_6",
+            "image": "morphling_6.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "The enemy health restoration reduction is now applied by Adaptive Strike instead of the hero's attacks"
+              }
+            ],
+            "talent_text": "Adaptive Strike reduces enemy Health Regeneration: 10%/20%\n\nDuration: 3 sec."
+          },
+          {
+            "talent_id": "modifier_morphling_7",
+            "image": "morphling_7.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "«Adaptive Strike (Agility) and Adaptive Strike (Strength) Cooldown Reduction: 2.5 seconds. Adaptive Strike (Agility) and Adaptive Strike (Strength) no longer shared cooldown» replaced with «Adaptive Strike Cooldown Reduction: 2 sec. Adaptive Strike costs no mana»"
+              }
+            ],
+            "talent_text": "Adaptive Strike Cooldown Reduction: 2 sec.\n\nAdaptive Strike costs no mana."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_morphling_10",
+            "image": "morphling_10.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Waveform cooldown reduction decreased from 2/4s to 1.5/3s"
+              }
+            ],
+            "talent_text": "Waveform Cooldown Reduction: 1.5/3 sec."
+          },
+          {
+            "talent_id": "modifier_morphling_12",
+            "image": "morphling_12.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "«Waveform makes an Attack against all targets hit» replaced with «Waveform Mana Cost Reduction: 33%/66%/100%. Waveform Bonus Range: 50/100/150»"
+              }
+            ],
+            "talent_text": "Waveform Mana Cost Reduction: 33%/66%/100%\n\nWaveform Bonus Range: 50/100/150"
+          },
+          {
+            "talent_id": "modifier_morphling_11",
+            "image": "morphling_11.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "«Waveform Mana Cost Reduction: 33%/66%/100%. Waveform Bonus Range: 50/100/150» replaced with «Waveform makes an Attack against all targets hit»"
+              }
+            ],
+            "talent_text": "Waveform makes an Attack against all targets hit."
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.09",
+      "patch_number": "1.09",
+      "patch_name": "1.09",
+      "patch_timestamp": 1767528000,
+      "hero_notes": [
+        {
+          "parameter": "ArmorPhysical",
+          "note": "Base armor increased by 1",
+          "icon": "/icon_armor.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.05",
+      "patch_number": "1.05",
+      "patch_name": "1.05",
+      "patch_timestamp": 1753963200,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_morphling_21",
+            "image": "morphling_21.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "Movement speed bonus increased from 30 to 50"
+              }
+            ],
+            "talent_text": "1 Health for every 2 Maximum Mana\n\nMovement Speed: 50"
+          },
+          {
+            "talent_id": "modifier_morphling_18",
+            "image": "morphling_18.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Cooldown after three procs decreased from 10s to 5s"
+              }
+            ],
+            "talent_text": "Each enemy ability cast during Morph triggers a weakened Waterraze on the nearest target, prioritizing heroes. Goes on a 5 sec. cooldown after three triggers.\n\nDamage: 50% of Waterraze Damage\nRadius: 900"
+          },
+          {
+            "talent_id": "modifier_morphling_20",
+            "image": "morphling_20.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "Max mana bonus from Waterraze increased from 2%/4%/6% to 3%/4.5%/6%"
+              }
+            ],
+            "talent_text": "Casting Waterraze increases Max Mana: 3%/4.5%/6%\n\nEffect Duration: 15 seconds"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.04",
+      "patch_number": "1.04",
+      "patch_name": "1.04",
+      "patch_timestamp": 1750680000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_morphling_15",
+            "image": "morphling_15.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "Waterraze max stacks increased from 10 to 15"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Removes Waveform, Adaptive Strike, Attribute Shift.</font></b>\n\n3 New Active Abilities: Waterraze\n\nThe hero creates a geyser directly in front, dealing damage to all enemies in the area. Applies a stacking effect to the target, increasing the damage from this ability with each hit, and reducing movement and turning speed. Maximum stacks: 15\n\nBase Damage: 80/160/240\nBonus Damage per Hit: 2% of Current Mana\nMovement Slow: 12%\nTurn Rate Slow: 30%\nEffect Duration: 8 sec.\nCooldown: 13 sec."
+          },
+          {
+            "talent_id": "modifier_morphling_18",
+            "image": "morphling_18.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Weakened Waterraze damage increased from 25% to 50% of Waterraze damage"
+              }
+            ],
+            "talent_text": "Each enemy ability used during Morph creates a weakened Waterraze on the nearest target, prioritizing heroes. Goes on a 10-second cooldown after three activations.\n\nDamage: 50% of Waterraze Damage\nRadius: 900"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.03",
+      "patch_number": "1.03",
+      "patch_name": "1.03",
+      "patch_timestamp": 1748174400,
+      "hero_notes": [
+        {
+          "parameter": "StatusManaRegen",
+          "note": "Base mana regen decreased by 0.5",
+          "icon": "/mana_regen.png"
+        }
+      ],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "morphling_morph_agi_custom",
+          "name": "Attribute Shift (Agility Gain)",
+          "image": "morphling_morph_agi.webp",
+          "ability_notes": [
+            {
+              "parameter": "mana_cost",
+              "note": "Mana cost per second changed from 5/10/15/20 to 10"
+            }
+          ]
+        },
+        {
+          "ability_id": "morphling_morph_str_custom",
+          "name": "Attribute Shift (Strength Gain)",
+          "image": "morphling_morph_str.webp",
+          "ability_notes": [
+            {
+              "parameter": "mana_cost",
+              "note": "Mana cost per second changed from 5/10/15/20 to 10"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    }
+  ]
+}

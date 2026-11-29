@@ -3,6 +3,13 @@ const path = require('path');
 
 const { reversedHeroes } = require('../config/replacements_heroes2');
 
+let damageTypeOverrides = { heroes: {} };
+try {
+    damageTypeOverrides = require('../assets/ability_damage_types.json');
+} catch (error) {
+    console.warn('[abilitiesData] нет ability_damage_types.json — тип урона берётся из KV');
+}
+
 const abilitiesDataService = {
     getAbilityDetails: (abilityName, heroName) => {
         const heroKey = reversedHeroes[heroName] ?? heroName;
@@ -30,6 +37,13 @@ const abilitiesDataService = {
 
         if (!abilityDetails) {
             return null;
+        }
+
+        const realType = (damageTypeOverrides.heroes?.[originalHeroName] || {})[abilityName]
+            ?? (damageTypeOverrides.heroes?.[originalHeroName] || {})[updatedAbilityName];
+
+        if (realType) {
+            abilityDetails.abilityunitdamagetype = realType.toLowerCase();
         }
 
         return abilityDetails;
@@ -93,15 +107,26 @@ const extractExtraFields = (fileContent, abilityName) => {
     // Список разрешённых полей в нижнем регистре
     const allowedFields = [
         "abilitycooldown",
+        "abilitycharges",
+        "abilitychargerestoretime",
         "abilitycastrange",
         "abilitymanacost",
+        "abilitydamage",
         "abilitychanneltime",
         "abilityduration",
+        "abilitybehavior",
+        "abilityunittargetteam",
+        "abilityunittargettype",
+        "abilityunitdamagetype",
+        "spelldispellabletype",
+        "spellimmunitytype",
+        "isbreakable",
     ];
     
     // Регулярка для поиска блока способности
-    const abilityBlockRegex = new RegExp(`"${abilityName}(_custom)?"\\s*{([^}]*)}`, 'gs');
-    const abilityBlockMatch = abilityBlockRegex.exec(fileContent);
+    const headerRegex = new RegExp(`"${abilityName}(_custom)?"\\s*{`, 's');
+    const abilityBlockMatch = fileContent.match(headerRegex);
+
 
     if (!abilityBlockMatch) {
         console.error(`Блок для способности "${abilityName}" не найден.`);
@@ -109,7 +134,13 @@ const extractExtraFields = (fileContent, abilityName) => {
     }
 
     // Извлекаем весь блок способности
-    const abilityBlock = abilityBlockMatch[0];
+    const braceIndex =
+        fileContent.indexOf(abilityBlockMatch[0]) + abilityBlockMatch[0].length - 1;
+    const abilityBlock = extractNestedBlock(fileContent, braceIndex);
+
+    if (!abilityBlock) {
+        return extraFields;
+    }
 
     // Регулярка для извлечения любых пар "ключ - значение"
     const fieldRegex = /"([^"]+)"\s+"([^"]+)"/g;
@@ -120,7 +151,7 @@ const extractExtraFields = (fileContent, abilityName) => {
         const value = match[2].trim().toLowerCase();
 
         // Добавляем только разрешённые поля
-        if (allowedFields.includes(field)) {
+        if (allowedFields.includes(field) && !(field in extraFields)) {
             extraFields[field] = value; // Можно: `value.toLowerCase()` для lowercase значений
         }
     }

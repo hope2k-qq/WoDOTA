@@ -19,6 +19,7 @@ router.get('/heroesAllData/:lang', checkPassword, (req, res) => {
     heroesController.getAllHeroesData(req, res, lang);
 });
 router.get('/hero-data/:lang/:name', heroesController.getHeroDataByLang);
+router.get('/hero-changes/:lang/:name', heroesController.getHeroChangesByLang);
 router.get('/heroesAllDataJson/:lang', (req, res) => {
     const lang = req.params.lang || 'en';
     res.set({
@@ -26,5 +27,6 @@ router.get('/heroesAllDataJson/:lang', (req, res) => {
     });
     heroesController.getAllHeroesDataJson(req, res, lang);
 });
+router.get('/heroesAbilities/generate', checkPassword, heroesController.generateHeroesAbilities);
 
 module.exports = router;

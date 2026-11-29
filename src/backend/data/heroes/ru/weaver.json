@@ -759,7 +759,9 @@
         "damage_per_thread_creep": "0",
         "death_linger_duration": "5",
         "slow_duration": "0.2",
-        "slow_percent": "100"
+        "slow_percent": "100",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden dota_ability_behavior_skip_for_keybinds",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -806,6 +808,10 @@
         "speed": "750",
         "spawn_radius": "300",
         "distance": "3000",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_ignore_backswing",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "2000",
         "abilitycooldown": "44 36 28 20",
         "abilitymanacost": "110 105 100 95"
@@ -848,6 +854,10 @@
         "radius": "175",
         "duration": "4",
         "status_resistance": "15",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate dota_ability_behavior_ignore_channel",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitymanacost": "65",
         "abilitycooldown": "15 12 9 6"
       },
@@ -881,6 +891,11 @@
         "delay": "0.25",
         "tooltip_attack": "1",
         "bonus_damage": "20 35 50 65",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_autocast dota_ability_behavior_attack",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "abilityunitdamagetype": "damage_type_physical",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic dota_unit_target_building",
         "abilitycooldown": "9 7 5 3",
         "abilitycastrange": "425"
       },
@@ -903,6 +918,9 @@
       "note1": "Сбивает с цели снаряды, летящие во владельца способности.",
       "scepter_description": "Позволяет применять эту способность на союзников. Дальность применения: %abilitycastrange%.",
       "values": {
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_dont_resume_movement dota_ability_behavior_dont_resume_attack dota_ability_behavior_ignore_backswing",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilityunittargettype": "dota_unit_target_hero",
         "abilitycastrange": "500",
         "abilitycooldown": "70 55 40",
         "abilitymanacost": "150 75 0"
@@ -911,6 +929,79 @@
         "descriptions": {},
         "values": {}
       }
+    }
+  },
+  "talent_abilities": {
+    "weaver_weaver_snare": {
+      "name": "Weaver Snare",
+      "description": "Создаёт паутину в указанной точке, которая при попадании по противнику  накладывает оцепенение. Интервал срабатывания для каждой цели %interval_cooldown% сек.",
+      "radius": "РАДИУС:",
+      "duration": "ДЛИТЕЛЬНОСТЬ:",
+      "root_duration": "ДЛИТЕЛЬНОСТЬ ОЦЕПЕНЕНИЯ:",
+      "values": {
+        "interval_cooldown": "6",
+        "radius": "300",
+        "duration": "10",
+        "root_duration": "1 2 3",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilitycastrange": "700",
+        "abilitycooldown": "15",
+        "abilitymanacost": "110"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "РАДИУС:",
+          "duration": "ДЛИТЕЛЬНОСТЬ:",
+          "root_duration": "ДЛИТЕЛЬНОСТЬ ОЦЕПЕНЕНИЯ:"
+        },
+        "values": {
+          "radius": "300",
+          "duration": "10",
+          "root_duration": "1 / 2 / 3"
+        }
+      },
+      "talentIcon": "weaver/4"
+    },
+    "weaver_auto_swarm": {
+      "name": "Auto Swarm",
+      "description": "Вокруг героя летает рой от способности The Swarm который стреляет по случайному врагу неподалёку. Выбирает самую далёкую цель в радиусе. Радиус атаки равен вашему радиусу атаки. Максимум стаков уменьшения брони от Auto Swarm: 6 \n\n Длительность Уменьшения Брони: 6 сек.\n\n Создаст дополнительный рой, если у героя более 300 Ловкости.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden dota_ability_behavior_not_learnable"
+      },
+      "valuesInfo": {
+        "descriptions": {},
+        "values": {}
+      },
+      "talentIcon": "weaver/9"
+    }
+  },
+  "talent_affects": {
+    "weaver_geminate_attack": {
+      "bonus_damage": [
+        1
+      ]
+    },
+    "weaver_shukuchi": {
+      "damage": [
+        15
+      ]
+    },
+    "weaver_the_swarm": {
+      "damage": [
+        8
+      ],
+      "destroy_attacks": [
+        12
+      ],
+      "armor_reduction": [
+        13
+      ],
+      "attack_rate": [
+        14
+      ]
     }
   },
   "characteristics": {
@@ -932,5 +1023,6 @@
     "armorphysical": "5.2",
     "baseattackspeed": "145",
     "attackrate": "1.8"
-  }
+  },
+  "description": "Обращает время вспять, чтобы вернуть свои здоровье и местоположение"
 }

@@ -761,6 +761,9 @@
         "bonus_damage": "10",
         "invis": "0",
         "fly_timer": "0",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate dota_ability_behavior_ignore_channel",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitymanacost": "50"
       },
       "valuesInfo": {
@@ -801,6 +804,11 @@
         "movespeed_bonus": "12 18 24 30",
         "attackspeed_bonus": "35 45 55 65",
         "radius": "900",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitymanacost": "75",
         "abilitycastrange": "625"
       },
@@ -838,11 +846,17 @@
         "soul_charge_damage": "70",
         "stack_limit": "3 4 5 6",
         "stack_duration": "6",
+        "damage_limit_damage_type": "damage_type_none",
         "damage_limit": "100",
         "radius": "1800",
         "damage_min": "2",
         "damage_max": "3000",
         "target_count": "1",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "abilityunitdamagetype": "damage_type_magical",
         "abilitymanacost": "110",
         "abilitycastrange": "1000"
       },
@@ -888,7 +902,9 @@
         "minimum_damage": "40",
         "minimum_damage_familiars": "0",
         "radius": "900",
-        "max_damage_reduction": "32 48 64 80"
+        "max_damage_reduction": "32 48 64 80",
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -904,6 +920,44 @@
           "recovery_time": "7 / 6 / 5 / 4",
           "minimum_damage": "40",
           "max_damage_reduction": "32 / 48 / 64 / 80"
+        }
+      }
+    },
+    "visage_stone_form_self_cast": {
+      "name": "Stone Form",
+      "description": "Приказывает ближайшей гаргулье применить способность Stone Form на месте, отчего она обращается в камень и падает на землю, оглушая врагов в небольшой области и нанося им урон. По приземлении она становится неуязвимой и очень быстро восстанавливает здоровье. Через %stone_duration% сек. гаргулья возвращается в обычное состояние. \n\n Альтернативное применение прикажет гаргулье перелететь в указанную точку и применить эту способность там.",
+      "lore": "На целом свете не сыскать оружия или заклятья, что могло бы остановить каменных служителей смерти.",
+      "stun_duration": "ДЛИТЕЛЬНОСТЬ ОГЛУШЕНИЯ:",
+      "stun_radius": "РАДИУС ОГЛУШЕНИЯ:",
+      "stun_damage": "УРОН:",
+      "hp_regen": "ДОП. ВОССТАНОВЛЕНИЕ ЗДОРОВЬЯ:",
+      "note0": "Эффект каменного облика нельзя развеять. Оглушение от него можно снять сильным развеиванием.",
+      "values": {
+        "stun_radius": "375",
+        "stun_delay": "0.55",
+        "stun_damage": "60 100 140",
+        "stun_duration": "0.8 1 1.2",
+        "stone_duration": "6",
+        "hp_regen": "150 175 200",
+        "abilitybehavior": "dota_ability_behavior_not_learnable | dota_ability_behavior_no_target dota_ability_behavior_immediate dota_ability_behavior_ignore_channel dota_ability_behavior_ignore_pseudo_queue dota_ability_behavior_alt_castable dota_ability_behavior_ignore_silence",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunitdamagetype": "damage_type_magical",
+        "abilitycooldown": "0",
+        "abilitymanacost": "0"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "stun_radius": "РАДИУС ОГЛУШЕНИЯ:",
+          "stun_damage": "УРОН:",
+          "stun_duration": "ДЛИТЕЛЬНОСТЬ ОГЛУШЕНИЯ:",
+          "hp_regen": "ДОП. ВОССТАНОВЛЕНИЕ ЗДОРОВЬЯ:"
+        },
+        "values": {
+          "stun_radius": "375",
+          "stun_damage": "60 / 100 / 140",
+          "stun_duration": "0.8 / 1 / 1.2",
+          "hp_regen": "150 / 175 / 200"
         }
       }
     },
@@ -955,6 +1009,8 @@
         "max_distance": "3500",
         "attack_range_buffer": "200",
         "additional_target_search_radius": "300",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_immediate dota_ability_behavior_alt_castable",
+        "abilityunitdamagetype": "damage_type_physical",
         "abilitycooldown": "120 110 100",
         "abilitymanacost": "150"
       },
@@ -978,6 +1034,52 @@
       }
     }
   },
+  "talent_abilities": {},
+  "talent_affects": {
+    "visage_grave_chill": {
+      "chill_duration": [
+        8
+      ]
+    },
+    "visage_gravekeepers_cloak": {
+      "recovery_time": [
+        4
+      ],
+      "max_layers": [
+        2
+      ]
+    },
+    "visage_silent_as_the_grave": {
+      "bonus_duration": [
+        20
+      ],
+      "bonus_damage": [
+        19
+      ]
+    },
+    "visage_soul_assumption": {
+      "stack_limit": [
+        21
+      ],
+      "target_count": [
+        15
+      ]
+    },
+    "visage_summon_familiars": {
+      "familiar_hp": [
+        3
+      ]
+    },
+    "visage_summon_familiars_stone_form": {
+      "stun_radius": [
+        6
+      ],
+      "stun_damage": [
+        6,
+        19
+      ]
+    }
+  },
   "characteristics": {
     "attackrange": "600",
     "attributeprimary": "DOTA_ATTRIBUTE_ALL",
@@ -997,5 +1099,6 @@
     "armorphysical": "3.7",
     "baseattackspeed": "132",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Разведывает территорию и нападает своими гаргульями"
 }

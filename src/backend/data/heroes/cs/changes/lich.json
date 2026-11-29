@@ -1,0 +1,209 @@
+{
+  "hero": "lich",
+  "patches": [
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [
+        {
+          "parameter": "StatusManaRegen",
+          "note": "Base mana regen decreased by 1.75",
+          "icon": "/mana_regen.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "lich_death_charge_custom",
+          "name": "Sacrifice",
+          "image": "lich_death_charge.webp",
+          "innate": true,
+          "description": [
+            "The hero sacrifices an enemy creep, converting its current health into mana for themselves and gaining experience for its kill. Cannot be cast on Ancient creeps. Mana from current creep health: 15% + 0.5% per level. Experience from creep: 70% + 3% per level. Charge restore time: 120. Cast range: 700."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "New innate ability. Active."
+            }
+          ]
+        },
+        {
+          "ability_id": "lich_frost_shield_custom",
+          "name": "Frost Shield",
+          "image": "lich_frost_shield.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage_reduction",
+              "note": "Damage reduction increased from 15%/20%/25%/30% to 22.5%/25%/27.5%/30%"
+            },
+            {
+              "parameter": "movement_slow",
+              "note": "Slow changed from 9%/12%/15%/18% to 10%/12.5%/15%/17.5%"
+            },
+            {
+              "parameter": "damage",
+              "note": "Damage changed from 20/30/40/50 to 18/32/46/60"
+            },
+            {
+              "parameter": "duration",
+              "note": "Effect duration decreased from 5/6/7/8s to 4/5/6/7s"
+            }
+          ]
+        },
+        {
+          "ability_id": "lich_sinister_gaze_custom",
+          "name": "Sinister Gaze",
+          "image": "lich_sinister_gaze.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "Casting on a creep no longer lasts 2x longer and no longer deals 150 damage per second"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana cost decreased from 50/60/70/80 to 25"
+            },
+            {
+              "parameter": "mana_drain",
+              "note": "Mana drain per second increased from 20% to 25%"
+            }
+          ]
+        },
+        {
+          "ability_id": "lich_chain_frost_custom",
+          "name": "Chain Frost",
+          "image": "lich_chain_frost.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown increased from 80/70/60s to 100/80/60s"
+            },
+            {
+              "parameter": "frostbound_duration",
+              "note": "If the projectile has no target to bounce to, it now lingers on its last target for 2 seconds and bounces again as soon as a new target enters the radius"
+            },
+            {
+              "parameter": "damage",
+              "note": "Damage per bounce increased from 250/350/450 to 250/400/550"
+            },
+            {
+              "parameter": "jump_range",
+              "note": "Bounce radius decreased from 600 to 550"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_lich_5",
+            "image": "lich_5.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "The talent now increases Chain Frost bounce delay by 0.5/1/1.5s instead of making the projectile linger on its last target for 3 seconds"
+              }
+            ],
+            "talent_text": "Increases Chain Frost bounce damage: 2%/4%/6% of Max Health\n\nIncreases Chain Frost bounce delay: 0.5/1/1.5 sec."
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.05a",
+      "patch_number": "1.05a",
+      "patch_name": "1.05a",
+      "patch_timestamp": 1754222400,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_lich_8",
+            "image": "lich_8.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned together with «Talent 4» from the Intelligence branch"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>You cannot attack.</font></b>\n\nFrost Shield becomes a Passive Ability on the Hero. The damage dealt speed is affected by the Attack Speed.\n\nAdds 1 Level to Frost Shield."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_lich_16",
+            "image": "lich_16.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned together with «Talent 1» from the Agility branch"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Removes Frost Shield.</font></b>\n\nNew Active Ability: Frost Blast Ring\n\nCasts Frost Blast after a short delay in a circle around the hero.\n\nRadius: 500\n\nCooldown: 7 seconds\nMana Cost: 140"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.04",
+      "patch_number": "1.04",
+      "patch_name": "1.04",
+      "patch_timestamp": 1750680000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_lich_21",
+            "image": "lich_21.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Mana cost and mana loss amplification decreased from 45% to 40%"
+              },
+              {
+                "note": "Spell damage amplification increased from 60% to 80%"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Increase Mana Cost and Loss: 40% </font></b>\n\nIncrease Spell Damage: 80%"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.03",
+      "patch_number": "1.03",
+      "patch_name": "1.03",
+      "patch_timestamp": 1748174400,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "lich_sinister_gaze_custom",
+          "name": "Sinister Gaze",
+          "image": "lich_sinister_gaze.webp",
+          "ability_notes": [
+            {
+              "parameter": "mana_drain",
+              "note": "Mana drain per second increased from 10% to 20%"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    }
+  ]
+}

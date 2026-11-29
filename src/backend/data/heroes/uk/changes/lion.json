@@ -1,0 +1,520 @@
+{
+  "hero": "lion",
+  "patches": [
+    {
+      "version": "2.01",
+      "patch_number": "2.01",
+      "patch_name": "2.01",
+      "patch_timestamp": 1788823633,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_lion_11",
+            "image": "lion_11.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Лікування в кінці ефекту зменшено з 15% до 10% від максимального здоров'я"
+              },
+              {
+                "note": "Тривалість зменшено з 2 до 1 секунди"
+              }
+            ],
+            "talent_text": "При отриманні смертельної шкоди перетворює вас на Жабу, робить <b>Невразливим</b> і дарує 550 Швидкості Пересування. Наприкінці ефекту відновлює 10% від Максимального Здоров'я.\n\nТривалість: 1 с.\nЧас Перезарядки: 120 с."
+          },
+          {
+            "talent_id": "modifier_lion_12",
+            "image": "lion_12.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Збільшення всієї завданої шкоди по цілі Hex ослаблено з 10%/20%/30% до 8%/16%/24%"
+              }
+            ],
+            "talent_text": "Збільшення Всієї Завданої Шкоди по Цілі під Hex: 8%/16%/24%"
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "2.00a",
+      "patch_number": "2.00a",
+      "patch_name": "2.00a",
+      "patch_timestamp": 1782993600,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_lion_13",
+            "image": "lion_13.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Збільшення тривалості Hex ослаблено з 0,3/0,6 до 0,2/0,4 секунди"
+              }
+            ],
+            "talent_text": "Збільшення тривалості Hex: 0.2/0.4 сек."
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "lion_to_hell_and_back",
+          "name": "To Hell and Back",
+          "image": "abilities/innate_icon.png",
+          "innate": true,
+          "description": [
+            "Lion здобуває 20% тривалості негативних ефектів після вбивства чи підмоги у вбивстві героя, доки той герой мертвий. Lion також здобуває 20% посилення чарів на 30 с після відродження, воскресіння, чи доки не здобуде вбивство або підмогу."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Нова вроджена здібність. Пасивна."
+            }
+          ]
+        },
+        {
+          "ability_id": "lion_impale_custom",
+          "name": "Earth Spike",
+          "image": "lion_impale.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCastRange",
+              "note": "Дальність застосування збільшено з 575 до 650"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку збільшено з 11 до 14/13/12/11 секунд"
+            },
+            {
+              "parameter": "damage",
+              "note": "Шкоду збільшено зі 100/160/220/280 до 105/170/235/300"
+            },
+            {
+              "parameter": "width",
+              "note": "Ширину збільшено зі 125 до 140"
+            },
+            {
+              "parameter": "duration",
+              "note": "Тривалість оглушення зменшено з 1,4/1,6/1,8/2 до 1/1,3/1,6/1,9 секунди"
+            }
+          ]
+        },
+        {
+          "ability_id": "lion_voodoo_custom",
+          "name": "Hex",
+          "image": "lion_voodoo.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCastRange",
+              "note": "Дальність застосування змінено з 600 на 575/600/625/650"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Витрати мани зменшено зі 125/150/175/200 до 110/140/170/200"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку зменшено з 24/21/18/15 до 24/20/16/12 секунд"
+            },
+            {
+              "parameter": "duration",
+              "note": "Тривалість збільшено з 1,4/1,6/1,8/2 до 1,5/1,8/2,1/2,4 секунди"
+            }
+          ]
+        },
+        {
+          "ability_id": "lion_mana_drain_custom",
+          "name": "Mana Drain",
+          "image": "lion_mana_drain.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку зменшено з 15/13/11/9 до 15/12/9/6 секунд"
+            },
+            {
+              "parameter": "ally_pct",
+              "note": "Тепер можна застосувати на союзника, щоб передавати йому свою ману та прискорити його пересування на 50%"
+            },
+            {
+              "parameter": "movespeed_bonus_when_empty_pct",
+              "note": "Якщо в цілі не лишилося мани, сповільнення тепер посилюється на 15%"
+            },
+            {
+              "parameter": "mana_per_second",
+              "note": "Крадіжку мани за секунду зменшено з 30/60/90/120 до 20/40/60/120"
+            }
+          ]
+        },
+        {
+          "ability_id": "lion_finger_of_death_custom",
+          "name": "Finger of Death",
+          "image": "lion_finger_of_death.webp",
+          "ability_notes": [
+            {
+              "parameter": "Description",
+              "note": "Після застосування здібності рука героя посилюється, і він може перейти в ближній бій"
+            },
+            {
+              "parameter": "AbilityBehavior",
+              "note": "Альтернативне застосування тепер вимикає перехід у ближній бій"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку змінено з 80/60/40 на 110/70/30 секунд"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Витрати мани збільшено з 200/350/500 до 200/400/600"
+            },
+            {
+              "parameter": "punch_duration",
+              "note": "Тривалість ближнього бою тепер становить 20 секунд"
+            },
+            {
+              "parameter": "punch_bonus_movespeed",
+              "note": "У ближньому бою тепер дає 7,5% до швидкості пересування"
+            },
+            {
+              "parameter": "punch_attack_range",
+              "note": "Дальність атаки в ближньому бою тепер становить 250"
+            },
+            {
+              "parameter": "punch_bonus_damage_base",
+              "note": "У ближньому бою тепер дає 20/30/40 до шкоди"
+            },
+            {
+              "parameter": "cleave_damage",
+              "note": "Атаки в ближньому бою тепер прорубують, завдаючи 25% шкоди"
+            },
+            {
+              "parameter": "cleave_starting_width",
+              "note": "Прорубування тепер має початкову ширину 150, кінцеву ширину 350 та дальність 650"
+            },
+            {
+              "parameter": "damage",
+              "note": "Шкоду збільшено з 500/625/750 до 600/725/850"
+            },
+            {
+              "parameter": "damage_per_kill",
+              "note": "Додаткову шкоду за вбивство зменшено з 40 до 30"
+            },
+            {
+              "parameter": "Description",
+              "note": "У режимі Arena герой більше не отримує шкоду Finger of Death наприкінці кожного раунду"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_lion_1",
+            "image": "lion_1.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "«Відновлення Мани: 5/10» замінено на «Збільшення мани за секунду Mana Drain: 10/20»"
+              }
+            ],
+            "talent_text": "Збільшення кількості цілей Mana Drain: 1/2\n\nЗбільшення мани за секунду Mana Drain: 10/20"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_lion_9",
+            "image": "lion_9.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "«Прибирає Mana Drain. Герой переходить у ближній бій демонічним кулаком з підвищеною шкодою і атакою, що прорубує. Прорубуючий Втрата: 8%/16%/24% Втрата: 8/16/24» замінено на «Видаляє Mana Drain. Видаляє альтернативне застосування Finger of Death, герой назавжди стає ближнього бою. Шкода: 10/20/30 Швидкість пересування: 2,5%/5%/7,5%»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Видаляє Mana Drain. </font></b>\n\nВидаляє альтернативне застосування Finger of Death, герой назавжди стає ближнього бою.\n\nШкода: 10/20/30\nШвидкість пересування: 2.5%/5%/7.5%"
+          },
+          {
+            "talent_id": "modifier_lion_10",
+            "image": "lion_10.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Бонус до спритності за вбивства за допомогою Finger of Death зменшено з 2/3 до 1/2"
+              }
+            ],
+            "talent_text": "Вбивства за допомогою Finger of Death дають Спритність: 1/2\n\nВбивства до вивчення таланту також враховуються."
+          },
+          {
+            "talent_id": "modifier_lion_11",
+            "image": "lion_11.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Лікування наприкінці ефекту зменшено з 20% до 15% від максимального здоров'я, а тривалість — з 3 до 2 секунд"
+              }
+            ],
+            "talent_text": "При отриманні смертельної шкоди перетворює вас на жабу, робить невразливим і надає 550 швидкості пересування. Наприкінці ефекту відновлює 15% від максимального здоров'я.\n\nТривалість: 2 сек.\nЧас перезарядки: 120 сек."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_lion_17",
+            "image": "lion_17.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Більше не дає 10% до шкоди від заклять"
+              }
+            ],
+            "talent_text": "Finger of Death діє на цілі в невеликій області.\n\nРадіус: 300"
+          },
+          {
+            "talent_id": "modifier_lion_18",
+            "image": "lion_18.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Зменшення перезарядки Finger of Death ослаблено з 6/12/18 до 4/8/12 секунд"
+              }
+            ],
+            "talent_text": "Зменшення часу перезарядки Finger of Death: 4/8/12 сек."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.07",
+      "patch_number": "1.07",
+      "patch_name": "1.07",
+      "patch_timestamp": 1758974400,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_lion_20",
+            "image": "lion_20.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Збільшення шкоди Earth Spike посилено з 30%/60%/90% до 50%/75%/100% від інтелекту"
+              }
+            ],
+            "talent_text": "Збільшує Шкоду від Earth Spike: 50%/75%/100% від Інтелекту"
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.05",
+      "patch_number": "1.05",
+      "patch_name": "1.05",
+      "patch_timestamp": 1753963200,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_lion_15",
+            "image": "lion_15.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Тепер також дає 10 до інтелекту"
+              }
+            ],
+            "talent_text": "Збільшення Кількості Earth Spike: 2\n\nІнтелект: 10"
+          },
+          {
+            "talent_id": "modifier_lion_17",
+            "image": "lion_17.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Бонус до шкоди від заклять збільшено з 8% до 10%"
+              }
+            ],
+            "talent_text": "Finger of Death діє на істот у невеликій області.\n\nРадіус: 300\n\nВтрата від Заклинань: 10%"
+          },
+          {
+            "talent_id": "modifier_lion_18",
+            "image": "lion_18.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Зменшення перезарядки Finger of Death посилено з 5/10/15 до 6/12/18 секунд"
+              }
+            ],
+            "talent_text": "Зменшення Часу Перезаряджання Finger of Death: 6/12/18 сек."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.04",
+      "patch_number": "1.04",
+      "patch_name": "1.04",
+      "patch_timestamp": 1750680000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_lion_2",
+            "image": "lion_2.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "«Збільшення Числа Цілей Mana Drain: 1/2» замінено на «Mana Drain поглинає Здоров'я, а не Ману»"
+              }
+            ],
+            "talent_text": "Mana Drain поглинає Здоров'я, а не Ману."
+          },
+          {
+            "talent_id": "modifier_lion_1",
+            "image": "lion_1.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "«Mana Drain поглинає Здоров'я, а не Ману» замінено на «Збільшує Кількість Цілей Mana Drain: 1/2. Відновлення Мани: 5/10»"
+              }
+            ],
+            "talent_text": "Збільшує Кількість Цілей Mana Drain: 1/2\n\nВідновлення Мани: 5/10"
+          },
+          {
+            "talent_id": "modifier_lion_3",
+            "image": "lion_3.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Здоров'я за вбивство за допомогою Finger of Death збільшено з 20/40 до 40/60"
+              }
+            ],
+            "talent_text": "Вбивства за допомогою Finger of Death збільшують Здоров'я: 40/60\n\nВбивства до вивчення таланту також враховуються."
+          },
+          {
+            "talent_id": "modifier_lion_4",
+            "image": "lion_4.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Тепер потребує прокачування «Талант 1»",
+                "tooltip": "Раніше потребував прокачування «Талант 2»"
+              }
+            ],
+            "talent_text": "Збільшення поглинання Здоров'я Mana Drain: 0.5%/1%/1.5% від Максимального Здоров'я"
+          }
+        ],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.01",
+      "patch_number": "1.01",
+      "patch_name": "1.01",
+      "patch_timestamp": 1744545600,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_lion_20",
+            "image": "lion_20.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "«Один Earth Spike додатково спрацює на найближчу до вас мету. Радіус: 450» замінено на «Збільшення шкоди Earth Spike: 30%/60%/90% від Інтелекту»"
+              }
+            ],
+            "talent_text": "Збільшення шкоди Earth Spike: 30%/60%/90% від Інтелекту"
+          },
+          {
+            "talent_id": "modifier_lion_15",
+            "image": "lion_15.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "«Збільшення шкоди Earth Spike: 30%/60%/90% від Інтелекту» замінено на «Збільшення Числа Earth Spike: 2»"
+              }
+            ],
+            "talent_text": "Збільшення Числа Earth Spike: 2"
+          },
+          {
+            "talent_id": "modifier_lion_16",
+            "image": "lion_16.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Збільшення Дальності Застосування Earth Spike: 350/700» замінено на «Прибирає Mana Drain. Відновлення Мани: 0,5%/1%/1,5%. Втрата від Заклинань: 5%/10%/15%»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Прибирає Mana Drain.</font></b>\n\nВідновлення Мани: 0.5%/1%/1.5%\n\nВтрата від Заклинань: 5%/10%/15%"
+          },
+          {
+            "talent_id": "modifier_lion_19",
+            "image": "lion_19.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Зменшення Часу Перезарядки Finger of Death: 5/10/15 сек» замінено на «Збільшення Дальності Застосування Earth Spike: 300/600»"
+              }
+            ],
+            "talent_text": "Збільшення Дальності Застосування Earth Spike: 300/600"
+          },
+          {
+            "talent_id": "modifier_lion_18",
+            "image": "lion_18.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "«Прибирає Mana Drain. Відновлення Мани: 0,7%/1,4%/2,1%. Втрата від Заклинань: 5%/10%/15%» замінено на «Зменшення Часу Перезарядка Finger of Death: 5/10/15 сек»"
+              }
+            ],
+            "talent_text": "Зменшення Часу Перезаряджання Finger of Death: 5/10/15 сек."
+          },
+          {
+            "talent_id": "modifier_lion_21",
+            "image": "lion_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": null,
+                "note": "Затримку повторного спрацювання Earth Spike зменшено з 7 до 5 секунд"
+              },
+              {
+                "parameter": null,
+                "note": "Тепер повторне оглушення на 50% коротше"
+              },
+              {
+                "parameter": null,
+                "note": "Більше не збільшує ширину Earth Spike на 100"
+              }
+            ],
+            "talent_text": "Earth Spike спрацьовує повторно у точці застосування через 5 секунд.\n\nПовторне оглушення на 50% коротше."
+          }
+        ]
+      }
+    }
+  ]
+}

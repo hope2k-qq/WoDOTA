@@ -1,0 +1,398 @@
+{
+  "hero": "phoenix",
+  "patches": [
+    {
+      "version": "2.00",
+      "patch_number": "2.00",
+      "patch_name": "2.00",
+      "patch_timestamp": 1779969600,
+      "hero_notes": [
+        {
+          "parameter": "AttackRange",
+          "note": "Дальність атаки зменшено з 525 до 500",
+          "icon": "/icon_attack_range.png"
+        }
+      ],
+      "abilities": [
+        {
+          "ability_id": "phoenix_dying_light_custom",
+          "name": "Dying Light",
+          "image": "phoenix_dying_light.webp",
+          "innate": true,
+          "description": [
+            "Phoenix щосекунди завдає 2% від свого втраченого здоров'я як магічну шкоду всім ворогам у радіусі 400."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Нова вроджена здібність. Пасивна."
+            }
+          ]
+        },
+        {
+          "ability_id": "phoenix_icarus_dive_custom",
+          "name": "Icarus Dive",
+          "image": "phoenix_icarus_dive.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage_per_second",
+              "note": "Шкоду за секунду збільшено з 15/30/45/60 до 20/40/60/80"
+            }
+          ]
+        },
+        {
+          "ability_id": "phoenix_fire_spirits_custom",
+          "name": "Fire Spirits",
+          "image": "phoenix_fire_spirits.webp",
+          "ability_notes": [
+            {
+              "parameter": "attackspeed_slow",
+              "note": "Сповільнення атаки посилено з 40/60/80/100 до 50/80/110/140"
+            },
+            {
+              "parameter": "damage_per_second",
+              "note": "Шкоду за секунду збільшено з 15/30/45/60 до 20/40/60/80"
+            }
+          ]
+        },
+        {
+          "ability_id": "phoenix_sun_ray_custom",
+          "name": "Sun Ray",
+          "image": "phoenix_sun_ray.webp",
+          "ability_notes": [
+            {
+              "parameter": "hp_cost_perc_per_second",
+              "note": "Витрату здоров'я за секунду зменшено з 6% до 5%"
+            },
+            {
+              "parameter": "base_damage",
+              "note": "Базову шкоду за секунду змінено з 14/20/26/32 на 15/20/25/30"
+            },
+            {
+              "parameter": "hp_perc_damage",
+              "note": "Максимальну шкоду від здоров'я змінено з 1%/2,75%/4,5%/6,25% на 1,5%/3%/4,5%/6%"
+            },
+            {
+              "parameter": "hp_perc_heal",
+              "note": "Максимальне лікування зменшено з 0,5%/1%/1,5%/2% до 0,4%/0,8%/1,2%/1,6%"
+            },
+            {
+              "parameter": "Description",
+              "note": "У режимі Arena більше не завдає лише 50% шкоди по крипах"
+            }
+          ]
+        },
+        {
+          "ability_id": "phoenix_supernova_custom",
+          "name": "Supernova",
+          "image": "phoenix_supernova.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage_per_sec",
+              "note": "Шкоду за секунду зменшено з 60/90/120 до 50/80/110"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_phoenix_1",
+            "image": "phoenix_1.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "«Нова пасивна здібність Dying Light: щосекунди завдає всім ворогам у радіусі 300 магічної шкоди в розмірі 3%/4% від втраченого здоров'я героя» замінено на «Збільшення шкоди Dying Light від втраченого здоров'я: 1%/2%»"
+              },
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер можна вивчити разом із «Талант 1» з гілки Інтелекту"
+              }
+            ],
+            "talent_text": "Збільшення шкоди Dying Light від втраченої життєвої сили: 1%/2%"
+          },
+          {
+            "talent_id": "modifier_phoenix_2",
+            "image": "phoenix_2.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Більше не потребує прокачування інших талантів"
+              }
+            ],
+            "talent_text": "Збільшення Радіусу Dying Light: 150/300"
+          },
+          {
+            "talent_id": "modifier_phoenix_6",
+            "image": "phoenix_6.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Більше не потребує прокачування інших талантів"
+              }
+            ],
+            "talent_text": "Dying Light працює з максимальною силою під час Supernova.\n\nDying Light також спрацьовує на всі уражені цілі Sun Ray."
+          }
+        ],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_phoenix_15",
+            "image": "phoenix_15.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Тепер талант працює разом із Dying Light і прибирає лише базові здібності"
+              },
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер можна вивчити разом із «Талант 1» з гілки Сили"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Цей талант не працює, якщо ви вже вивчили Super Supernova.\n\nВидаляє всі базові здібності. </font></b>\n\nМана: 1000\n\nНова активна здібність: Icicle Shard\n\nВикликає з неба крижані уламки, які завдають магічної шкоди всім ворогам у зоні та значно їх сповільнюють.\n\nШкода: 8%/12%/16% від максимальної мани\nСповільнення руху: 50%\nТривалість: 2 сек.\nРадіус: 300\nВитрати мани: 180\nПерезарядка: 9 сек."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.09",
+      "patch_number": "1.09",
+      "patch_name": "1.09",
+      "patch_timestamp": 1767528000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_phoenix_8",
+            "image": "phoenix_8.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Зменшення перезарядки Icarus Dive посилено з 8/12 до 8/13 секунд"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Видаляє Sun Ray. </font></b>\n\nIcarus Dive не витрачає Здоров'я.\n\nЗменшення Часу Перезарядки Icarus Dive: 8/13 сек.\n\nЗменшує Час Перезарядки Icarus Dive на 5 сек., якщо у героя більше ніж 300 Спритності."
+          },
+          {
+            "talent_id": "modifier_phoenix_9",
+            "image": "phoenix_9.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Тепер також збільшує дальність атаки під час Icarus Dive на 150/225/300"
+              }
+            ],
+            "talent_text": "Збільшення Дальності Атаки та Швидкості Атаки під час Icarus Dive: 150/225/300"
+          },
+          {
+            "talent_id": "modifier_phoenix_13",
+            "image": "phoenix_13.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Збільшення шкоди Icarus Dive та Fire Spirits посилено з 20%/40% до 40%/60% від спритності"
+              }
+            ],
+            "talent_text": "Збільшення Шкоди Icarus Dive і Fire Spirits: 40%/60% від Спритності"
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.08",
+      "patch_number": "1.08",
+      "patch_name": "1.08",
+      "patch_timestamp": 1762776000,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_phoenix_20",
+            "image": "phoenix_20.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Поріг оглушення зменшено з 11 до 9 ефектів заморозки"
+              }
+            ],
+            "talent_text": "Крижані здібності героя накладають на ворогів ефекти замороження. Frost Ray одразу накладає 3 ефекти замороження. Ефекти оновлюють тривалість один одного. Після накопичення 9 ефектів — оглушує. Працює крізь Імунітет до Магії.\n\nТривалість Ефекту: 5 с\nТривалість Оглушення: 1.6/2/2.4 с."
+          }
+        ]
+      }
+    },
+    {
+      "version": "1.04c",
+      "patch_number": "1.04c",
+      "patch_name": "1.04c",
+      "patch_timestamp": 1752840000,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "phoenix_icarus_dive_custom",
+          "name": "Icarus Dive",
+          "image": "phoenix_icarus_dive.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage_per_second",
+              "note": "Шкоду за секунду зменшено з 20/40/60/80 до 15/30/45/60"
+            }
+          ]
+        },
+        {
+          "ability_id": "phoenix_fire_spirits_custom",
+          "name": "Fire Spirits",
+          "image": "phoenix_fire_spirits.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage_per_second",
+              "note": "Шкоду за секунду зменшено з 20/40/60/80 до 15/30/45/60"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.04b",
+      "patch_number": "1.04b",
+      "patch_name": "1.04b",
+      "patch_timestamp": 1750852800,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "phoenix_sun_ray_custom",
+          "name": "Sun Ray",
+          "image": "phoenix_sun_ray.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCastPoint",
+              "note": "Затримку перед застосуванням збільшено з 0,01 до 0,15 секунди"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_phoenix_8",
+            "image": "phoenix_8.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Зменшення перезарядки Icarus Dive ослаблено з 10/15 до 8/12 секунд"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Видаляє Sun Ray. </font></b>\n\nIcarus Dive не витрачає Здоров'я.\n\nЗменшення Часу Перезарядки Icarus Dive: 8/12 сек.\n\nЗменшує Час Перезарядки Icarus Dive на 5 сек., якщо у героя більше ніж 300 Спритності."
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
+      "version": "1.04a",
+      "patch_number": "1.04a",
+      "patch_name": "1.04a",
+      "patch_timestamp": 1750766400,
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_phoenix_1",
+            "image": "phoenix_1.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Тепер не працює, якщо вивчено Icicle Shard, а не Freezing Spirits"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Цей талант не працює, якщо ви вже вивчили Icicle Shard. </font></b>\n\nНова Пасивна Здібність: Dying Light\n\nЩосекунди завдає Магічної Шкоди всім ворогам поблизу: 3%/4% від Втраченої Здоров’я героя\n\nРадіус: 300"
+          },
+          {
+            "talent_id": "modifier_phoenix_4",
+            "image": "phoenix_4.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "«Зменшення Часу Перезарядки Sun Ray: 4/8/12 сек. Sun Ray одразу працює з максимальною силою» замінено на «Зменшення Витрат і Втрат Мани: 30%/60%. Збільшення Шкоди від Заклять: 5%/10%»"
+              }
+            ],
+            "talent_text": "Зменшення Витрат і Втрат Мани: 30%/60%\n\nЗбільшення Шкоди від Заклять: 5%/10%"
+          },
+          {
+            "talent_id": "modifier_phoenix_3",
+            "image": "phoenix_3.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Зменшення Витрат і Втрат Мани: 40%/80%. Збільшення Шкоди від Заклять: 8%/16%» замінено на «Зменшення Часу Перезарядки Sun Ray: 4/8/12 сек. Sun Ray одразу працює з максимальною силою»"
+              }
+            ],
+            "talent_text": "Зменшення Часу Перезарядки Sun Ray: 4/8/12 сек.\n\nSun Ray одразу працює з максимальною силою."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_phoenix_8",
+            "image": "phoenix_8.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Зменшення перезарядки Icarus Dive посилено з 5/10 до 10/15 секунд"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Видаляє Sun Ray. </font></b>\n\nIcarus Dive не витрачає Здоров'я.\n\nЗменшення Часу Перезарядки Icarus Dive: 10/15 сек.\n\nЗменшує Час Перезарядки Icarus Dive на 5 сек., якщо у героя більше ніж 300 Спритності."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_phoenix_15",
+            "image": "phoenix_15.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "«Нова Пасивна Здібність: Freezing Spirits. Навколо героя літають 1/2 крижаних птахи, які завдають магічної шкоди найдальшій цілі в радіусі атаки героя. Шкода: 3% від Максимальної Мани. Час Перезарядки: 3 сек» замінено на «Нова Активна Здібність: Icicle Shard. Викликає з неба бурульки, які завдають магічної шкоди всім ворогам у зоні та значно їх сповільнюють. Шкода: 8%/12%/16% від Максимальної Мани. Сповільнення Пересування: 50%. Тривалість Сповільнення: 2 сек. Радіус: 300. Витрати Мани: 180. Час Перезарядки: 9 сек»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Цей талант не працює, якщо ви вже вивчили Dying Light або Super Supernova.\n\nВидаляє всі здібності. </font></b>\n\nМана: 1000\n\nНова Активна Здібність: Крижаний Осколок\n\nВикликає з неба бурульки, які завдають магічної шкоди всім ворогам у зоні та суттєво їх сповільнюють.\n\nШкода: 8%/12%/16% від Максимальної Мани\nЗниження Швидкості: 50%\nТривалість Сповільнення: 2 сек.\nРадіус: 300\nВитрати Мани: 180\nЧас Перезарядки: 9 сек."
+          },
+          {
+            "talent_id": "modifier_phoenix_16",
+            "image": "phoenix_16.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "«Нова Активна Здібність: Icicle Shard. Викликає з неба бурульки, які завдають магічної шкоди всім ворогам у зоні та значно їх сповільнюють. Шкода: 8%/12%/16% від Максимальної Мани. Сповільнення Пересування: 50%. Тривалість Сповільнення: 2 сек. Радіус: 300. Витрати Мани: 180. Час Перезарядки: 9 сек» замінено на «Нова Пасивна Здібність: Freezing Spirits. Навколо героя літають 1/2 крижаних птахи, які завдають магічної шкоди найдальшій цілі в радіусі атаки героя. Шкода: 3% від Максимальної Мани. Час Перезарядки: 3 сек»"
+              }
+            ],
+            "talent_text": "Нова Пасивна Здібність: Заморожуючі Духи\n\nНавколо героя літають 1/2 крижані птахи, які атакують випадкового ворога поблизу магічною шкодою. Вибирають найдальшу ціль у радіусі. Радіус атаки дорівнює вашому радіусу атаки.\n\nШкода: 3% від Максимальної Мани\nЧас Перезарядки: 3 сек."
+          },
+          {
+            "talent_id": "modifier_phoenix_17",
+            "image": "phoenix_17.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Freezing Storm тепер дає імунітет до негативних ефектів, а не до магії"
+              }
+            ],
+            "talent_text": "Нова Активна Здібність: Freezing Storm\n\nКрижаний спалах надає герою Невразливість до Ефектів та збільшує швидкість пересування. Відштовхує ворогів навколо.\n\nТривалість: 2/3 сек.\nШвидкість Пересування: 20%/30%\nРадіус Відштовхування: 500\nВідстань Відштовхування: 250\nВитрати Мани: 50\nЧас Перезарядки: 30 сек."
+          }
+        ]
+      }
+    }
+  ]
+}

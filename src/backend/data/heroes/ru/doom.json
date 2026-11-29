@@ -214,7 +214,10 @@
           "talentInfo": "#modifier_doom_7",
           "level": "1",
           "imagePath": "doom/7",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_doom_14"
+          ]
         },
         {
           "id": "empty_20"
@@ -438,7 +441,10 @@
           "talentInfo": "#modifier_doom_14",
           "level": "1",
           "imagePath": "doom/14",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_doom_7"
+          ]
         },
         {
           "id": "empty_20"
@@ -748,7 +754,10 @@
         "damage_debuff_duration": "2.5",
         "spread_radius": "66",
         "level_multiplier": "6",
-        "bonus_at_level_pct": "66"
+        "bonus_at_level_pct": "66",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_force_no_innate_ui dota_ability_behavior_hidden dota_ability_behavior_show_in_guides dota_ability_behavior_skip_for_keybinds",
+        "abilityunitdamagetype": "damage_type_none",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {},
@@ -771,16 +780,25 @@
         "armor": "0",
         "duration": "70",
         "creep_level": "2 3 4 5",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_dont_resume_attack",
+        "abilityunittargetteam": "dota_unit_target_team_custom",
+        "abilityunittargettype": "dota_unit_target_custom",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "300",
-        "abilitymanacost": "40 50 60 70"
+        "abilitymanacost": "40 50 60 70",
+        "abilitychargerestoretime": "66"
       },
       "valuesInfo": {
         "descriptions": {
+          "abilitycharges": "МАКС. ЗАРЯДОВ:",
+          "abilitychargerestoretime": "БАЗОВОЕ ВРЕМЯ ВОССТ. ЗАРЯДА:",
           "bonus_gold": "ДОП. ЗОЛОТО:",
           "armor": "ДОП. БРОНЯ:",
           "creep_level": "МАКС. УРОВЕНЬ КРИПА:"
         },
         "values": {
+          "abilitycharges": "1",
+          "abilitychargerestoretime": "66",
           "bonus_gold": "35 / 50 / 65 / 80",
           "armor": "0 / 0 / 0 / 0",
           "creep_level": "2 / 3 / 4 / 5"
@@ -803,6 +821,10 @@
         "bonus_health_regen": "6.66",
         "bonus_movement_speed_pct": "7 8 9 10",
         "duration": "10 12 14 16",
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
         "abilitycastrange": "600",
         "abilitycooldown": "41 39 37 35",
         "abilitymanacost": "60 70 80 90"
@@ -838,6 +860,12 @@
         "burn_damage_pct": "1 1.5 2 2.5",
         "burn_duration": "4",
         "ministun_duration": "0.66",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_autocast dota_ability_behavior_attack",
+        "abilityunitdamagetype": "damage_type_magical",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycooldown": "13 10 7 4",
         "abilitymanacost": "35",
         "abilitycastrange": "200"
@@ -866,6 +894,12 @@
       "values": {
         "duration": "9 10.5 12",
         "damage": "22 44 66",
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunitdamagetype": "damage_type_pure",
         "abilitycastrange": "500",
         "abilitymanacost": "150 200 250",
         "abilitycooldown": "100"
@@ -880,6 +914,111 @@
           "damage": "22 / 44 / 66"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "doom_fueling_hell": {
+      "name": "Fueling Hell",
+      "description": "Выпускает круговую волну накладывающую Infernal Blade на задетые цели.",
+      "lore": "Добро пожаловать в Ад!",
+      "radius": "РАДИУС:",
+      "values": {
+        "radius": "1200",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_hidden dota_ability_behavior_immediate",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunitdamagetype": "damage_type_pure",
+        "abilitycastrange": "500",
+        "abilitymanacost": "0",
+        "abilitycharges": "2",
+        "abilitychargerestoretime": "15"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "abilitycharges": "МАКС. ЗАРЯДОВ:",
+          "abilitychargerestoretime": "БАЗОВОЕ ВРЕМЯ ВОССТ. ЗАРЯДА:",
+          "radius": "РАДИУС:"
+        },
+        "values": {
+          "abilitycharges": "2",
+          "abilitychargerestoretime": "15",
+          "radius": "1200"
+        }
+      },
+      "talentIcon": "doom/14"
+    },
+    "doom_creep_doom": {
+      "name": "Creep Doom",
+      "description": "Вражеского или союзного Крипа настигает жуткая участь, отчего тот получает периодический урон.\\n\\nТИП РАЗВЕИВАНИЯ: нормальное",
+      "lore": "По ком прозвонил колокол Вашундола, за тем последует неминуемый рок.",
+      "duration": "ДЛИТЕЛЬНОСТЬ:",
+      "damage": "УРОН В СЕКУНДУ:",
+      "values": {
+        "duration": "3",
+        "damage": "80 130 180",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_not_learnable dota_ability_behavior_hidden",
+        "abilityunittargetteam": "dota_unit_target_team_both",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunitdamagetype": "damage_type_pure",
+        "abilitycastrange": "500",
+        "abilitymanacost": "0",
+        "abilitycooldown": "20"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "ДЛИТЕЛЬНОСТЬ:",
+          "damage": "УРОН В СЕКУНДУ:"
+        },
+        "values": {
+          "duration": "3",
+          "damage": "80 / 130 / 180"
+        }
+      },
+      "talentIcon": "doom/2"
+    }
+  },
+  "talent_affects": {
+    "doom_devour": {
+      "creep_level": [
+        20
+      ],
+      "bonus_gold": [
+        16,
+        18,
+        19,
+        20
+      ],
+      "duration": [
+        21
+      ],
+      "armor": [
+        16
+      ]
+    },
+    "doom_doom": {
+      "damage": [
+        4
+      ]
+    },
+    "doom_infernal_blade": {
+      "burn_duration": [
+        12
+      ],
+      "burn_damage": [
+        10
+      ]
+    },
+    "doom_scorched_earth": {
+      "damage_per_second": [
+        17
+      ],
+      "bonus_movement_speed_pct": [
+        1
+      ]
     }
   },
   "characteristics": {
@@ -901,5 +1040,6 @@
     "armorphysical": "4.3",
     "baseattackspeed": "120",
     "attackrate": "1.9"
-  }
+  },
+  "description": "Запрещает одному врагу применять способности и восстанавливать здоровье"
 }

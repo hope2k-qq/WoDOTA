@@ -749,7 +749,8 @@
         "stack_collection_range": "925",
         "spell_amp_per_stack": "1",
         "max_stacks_hero_levelup": "1",
-        "max_stacks": "5"
+        "max_stacks": "5",
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_force_no_innate_ui dota_ability_behavior_hidden"
       },
       "valuesInfo": {
         "descriptions": {
@@ -789,6 +790,12 @@
         "ricochet_fear_duration": "0.8 0.95 1.1 1.25",
         "impact_slow_percent": "-100",
         "impact_slow_duration": "1",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_vector_targeting",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic dota_unit_target_tree",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycooldown": "16 14 12 10",
         "abilitymanacost": "100 120 140 160"
       },
@@ -802,7 +809,7 @@
         "values": {
           "damage": "100 / 175 / 250 / 325",
           "ricochet_fear_duration": "0.8 / 0.95 / 1.1 / 1.25",
-          "impact_slow_percent": "-100",
+          "impact_slow_percent": "100",
           "impact_slow_duration": "1"
         }
       }
@@ -833,6 +840,10 @@
         "silence_duration": "1.5 2 2.5 3",
         "rotation_direction": "-1",
         "show_warning": "1",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_aoe dota_ability_behavior_can_self_cast",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "580",
         "abilitycooldown": "30 28 26 24",
         "abilitymanacost": "135 150 165 180"
@@ -848,7 +859,7 @@
         "values": {
           "damage": "45 / 90 / 135 / 180",
           "duration": "5 / 6 / 7 / 8",
-          "aura_movespeed_slow": "-20",
+          "aura_movespeed_slow": "20",
           "aura_attackspeed_slow": "0",
           "silence_duration": "1.5 / 2 / 2.5 / 3"
         }
@@ -869,7 +880,9 @@
         "double_shot_chance": "9 13.5 18 22.5",
         "target_search_bonus_range": "175",
         "bonus_damage": "0",
-        "dead_shot_cooldown_reduction_on_proc": "0"
+        "dead_shot_cooldown_reduction_on_proc": "0",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_toggle dota_ability_behavior_immediate dota_ability_behavior_ignore_silence",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -897,6 +910,9 @@
         "transform_duration": "0.35",
         "base_damage_percent": "35 42.5 50",
         "modelscale": "30",
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunitdamagetype": "damage_type_magical",
         "abilitycooldown": "75 60 45",
         "abilitymanacost": "150 250 350"
       },
@@ -912,6 +928,78 @@
           "base_damage_percent": "35 / 42.5 / 50"
         }
       }
+    }
+  },
+  "talent_abilities": {
+    "muerta_spectral_slug": {
+      "name": "Spectral Slug",
+      "description": "Muerta shoots a spectral bullet at an enemy, dealing damage, knocking them back, and turning them ethereal for %duration%s - rendering them immune to physical damage and unable to attack. The target is slowed and %bonus_spell_damage_pct%%% more vulnerable to magic damage. Enemies will not be knocked out of Muerta's attack range.",
+      "damage": "DAMAGE:",
+      "duration": "DURATION:",
+      "knockback_distance": "MAX KNOCKBACK DISTANCE:",
+      "slow_pct": "%MOVEMENT SLOW:",
+      "bonus_spell_damage_pct": "%INCREASED MAGIC DAMAGE:",
+      "values": {
+        "projectile_speed": "2500",
+        "damage": "225",
+        "knockback_distance": "250",
+        "knockback_duration": "0.2",
+        "duration": "3",
+        "slow_pct": "-30",
+        "bonus_spell_damage_pct_damage_type": "damage_type_magical",
+        "bonus_spell_damage_pct": "-20",
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_hidden",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilitycastrange": "500",
+        "abilitycooldown": "30",
+        "abilitymanacost": "75"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage": "DAMAGE:",
+          "knockback_distance": "MAX KNOCKBACK DISTANCE:",
+          "duration": "DURATION:",
+          "slow_pct": "%MOVEMENT SLOW:",
+          "bonus_spell_damage_pct": "%INCREASED MAGIC DAMAGE:"
+        },
+        "values": {
+          "damage": "225",
+          "knockback_distance": "250",
+          "duration": "3",
+          "slow_pct": "30",
+          "bonus_spell_damage_pct": "20"
+        }
+      },
+      "talentIcon": "muerta/18"
+    }
+  },
+  "talent_affects": {
+    "muerta_dead_shot": {
+      "ricochet_radius_end": [
+        16
+      ],
+      "ricochet_fear_duration": [
+        16
+      ]
+    },
+    "muerta_gunslinger": {
+      "double_shot_chance": [
+        8
+      ]
+    },
+    "muerta_pierce_the_veil": {
+      "duration": [
+        14
+      ]
+    },
+    "muerta_the_calling": {
+      "damage": [
+        1
+      ]
     }
   },
   "characteristics": {
@@ -933,5 +1021,6 @@
     "armorphysical": "3.3",
     "baseattackspeed": "130",
     "attackrate": "1.7"
-  }
+  },
+  "description": "Děsí nepřátele a v éterické podobě rozsévá zkázu"
 }

@@ -7,6 +7,7 @@ interface SteamUser {
     settings?: {
         showNumbers?: boolean;
         showText?: boolean;
+        maxTalents?: number;
     };
 }
 
@@ -16,9 +17,18 @@ interface UserContextType {
     loading: boolean;
     showNumbers: boolean;
     showText: boolean;
+    maxTalents: number;
     setShowNumbers: React.Dispatch<React.SetStateAction<boolean>>;
     setShowText: React.Dispatch<React.SetStateAction<boolean>>;
+    setMaxTalents: React.Dispatch<React.SetStateAction<number>>;
 }
+
+export const MIN_MAX_TALENTS = 40;
+export const MAX_MAX_TALENTS = 60;
+export const DEFAULT_MAX_TALENTS = MIN_MAX_TALENTS;
+
+export const clampMaxTalents = (value: number) =>
+    Math.min(MAX_MAX_TALENTS, Math.max(MIN_MAX_TALENTS, Math.round(value)));
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
 
@@ -27,6 +37,7 @@ export const UserProvider: React.FC<React.PropsWithChildren<{}>> = ({ children }
     const [loading, setLoading] = useState(true);
     const [showNumbers, setShowNumbers] = useState(true);
     const [showText, setShowText] = useState(true);
+    const [maxTalents, setMaxTalents] = useState(DEFAULT_MAX_TALENTS);
     const API_URL = process.env.REACT_APP_API_URL;
 
     useEffect(() => {
@@ -44,18 +55,22 @@ export const UserProvider: React.FC<React.PropsWithChildren<{}>> = ({ children }
                     if (typeof data.settings.showText === 'boolean') {
                         setShowText(data.settings.showText);
                     }
+                    if (typeof data.settings.maxTalents === 'number') {
+                        setMaxTalents(clampMaxTalents(data.settings.maxTalents));
+                    }
                 }
             })
             .catch(() => {
                 setUser(null);
                 setShowNumbers(true);
                 setShowText(true);
+                setMaxTalents(DEFAULT_MAX_TALENTS);
             })
             .finally(() => setLoading(false));
     }, [API_URL]);
 
     return (
-        <UserContext.Provider value={{ user, setUser, loading, showNumbers, showText,  setShowNumbers, setShowText }}>
+        <UserContext.Provider value={{ user, setUser, loading, showNumbers, showText, maxTalents, setShowNumbers, setShowText, setMaxTalents }}>
             {children}
         </UserContext.Provider>
     );
