@@ -1,11 +1,11 @@
-// Список ключей объектного хранилища (TimeWeb Cloud, S3-совместимое).
+// Список ключей объектного хранилища (bunny.net Storage, S3-совместимое).
 // Нужен, чтобы при сборке патча заранее знать, есть ли картинка, и если нет —
 // подставить стандартную. Листинг делается один раз и кэшируется.
 //
 // Конфиг из env бэка:
-//   S3_URL        — эндпоинт (напр. https://s3.twcstorage.ru)
-//   S3_REGION     — регион (по умолчанию ru-1)
-//   S3_BUCKET     — имя бакета
+//   S3_URL        — эндпоинт (напр. https://de-s3.storage.bunnycdn.com)
+//   S3_REGION     — регион (по умолчанию de)
+//   S3_BUCKET     — имя бакета, у bunny.net это имя зоны хранения
 //   S3_ACCESS_KEY, S3_SECRET_KEY — доступы
 
 function s3Config() {
@@ -13,7 +13,7 @@ function s3Config() {
     if (!S3_URL || !S3_BUCKET || !S3_ACCESS_KEY || !S3_SECRET_KEY) return null;
     return {
         endpoint: S3_URL,
-        region: S3_REGION || 'ru-1',
+        region: S3_REGION || 'de',
         bucket: S3_BUCKET,
         accessKeyId: S3_ACCESS_KEY,
         secretAccessKey: S3_SECRET_KEY,

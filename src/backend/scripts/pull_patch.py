@@ -230,6 +230,9 @@ def talent_check(hero):
     — это уровень формы дракона, а не второй талант."""
     return re.compile(r'HasModifier\(\s*"modifier_%s_(\d+)"\s*\)' % re.escape(hero))
 SELF_MUTATION = re.compile(r"^\s*(?:self\.)?([A-Za-z_]\w*)\s*=\s*(?:self\.)?\1\s*[-+*/]", re.M)
+FIELD_MUTATION = re.compile(r"^\s*([A-Za-z_]\w*\.[A-Za-z_]\w*)\s*=\s*\1\s*[-+*/]", re.M)
+TABLE_LITERAL = re.compile(r"([A-Za-z_]\w*)\s*=\s*\{(.*?)\}", re.S)
+TABLE_FIELD = re.compile(r"\b([A-Za-z_]\w*)\s*=\s*([A-Za-z_]\w*)\s*(?:,|$)", re.M)
 GSV_CALL = re.compile(r'([\w.:()\[\]]*)\s*:\s*GetSpecialValueFor\(\s*"([^"]+)"')
 OWN_RECEIVER = re.compile(r"(?:^|[^\w.])(?:self|self:GetAbility\(\)|self\.[A-Za-z_]\w*|ability)\Z")
 CONDITION = re.compile(r"\b(?:if|elseif|while)\b")
@@ -274,7 +277,92 @@ def key_map(text):
     return found
 
 
-ABILITY_BLOCK = re.compile(r'^\t"([a-z0-9_]+)"\s*$\r?\n\t\{', re.M)
+def key_events(text):
+    events = []
+
+    for m in VALUE_OF_KEY.finditer(text):
+        call = GSV_CALL.search(m.group(0))
+        if not call:
+            continue
+
+        variable = m.group(1)
+        tail = m.group(0)[m.end(1) - m.start(0):]
+        if re.match(r"\s*=\s*(?:self\.)?%s\b" % re.escape(variable), tail):
+            continue
+
+        key = m.group(2) if own_call(call.group(1)) else None
+        events.append((m.start(), variable, key))
+
+    return events
+
+
+def table_keys(text, known):
+    found = {}
+
+    for m in TABLE_LITERAL.finditer(text):
+        holder = m.group(1)
+        for field in TABLE_FIELD.finditer(m.group(2)):
+            source = field.group(2)
+            if source in known:
+                found["%s.%s" % (holder, field.group(1))] = known[source]
+
+    return found
+
+
+SCALE_ASSIGN = re.compile(r"^[ \t]*(?:self\.)?([A-Za-z_]\w*)[ \t]*=[ \t]*(?:self\.)?\1\b[^\n]*", re.M)
+
+
+def later_scaling(body, position, variables):
+    """Талант правит переменную, взятую у соседней способности, а ниже её
+    домножают на свой параметр: `damage = damage / 100 * GetSpecialValueFor(
+    "damage_missile")`. Тогда талант меняет именно этот свой параметр."""
+    if not variables:
+        return set()
+
+    found = set()
+
+    for m in SCALE_ASSIGN.finditer(body):
+        if m.start() < position or m.group(1) not in variables:
+            continue
+        found |= keys_read(m.group(0))
+
+    return found
+
+
+def borrowed_at(events, position):
+    """Переменные, которые к этому месту успели перезаписать значением чужой
+    способности: гадать по их имени про наши ключи уже нельзя."""
+    taken = set()
+
+    for start, variable, key in events:
+        if start >= position:
+            break
+        if key is None:
+            taken.add(variable)
+        else:
+            taken.discard(variable)
+
+    return taken
+
+
+def keys_at(keys, events, position):
+    if not events:
+        return keys
+
+    current = dict(keys)
+
+    for start, variable, key in events:
+        if start >= position:
+            break
+        if key is None:
+            current.pop(variable, None)
+        else:
+            current[variable] = key
+
+    return current
+
+
+ABILITY_BLOCK = re.compile(r'^(?:\t| {4})"([a-z0-9_]+)"\s*$\r?\n[ \t]{1,4}\{', re.M)
 KV_KEY = re.compile(r'^\s*"([a-z0-9_]+)"\s*(?:"[^"]*")?\s*$', re.M)
 
 
@@ -382,6 +470,45 @@ def talent_branches(body, check=TALENT_CHECK):
         yield int(found.group(1)), "\n".join(chunk)
 
 
+def expand_glued(keys, known):
+    """`GetSpecialValueFor("multicast_"..times.."_times")` даёт обрывок
+    `multicast_`. Разворачиваем его во все ключи способности с таким началом."""
+    if not known:
+        return keys
+
+    result = set()
+
+    for key in keys:
+        if key in known or not key.endswith("_"):
+            result.add(key)
+            continue
+
+        parts = {name for name in known if name.startswith(key)}
+        result |= parts or {key}
+
+    return result
+
+
+def borrowed_reads(chunk, hero, talent):
+    """`stack_max = GetSpecialValueFor("stack_limit") + modifier_bristleback_11`
+    внутри ветки восьмого таланта: параметр читают ради чужой прибавки, сам
+    восьмой его не трогает. Такое чтение не засчитываем."""
+    mark = re.compile(r"modifier_%s_(\d+)" % re.escape(hero))
+    mine, lent = set(), set()
+
+    for line in chunk.split("\n"):
+        keys = keys_read(line)
+        if not keys:
+            continue
+        others = {n for n in mark.findall(line) if n != str(talent)}
+        if others:
+            lent |= keys
+        else:
+            mine |= keys
+
+    return lent - mine
+
+
 def bonus_targets(body, chunk, keys_by_variable):
     """Талант часто пишет прибавку в отдельную переменную, а складывают её с
     параметром уже после блока: `bonus_max = ...` внутри if, ниже
@@ -452,11 +579,17 @@ def collect_affects(heroes_root, assets, output):
                 keys_by_variable.update(key_map(body))
                 keys_by_variable.update({m.group(1): "abilitydamage" for m in DAMAGE_FIELD.finditer(body)})
                 keys_by_variable.update(alias_keys(body, keys_by_variable))
+                events = key_events(body)
 
+                base_keys = dict(keys_by_variable)
+                fields = table_keys(body, keys_by_variable)
                 branches = list(talent_branches(body, check))
                 found = []
 
                 for talent, chunk in branches:
+                    at = body.find(chunk)
+                    keys_by_variable = keys_at(base_keys, events, at)
+                    borrowed = borrowed_at(events, at)
                     own = chunk
                     for other, inner in branches:
                         if other != talent and len(inner) < len(own) and inner in own:
@@ -467,18 +600,31 @@ def collect_affects(heroes_root, assets, output):
                         for m in SELF_MUTATION.finditer(own)
                         if m.group(1) in keys_by_variable
                     }
+                    strong |= {
+                        fields[m.group(1)]
+                        for m in FIELD_MUTATION.finditer(own)
+                        if m.group(1) in fields
+                    }
                     strong |= bonus_targets(body, chunk, keys_by_variable)
-                    only_read = keys_read(own) - strong
+                    only_read = keys_read(own) - strong - borrowed_reads(own, hero, talent)
                     touched = strong | only_read
 
                     if not touched:
                         for m in SELF_MUTATION.finditer(own):
+                            if m.group(1) in borrowed:
+                                continue
                             touched |= keys_named_like(m.group(1), value_keys.get(ability, ()))
+
+                    if not touched:
+                        moved = {m.group(1) for m in SELF_MUTATION.finditer(own)} & borrowed
+                        touched = later_scaling(body, at, moved)
 
                     if not touched:
                         touched = loop_counts(own, keys_by_variable)
 
                     known = value_keys.get(ability, ())
+                    touched = expand_glued(touched, known)
+                    only_read = expand_glued(only_read, known)
                     twins = set()
                     for key in touched:
                         twins.add(key + "_tooltip")
