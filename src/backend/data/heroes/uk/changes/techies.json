@@ -2,6 +2,153 @@
   "hero": "techies",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "techies_mutually_assured_destruction_custom",
+          "name": "M.A.D",
+          "image": "techies_mutually_assured_destruction.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер здібність можна вимкнути виснаженням"
+            }
+          ],
+          "innate": true
+        },
+        {
+          "ability_id": "techies_sticky_bomb_custom",
+          "name": "Sticky Bomb",
+          "image": "techies_sticky_bomb.webp",
+          "ability_notes": [
+            {
+              "parameter": "countdown",
+              "note": "Затримку до вибуху зменшено з 2 до 1,5 секунди"
+            }
+          ]
+        },
+        {
+          "ability_id": "techies_land_mines_custom",
+          "name": "Proximity Mines",
+          "image": "techies_land_mines.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Тепер має перезарядку 0,25 секунди"
+            },
+            {
+              "parameter": "tooltip_health_pips",
+              "note": "Тепер міна має 1 сегмент здоров'я"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Витрати мани збільшено з 110/140/170 до 125/175/225"
+            },
+            {
+              "parameter": "AbilityChargeRestoreTime",
+              "note": "Час відновлення заряду зменшено з 15 до 14/13/12 секунд"
+            },
+            {
+              "parameter": "mres_reduction",
+              "note": "Зниження опору магії зменшено з 7,5%/10%/12,5% до 6%/8%/10%"
+            }
+          ]
+        },
+        {
+          "ability_id": "techies_minefield_sign_custom",
+          "name": "Minefield",
+          "image": "techies_minefield_sign.webp",
+          "ability_notes": [
+            {
+              "parameter": "talent_moved",
+              "note": "Тепер одразу створює у вказаному місці мінне поле радіусом 1000 на 10 секунд замість таблички"
+            },
+            {
+              "parameter": "AbilityCastRange",
+              "note": "Дальність застосування збільшено з 10 до 600"
+            },
+            {
+              "parameter": "scepter_move_damage",
+              "note": "Магічну шкоду зменшено з 400 до 250"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_techies_21",
+            "text": "Нова активна здібність: Minefield\n\nГерой створює мінне поле, яке робить міни Proximity Mines усередині невразливими та збільшує їхню шкоду на 15%. Завдає магічної шкоди ворожим героям у русі.\n\nШкода: 250\nРадіус поля: 1000\nТривалість поля: 10 сек.\nДальність застосування: 600\nЧас перезарядки: 30 сек."
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_techies_5",
+            "image": "techies_5.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Збільшує Магічну Шкоду на 1% за кожні 5%/3% Відсутнього Здоров'я» замінено на «Burn Out збільшує Магічну Шкоду: 10%/20%»"
+              }
+            ],
+            "talent_text": "Burn Out збільшує Магічну Шкоду: 10%/20%"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_techies_17",
+            "image": "techies_17.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер не можна вивчити, якщо вже вивчено «Талант 1» з гілки Інтелекту"
+              },
+              {
+                "note": "«Зменшення затримки активації Proximity Mines: 0,4/0,8 сек» замінено на «Зменшення Зарядів Proximity Mines: 2. Proximity Mines здійснює Атаку по всіх зачеплених цілях. Збільшення шкоди Proximity Mines: 300%/600% від спритності»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Зменшення Зарядів Proximity Mines: 2 </font></b>\n\nProximity Mines здійснює Атаку по всіх зачеплених цілях.\n\nЗбільшення шкоди Proximity Mines: 300%/600% від спритності"
+          },
+          {
+            "talent_id": "modifier_techies_19",
+            "image": "techies_19.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Тепер потребує прокачування «Талант 5»"
+              },
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер не можна вивчити, якщо вже вивчено «Талант 1» з гілки Інтелекту"
+              },
+              {
+                "note": "«Збільшення шкоди Proximity Mines: 90%/180%/270% від спритності» замінено на «Зменшення затримки активації Proximity Mines: 0,2/0,4/0,6 сек. Збільшення Дальності Використання Proximity Mines: 150/300/450»"
+              }
+            ],
+            "talent_text": "Зменшення затримки активації Proximity Mines: 0.2/0.4/0.6 сек.\n\nЗбільшення Дальності Використання Proximity Mines: 150/300/450"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_techies_14",
+            "image": "techies_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Збільшення шкоди M.A.D. від максимуму мани посилено з 10% до 15%"
+              }
+            ],
+            "talent_text": "M.A.D. можна контролювати. Вибухова бочка отримує 550 швидкості пересування.\n\nЗбільшення шкоди M.A.D. від максимальної мани: 15%"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01",
       "patch_number": "2.01",
       "patch_name": "2.01",

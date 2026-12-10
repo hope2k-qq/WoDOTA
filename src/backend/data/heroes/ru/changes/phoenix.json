@@ -2,6 +2,175 @@
   "hero": "phoenix",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "phoenix_sun_ray_custom",
+          "name": "Sun Ray",
+          "image": "phoenix_sun_ray.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Расход маны изменён со 100/110/120/130 на 90/105/120/135"
+            },
+            {
+              "parameter": "base_damage",
+              "note": "Базовый урон в секунду увеличен с 15/20/25/30 до 20/25/30/35"
+            }
+          ]
+        },
+        {
+          "ability_id": "phoenix_supernova_custom",
+          "name": "Supernova",
+          "image": "phoenix_supernova.webp",
+          "ability_notes": [
+            {
+              "parameter": "stun_duration",
+              "note": "Длительность оглушения увеличена с 1,6/2/2,4 до 1,8/2,1/2,4 секунды"
+            }
+          ]
+        },
+        {
+          "ability_id": "phoenix_super_supernova_custom",
+          "name": "Super Supernova",
+          "image": "spellicons_phoenix_super_supernova_custom.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка увеличена с 90 до 100 секунд"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_phoenix_14",
+            "text": "<b><font color='#ff0000'> Убирает Supernova. </font></b>\n\nНовая Активная Способность: Super Supernova\n\nГерой получает Сильное Развеивание, Неуязвимость на 1 сек. и Восстанавливает 25% Максимального Здоровья и Маны. Оглушает всех противников вокруг. Срабатывает автоматически при получении Смертельного Урона. Отключается истощением.\n\nРадиус: 1200\nДлительность Оглушения: 2.4 сек.\nВремя Перезарядки: 100 сек."
+          }
+        },
+        {
+          "ability_id": "phoenix_live_spirits",
+          "name": "Live Spirits",
+          "image": "pages/patches/standard_ability.webp",
+          "ability_notes": [
+            {
+              "parameter": "heal",
+              "note": "Исцеление уменьшено с 60 до 40"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_phoenix_19",
+            "text": "Новая Пассивная Способность: Live Spirits\n\nВокруг героя летают 1/2 наполненные природной энергией птицы, которые исцеляют случайного союзника неподалёку. Выбирает самую далёкую цель в радиусе. Радиус исцеления равен вашему радиусу атаки.\n\nИсцеление: 40\nВремя Перезарядки: 3 сек."
+          }
+        },
+        {
+          "ability_id": "phoenix_icicle_shard",
+          "name": "Icicle Shard",
+          "image": "spellicons_phoenix_icicle_shard.webp",
+          "ability_notes": [
+            {
+              "parameter": "base_damage",
+              "note": "Теперь наносит 60 базового урона"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_phoenix_15",
+            "text": "<b><font color='#ff0000'> Этот талант не работает если вы уже изучили Super Supernova.\n\nУбирает все базовые способности. </font></b>\n\nМана: 1000\n\nНовая Активная Способность: Icicle Shard\n\nПризывает с неба сосульки, которые наносят магический урон всем врагам в области и значительно замедляют их.\n\nУрон: 60 + 8%/12%/16% от Максимальной Маны\nЗамедление Передвижения: 50%\nДлительность Замедления: 2 сек.\nРадиус: 300\nЗатраты Маны: 180\nВремя Перезарядки: 9 сек."
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_phoenix_5",
+            "image": "phoenix_5.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Максимальное здоровье, необходимое за каждую дополнительную атаку, уменьшено с 2500 до 2000"
+              }
+            ],
+            "talent_text": "Увеличение Атак для Уничтожения Supernova: 1/2/3 + 1 за каждые 2000 Максимального Здоровья"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_phoenix_8",
+            "image": "phoenix_8.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Уменьшение перезарядки Icarus Dive ослаблено с 8/13 до 6/12 секунд"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Убирает Sun Ray. </font></b>\n\nIcarus Dive не расходует Здоровье.\n\nУменьшение Времени Перезарядки Icarus Dive: 6/12 сек.\n\nУменьшение Времени Перезарядки Icarus Dive на 5 сек., если у героя более 300 Ловкости."
+          },
+          {
+            "talent_id": "modifier_phoenix_13",
+            "image": "phoenix_13.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Увеличение урона Icarus Dive и Fire Spirits ослаблено с 40%/60% до 25%/50% от ловкости"
+              }
+            ],
+            "talent_text": "Увеличение Урона Icarus Dive и Fire Spirits: 25%/50% от Ловкости"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_phoenix_19",
+            "image": "phoenix_19.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "parameter": "talent",
+                "note": "Перемещён из 5-го ряда в 3-й, поменявшись местами с талантом Freezing Storm"
+              },
+              {
+                "parameter": "talent_requires",
+                "note": "Теперь требует прокачки «Талант 2»",
+                "tooltip": "Раньше требовался для прокачки «Талант 4»"
+              }
+            ],
+            "talent_text": "Новая Пассивная Способность: Live Spirits\n\nВокруг героя летают 1/2 наполненные природной энергией птицы, которые исцеляют случайного союзника неподалёку. Выбирает самую далёкую цель в радиусе. Радиус исцеления равен вашему радиусу атаки.\n\nИсцеление: 40\nВремя Перезарядки: 3 сек."
+          },
+          {
+            "talent_id": "modifier_phoenix_17",
+            "image": "phoenix_17.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "parameter": "talent",
+                "note": "Перемещён из 3-го ряда в 5-й, поменявшись местами с талантом Live Spirits"
+              },
+              {
+                "parameter": "talent_requires",
+                "note": "Теперь требует прокачки «Талант 4»",
+                "tooltip": "Раньше требовался для прокачки «Талант 2»"
+              }
+            ],
+            "talent_text": "Новая Активная Способность: Freezing Storm\n\nЛедяная вспышка даёт герою Невосприимчивость к Эффектам и увеличивает скорость передвижения. Отталкивает противников вокруг.\n\nДлительность: 2/3 сек.\nСкорость Передвижения: 20%/30%\nРадиус Отталкивания: 500\nДальность Отталкивания: 250\nЗатраты Маны: 50\nВремя Перезарядки: 30 сек."
+          },
+          {
+            "talent_id": "modifier_phoenix_21",
+            "image": "phoenix_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Увеличение всего наносимого урона по целям с эффектом оглушение усилено с 60% до 75%"
+              }
+            ],
+            "talent_text": "Увеличение Всего Наносимого Урона по целям с эффектом Оглушение: 75%"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.00",
       "patch_number": "2.00",
       "patch_name": "2.00",

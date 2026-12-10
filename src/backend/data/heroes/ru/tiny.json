@@ -89,7 +89,10 @@
           "talentInfo": "#modifier_tiny_2",
           "level": "1",
           "imagePath": "tiny/2",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_tiny_21"
+          ]
         },
         {
           "id": "modifier_woda_talent_sasha",
@@ -416,7 +419,10 @@
           "talentInfo": "#modifier_tiny_13",
           "level": "3",
           "imagePath": "tiny/13",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_tiny_21"
+          ]
         },
         {
           "id": "modifier_woda_talent_attackspeed2",
@@ -671,7 +677,11 @@
           "talentInfo": "#modifier_tiny_21",
           "level": "1",
           "imagePath": "tiny/21",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_tiny_2",
+            "modifier_tiny_13"
+          ]
         },
         {
           "id": "empty_20"
@@ -740,12 +750,12 @@
     "modifier_tiny_18_3": "Уменьшение Времени Перезарядки Tree Grab: 1/2/<b><font color='#eabe10'>3</font></b> сек.",
     "modifier_tiny_19_0": "В месте приземления Tree Throw срабатывает один дополнительный Toss на ближайшем противнике.",
     "modifier_tiny_19_1": "В месте приземления Tree Throw срабатывает один дополнительный <b><font color='#eabe10'>Toss</font></b> на ближайшем противнике.",
-    "modifier_tiny_20_0": "Toss замедляет скорость передвижения задетых противников: 20%/30%/40% \n\n Длительность: 4 сек.",
-    "modifier_tiny_20_1": "Toss замедляет скорость передвижения задетых противников: <b><font color='#eabe10'>20%</font></b>/30%/40% \n\n Длительность: 4 сек.",
-    "modifier_tiny_20_2": "Toss замедляет скорость передвижения задетых противников: 20%/<b><font color='#eabe10'>30%</font></b>/40% \n\n Длительность: 4 сек.",
-    "modifier_tiny_20_3": "Toss замедляет скорость передвижения задетых противников: 20%/30%/<b><font color='#eabe10'>40%</font></b> \n\n Длительность: 4 сек.",
-    "modifier_tiny_21_0": "Toss можно применять на область. \n\n Увеличение Радиуса Урона Toss: 100 \n\n Интеллект: 20",
-    "modifier_tiny_21_1": "Toss можно применять на <b><font color='#eabe10'>область</font></b>. \n\n Увеличение Радиуса Урона Toss: <b><font color='#eabe10'>100</font></b> \n\n Интеллект: <b><font color='#eabe10'>20</font></b>"
+    "modifier_tiny_20_0": "Toss замедляет скорость передвижения задетых противников: 20%/40%/60% \n\n Длительность: 4 сек.",
+    "modifier_tiny_20_1": "Toss замедляет скорость передвижения задетых противников: <b><font color='#eabe10'>20%</font></b>/40%/60% \n\n Длительность: 4 сек.",
+    "modifier_tiny_20_2": "Toss замедляет скорость передвижения задетых противников: 20%/<b><font color='#eabe10'>40%</font></b>/60% \n\n Длительность: 4 сек.",
+    "modifier_tiny_20_3": "Toss замедляет скорость передвижения задетых противников: 20%/40%/<b><font color='#eabe10'>60%</font></b> \n\n Длительность: 4 сек.",
+    "modifier_tiny_21_0": "<b><font color='#ff0000'> Avalanche становится пассивной способностью. \n\n Уменьшение Общей Длительности Avalanche: 50% </font></b> \n\n Приземление Toss вызывает срабатывание Avalanche. \n\n Toss можно применить на область. \n\n Увеличение Радиуса Урона Toss: 95",
+    "modifier_tiny_21_1": "<b><font color='#ff0000'> Avalanche становится пассивной способностью. \n\n Уменьшение Общей Длительности Avalanche: 50% </font></b> \n\n Приземление Toss вызывает срабатывание <b><font color='#eabe10'>Avalanche</font></b>. \n\n Toss можно применить на <b><font color='#eabe10'>область</font></b>. \n\n Увеличение Радиуса Урона Toss: <b><font color='#eabe10'>95</font></b>"
   },
   "innate": {
     "tiny_insurmountable": {
@@ -787,7 +797,7 @@
         "total_duration": "1.5",
         "tick_count": "5",
         "stun_duration": "0.3",
-        "projectile_speed": "1200",
+        "projectile_speed": "1500",
         "avalanche_damage": "90 180 270 360",
         "toss_multiplier": "1.5",
         "abilitybehavior": "dota_ability_behavior_aoe | dota_ability_behavior_point",
@@ -895,7 +905,7 @@
         "abilityunitdamagetype": "damage_type_physical",
         "spellimmunitytype": "spell_immunity_enemies_yes",
         "spelldispellabletype": "spell_dispellable_no",
-        "abilitycastrange": "165",
+        "abilitycastrange": "275",
         "abilitycooldown": "18 15 12 9",
         "abilitymanacost": "40 35 30 25"
       },
@@ -1031,6 +1041,12 @@
   },
   "talent_affects": {
     "tiny_avalanche": {
+      "abilitycooldown": [
+        13
+      ],
+      "tick_interval": [
+        6
+      ],
       "tick_count": [
         6
       ],
@@ -1044,6 +1060,9 @@
       ]
     },
     "tiny_toss": {
+      "duration": [
+        20
+      ],
       "radius": [
         21
       ],

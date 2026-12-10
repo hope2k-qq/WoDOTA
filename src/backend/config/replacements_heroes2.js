@@ -12,6 +12,7 @@
     'doom_bringer': 'doom',
     'windrunner': 'windranger',
     'wisp': 'io',
+    'life_stealer': 'lifestealer',
 };
 
 const reversedHeroes = Object.fromEntries(
@@ -26,8 +27,21 @@ const replacements_bosses = {
     'boss_cm_wolf': 'crystal_maiden',
 };
 
+const boss_name_units = {
+    'boss_keeper_boss': 'boss_1_pve',
+    'boss_sand_king': 'boss_2_pve',
+    'boss_tiny_boss': 'boss_3_pve',
+    'boss_ursa': 'boss_4_pve',
+    'boss_morphling_boss': 'boss_5_pve',
+    'boss_medusa': 'boss_6_pve',
+    'boss_phoenix_boss': 'boss_7_pve',
+    'boss_frog_boss': 'boss_8_pve',
+    'boss_shadow_fiend': 'boss_9_pve',
+};
+
 module.exports = {
     replacementsHeroes: replacements_heroes,
     replacementsBosses: replacements_bosses,
+    bossNameUnits: boss_name_units,
     reversedHeroes
 };

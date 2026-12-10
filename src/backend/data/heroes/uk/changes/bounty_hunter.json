@@ -2,6 +2,236 @@
   "hero": "bounty_hunter",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "bounty_hunter_shuriken_toss_custom",
+          "name": "Shuriken Toss",
+          "image": "bounty_hunter_shuriken_toss.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку зменшено з 7,5 до 5 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "bounty_hunter_wind_walk_custom",
+          "name": "Shadow Walk",
+          "image": "bounty_hunter_wind_walk.webp",
+          "ability_notes": [
+            {
+              "parameter": "stun_duration",
+              "note": "Тривалість оглушення зменшено з 1/1,2/1,4/1,6 до 0,9/1,1/1,3/1,5 секунди"
+            },
+            {
+              "parameter": "bonus_move_speed_pct",
+              "note": "Додаткову швидкість пересування зменшено з 11%/14%/17%/20% до 9%/12%/15%/18%"
+            }
+          ]
+        },
+        {
+          "ability_id": "bounty_hunter_track_custom",
+          "name": "Track",
+          "image": "bounty_hunter_track.webp",
+          "ability_notes": [
+            {
+              "parameter": "target_damage_amp",
+              "note": "Збільшення шкоди по цілі ослаблено з 8%/12%/16% до 6%/10%/14%"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_bounty_hunter_1",
+            "image": "bounty_hunter_1.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер не можна вивчити разом із «Талант 6» з гілки Інтелекту"
+              }
+            ],
+            "talent_text": "Атака з Jinada завдає Прорубує Втрата: 50%/100%"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_17",
+            "image": "bounty_hunter_17.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер не можна вивчити разом із «Талант 6» з гілки Інтелекту"
+              }
+            ],
+            "talent_text": "Jinada дає золото за крипів.\n\nЗбільшує додаткову шкоду Jinada: 50/100"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_6",
+            "image": "bounty_hunter_6.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Замість відновлення здоров'я героя Track збільшує поповнення здоров'я союзників на 10%/20%"
+              },
+              {
+                "note": "Зменшення поповнення здоров'я супротивників ослаблено з 20%/40% до 10%/20%"
+              }
+            ],
+            "talent_text": "Track зменшує Поповнення Здоров'я ворогів: 10%/20%\n\nTrack підвищує Поповнення Здоров'я союзників: 10%/20%"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_2",
+            "image": "bounty_hunter_2.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Збільшення Додаткового Золота Союзникам від Track: 30/60. Збільшення Шкоди Track: 4%/8%» замінено на «Shuriken Toss здійснює атаку по основній цілі. Сила: 0/8/16»"
+              }
+            ],
+            "talent_text": "Shuriken Toss здійснює атаку по основній цілі.\n\nСила: 0/8/16"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_16",
+            "image": "bounty_hunter_16.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "«Shuriken Toss здійснює атаку по основній цілі. Сила: 0/8/16» замінено на «Track не можна розвіяти. Збільшення Шкоди Track: 6%/12%»"
+              }
+            ],
+            "talent_text": "Track не можна розвіяти.\n\nЗбільшення Шкоди Track: 6%/12%"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_5",
+            "image": "bounty_hunter_5.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер не можна вивчити разом із «Талант 6» з гілки Інтелекту"
+              },
+              {
+                "note": "Мішечок Золота тепер збільшує шкоду всіх союзних героїв, а не лише власника"
+              },
+              {
+                "note": "Огляд навколо Мішечка Золота тепер безперешкодний"
+              },
+              {
+                "note": "Більше не робить Track нерозвіюваним"
+              }
+            ],
+            "talent_text": "Jinada створює безсмертний Мішечок Золота, який збільшує шкоду всіх союзних героїв та надає навколо себе безперешкодний Огляд.\n\nДодаткова Шкода за Мішечок: 100\nРадіус: 1000\nТривалість: 12 сек."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_bounty_hunter_9",
+            "image": "bounty_hunter_9.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "«Збільшує тривалість оглушення Shadow Walk: 0,2/0,4 сек» замінено на «Атака з Shadow Walk виконує 1 додаткову атаку»"
+              }
+            ],
+            "talent_text": "Атака з Shadow Walk виконує 1 додаткову атаку."
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_12",
+            "image": "bounty_hunter_12.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Шанс уникнути будь-якої шкоди більше не залежить від Shadow Walk"
+              },
+              {
+                "note": "Шанс уникнути будь-якої шкоди зменшено з 5%/10%/15% до 4%/8%/12%"
+              }
+            ],
+            "talent_text": "Шанс Ухилитися від будь-якої шкоди: 4%/8%/12%"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_10",
+            "image": "bounty_hunter_10.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "«Атака з Shadow Walk виконує додаткові атаки: 1/2» замінено на «Збільшує тривалість оглушення Shadow Walk: 0,3/0,6/0,9 сек»"
+              }
+            ],
+            "talent_text": "Збільшує тривалість оглушення Shadow Walk: 0.3/0.6/0.9 сек."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_bounty_hunter_15",
+            "image": "bounty_hunter_15.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Тепер також збільшує шкоду Shuriken Toss на 8% від максимуму мани"
+              }
+            ],
+            "talent_text": "Shuriken Toss завдає шкоди всім ворогам, через яких проходить у Радіусі: 250\n\nЗбільшення шкоди Shuriken Toss: 8% від Максимальної Мани"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_19",
+            "image": "bounty_hunter_19.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "«Зменшення перезарядки Shuriken Toss: 1/2 с. Збільшення шкоди Shuriken Toss: 1% від Загальної Вартості. Максимальне збільшення шкоди: 100/Без обмеження» замінено на «Збільшує тривалість уповільнення Shuriken Toss: 0,35/0,7/1,05 сек. Інтелект: 5/10/15»"
+              }
+            ],
+            "talent_text": "Збільшує тривалість уповільнення Shuriken Toss: 0.35/0.7/1.05 сек.\n\nІнтелект: 5/10/15"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_21",
+            "image": "bounty_hunter_21.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Track надає безперешкодний Огляд: 500/1000/1500. Додаткова Дальність Заклинань: 50/100/150. Зменшення Затримки перед Застосуванням Здібностей: 10%/20%/30%» замінено на «Track можна застосовувати до Крипів, але без додаткового золота. Закляття завдають 115%/130% Критичної Шкоди цілям під дією Track»"
+              }
+            ],
+            "talent_text": "Track можна застосовувати до Крипів, але без додаткового золота.\n\nЗакляття завдають 115%/130% Критичної Шкоди цілям під дією Track."
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_3",
+            "image": "bounty_hunter_3.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Track можна застосовувати до Крипів, але без додаткового золота. Закляття завдають 120% Критичної Шкоди цілям під дією Track» замінено на «Збільшення Радіуса Огляду Вдень і Вночі: 100/200/300. Додаткова Дальність Заклинань: 50/100/150. Зменшення Затримки перед Застосуванням Здібностей: 10%/20%/30%»"
+              }
+            ],
+            "talent_text": "Збільшення Радіуса Огляду Вдень і Вночі: 100/200/300\n\nДодаткова Дальність Заклинань: 50/100/150\n\nЗменшення Затримки перед Застосуванням Здібностей: 10%/20%/30%"
+          },
+          {
+            "talent_id": "modifier_bounty_hunter_20",
+            "image": "bounty_hunter_20.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер не можна вивчити разом із «Талант 1», «Талант 2» та «Талант 7» з гілки Сили"
+              },
+              {
+                "note": "«Збільшує тривалість уповільнення Shuriken Toss: 0,5/1/1,5 сек. Інтелект: 7/14/21» замінено на «Прибирає Jinada. Збільшення шкоди Shuriken Toss: 1% від Загальної Вартості Героя»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Прибирає Jinada. </font></b>\n\nЗбільшення шкоди Shuriken Toss: 1% від Загальної Вартості Героя"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01",
       "patch_number": "2.01",
       "patch_name": "2.01",

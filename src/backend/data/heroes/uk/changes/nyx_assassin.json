@@ -2,6 +2,176 @@
   "hero": "nyx_assassin",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "nyx_assassin_scarab_metabolism_custom",
+          "name": "Scarab Metabolism",
+          "image": "abilities/innate_icon.png",
+          "innate": true,
+          "description": [
+            "Якщо впродовж 3 с герой не зазнає шкоди, він здобуває додаткову швидкість пересування й щосекунди відновлює частину свого максимального здоров'я та мани. Відновлення від макс. здоров'я: 0,35%. Відновлення від макс. мани: 0,35%. Дод. швидкість пересування: 5."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Нова вроджена здібність, Пасивна."
+            }
+          ]
+        },
+        {
+          "ability_id": "nyx_assassin_impale_custom",
+          "name": "Impale",
+          "image": "nyx_assassin_impale.webp",
+          "ability_notes": [
+            {
+              "parameter": "duration",
+              "note": "Тривалість оглушення збільшено з 1,1/1,4/1,7/2 до 1,25/1,5/1,75/2 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "nyx_assassin_jolt_custom",
+          "name": "Mind Flare",
+          "image": "nyx_assassin_jolt.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage_echo_duration",
+              "note": "Шкода здібності більше не залежить від раніше завданої шкоди"
+            },
+            {
+              "parameter": "mana_burn_pct",
+              "note": "Частку спалюваної мани збільшено з 4,5%/6%/7,5%/9% до 12,5%/15%/17,5%/20%"
+            }
+          ]
+        },
+        {
+          "ability_id": "nyx_assassin_burrow_custom",
+          "name": "Burrow",
+          "image": "spellicons_nyx_assassin_burrow.webp",
+          "ability_notes": [
+            {
+              "parameter": "scarab_metabolism_multiplier",
+              "note": "Тепер збільшує бонуси від Scarab Metabolism утричі"
+            },
+            {
+              "parameter": "movespeed",
+              "note": "Зменшення швидкості пересування послаблено з 300 до 200"
+            },
+            {
+              "parameter": "health_regen",
+              "note": "Більше не відновлює 0,5% здоров'я та мани"
+            },
+            {
+              "parameter": "carrapase_radius",
+              "note": "Радіус дії Spiked Carapace зменшено з 400 до 350"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_nyx_assassin_7",
+            "text": "Нова Активна Здатність: Burrow\n\nГерой квапливо закопується у землю. Там він отримує зменшену шкоду і посилює свої здібності: Spiked Carapace діє на всіх навколишніх ворогів у Радіусі 350, Mind Flare та Impale отримують збільшену дальність застосування, Метаболізм скарабея діє в 3 рази сильніше, а також зменшується перезаряджання.\n\nЗменшення Швидкості Пересування в Burrow: 200\nЗменшення Усієї Отримуваної Шкоди в Burrow: 3%\nЗменшення часу Перезаряджання в Burrow: 10%\nДодаткова Дальність Заклинань: 100"
+          }
+        },
+        {
+          "ability_id": "nyx_assassin_revenge_custom",
+          "name": "Nyx Revenge",
+          "image": "spellicons_nyx_assassin_9.webp",
+          "ability_notes": [
+            {
+              "parameter": "illusion_effectiveness",
+              "note": "Дієвість предметів в ілюзій становить 25%"
+            },
+            {
+              "parameter": "illusion_damage",
+              "note": "Шкода ілюзій зменшено з 50% до 35%"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_nyx_assassin_9",
+            "text": "Нова Активна Здатність: Nyx Revenge\n\nГерой миттєво зжирає вибраного крипа і створює Ілюзію.\n\nШкода Ілюзії: 35%\nОтримувана Шкода Ілюзії: 200%\nТривалість: 11 сек.\nЧас Перезарядки: 20 сек."
+          }
+        },
+        {
+          "ability_id": "nyx_assassin_mana_burn_custom",
+          "name": "Mana Burn",
+          "image": "spellicons_nyx_assassin_neuro_sting.webp",
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Більше не є вродженою здібністю, тепер надається талантом"
+            },
+            {
+              "parameter": "mana_burn_pct",
+              "note": "Частку спалюваної мани зменшено з 10% до 5%/10%"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_nyx_assassin_13",
+            "text": "Нова Пасивна Здатність: Спалення мани\n\nГерой спалює ману ворогів пропорційно завданій їм шкоді.\n\nСпалена Мана: 5%/10%"
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_nyx_assassin_6",
+            "image": "nyx_assassin_6.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Тепер також зменшує тривалість Spiked Carapace на 1 секунду"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Spiked Carapace більше не блокує шкоду і не оглушає ворогів. </font></b>\n\nSpiked Carapace повертає шкоду необмежену кількість разів.\n\nЗменшення Тривалості Spiked Carapace: 1 сек."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_nyx_assassin_10",
+            "image": "nyx_assassin_10.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Здоров'я зменшено з 500 до 350"
+              }
+            ],
+            "talent_text": "Nyx Revenge можна застосувати на область, щоб зжерти бідного Doom або Night Stalker.\n\nЗдоров'я: 350"
+          },
+          {
+            "talent_id": "modifier_nyx_assassin_13",
+            "image": "nyx_assassin_13.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Зменшення перезарядки Spiked Carapace: 1,5/3 сек» замінено на «Нова Пасивна Здатність: Спалення мани. Герой спалює ману ворогів пропорційно завданій їм шкоді. Спалена Мана: 5%/10%»"
+              }
+            ],
+            "talent_text": "Нова Пасивна Здатність: Спалення мани\n\nГерой спалює ману ворогів пропорційно завданій їм шкоді.\n\nСпалена Мана: 5%/10%"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_nyx_assassin_19",
+            "image": "nyx_assassin_19.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Збільшення спалюваної мани Mana Burn: 2%/4%» замінено на «Збільшення Відновлення від Максимального Здоров'я та Мани Метаболізму скарабея: 0,2%/0,4%»"
+              }
+            ],
+            "talent_text": "Збільшення Відновлення від Максимального Здоров'я та Мани Метаболізму скарабея: 0.2%/0.4%"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01",
       "patch_number": "2.01",
       "patch_name": "2.01",

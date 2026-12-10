@@ -12,6 +12,7 @@
     'doom_bringer': 'doom',
     'windrunner': 'windranger',
     'wisp': 'io',
+    'life_stealer': 'lifestealer',
 };
 
 const reversedHeroes = Object.fromEntries(

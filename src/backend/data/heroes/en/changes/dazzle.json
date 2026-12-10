@@ -2,10 +2,99 @@
   "hero": "dazzle",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "dazzle_innate_weave_custom",
+          "name": "Weave",
+          "image": "dazzle_innate_weave.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Break now stops it from applying new stacks, but existing ones are kept"
+            }
+          ],
+          "innate": true
+        },
+        {
+          "ability_id": "dazzle_nothl_projection",
+          "name": "Nothl Projection",
+          "image": "dazzle_nothl_projection.webp",
+          "ability_notes": [
+            {
+              "parameter": "min_duration",
+              "note": "Minimum duration decreased from 5s to 1s"
+            },
+            {
+              "parameter": "initial_travel_speed",
+              "note": "Soul travel speed on cast increased from 1200 to 1700"
+            },
+            {
+              "parameter": "soul_return_time",
+              "note": "Soul return time decreased from 0.75s to 0.5s"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "agility": [
+          {
+            "talent_id": "modifier_dazzle_8",
+            "image": "dazzle_8.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 1» from the Strength branch, «Talent 4» from the Intelligence branch is already learned"
+              },
+              {
+                "note": "Cooldown per target changed from 30s to 32/16/8s"
+              }
+            ],
+            "talent_text": "When receiving Damage, automatically applies the Poison Touch effect to the target.\n\nCooldown time per target: 32/16/8 seconds"
+          },
+          {
+            "talent_id": "modifier_dazzle_13",
+            "image": "dazzle_13.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 1» from the Strength branch, «Talent 7» from the Intelligence branch is already learned"
+              },
+              {
+                "note": "«Nothl Projection copy gains Lifesteal and Spell Lifesteal that heal the main hero: 7%/14%/21%» replaced with «New Active Ability: Through the Realm. Only active during Nothl Projection. The hero pulls his body through the Nothl Realm to his spirit. Nothl Projection ends upon return. Cannot be cast if the hero's body is rooted or leashed»"
+              }
+            ],
+            "talent_text": "New Active Ability: Through the Realm\n\nOnly active during Nothl Projection. The hero pulls his body through the Nothl Realm to his spirit. Nothl Projection ends upon return. Cannot be cast if the hero's body is rooted or leashed."
+          },
+          {
+            "talent_id": "modifier_dazzle_14",
+            "image": "dazzle_14.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 1» from the Strength branch, «Talent 7» from the Intelligence branch is already learned"
+              },
+              {
+                "note": "Instead of increasing Nothl Projection's maximum duration by 3s, the talent now reduces all damage the hero takes during Nothl Projection by 50%"
+              }
+            ],
+            "talent_text": "Nothl Projection can be cast even while the hero is disabled.\n\nReduces Total Damage Taken by the hero during Nothl Projection: 50%"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.02",
       "patch_number": "2.02",
       "patch_name": "2.02",
-      "patch_timestamp": 1791672602,
+      "patch_timestamp": 1796161468,
       "hero_notes": [],
       "abilities": [],
       "talents": {

@@ -2,10 +2,140 @@
   "hero": "night_stalker",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "night_stalker_midnight_feast_custom",
+          "name": "Midnight Feast",
+          "image": "night_stalker_midnight_feast.webp",
+          "ability_notes": [
+            {
+              "parameter": "hp_restore",
+              "note": "Восстановление от максимального здоровья изменено с 10%/15%/20%/25% на 12%/16%/20%/24%"
+            }
+          ]
+        },
+        {
+          "ability_id": "night_stalker_revelation",
+          "name": "Revelation",
+          "image": "spellicons_night_stalker_revelation.webp",
+          "ability_notes": [
+            {
+              "parameter": "heal",
+              "note": "Исцеление уменьшено с 400 до 320"
+            },
+            {
+              "parameter": "duration_night",
+              "note": "Длительность ночью уменьшена с 2 до 1/1,5 секунды"
+            },
+            {
+              "parameter": "duration_day",
+              "note": "Длительность днём уменьшена с 3 до 2/3 секунд"
+            },
+            {
+              "parameter": "movement_speed",
+              "note": "Скорость передвижения увеличена с 20% до 25%"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_night_stalker_9",
+            "text": "<b><font color='#ff0000'> Убирает Void. </font></b>\n\nНовая Активная Способность: Revelation\n\nСоздаёт сияющий свет, который ускоряет героя и исцеляет. Днём так же отменяет все замедления, а способность длится дольше.\n\nИсцеление: 320\nДлительность Ночью: 1/1.5 сек.\nДлительность Днём: 2/3 сек.\nСкорость Передвижения: 25%\nСкорость Атаки: 50\nВремя Перезарядки: 12/8 сек.\nЗатраты Маны: 55"
+          }
+        },
+        {
+          "ability_id": "night_stalker_hunter_in_the_day",
+          "name": "Hunter In The Day",
+          "image": "spellicons_night_stalker_hunter_in_the_day.webp",
+          "ability_notes": [
+            {
+              "parameter": "attack_speed",
+              "note": "Теперь также даёт 20/30/40 к скорости атаки"
+            },
+            {
+              "parameter": "movement_speed",
+              "note": "Бонус к скорости передвижения изменён с 40/80/120 единиц на 10%/15%/20%"
+            },
+            {
+              "parameter": "cleave_damage",
+              "note": "Больше не даёт 30%/40%/50% прорубающего урона"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_night_stalker_8",
+            "text": "<b><font color='#ff0000'> Убирает Hunter In The Night. </font></b>\n\nНовая Пассивная Способность: Hunter In The Day\n\nДнём герой оказывается в своей стихии: он атакует и передвигается с увеличенной скоростью.\n\nСкорость Передвижения: 10%/15%/20%\nСкорость Атаки: 20/30/40"
+          }
+        }
+      ],
+      "talents": {
+        "agility": [
+          {
+            "talent_id": "modifier_night_stalker_10",
+            "image": "night_stalker_10.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Теперь зона Revelation каждую секунду наносит противникам магический урон и исцеляет союзников на 10%/20%/30% от ловкости"
+              },
+              {
+                "note": "Зона Revelation больше не уменьшает урон от заклинаний противников на 10%/20%/30% и не даёт вампиризм"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Убирает Midnight Feast. </font></b>\n\nRevelation создаёт вокруг героя зону света, в которой все способности владельца действуют как днём, союзники исцеляются, а противники получают магический урон каждую секунду.\n\nУрон Противникам в области Revelation: 10%/20%/30% от Ловкости\nИсцеление Союзникам в области Revelation: 10%/20%/30% от Ловкости\nРадиус: 450\nДлительность: 5 сек."
+          },
+          {
+            "talent_id": "modifier_night_stalker_14",
+            "image": "night_stalker_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": "talent",
+                "note": "Бонус к ловкости изменён с 20 на 10 за каждую дневную способность"
+              },
+              {
+                "parameter": "talent",
+                "note": "Больше не усиливает лечащие заклинания на 50%"
+              }
+            ],
+            "talent_text": "Герой всегда получает бонусы от Дня.\n\nУвеличение Ловкости на 10 за каждую 1 Дневную Способность."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_night_stalker_15",
+            "image": "night_stalker_15.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Увеличение урона Crippling Fear и Crippling Smile изменено с 15/30/45 на 20/30/40"
+              }
+            ],
+            "talent_text": "Увеличение Урона Crippling Fear и Crippling Smile: 20/30/40\n\nУменьшение Времени Перезарядки Crippling Fear: 2/4/6 сек."
+          },
+          {
+            "talent_id": "modifier_night_stalker_17",
+            "image": "night_stalker_17.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Максимальная Прочность Щита уменьшена с 600 до 500"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Dark Ascension не увеличивает Урон.\nDay Walker не сжигает Ману. </font></b>\n\nDark Ascension и Day Walker накладывает на героя щит поглощающий любой урон.\n\nСкорость Восстановления Щита в Секунду: 50\nМаксимальная Прочность Щита: 500"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.02",
       "patch_number": "2.02",
       "patch_name": "2.02",
-      "patch_timestamp": 1791672602,
+      "patch_timestamp": 1796161468,
       "hero_notes": [],
       "abilities": [],
       "talents": {

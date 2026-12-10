@@ -2,10 +2,226 @@
   "hero": "marci",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "marci_special_delivery_custom",
+          "name": "Special Delivery",
+          "image": "marci_special_delivery.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown decreased from 245s - 5s per level to 200s - 5s per level"
+            }
+          ],
+          "innate": true
+        },
+        {
+          "ability_id": "marci_guardian_custom",
+          "name": "Bodyguard",
+          "image": "marci_guardian.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown rescaled from 20s to 21/20/19/18s"
+            },
+            {
+              "parameter": "shared_barrier",
+              "note": "Shared barrier amount increased from 90/160/230/300 to 120/180/240/300"
+            }
+          ]
+        },
+        {
+          "ability_id": "marci_beatiful_illusion_custom",
+          "name": "Beautiful Illusion",
+          "image": "spellicons_marci_beatiful_illusion_custom.webp",
+          "ability_notes": [
+            {
+              "parameter": "illusion_effectiveness",
+              "note": "The illusion has 100% item potency"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_marci_15",
+            "text": "<b><font color='#ff0000'> Removes Unleash. </font></b>\n\nHealth: 100/150/200\n\nNew Active Ability: Beautiful Illusion\n\nThere is never too much beauty! Creates a hero illusion.\n\nMax Illusions: 1\nIllusion Damage: 50%/75%/100%\nDamage Taken by Illusion: 100%\nIllusion Item Potency: 100%\nDuration: 20 sec.\nCooldown: 10 sec.\nMana Cost: 50"
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_marci_1",
+            "image": "marci_1.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "«Dispose Damage Increase: 70/140» replaced with «Strength: 5/10»"
+              }
+            ],
+            "talent_text": "Strength: 5/10"
+          },
+          {
+            "talent_id": "modifier_marci_4",
+            "image": "marci_4.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "Barrier health regeneration increase raised from 10%/20% to 15%/30%"
+              }
+            ],
+            "talent_text": "Bodyguard works only on heroes.\n\nBarrier Health Regeneration Increase: 15%/30%\n\nTotal Barrier Health Increase: 100/200"
+          },
+          {
+            "talent_id": "modifier_marci_3",
+            "image": "marci_3.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 1» from the Intelligence branch is already learned"
+              },
+              {
+                "note": "Unleash duration increase raised from 4/8s to 6/12s"
+              },
+              {
+                "note": "No longer grants 3/6 mana regeneration"
+              }
+            ],
+            "talent_text": "Unleash Duration Increase: 6/12 sec."
+          },
+          {
+            "talent_id": "modifier_marci_2",
+            "image": "marci_2.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Status Resistance increased from 5%/10% to 7.5%/15%"
+              }
+            ],
+            "talent_text": "Movement Speed: 15/30\n\nStatus Resistance: 7.5%/15%"
+          },
+          {
+            "talent_id": "modifier_marci_5",
+            "image": "marci_5.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 1» from the Intelligence branch is already learned"
+              },
+              {
+                "note": "Strength steal from heroes changed from 5 to 3/6/9"
+              },
+              {
+                "note": "Duration changed from 5/10/15s to 10s"
+              }
+            ],
+            "talent_text": "Unleash Pulses steal Strength from Heroes: 3/6/9\n\nDuration: 10 sec.\n\nUnleash Pulse Damage Increase to Creeps: 50/100/150"
+          },
+          {
+            "talent_id": "modifier_marci_7",
+            "image": "marci_7.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 1» from the Intelligence branch is already learned"
+              },
+              {
+                "note": "Silence duration increased from 1s to 1.5s"
+              },
+              {
+                "note": "No longer grants 20 Strength"
+              }
+            ],
+            "talent_text": "During Unleash, using other abilities creates a Pulse.\n\nUnleash Pulses silence enemies for 1.5 sec.\n\nWorks through Magic Immunity."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_marci_12",
+            "image": "marci_12.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Instead of attack speed scaling with evasion, now grants 30/60 attack speed"
+              }
+            ],
+            "talent_text": "Attack Speed: 30/60"
+          },
+          {
+            "talent_id": "modifier_marci_11",
+            "image": "marci_11.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "Rebound cooldown reduction increased from 30%/60% to 35%/70% of evasion"
+              }
+            ],
+            "talent_text": "Rebound Cooldown Reduction: 35%/70% of Evasion"
+          },
+          {
+            "talent_id": "modifier_marci_13",
+            "image": "marci_13.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "Rebound stun duration increase raised from 0.2/0.4/0.6s to 0.3/0.6/0.9s"
+              }
+            ],
+            "talent_text": "Increase Rebound Stun Duration: 0.3/0.6/0.9 sec."
+          },
+          {
+            "talent_id": "modifier_marci_14",
+            "image": "marci_14.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Attack speed now increases by 1 per 1% of evasion"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Unleash does not increase Attack Speed. </font></b>\n\nUnleash becomes a Passive Ability.\n\nRemoves the delay between Unleash combos.\n\nAttack Speed is increased by 1 for every 1% Evasion."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_marci_16",
+            "image": "marci_16.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "Now also grants a 50 attack speed aura within a 1200 radius"
+              },
+              {
+                "note": "Radius increased from 500 to 600"
+              }
+            ],
+            "talent_text": "Hero gains Aura for Attack Speed: 50\n\nRadius: 1200\n\nCasting Dispose on an ally throws them at the nearest enemy. Prioritizes heroes.\n\nRadius: 600 + 20% of Max Mana"
+          },
+          {
+            "talent_id": "modifier_marci_17",
+            "image": "marci_17.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "No longer grants 15/30/45 attack speed"
+              }
+            ],
+            "talent_text": "The Hero's Illusions deal Magic Damage upon death: 10%/15%/20% of Max Mana\n\nRadius: 400"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.02",
       "patch_number": "2.02",
       "patch_name": "2.02",
-      "patch_timestamp": 1791672602,
+      "patch_timestamp": 1796161468,
       "hero_notes": [],
       "abilities": [],
       "talents": {

@@ -1,5 +1,16 @@
 ﻿const fs = require('fs');
 const path = require('path');
+const { extractLuaTable } = require('../scripts/patches/luaTable');
+
+let lockedCache = null;
+function readLockedTalents() {
+    const file = path.join(__dirname, '../assets', 'talents_list.lua');
+    const stamp = fs.statSync(file).mtimeMs;
+    if (!lockedCache || lockedCache.stamp !== stamp) {
+        lockedCache = { stamp, value: extractLuaTable(fs.readFileSync(file, 'utf8'), 'LockedTalents') || {} };
+    }
+    return lockedCache.value;
+}
 const luaparse = require('luaparse');
 const replacements_heroes = require('../config/replacements_heroes');
 
@@ -126,42 +137,6 @@ const loadHeroTalentByName = (heroName) => {
     }
 };
 
-function parseLuaFile(luaContent, targetVariable = '_G.LockedTalents') {
-    const regex = new RegExp(`${targetVariable}\\s*=\\s*\\{([\\s\\S]*?)^\\}`, 'm');
-    const match = luaContent.match(regex);
-
-    if (!match) {
-        throw new Error(`Переменная ${targetVariable} не найдена`);
-    }
-
-    let content = `{${match[1]}}`;
-    
-    content = content
-        .replace(/--.*$/gm, '')
-        .replace(/\["([^"]+)"\]\s*=/g, '"$1":')
-        .replace(/(\w+)\s*=/g, '"$1":')
-        .replace(/,\s*}/g, '}')
-        .replace(/,\s*]/g, ']')
-        .replace(/'/g, '"');
-    
-    content = content.replace(/\{([^{}]*)\}/g, (match, content) => {
-        const items = content.split(',').map(s => s.trim());
-        if (items.every(item => /^"[^"]+"$/.test(item))) {
-            return `[${items.join(', ')}]`;
-        }
-        return `{${content}}`;
-    });
-
-    try {
-        return JSON.parse(content);
-    } catch (e) {
-        throw new Error('Ошибка парсинга JSON: ' + e.message);
-    }
-}
-
-
-
-
 const processHeroTalentByName = (talents, heroName) => {
     let heroKey = heroName.replace('npc_dota_hero_', '');
     for (const [key, value] of Object.entries(replacements_heroes)) {
@@ -239,13 +214,13 @@ const processHeroTalentByName = (talents, heroName) => {
 
 
             }).flat();
-            const luaScript = fs.readFileSync(path.join(__dirname, '../assets', 'talents_list.lua'), 'utf8');
-            const lockedTalents = parseLuaFile(luaScript);
+            const lockedTalents = readLockedTalents();
             const conflictMap = lockedTalents[`npc_dota_hero_${heroKey}`] || {};
             talentDetails.forEach(talent => {
                 const conflicts = conflictMap[talent.id];
-                if (Array.isArray(conflicts)) {
-                    talent.conflict = conflicts.filter(c => c !== talent.id);
+                const list = Array.isArray(conflicts) ? conflicts : (conflicts && typeof conflicts === 'object' ? Object.values(conflicts) : null);
+                if (list) {
+                    talent.conflict = list.filter(c => typeof c === 'string' && c !== talent.id);
                 }
             });
 

@@ -2,10 +2,143 @@
   "hero": "monkey_king",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "monkey_king_boundless_strike_custom",
+          "name": "Boundless Strike",
+          "image": "monkey_king_boundless_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "stun_duration",
+              "note": "Длительность оглушения увеличена с 0,7/0,9/1,1/1,3 до 0,75/1/1,25/1,5 секунды"
+            },
+            {
+              "parameter": "strike_crit_mult",
+              "note": "Критический урон уменьшен со 120%/140%/160%/180% до 120%/130%/140%/150%"
+            },
+            {
+              "parameter": "strike_flat_damage",
+              "note": "Базовый урон увеличен с 20/40/60/80 до 25/50/75/100"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 24/21/18/15 до 24/20/16/12 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "monkey_king_jingu_mastery_custom",
+          "name": "Jingu Mastery",
+          "image": "monkey_king_jingu_mastery.webp",
+          "ability_notes": [
+            {
+              "parameter": "bonus_damage",
+              "note": "Бонусный урон увеличен с 15/40/65/90 до 30/60/90/120"
+            }
+          ]
+        },
+        {
+          "ability_id": "monkey_king_jingu_magic_custom",
+          "name": "Jingu Magic",
+          "image": "spellicons_monkey_king_jingu_magic_custom.webp",
+          "ability_notes": [
+            {
+              "parameter": "spell_amplify",
+              "note": "Дополнительный урон от заклинаний увеличен с 5%/10%/15% до 10%/20%/30%"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_monkey_king_18",
+            "text": "<b><font color='#ff0000'> Убирает Jingu Mastery. </font></b>\n\nНовая Пассивная Способность: Jingu Magic\n\nПрименение предметов или способностей пробуждают мощь Цзиньгубана. Каждая 4 активация предмета или способности дарует усиленние урона от заклинаний и вампиризм заклинаниями.\n\nДлительность Усиления: 4 сек.\nУрон от Заклинаний: 10%/20%/30%\nВампиризм Заклинаниями: 10%/15%/20%"
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_monkey_king_2",
+            "image": "monkey_king_2.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Увеличение вампиризма Jingu Mastery усилено с 5%/10% до 10%/20%"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Убирает Tree Dance, Primal Spring. </font></b>\n\nУвеличение Вампиризма Jingu Mastery: 10%/20%\n\nУвеличение Урона Jingu Mastery: 40/80\n\nУвеличение Вампиризма Заклинаниями Jingu Magic: 5%/10%\n\nУвеличение Урона от Заклинаний Jingu Magic: 5%/10%"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_monkey_king_8",
+            "image": "monkey_king_8.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Восстановление здоровья и маны увеличено с 3/6 до 4/8"
+              }
+            ],
+            "talent_text": "Восстановление Здоровья и Маны: 4/8"
+          },
+          {
+            "talent_id": "modifier_monkey_king_11",
+            "image": "monkey_king_11.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Boundless Strike становится переключаемой способностью. Когда эта способность активирована, герой прыгает к концу своего посоха, как только тот ударит землю» заменено на «Добавляет альтернативное применение Boundless Strike, при котором после удара посохом герой прыгнет в указанную точку»"
+              }
+            ],
+            "talent_text": "Добавляет альтернативное применение Boundless Strike, при котором после удара посохом герой прыгнет в указанную точку."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_monkey_king_19",
+            "image": "monkey_king_19.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "«Уменьшение перезарядки Primal Spring: 1/2 сек. Интеллект: 5/10» заменено на «Primal Spring сразу работает с максимальной силой. Уменьшение Длительности Оглушения Tree Dance при падении с Дерева: 1/2 сек»"
+              }
+            ],
+            "talent_text": "Primal Spring сразу работает с максимальной силой.\n\nУменьшение Длительности Оглушения Tree Dance при падении с Дерева: 1/2 сек."
+          },
+          {
+            "talent_id": "modifier_monkey_king_17",
+            "image": "monkey_king_17.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "«Primal Spring сразу работает с максимальной силой. Уменьшение Длительности Оглушения Tree Dance при падении с Дерева: 1/2 сек» заменено на «Primal Spring можно применять из Mischief. Применение Mischief дарует Барьер поглощающий Любой Урон: 200/400. Длительность Эффекта: 24 сек»"
+              }
+            ],
+            "talent_text": "Primal Spring можно применять из Mischief.\n\nПрименение Mischief дарует Барьер поглощающий Любой Урон: 200/400\n\nДлительность Эффекта: 24 сек."
+          },
+          {
+            "talent_id": "modifier_monkey_king_16",
+            "image": "monkey_king_16.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Primal Spring можно применять из Mischief. Применение Mischief дарует Барьер поглощающий Любой Урон: 200/400. Длительность Эффекта: 24 сек» заменено на «Уменьшение перезарядки Primal Spring: 1/2 сек. Интеллект: 5/10»"
+              }
+            ],
+            "talent_text": "Уменьшение Времени Перезарядки Primal Spring: 1/2 сек.\n\nИнтеллект: 5/10"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.02",
       "patch_number": "2.02",
       "patch_name": "2.02",
-      "patch_timestamp": 1791672602,
+      "patch_timestamp": 1796161468,
       "hero_notes": [],
       "abilities": [],
       "talents": {

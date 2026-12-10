@@ -2,6 +2,155 @@
   "hero": "sniper",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "sniper_shrapnel_custom",
+          "name": "Shrapnel",
+          "image": "sniper_shrapnel.webp",
+          "ability_notes": [
+            {
+              "parameter": "slow_movement_speed",
+              "note": "Movement speed slow decreased from 12%/18%/24%/30% to 10%/15%/20%/25%"
+            }
+          ]
+        },
+        {
+          "ability_id": "sniper_take_aim_custom",
+          "name": "Take Aim",
+          "image": "sniper_take_aim.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown increased from 20/18/16/14s to 22/20/18/16s"
+            }
+          ]
+        },
+        {
+          "ability_id": "sniper_assassinate_custom",
+          "name": "Assassinate",
+          "image": "sniper_assassinate.webp",
+          "ability_notes": [
+            {
+              "parameter": "bonus_potency",
+              "note": "Now grants 20%/35%/50% bonus item potency"
+            }
+          ]
+        },
+        {
+          "ability_id": "sniper_concussive_grenade_custom",
+          "name": "Concussive Grenade",
+          "image": "spellicons_sniper_concussive_grenade.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage",
+              "note": "Damage increased from 50 to 100"
+            },
+            {
+              "note": "Duration increased from 2s to 3s"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_sniper_16",
+            "text": "<b><font color='#ff0000'> Grenade.\n\nRemoves Take Aim. </font></b>\n\nNew Active Ability: Concussive Grenade\n\nThe hero throws a grenade into the target area, propelling himself in the opposite direction. Deals magic damage to enemies, knocks them back from the explosion center, silences them, and slows their movement.\n\nDamage: 100 + 50%/100%/150% of Attack Damage\nRadius: 375\nMovement Slow: 50%\nDuration: 3 sec.\nKnockback Distance: 475\nMana Cost: 50\nCooldown: 20 sec."
+          }
+        },
+        {
+          "ability_id": "sniper_flashbang_grenade",
+          "name": "Flashbang Grenade",
+          "image": "spellicons_sniper_flashbang_grenade.webp",
+          "ability_notes": [
+            {
+              "parameter": "stun_duration",
+              "note": "Stun duration increased from 1.5s to 2s"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_sniper_17",
+            "text": "<b><font color='#ff0000'> Grenade.\n\nRemoves Headshot. </font></b>\n\nNew Active Ability: Flashbang Grenade\n\nThe hero throws a grenade into the target area, reducing enemy vision and stunning them.\n\nRadius: 375\nVision Reduction: 75%\nStun Duration: 2s\nMana Cost: 50\nCooldown: 20s\n\n\nIf you learn 4 grenades:\n\nUsing Grenades reduces the Cooldown of other Grenades by 2s.\n\nSpell Damage: 50%"
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_sniper_2",
+            "image": "sniper_2.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "Headshot damage bonus decreased from 1.5 to 1.2 per point of Strength"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Maximum attack speed is 150. </font></b>\n\nHeadshot Damage Bonus: 0/30/60 + 12 per 10 Strength"
+          },
+          {
+            "talent_id": "modifier_sniper_4",
+            "image": "sniper_4.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Status Resistance decreased from 10%/20% to 9%/18%"
+              }
+            ],
+            "talent_text": "Status Resistance: 9%/18%"
+          },
+          {
+            "talent_id": "modifier_sniper_6",
+            "image": "sniper_6.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "Bonus Cast Range decreased from 75/150 to 50/100"
+              }
+            ],
+            "talent_text": "Bonus Cast Range: 50/100\n\nCooldown Reduction: 3%/6%"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_sniper_11",
+            "image": "sniper_11.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Now also reduces Assassinate charge time by 0.5/1s"
+              }
+            ],
+            "talent_text": "Assassinate Cast Time Reduction: 0.5/1 sec.\n\nHero kills with Assassinate permanently increase Agility: 1/2\n\nHero kills with Assassinate permanently increase Attack Range: 5/10\n\nKills before learning the talent are also counted."
+          },
+          {
+            "talent_id": "modifier_sniper_12",
+            "image": "sniper_12.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "«New Passive Ability: Survive. The hero’s battle experience boosts health and mana regeneration if no damage was taken in the last 3 seconds. Health and Mana Regeneration: 1%/2%» replaced with «If you have not taken damage in the last 3 seconds:. Health and Mana Regeneration: 1.5%/3%»"
+              }
+            ],
+            "talent_text": "If you have not taken damage in the last 3 seconds:\n\nHealth and Mana Regeneration: 1.5%/3%"
+          },
+          {
+            "talent_id": "modifier_sniper_13",
+            "image": "sniper_13.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "No longer reduces Assassinate charge time by 0.5/1/1.5s"
+              }
+            ],
+            "talent_text": "Assassinate stuns enemies: 0.5/1/1.5 sec."
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01a",
       "patch_number": "2.01a",
       "patch_name": "2.01a",

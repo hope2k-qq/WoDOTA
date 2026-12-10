@@ -2,6 +2,171 @@
   "hero": "necrophos",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "necrophos_reapers_scythe_custom",
+          "name": "Reaper's Scythe",
+          "image": "necrophos_reapers_scythe.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена со 100 до 95 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "necrophos_death_seeker_custom",
+          "name": "Death Seeker",
+          "image": "spellicons_necrolyte_death_seeker.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка увеличена с 19 до 20 секунд"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_necrophos_10",
+            "text": "Новая Активная Способность: Death Seeker\n\nГерой превращается в большой снаряд, летящий в местоположение указанного существа. Долетев, снаряд применит Death Pulse на врагов и союзников вокруг.\n\nВремя Перезарядки: 20 сек."
+          }
+        },
+        {
+          "ability_id": "necrophos_death_custom",
+          "name": "Death",
+          "image": "spellicons_necrolyte_death_custom.webp",
+          "ability_notes": [
+            {
+              "parameter": "shield",
+              "note": "Прочность щита увеличена с 40% до 45%"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_necrophos_21",
+            "text": "Новая Активная Способность: Death\n\nСмерть отбирает у героя текущее здоровье и ману, но взамен дает щит, поглощающий любой урон.\n\nПотеря Здоровья: 90%\nПотеря Маны: 90%\nПрочность Щита: 45% от Потерянного Здоровья и Маны\nДлительность: 20 сек.\nВремя Перезарядки: 30 сек."
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_necrophos_1",
+            "image": "necrophos_1.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Урон Heartstopper Aura по крипам увеличен с 10% до 15% от силы"
+              },
+              {
+                "note": "Порог силы для действия на героев уменьшен с 300 до 250"
+              }
+            ],
+            "talent_text": "Heartstopper Aura наносит урон Крипам: 15% от Силы\n\nТакже работает на Героев, если у Necrophos более 250 Силы."
+          },
+          {
+            "talent_id": "modifier_necrophos_7",
+            "image": "necrophos_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Теперь также убирает Death Pulse"
+              },
+              {
+                "note": "Теперь Heartstopper Aura действует на боссов с 50% эффективностью"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Убирает Reaper's Scythe и Death Pulse. </font></b>\n\nHeartstopper Aura наносит Чистый Урон, а не Магический.\n\nHeartstopper Aura работает на Боссов с 50% эффективностью."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_necrophos_8",
+            "image": "necrophos_8.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 7» из ветки Силы"
+              }
+            ],
+            "talent_text": "Death Pulse наносит Физический Урон, а не Магический.\n\nУменьшение Времени Перезарядки Death Pulse: 0.5/1 сек."
+          },
+          {
+            "talent_id": "modifier_necrophos_9",
+            "image": "necrophos_9.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 7» из ветки Силы"
+              }
+            ],
+            "talent_text": "Увеличение Урона Death Pulse: 30%/60%/90% от Ловкости\n\nУменьшение Затрат Маны Death Pulse: 30%/60%/90%"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_necrophos_15",
+            "image": "necrophos_15.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 7» из ветки Силы"
+              }
+            ],
+            "talent_text": "Увеличение Радиуса Death Pulse: 100/200\n\nУвеличение Лечения Death Pulse: 20/40"
+          },
+          {
+            "talent_id": "modifier_necrophos_20",
+            "image": "necrophos_20.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 7» из ветки Силы"
+              }
+            ],
+            "talent_text": "Увеличение Урона Death Pulse: 150% от Восстановления Маны"
+          },
+          {
+            "talent_id": "modifier_necrophos_17",
+            "image": "necrophos_17.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Больше не требует прокачки других талантов"
+              },
+              {
+                "note": "«Reaper's Scythe не работает на героев. Увеличение Восстановления Здоровья и Маны Reaper's Scythe за Убийство: 1» заменено на «Ghost Shroud наносит Магический Урон в секунду: 80%/120% от Восстановления Маны»"
+              }
+            ],
+            "talent_text": "Ghost Shroud наносит Магический Урон в секунду: 80%/120% от Восстановления Маны"
+          },
+          {
+            "talent_id": "modifier_necrophos_19",
+            "image": "necrophos_19.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Здоровье изменено с 3%/6%/9% на 3%/6%"
+              },
+              {
+                "note": "Мана изменена с 3%/6%/9% на 3%/6%"
+              }
+            ],
+            "talent_text": "Здоровье: 3%/6%\n\nМана: 3%/6%"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01c",
       "patch_number": "2.01c",
       "patch_name": "2.01c",

@@ -2,6 +2,249 @@
   "hero": "abaddon",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "abaddon_death_coil_custom",
+          "name": "Mist Coil",
+          "image": "abaddon_death_coil.webp",
+          "ability_notes": [
+            {
+              "parameter": "movement_speed_pct",
+              "note": "Now also slows/increases movement speed of enemies/allies by 60% for 0.7/0.8/0.9/1s"
+            },
+            {
+              "parameter": "self_damage_pct",
+              "note": "The self-damage portion of the ability is now a health cost"
+            },
+            {
+              "note": "Still damages the Aphotic Shield barrier on cast",
+              "indent": 2
+            }
+          ]
+        },
+        {
+          "ability_id": "abaddon_aphotic_shield_custom",
+          "name": "Aphotic Shield",
+          "image": "abaddon_aphotic_shield.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown increased from 12/10/8/6s to 13/11/9/7s"
+            }
+          ]
+        },
+        {
+          "ability_id": "abaddon_frostmourne_custom",
+          "name": "Curse of Avernus",
+          "image": "abaddon_frostmourne.webp",
+          "ability_notes": [
+            {
+              "parameter": "curse_self_attack_speed_multiplier_tooltip_only",
+              "note": "Now provides 50% more attack speed to the owner"
+            },
+            {
+              "parameter": "curse_self_attack_speed",
+              "note": "Bonus attack speed for the owner increased from 10/20/30/40 to 22.5/30/37.5/45",
+              "indent": 2
+            },
+            {
+              "parameter": "curse_duration",
+              "note": "Duration increased from 2s to 3s"
+            },
+            {
+              "parameter": "curse_attack_speed",
+              "note": "Bonus attack speed rescaled from 10/20/30/40 to 15/20/25/30"
+            },
+            {
+              "parameter": "curse_dps",
+              "note": "Damage per second decreased from 15/25/35/45 to 12/20/28/36"
+            }
+          ]
+        },
+        {
+          "ability_id": "abaddon_jousting_cancel",
+          "name": "Jousting Cancel",
+          "image": "spellicons_abaddon_jousting.webp",
+          "ability_notes": [
+            {
+              "note": "Ability removed from the game"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_abaddon_8",
+            "text": "<b><font color='#ff0000'> Removes all abilities. </font></b>\n\nNew Active Ability: Jousting\n\nAfter accelerating, the hero rushes in the chosen direction, dealing Pure Damage to all enemies in his path. During the raid, he ignores obstacles, debuff immunity and the movement speed limit. If the hero is disabled, the raid ends after 1 second. Maximum effectiveness is reached at full speed after 0.5 seconds of acceleration. Can be stopped at any time with the Stop command.\n\nDamage: 100% of Movement Speed\nMaximum Distance: 1400\nRaid Width: 250\nCooldown: 15 sec."
+          }
+        },
+        {
+          "ability_id": "abaddon_portal_time",
+          "name": "Portal Time",
+          "image": "pages/patches/standard_ability.webp",
+          "description": [
+            "A vector ability that can only be activated during Jousting: without interrupting the raid, the hero moves to the portal. Extends the raid distance. Teleport delay: 0.5. Raid distance increase: 600. Cooldown: 12. Cast range: 900."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "New talent ability, Active."
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_abaddon_13",
+            "text": "New Active Ability: Portal Time\n\nA vector ability that can only be activated during Jousting: without interrupting the raid, the hero moves to the portal. Extends the raid distance.\n\nTeleport Delay: 0.5 sec.\nRaid Distance Increase: 600\nCast Range: 900\nCooldown: 12 sec."
+          }
+        },
+        {
+          "ability_id": "abaddon_rain_of_coil",
+          "name": "Rain of Coil",
+          "image": "spellicons_abaddon_rain_of_coil.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown increased from 25s to 65s"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_abaddon_21",
+            "text": "New Active Ability: Rain of Coil\n\nStrikes random nearby enemies with Mist Coil.\n\nRadius: 750\nNumber of Mist Coils: 6\nMist Coil Interval: 0.5 sec.\nCooldown: 65 sec."
+          }
+        },
+        {
+          "ability_id": "abaddon_jousting",
+          "name": "Jousting",
+          "image": "spellicons_abaddon_jousting.webp",
+          "ability_notes": [
+            {
+              "parameter": "acceleration_time",
+              "note": "The dash now takes 0.5s to reach its full speed"
+            },
+            {
+              "parameter": "disable_end_delay",
+              "note": "The dash now stops 1s after the hero is disabled"
+            },
+            {
+              "parameter": "talent_moved",
+              "note": "Now pierces Debuff Immunity"
+            },
+            {
+              "note": "The dash can now be stopped with a cancel command"
+            },
+            {
+              "parameter": "chargeup_time",
+              "note": "No longer requires a 0.6s charge-up"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_abaddon_8",
+            "text": "<b><font color='#ff0000'> Removes all abilities. </font></b>\n\nNew Active Ability: Jousting\n\nAfter accelerating, the hero rushes in the chosen direction, dealing Pure Damage to all enemies in his path. During the raid, he ignores obstacles, debuff immunity and the movement speed limit. If the hero is disabled, the raid ends after 1 second. Maximum effectiveness is reached at full speed after 0.5 seconds of acceleration. Can be stopped at any time with the Stop command.\n\nDamage: 100% of Movement Speed\nMaximum Distance: 1400\nRaid Width: 250\nCooldown: 15 sec."
+          }
+        }
+      ],
+      "talents": {
+        "agility": [
+          {
+            "talent_id": "modifier_abaddon_9",
+            "image": "abaddon_9.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "«Attack Speed: 20/40/60» replaced with «Jousting Damage Increase: 100%/200%/300% of Agility»"
+              }
+            ],
+            "talent_text": "While Jousting, your movement speed cannot be slowed.\n\nJousting Damage Increase: 100%/200%/300% of Agility"
+          },
+          {
+            "talent_id": "modifier_abaddon_10",
+            "image": "abaddon_10.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Now reduces Jousting cooldown by 2s per 25 Agility"
+              },
+              {
+                "note": "Jousting minimum cooldown increased from 2s to 3s"
+              },
+              {
+                "note": "No longer reduces Jousting cooldown based on attack speed"
+              },
+              {
+                "note": "Now also grants 6/12/18 Agility"
+              }
+            ],
+            "talent_text": "Reduces Jousting Cooldown by 2 sec. for every 25 Agility.\n\nAgility: 6/12/18\n\nJousting Cooldown cannot be less than 3 seconds."
+          },
+          {
+            "talent_id": "modifier_abaddon_11",
+            "image": "abaddon_11.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "«Spell Damage: 5%/10%/15%. Spell Lifesteal: 5%/10%/15%. This spell lifesteal works on Pure Damage» replaced with «You heal for a portion of the damage dealt by Jousting: 15%/30%/45%»"
+              }
+            ],
+            "talent_text": "You heal for a portion of the damage dealt by Jousting: 15%/30%/45%"
+          },
+          {
+            "talent_id": "modifier_abaddon_13",
+            "image": "abaddon_13.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Now requires upgrading «Talent 4»",
+                "tooltip": "Previously required upgrading «Talent 5»"
+              },
+              {
+                "note": "«Jousting slows down the Movement Speed of enemies: 30%/60%. Duration: 2s» replaced with «New Active Ability: Portal Time. A vector ability that can only be activated during Jousting: without interrupting the raid, the hero moves to the portal. Extends the raid distance. Teleport Delay: 0.5s Raid Distance Increase: 600. Cast Range: 900. Cooldown: 12s»"
+              }
+            ],
+            "talent_text": "New Active Ability: Portal Time\n\nA vector ability that can only be activated during Jousting: without interrupting the raid, the hero moves to the portal. Extends the raid distance.\n\nTeleport Delay: 0.5 sec.\nRaid Distance Increase: 600\nCast Range: 900\nCooldown: 12 sec."
+          },
+          {
+            "talent_id": "modifier_abaddon_12",
+            "image": "abaddon_12.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Now requires upgrading «Talent 5»",
+                "tooltip": "Previously required upgrading «Talent 4»"
+              },
+              {
+                "note": "«Reduce Total Damage Taken during and after completing Jousting: 20%/30%/40%. Duration: 2s» replaced with «Reducing Damage Received from Attacks during Jousting: 20%/40%»"
+              }
+            ],
+            "talent_text": "Reducing Damage Received from Attacks during Jousting: 20%/40%"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_abaddon_21",
+            "image": "abaddon_21.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 1» from the Agility branch is already learned"
+              },
+              {
+                "note": "No longer removes Borrowed Time"
+              }
+            ],
+            "talent_text": "New Active Ability: Rain of Coil\n\nStrikes random nearby enemies with Mist Coil.\n\nRadius: 750\nNumber of Mist Coils: 6\nMist Coil Interval: 0.5 sec.\nCooldown: 65 sec."
+          }
+        ]
+      }
+    },
+    {
       "version": "2.00a",
       "patch_number": "2.00a",
       "patch_name": "2.00a",

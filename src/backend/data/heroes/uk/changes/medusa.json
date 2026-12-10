@@ -2,6 +2,274 @@
   "hero": "medusa",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "medusa_split_shot_custom",
+          "name": "Split Shot",
+          "image": "medusa_split_shot.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage_modifier_tooltip",
+              "note": "Шкоду додаткових стріл збільшено з 37,5%/45%/52,5%/60% до 40%/50%/60%/70%"
+            }
+          ]
+        },
+        {
+          "ability_id": "medusa_mystic_snake_custom",
+          "name": "Mystic Snake",
+          "image": "medusa_mystic_snake.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Витрати мани зменшено з 80/100/120/140 до 80/95/110/125"
+            }
+          ]
+        },
+        {
+          "ability_id": "medusa_gorgon_grasp_custom",
+          "name": "Gorgon's Grasp",
+          "image": "medusa_gorgon_grasp.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityUnitDamageType",
+              "note": "Тип шкоди змінено з фізичної на магічну"
+            },
+            {
+              "parameter": "AbilityCastPoint",
+              "note": "Затримку перед застосуванням зменшено з 0,4 до 0,2 секунди"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку зменшено з 30/26/22/18 до 30/25/20/15 секунд"
+            },
+            {
+              "parameter": "delay",
+              "note": "Затримку зменшено з 1 до 0,8 секунди"
+            },
+            {
+              "parameter": "damage",
+              "note": "Шкоду від влучання збільшено з 30/70/110/150 до 60/120/180/240"
+            },
+            {
+              "parameter": "damage_pers",
+              "note": "Шкоду за секунду зменшено зі 100 до 12/24/36/48"
+            }
+          ]
+        },
+        {
+          "ability_id": "medusa_stone_gaze_custom",
+          "name": "Stone Gaze",
+          "image": "medusa_stone_gaze.webp",
+          "ability_notes": [
+            {
+              "parameter": "duration",
+              "note": "Тривалість зменшено з 5/5,5/6 до 4,5/5/5,5 секунди"
+            }
+          ]
+        },
+        {
+          "ability_id": "medusa_snake_shots_custom",
+          "name": "Snake Shots",
+          "image": "pages/patches/standard_ability.webp",
+          "description": [
+            "Миттєво випускає всі додаткові стріли Split Shot у вказаному напрямку, кожна стріла може влучити лише в першу ціль на шляху. Дальність від дальності атаки: 100%/130%. Перезарядка: 15. Витрати мани: 50."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Нова здібність від таланту, Активна."
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_medusa_1",
+            "text": "Нова Активна Здатність: Snake Shots\n\nМиттєво випускає всі додаткові стріли Split Shot у вказаному напрямку, кожна стріла може влучити лише в першу ціль на шляху.\n\nДальність Застосування: 100%/130% від Дальності Атаки\nВитрати Мани: 50\nЧас Перезарядки: 15 сек."
+          }
+        },
+        {
+          "ability_id": "medusa_stone_ability",
+          "name": "Stone",
+          "image": "spellicons_medusa_stone_ability.webp",
+          "ability_notes": [
+            {
+              "parameter": "snake_count",
+              "note": "Тепер також запускає Mystic Snake у 2 найближчих супротивників"
+            },
+            {
+              "parameter": "snake_range_pct",
+              "note": "Радіус пошуку цілей дорівнює дальності застосування Mystic Snake",
+              "indent": 2
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку збільшено з 20 до 25 секунд"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_medusa_12",
+            "text": "Нова Активна Здатність: Stone\n\nМиттєво перетворює героя на камінь повністю блокуючи будь-який збиток. Можна використовувати під час оглушення. Запускає Mystic Snake у 2 найближчих противників.\n\nТривалість: 2 сек.\nРадіус Пошуку Цілей Mystic Snake: 100% від Дальності Застосування Mystic Snake\nЧас Перезарядки: 25 сек."
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_medusa_3",
+            "image": "medusa_3.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Тепер прибирає Mana Shield"
+              },
+              {
+                "note": "Бонус до здоров'я збільшено з 150 до 500"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Прибирає Mana Shield.\n\nЗменшення Приросту Інтелекту за Рівень: 2 </font></b>\n\nПриріст Сили за Рівень: 2\n\nЗдоров’я: 500"
+          },
+          {
+            "talent_id": "modifier_medusa_4",
+            "image": "medusa_4.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Тепер потребує прокачування «Талант 1»"
+              },
+              {
+                "note": "Більше не прибирає Mana Shield"
+              },
+              {
+                "note": "Замість базової шкоди 10/20/30 тепер дає збільшення шкоди Split Shot на 10%"
+              }
+            ],
+            "talent_text": "Додаткові постріли Split Shot вистрілять за основною метою з ймовірністю: 10%/15%/20%\n\nЗбільшення Шкоди Split Shot: 10%"
+          },
+          {
+            "talent_id": "modifier_medusa_1",
+            "image": "medusa_1.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Тепер потребує прокачування «Талант 2»"
+              },
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер не можна вивчити разом із «Талант 2» з гілки Інтелекту"
+              },
+              {
+                "note": "«Збільшення втрати Split Shot: 5%/10%» замінено на «Нова Активна Здатність: Snake Shots. Миттєво випускає всі додаткові стріли Split Shot у вказаному напрямку, кожна стріла може влучити лише в першу ціль на шляху. Дальність Застосування: 100%/130% від Дальності Атаки Витрати Мани: 50 перезарядка: 15 сек»"
+              }
+            ],
+            "talent_text": "Нова Активна Здатність: Snake Shots\n\nМиттєво випускає всі додаткові стріли Split Shot у вказаному напрямку, кожна стріла може влучити лише в першу ціль на шляху.\n\nДальність Застосування: 100%/130% від Дальності Атаки\nВитрати Мани: 50\nЧас Перезарядки: 15 сек."
+          },
+          {
+            "talent_id": "modifier_medusa_2",
+            "image": "medusa_2.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Замість 4%/8%/12% до швидкості атаки тепер дає 3%/6%/9% до сили"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Зменшення Приросту Спритності за Рівень: 1/2/3 </font></b>\n\nПриріст Сили за Рівень: 1/2/3\n\nСила: 3%/6%/9%"
+          },
+          {
+            "talent_id": "modifier_medusa_7",
+            "image": "medusa_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Додаткову чисту шкоду збільшено з 0,7% до 0,8% від максимального здоров'я"
+              }
+            ],
+            "talent_text": "Атаки завдають додаткової Чистої шкоди: 0.8% від Максимального Здоров'я"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_medusa_9",
+            "image": "medusa_9.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Замість 100/200/300 до здоров'я тепер дає 2/4/6 до всіх атрибутів"
+              },
+              {
+                "note": "Збільшення шкоди Mystic Snake змінено з 50% від кожного атрибута супротивника на 20%/40%/60% від суми атрибутів"
+              }
+            ],
+            "talent_text": "Збільшення Шкоди Mystic Snake: 20%/40%/60% від Суми Атрибутів Противника\n\nНа крипів працює від ваших характеристик.\n\nСила, Спритність, Інтелект: 2/4/6"
+          },
+          {
+            "talent_id": "modifier_medusa_13",
+            "image": "medusa_13.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Нова Активна Здатність: Stone. Миттєво перетворює героя на камінь повністю блокуючи будь-який збиток. Можна використовувати під час оглушення. Тривалість: 2 сек. перезарядка: 20 сек» замінено на «Stone Gaze не вимагає мани. Зменшення перезарядки Stone Gaze: 20/30/40 сек»"
+              }
+            ],
+            "talent_text": "Stone Gaze не вимагає мани.\n\nЗменшення Часу Перезаряджання Stone Gaze: 20/30/40 сек."
+          },
+          {
+            "talent_id": "modifier_medusa_12",
+            "image": "medusa_12.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "«Stone Gaze не потребує мани. Зменшення перезарядки Stone Gaze: 20/35/50 сек» замінено на «Нова Активна Здатність: Stone. Миттєво перетворює героя на камінь повністю блокуючи будь-який збиток. Можна використовувати під час оглушення. Запускає Mystic Snake у 2 найближчих противників. Тривалість: 2 сек. Радіус Пошуку Цілей Mystic Snake: 100% від Дальності Застосування Mystic Snake. перезарядка: 25 сек»"
+              }
+            ],
+            "talent_text": "Нова Активна Здатність: Stone\n\nМиттєво перетворює героя на камінь повністю блокуючи будь-який збиток. Можна використовувати під час оглушення. Запускає Mystic Snake у 2 найближчих противників.\n\nТривалість: 2 сек.\nРадіус Пошуку Цілей Mystic Snake: 100% від Дальності Застосування Mystic Snake\nЧас Перезарядки: 25 сек."
+          },
+          {
+            "talent_id": "modifier_medusa_14",
+            "image": "medusa_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Mystic Snake тепер застосовується миттєво й без повороту до цілі"
+              }
+            ],
+            "talent_text": "Mystic Snake застосовується без повороту та миттєво.\n\nMystic Snake звертає ворогів у камінь від здатності Stone Gaze.\n\nТривалість: 1.5 сек."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_medusa_16",
+            "image": "medusa_16.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер не можна вивчити разом із «Талант 4» з гілки Сили"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Прибирає Split Shot. </font></b>\n\nШкода: 80% від Відновлення Мани\n\n<b><font color='#ff0000'> Максимальний бонус досягається при 500 Відновлення Мани.</font></b>"
+          },
+          {
+            "talent_id": "modifier_medusa_21",
+            "image": "medusa_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Мана збільшено з 10% до 12%"
+              }
+            ],
+            "talent_text": "Мана: 12%"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.00a",
       "patch_number": "2.00a",
       "patch_name": "2.00a",

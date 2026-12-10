@@ -2,6 +2,130 @@
   "hero": "undying",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "undying_tombstone_custom",
+          "name": "Tombstone",
+          "image": "undying_tombstone.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Charges replaced with a regular 80s cooldown"
+            }
+          ]
+        },
+        {
+          "ability_id": "undying_zombie_bite_custom",
+          "name": "Zombie Bite",
+          "image": "pages/patches/standard_ability.webp",
+          "description": [
+            "Undying sinks his teeth into his target, dealing his attack damage plus bonus physical damage and healing himself for the amount dealt. Biting a hero turns them into a zombie for 3s: becoming melee, silenced, 25% slowed, and dealing 40% less damage. Bitten creeps die and become a controllable zombie for 15s. Bonus damage: 250. Hero zombie duration: 3. Zombie damage reduction: 40%. Zombie slow: 25%. Creep zombie duration: 15. Cooldown: 20. Cast range: 400. Mana cost: 70."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "New talent ability, Active."
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_undying_9",
+            "text": "New Active Ability: Zombie Bite\n\nUndying sinks his teeth into his target, dealing his attack damage plus bonus physical damage and healing himself for the amount dealt. Biting a hero turns them into a zombie for 3 sec.: becoming melee, silenced, 25% slowed, and dealing 40% less damage. Bitten creeps die and become a controllable zombie for 15 sec.\n\nBonus Damage: 250\nHero Zombie Duration: 3 sec.\nDamage Reduction: 40%\nMovement Slow: 25%\nCreep Zombie Duration: 15 sec.\nRadius: 400\nMana Cost: 70\nCooldown: 20 sec."
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_undying_7",
+            "image": "undying_7.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Flesh Golem attacks no longer spawn zombies"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Flesh Golem attacks do not summon Zombies. </font></b>\n\nFlesh Golem becomes a Passive Ability."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_undying_13",
+            "image": "undying_13.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "«Decay also steals Agility: 2/4» replaced with «Hero gains Aura for Attack Speed: 30/60. Radius: 1200»"
+              }
+            ],
+            "talent_text": "Hero gains Aura for Attack Speed: 30/60\n\nRadius: 1200"
+          },
+          {
+            "talent_id": "modifier_undying_9",
+            "image": "undying_9.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "«Hero gains Aura for Attack Speed: 60. Radius: 1200» replaced with «New Active Ability: Zombie Bite. Undying sinks his teeth into his target, dealing his attack damage plus bonus physical damage and healing himself for the amount dealt. Biting a hero turns them into a zombie for 3s: becoming melee, silenced, 25% slowed, and dealing 40% less damage. Bitten creeps die and become a controllable zombie for 15s Bonus Damage: 250. Hero Zombie Duration: 3s Damage Reduction: 40%. Movement Slow: 25%. Creep Zombie Duration: 15s Radius: 400. Mana Cost: 70. Cooldown: 20s»"
+              }
+            ],
+            "talent_text": "New Active Ability: Zombie Bite\n\nUndying sinks his teeth into his target, dealing his attack damage plus bonus physical damage and healing himself for the amount dealt. Biting a hero turns them into a zombie for 3 sec.: becoming melee, silenced, 25% slowed, and dealing 40% less damage. Bitten creeps die and become a controllable zombie for 15 sec.\n\nBonus Damage: 250\nHero Zombie Duration: 3 sec.\nDamage Reduction: 40%\nMovement Slow: 25%\nCreep Zombie Duration: 15 sec.\nRadius: 400\nMana Cost: 70\nCooldown: 20 sec."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_undying_17",
+            "image": "undying_17.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Tombstone magical damage per second increased from 150%/225%/300% of mana regeneration to 30 + 150%/225%/300% of mana regeneration"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Tombstone does not summon Zombies. </font></b>\n\nTombstone deals Magic Damage to nearby enemies every second: 30 + 150%/225%/300% from Mana Regeneration\n\nRadius: 600"
+          },
+          {
+            "talent_id": "modifier_undying_20",
+            "image": "undying_20.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Mana regeneration increased from 0.5%/1%/1.5% to 0.6%/1.2%/1.8%"
+              }
+            ],
+            "talent_text": "Flesh Golem Increases Mana Regeneration: 0.6%/1.2%/1.8%"
+          },
+          {
+            "talent_id": "modifier_undying_16",
+            "image": "undying_16.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "«Decay also steals Intellect: 5/10» replaced with «Tombstone Cooldown Reduction: 30/60s»"
+              }
+            ],
+            "talent_text": "Tombstone Cooldown Reduction: 30/60 sec."
+          },
+          {
+            "talent_id": "modifier_undying_21",
+            "image": "undying_21.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "«Tombstone cannot be Destroyed. Tombstone gains 2 charges» replaced with «Tombstone is always Invulnerable»"
+              }
+            ],
+            "talent_text": "Tombstone is always Invulnerable."
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01c",
       "patch_number": "2.01c",
       "patch_name": "2.01c",

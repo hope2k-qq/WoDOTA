@@ -2,6 +2,169 @@
   "hero": "razor",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "razor_unstable_current",
+          "name": "Unstable Current",
+          "image": "razor_unstable_current.webp",
+          "ability_notes": [
+            {
+              "parameter": "movespeed_pct_hero_levelup",
+              "note": "Дополнительная скорость передвижения за уровень уменьшена с 1% до 0,8%"
+            }
+          ],
+          "innate": true
+        },
+        {
+          "ability_id": "razor_static_link_custom",
+          "name": "Static Link",
+          "image": "razor_static_link.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Расход маны уменьшен с 65 до 45/50/55/60"
+            }
+          ]
+        },
+        {
+          "ability_id": "razor_storm_surge_custom",
+          "name": "Storm Surge",
+          "image": "razor_storm_surge.webp",
+          "ability_notes": [
+            {
+              "parameter": "strike_damage",
+              "note": "Урон увеличен с 50/90/130/170 до 65/100/135/170"
+            }
+          ]
+        },
+        {
+          "ability_id": "razor_armor_link_custom",
+          "name": "Armor Link",
+          "image": "spellicons_razor_armor_link_custom.webp",
+          "ability_notes": [
+            {
+              "parameter": "talent_moved",
+              "note": "Новая связь теперь завершает текущую, только если наложена на ту же цель"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка изменена с 40/30/20 на 20 секунд"
+            },
+            {
+              "parameter": "drain_duration",
+              "note": "Длительность вытягивания уменьшена с 10 до 3/6/9 секунд"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_razor_10",
+            "text": "<b><font color='#ff0000'> Убирает Eye of the Storm. </font></b>\n\nНовая Активная Способность: Armor Link\n\nСоздаёт электрическую связь с выбранным вражеским героем, передавая его броню владельцу способности. Пока связь действует, атаки не прерывают передвижение. Использование новой связи на ту же цель, завершает текущую связь.\n\nДлительность Связи: 10 сек.\nДлительность Эффекта: 3/6/9 сек.\nСкорость Изменения Брони: 0.5/0.75/1\nВремя Перезарядки: 20 сек."
+          }
+        },
+        {
+          "ability_id": "razor_magic_link_custom",
+          "name": "Magic Link",
+          "image": "spellicons_razor_magic_link_custom.webp",
+          "ability_notes": [
+            {
+              "parameter": "talent_moved",
+              "note": "Новая связь теперь завершает текущую, только если наложена на ту же цель"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка изменена с 40/30/20 на 20 секунд"
+            },
+            {
+              "parameter": "drain_duration",
+              "note": "Длительность вытягивания уменьшена с 10 до 3/6/9 секунд"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_razor_9",
+            "text": "<b><font color='#ff0000'> Убирает Storm Surge. </font></b>\n\nНовая Активная Способность: Magic Link\n\nСоздаёт электрическую связь с выбранным вражеским героем, передавая его сопротивление магии владельцу способности. Пока связь действует, атаки не прерывают передвижение. Использование новой связи на ту же цель, завершает текущую связь.\n\nДлительность Связи: 10 сек.\nДлительность Эффекта: 3/6/9 сек.\nСкорость Изменения Сопротивления Магии: 1%/1.5%/2%\nВремя Перезарядки: 20 сек."
+          }
+        },
+        {
+          "ability_id": "razor_spell_link_custom",
+          "name": "Spell Link",
+          "image": "spellicons_razor_spell_link_custom.webp",
+          "ability_notes": [
+            {
+              "parameter": "talent_moved",
+              "note": "Новая связь теперь завершает текущую, только если наложена на ту же цель"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка изменена с 40/30/20 на 20 секунд"
+            },
+            {
+              "parameter": "drain_duration",
+              "note": "Длительность вытягивания уменьшена с 10 до 3/6/9 секунд"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_razor_12",
+            "text": "<b><font color='#ff0000'> Убирает Plasma Field. </font></b>\n\nНовая Активная Способность: Spell Link\n\nСоздаёт электрическую связь с выбранным вражеским героем, передавая его урон от заклинаний владельцу способности. Пока связь действует, атаки не прерывают передвижение. Использование новой связи на ту же цель, завершает текущую связь.\n\nДлительность Связи: 10 сек.\nДлительность Эффекта: 3/6/9 сек.\nСкорость Изменения Урона от Заклинаний: 1%/1.5%/2%\nВремя Перезарядки: 20 сек."
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_razor_3",
+            "image": "razor_3.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Урон атаки, необходимый для 1% увеличения урона от заклинаний, увеличен с 15/10 до 18/12"
+              }
+            ],
+            "talent_text": "Увеличение Урона от Заклинаний на 1% за каждые 18/12 Урона Атаки."
+          },
+          {
+            "talent_id": "modifier_razor_4",
+            "image": "razor_4.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Снижение урона Спереди уменьшено с 6%/10%/14% до 6%/9%/12%"
+              },
+              {
+                "note": "Снижение урона Сбоку уменьшено с 3%/5%/7% до 3%/4,5%/6%"
+              }
+            ],
+            "talent_text": "Герой блокирует часть урона, получаемого спереди и по бокам с помощью Storm Surge. Отключается истощением.\n\nСнижение Урона Спереди: 6%/9%/12%\nСнижение Урона Сбоку: 3%/4.5%/6%"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_razor_8",
+            "image": "razor_8.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Теперь разные связи можно применять на разные цели"
+              },
+              {
+                "note": "На крипах теперь вдвое короче только длительность связи, длительность эффекта не урезается"
+              },
+              {
+                "note": "Больше не уменьшает перезарядку связей на 50% при применении на крипов"
+              }
+            ],
+            "talent_text": "Связи можно использовать на крипов, но длительность связи будет в 2 раза ниже.\n\nРазные Связи можно использовать на разные Цели."
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01",
       "patch_number": "2.01",
       "patch_name": "2.01",

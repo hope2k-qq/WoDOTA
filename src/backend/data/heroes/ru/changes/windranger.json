@@ -2,6 +2,241 @@
   "hero": "windranger",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "windranger_focusfire",
+          "name": "Focus Fire",
+          "image": "windranger_focusfire.webp",
+          "ability_notes": [
+            {
+              "parameter": "focusfire_attack_effectiveness",
+              "note": "Теперь действенность предметов во время действия составляет 75%"
+            },
+            {
+              "parameter": "focusfire_damage_reduction",
+              "note": "Снижение урона уменьшено с 25% до 18%"
+            }
+          ]
+        },
+        {
+          "ability_id": "windranger_gale_force_custom",
+          "name": "Gale Force",
+          "image": "spellicons_windrunner_gale_force.webp",
+          "ability_notes": [
+            {
+              "parameter": "armor_reduction",
+              "note": "Теперь снижает броню на 10"
+            },
+            {
+              "parameter": "duration",
+              "note": "Длительность увеличена с 3 до 10 секунд"
+            },
+            {
+              "parameter": "wind_strength",
+              "note": "Сила ветра увеличена с 120 до 150"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_windranger_3",
+            "text": "<b><font color='#ff0000'> Убирает Powershot. </font></b>\n\nНовая Активная Способность: Gale Force\n\nПризывает могучий порыв ветра, который толкает в выбранном направлении всех врагов в области действия и снижает их броню. Векторное применение.\n\nСкорость Ветра: 150\nСнижение Брони: 10\nДлительность: 10 сек.\nВремя Перезарядки: 20 сек."
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_windranger_1",
+            "image": "windranger_1.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "«Сила: 5/10/15» заменено на «Убирает Windrun. Атаки героя наносят урон по области. Прорубающий Урон: 30%. Радиус: 250»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Убирает Windrun. </font></b>\n\nАтаки героя наносят урон по области.\n\nПрорубающий Урон: 30%\nРадиус: 250"
+          },
+          {
+            "talent_id": "modifier_windranger_2",
+            "image": "windranger_2.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Теперь требует прокачки «Талант 1»"
+              },
+              {
+                "note": "Теперь также даёт 5/10 к силе"
+              }
+            ],
+            "talent_text": "Уменьшение Времени Перезарядки Focus Fire и Whirlwind: 5/10 сек.\n\nСила: 5/10"
+          },
+          {
+            "talent_id": "modifier_windranger_5",
+            "image": "windranger_5.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Теперь требует прокачки «Талант 2»"
+              },
+              {
+                "note": "«Новая Активная Способность: Gale Force. Призывает могучий порыв ветра, который толкает в выбранном направлении всех врагов в области действия. Векторное применение. Скорость Ветра: 120. Длительность: 3 сек» заменено на «Дополнительная Дальность Атаки: 100/200/300»"
+              }
+            ],
+            "talent_text": "Дополнительная Дальность Атаки: 100/200/300"
+          },
+          {
+            "talent_id": "modifier_windranger_8",
+            "image": "windranger_8.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Теперь требует прокачки «Талант 3»"
+              },
+              {
+                "note": "«Gale Force наносит Магический Урон в Секунду: 50%/100% от Силы» заменено на «Уменьшение Снижения Урона Focus Fire и Whirlwind: 5%/10%/15%»"
+              }
+            ],
+            "talent_text": "Уменьшение Снижения Урона Focus Fire и Whirlwind: 5%/10%/15%"
+          },
+          {
+            "talent_id": "modifier_windranger_6",
+            "image": "windranger_6.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Увеличение Длительности Gale Force: 3/6/9 сек» заменено на «Дополнительная Дальность Заклинаний: 100/200. Уменьшение Затрат Маны Focus Fire: 50%/100%»"
+              }
+            ],
+            "talent_text": "Дополнительная Дальность Заклинаний: 100/200\n\nУменьшение Затрат Маны Focus Fire: 50%/100%"
+          },
+          {
+            "talent_id": "modifier_windranger_4",
+            "image": "windranger_4.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Больше не требует прокачки других талантов"
+              },
+              {
+                "note": "«Уменьшение Снижения Урона Focus Fire и Whirlwind: 5%/10%» заменено на «Блокирует направленное заклинание. перезарядка: 40/20 сек»"
+              }
+            ],
+            "talent_text": "Блокирует направленное заклинание.\n\nВремя Перезарядки: 40/20 сек."
+          },
+          {
+            "talent_id": "modifier_windranger_3",
+            "image": "windranger_3.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "«Дальность Атаки: 300» заменено на «Убирает Powershot. Новая Активная Способность: Gale Force. Призывает могучий порыв ветра, который толкает в выбранном направлении всех врагов в области действия и снижает их броню. Векторное применение. Скорость Ветра: 150. Снижение Брони: 10. Длительность: 10 сек. перезарядка: 20 сек»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Убирает Powershot. </font></b>\n\nНовая Активная Способность: Gale Force\n\nПризывает могучий порыв ветра, который толкает в выбранном направлении всех врагов в области действия и снижает их броню. Векторное применение.\n\nСкорость Ветра: 150\nСнижение Брони: 10\nДлительность: 10 сек.\nВремя Перезарядки: 20 сек."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_windranger_9",
+            "image": "windranger_9.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 1» из ветки Силы"
+              },
+              {
+                "note": "Урон Tornado уменьшен с 75 до 60"
+              }
+            ],
+            "talent_text": "В начале действия Windrun создаётся Tornado.\n\nTornado наносит противникам физический урон каждую секунду.\n\nУрон: 60\nРадиус: 400\nДлительность: 4 сек."
+          },
+          {
+            "talent_id": "modifier_windranger_10",
+            "image": "windranger_10.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 1» из ветки Силы"
+              }
+            ],
+            "talent_text": "Увеличение Урона Tornado: 60%/90%/120% от Ловкости"
+          },
+          {
+            "talent_id": "modifier_windranger_11",
+            "image": "windranger_11.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 1» из ветки Силы"
+              }
+            ],
+            "talent_text": "Tornado уменьшает Броню Противников каждую Секунду: 1\n\nМаксимум Эффектов: 20\n\nДлительность Одного Эффекта: 3/6/9 сек."
+          },
+          {
+            "talent_id": "modifier_windranger_14",
+            "image": "windranger_14.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 1» из ветки Силы"
+              },
+              {
+                "note": "«Шанс Уклониться от Любого Урона во время Tailwind: 4%/8%/12%» заменено на «Уменьшение перезарядки Windrun: 2/4 сек»"
+              }
+            ],
+            "talent_text": "Уменьшение Времени Перезарядки Windrun: 2/4 сек."
+          },
+          {
+            "talent_id": "modifier_windranger_15",
+            "image": "windranger_15.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Теперь требует прокачки «Талант 3»"
+              },
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 1» из ветки Силы"
+              },
+              {
+                "note": "«Уменьшение перезарядки Windrun: 2/4 сек» заменено на «Windrun оставляет Tornado каждые 1000/750/500 преодолённых единиц»"
+              }
+            ],
+            "talent_text": "Windrun оставляет Tornado каждые 1000/750/500 преодолённых единиц."
+          },
+          {
+            "talent_id": "modifier_windranger_12",
+            "image": "windranger_12.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 1» из ветки Силы"
+              },
+              {
+                "note": "«Windrun оставляет Tornado каждые 600 преодолённых единиц» заменено на «Шанс Уклониться от Любого Урона во время Windrun: 10%»"
+              }
+            ],
+            "talent_text": "Шанс Уклониться от Любого Урона во время Windrun: 10%"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01b",
       "patch_number": "2.01b",
       "patch_name": "2.01b",

@@ -2,6 +2,274 @@
   "hero": "medusa",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "medusa_split_shot_custom",
+          "name": "Split Shot",
+          "image": "medusa_split_shot.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage_modifier_tooltip",
+              "note": "Extra arrow damage increased from 37.5%/45%/52.5%/60% to 40%/50%/60%/70%"
+            }
+          ]
+        },
+        {
+          "ability_id": "medusa_mystic_snake_custom",
+          "name": "Mystic Snake",
+          "image": "medusa_mystic_snake.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana cost decreased from 80/100/120/140 to 80/95/110/125"
+            }
+          ]
+        },
+        {
+          "ability_id": "medusa_gorgon_grasp_custom",
+          "name": "Gorgon's Grasp",
+          "image": "medusa_gorgon_grasp.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityUnitDamageType",
+              "note": "Damage type changed from Physical to Magical"
+            },
+            {
+              "parameter": "AbilityCastPoint",
+              "note": "Cast point decreased from 0.4s to 0.2s"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown decreased from 30/26/22/18s to 30/25/20/15s"
+            },
+            {
+              "parameter": "delay",
+              "note": "Delay decreased from 1s to 0.8s"
+            },
+            {
+              "parameter": "damage",
+              "note": "Impact damage increased from 30/70/110/150 to 60/120/180/240"
+            },
+            {
+              "parameter": "damage_pers",
+              "note": "Damage per second decreased from 100 to 12/24/36/48"
+            }
+          ]
+        },
+        {
+          "ability_id": "medusa_stone_gaze_custom",
+          "name": "Stone Gaze",
+          "image": "medusa_stone_gaze.webp",
+          "ability_notes": [
+            {
+              "parameter": "duration",
+              "note": "Duration decreased from 5/5.5/6s to 4.5/5/5.5s"
+            }
+          ]
+        },
+        {
+          "ability_id": "medusa_snake_shots_custom",
+          "name": "Snake Shots",
+          "image": "pages/patches/standard_ability.webp",
+          "description": [
+            "Instantly fires all extra Split Shot arrows in the target direction, each arrow can hit only the first enemy in its path. Range of attack range: 100%/130%. Cooldown: 15. Mana cost: 50."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "New talent ability, Active."
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_medusa_1",
+            "text": "New Active Ability: Snake Shots\n\nInstantly fires all extra Split Shot arrows in the target direction, each arrow can hit only the first enemy in its path.\n\nCast Range: 100%/130% of Attack Range\nMana Cost: 50\nCooldown: 15 sec."
+          }
+        },
+        {
+          "ability_id": "medusa_stone_ability",
+          "name": "Stone",
+          "image": "spellicons_medusa_stone_ability.webp",
+          "ability_notes": [
+            {
+              "parameter": "snake_count",
+              "note": "Now also launches Mystic Snake at the 2 nearest enemies"
+            },
+            {
+              "parameter": "snake_range_pct",
+              "note": "Target search radius equals Mystic Snake cast range",
+              "indent": 2
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown increased from 20s to 25s"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_medusa_12",
+            "text": "New Active Ability: Stone\n\nInstantly turns the hero into stone, completely blocking any damage received. Can be used while stunned. Launches Mystic Snake at the 2 nearest enemies.\n\nDuration: 2 sec.\nMystic Snake Target Search Radius: 100% of Mystic Snake Cast Range\nCooldown: 25 sec."
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_medusa_3",
+            "image": "medusa_3.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "Now removes Mana Shield"
+              },
+              {
+                "note": "Health bonus increased from 150 to 500"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Remove Mana Shield.\n\nIntelligence Growth per Level Decrease: 2 </font></b>\n\nStrength Growth per Level: 2\n\nHealth: 500"
+          },
+          {
+            "talent_id": "modifier_medusa_4",
+            "image": "medusa_4.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Now requires upgrading «Talent 1»"
+              },
+              {
+                "note": "No longer removes Mana Shield"
+              },
+              {
+                "note": "Instead of 10/20/30 base damage, now grants a 10% Split Shot damage increase"
+              }
+            ],
+            "talent_text": "Additional Split Shots will fire on the primary target with a chance of: 10%/15%/20%\n\nIncrease Split Shot Damage: 10%"
+          },
+          {
+            "talent_id": "modifier_medusa_1",
+            "image": "medusa_1.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Now requires upgrading «Talent 2»"
+              },
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned together with «Talent 2» from the Intelligence branch"
+              },
+              {
+                "note": "«Increase Split Shot Damage: 5%/10%» replaced with «New Active Ability: Snake Shots. Instantly fires all extra Split Shot arrows in the target direction, each arrow can hit only the first enemy in its path. Cast Range: 100%/130% of Attack Range Mana Cost: 50. Cooldown: 15s»"
+              }
+            ],
+            "talent_text": "New Active Ability: Snake Shots\n\nInstantly fires all extra Split Shot arrows in the target direction, each arrow can hit only the first enemy in its path.\n\nCast Range: 100%/130% of Attack Range\nMana Cost: 50\nCooldown: 15 sec."
+          },
+          {
+            "talent_id": "modifier_medusa_2",
+            "image": "medusa_2.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "Instead of 4%/8%/12% attack speed, now grants 3%/6%/9% Strength"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Agility Gain Reduction per Level: 1/2/3 </font></b>\n\nStrength Gain per Level: 1/2/3\n\nStrength: 3%/6%/9%"
+          },
+          {
+            "talent_id": "modifier_medusa_7",
+            "image": "medusa_7.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Bonus pure damage increased from 0.7% to 0.8% of max health"
+              }
+            ],
+            "talent_text": "Attacks deal additional Pure Damage: 0.8% of Max Health"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_medusa_9",
+            "image": "medusa_9.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "Instead of 100/200/300 health, now grants 2/4/6 to all attributes"
+              },
+              {
+                "note": "Mystic Snake damage bonus changed from 50% of each enemy attribute to 20%/40%/60% of total attributes"
+              }
+            ],
+            "talent_text": "Increase Mystic Snake Damage: 20%/40%/60% of Opponent's Total Attributes\n\nOn creeps works based on your characteristics.\n\nStrength, Agility, Intellect: 2/4/6"
+          },
+          {
+            "talent_id": "modifier_medusa_13",
+            "image": "medusa_13.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "«New Active Ability: Stone. Instantly turns the hero into stone, completely blocking any damage received. Can be used while stunned. Duration: 2s Cooldown: 20s» replaced with «Stone Gaze does not require mana. Stone Gaze Cooldown Reduction: 20/30/40s»"
+              }
+            ],
+            "talent_text": "Stone Gaze does not require mana.\n\nStone Gaze Cooldown Reduction: 20/30/40 sec."
+          },
+          {
+            "talent_id": "modifier_medusa_12",
+            "image": "medusa_12.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "«Stone Gaze does not require mana. Stone Gaze Cooldown Reduction: 20/35/50s» replaced with «New Active Ability: Stone. Instantly turns the hero into stone, completely blocking any damage received. Can be used while stunned. Launches Mystic Snake at the 2 nearest enemies. Duration: 2s Mystic Snake Target Search Radius: 100% of Mystic Snake Cast Range. Cooldown: 25s»"
+              }
+            ],
+            "talent_text": "New Active Ability: Stone\n\nInstantly turns the hero into stone, completely blocking any damage received. Can be used while stunned. Launches Mystic Snake at the 2 nearest enemies.\n\nDuration: 2 sec.\nMystic Snake Target Search Radius: 100% of Mystic Snake Cast Range\nCooldown: 25 sec."
+          },
+          {
+            "talent_id": "modifier_medusa_14",
+            "image": "medusa_14.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Mystic Snake is now cast instantly and without turning to the target"
+              }
+            ],
+            "talent_text": "Mystic Snake is cast without turning and instantly.\n\nMystic Snake turns enemies to stone with its Stone Gaze ability.\n\nDuration: 1.5 sec."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_medusa_16",
+            "image": "medusa_16.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned together with «Talent 4» from the Strength branch"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Removes Split Shot. </font></b>\n\nDamage: 80% of Mana Regeneration\n\n<b><font color='#ff0000'> The maximum bonus is reached at 500 Mana Regeneration.</font></b>"
+          },
+          {
+            "talent_id": "modifier_medusa_21",
+            "image": "medusa_21.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Mana increased from 10% to 12%"
+              }
+            ],
+            "talent_text": "Mana: 12%"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.00a",
       "patch_number": "2.00a",
       "patch_name": "2.00a",

@@ -77,6 +77,30 @@ _G.LockedTalents =
         {
             "modifier_windrunner_7",
         },
+        ["modifier_windrunner_9"] =
+        {
+            "modifier_windrunner_1",
+        },
+        ["modifier_windrunner_10"] =
+        {
+            "modifier_windrunner_1",
+        },
+        ["modifier_windrunner_11"] =
+        {
+            "modifier_windrunner_1",
+        },
+        ["modifier_windrunner_12"] =
+        {
+            "modifier_windrunner_1",
+        },
+        ["modifier_windrunner_14"] =
+        {
+            "modifier_windrunner_1",
+        },
+        ["modifier_windrunner_15"] =
+        {
+            "modifier_windrunner_1",
+        },
     },
     ["npc_dota_hero_kez"] =
     {
@@ -87,6 +111,17 @@ _G.LockedTalents =
         ["modifier_kez_8"] =
         {
             "modifier_kez_1",
+        },
+    },
+    ["npc_dota_hero_medusa"] =
+    {
+        ["modifier_medusa_1"] =
+        {
+            "modifier_medusa_16",
+        },
+        ["modifier_medusa_16"] =
+        {
+            "modifier_medusa_1",
         },
     },
     ["npc_dota_hero_zuus"] =
@@ -102,13 +137,82 @@ _G.LockedTalents =
     },
     ["npc_dota_hero_axe"] =
     {
-        ["modifier_axe_16"] =
+        ["modifier_axe_18"] =
         {
             "modifier_axe_9",
         },
         ["modifier_axe_9"] =
         {
-            "modifier_axe_16",
+            "modifier_axe_18",
+        },
+    },
+    ["npc_dota_hero_spirit_breaker"] =
+    {
+        ["modifier_spirit_breaker_8"] =
+        {
+            "modifier_spirit_breaker_2",
+            "modifier_spirit_breaker_3",
+        },
+        ["modifier_spirit_breaker_2"] =
+        {
+            "modifier_spirit_breaker_8",
+            "modifier_spirit_breaker_11",
+            "modifier_spirit_breaker_20",
+        },
+        ["modifier_spirit_breaker_3"] =
+        {
+            "modifier_spirit_breaker_8",
+        },
+        ["modifier_spirit_breaker_11"] =
+        {
+            "modifier_spirit_breaker_2",
+        },
+        ["modifier_spirit_breaker_20"] =
+        {
+            "modifier_spirit_breaker_2",
+        },
+    },
+    ["npc_dota_hero_tiny"] =
+    {
+        ["modifier_tiny_21"] =
+        {
+            "modifier_tiny_2",
+            "modifier_tiny_13",
+        },
+        ["modifier_tiny_2"] =
+        {
+            "modifier_tiny_21",
+        },
+        ["modifier_tiny_13"] =
+        {
+            "modifier_tiny_21",
+        },
+    },
+    ["npc_dota_hero_huskar"] =
+    {
+        ["modifier_huskar_4"] =
+        {
+            "modifier_huskar_14",
+        },
+        ["modifier_huskar_16"] =
+        {
+            "modifier_huskar_14",
+        },
+        ["modifier_huskar_17"] =
+        {
+            "modifier_huskar_14",
+        },
+        ["modifier_huskar_18"] =
+        {
+            "modifier_huskar_14",
+        },
+        ["modifier_huskar_19"] =
+        {
+            "modifier_huskar_14",
+        },
+        ["modifier_huskar_20"] =
+        {
+            "modifier_huskar_14",
         },
     },
     ["npc_dota_hero_phoenix"] =
@@ -144,6 +248,14 @@ _G.LockedTalents =
         {
             "modifier_keeper_of_the_light_8",
         },
+        ["modifier_keeper_of_the_light_2"] =
+        {
+            "modifier_keeper_of_the_light_20",
+        },
+        ["modifier_keeper_of_the_light_20"] =
+        {
+            "modifier_keeper_of_the_light_2",
+        },
     },
     ["npc_dota_hero_phantom_assassin"] =
     {
@@ -170,16 +282,37 @@ _G.LockedTalents =
         {
             "modifier_dragon_knight_14",
             "modifier_dragon_knight_21",
+            {"modifier_dragon_knight_1", "modifier_dragon_knight_8", "modifier_dragon_knight_15"},
         },
         ["modifier_dragon_knight_14"] =
         {
             "modifier_dragon_knight_7",
             "modifier_dragon_knight_21",
+            {"modifier_dragon_knight_1", "modifier_dragon_knight_8", "modifier_dragon_knight_15"},
         },
         ["modifier_dragon_knight_21"] =
         {
             "modifier_dragon_knight_7",
             "modifier_dragon_knight_14",
+            {"modifier_dragon_knight_1", "modifier_dragon_knight_8", "modifier_dragon_knight_15"},
+        },
+        ["modifier_dragon_knight_1"] =
+        {
+            {"modifier_dragon_knight_7", "modifier_dragon_knight_8", "modifier_dragon_knight_15"},
+            {"modifier_dragon_knight_14", "modifier_dragon_knight_8", "modifier_dragon_knight_15"},
+            {"modifier_dragon_knight_21", "modifier_dragon_knight_8", "modifier_dragon_knight_15"},
+        },
+        ["modifier_dragon_knight_8"] =
+        {
+            {"modifier_dragon_knight_7", "modifier_dragon_knight_1", "modifier_dragon_knight_15"},
+            {"modifier_dragon_knight_14", "modifier_dragon_knight_1", "modifier_dragon_knight_15"},
+            {"modifier_dragon_knight_21", "modifier_dragon_knight_1", "modifier_dragon_knight_15"},
+        },
+        ["modifier_dragon_knight_15"] =
+        {
+            {"modifier_dragon_knight_7", "modifier_dragon_knight_1", "modifier_dragon_knight_8"},
+            {"modifier_dragon_knight_14", "modifier_dragon_knight_1", "modifier_dragon_knight_8"},
+            {"modifier_dragon_knight_21", "modifier_dragon_knight_1", "modifier_dragon_knight_8"},
         },
     },
     ["npc_dota_hero_doom_bringer"] =
@@ -253,10 +386,19 @@ _G.LockedTalents =
         ["modifier_marci_7"] =
         {
             "modifier_marci_14",
+            "modifier_marci_15",
         },
         ["modifier_marci_14"] =
         {
             "modifier_marci_7",
+        },
+        ["modifier_marci_3"] =
+        {
+            "modifier_marci_15",
+        },
+        ["modifier_marci_5"] =
+        {
+            "modifier_marci_15",
         },
     },
     ["npc_dota_hero_slark"] =
@@ -269,6 +411,34 @@ _G.LockedTalents =
         {
             "modifier_slark_7",
         },
+        ["modifier_slark_16"] =
+        {
+            "modifier_slark_8",
+            "modifier_slark_9",
+            "modifier_slark_10",
+            "modifier_slark_13",
+            "modifier_slark_14",
+        },
+        ["modifier_slark_8"] =
+        {
+            "modifier_slark_16",
+        },
+        ["modifier_slark_9"] =
+        {
+            "modifier_slark_16",
+        },
+        ["modifier_slark_10"] =
+        {
+            "modifier_slark_16",
+        },
+        ["modifier_slark_13"] =
+        {
+            "modifier_slark_16",
+        },
+        ["modifier_slark_14"] =
+        {
+            "modifier_slark_16",
+        },
     },
     ["npc_dota_hero_dazzle"] =
     {
@@ -279,6 +449,340 @@ _G.LockedTalents =
         ["modifier_dazzle_21"] =
         {
             "modifier_dazzle_1",
+        },
+        ["modifier_dazzle_13"] =
+        {
+            "modifier_dazzle_1",
+            "modifier_dazzle_21",
+        },
+        ["modifier_dazzle_14"] =
+        {
+            "modifier_dazzle_1",
+            "modifier_dazzle_21",
+        },
+        ["modifier_dazzle_8"] =
+        {
+            "modifier_dazzle_1",
+            "modifier_dazzle_18",
+        },
+    },
+    ["npc_dota_hero_life_stealer"] =
+    {
+        ["modifier_life_stealer_20"] =
+        {
+            "modifier_life_stealer_14",
+        },
+        ["modifier_life_stealer_14"] =
+        {
+            "modifier_life_stealer_20",
+            "modifier_life_stealer_2",
+            "modifier_life_stealer_19",
+        },
+        ["modifier_life_stealer_2"] =
+        {
+            "modifier_life_stealer_14",
+        },
+        ["modifier_life_stealer_19"] =
+        {
+            "modifier_life_stealer_14",
+        },
+    },
+    ["npc_dota_hero_sven"] =
+    {
+        ["modifier_sven_8"] =
+        {
+            "modifier_sven_17",
+        },
+        ["modifier_sven_17"] =
+        {
+            "modifier_sven_8",
+        },
+        ["modifier_sven_14"] =
+        {
+            "modifier_sven_21",
+        },
+        ["modifier_sven_21"] =
+        {
+            "modifier_sven_14",
+        },
+    },
+    ["npc_dota_hero_mirana"] =
+    {
+        ["modifier_mirana_15"] =
+        {
+            "modifier_mirana_3",
+            "modifier_mirana_5",
+        },
+        ["modifier_mirana_3"] =
+        {
+            "modifier_mirana_15",
+        },
+        ["modifier_mirana_5"] =
+        {
+            "modifier_mirana_15",
+        },
+    },
+    ["npc_dota_hero_vengefulspirit"] =
+    {
+        ["modifier_vengefulspirit_13"] =
+        {
+            "modifier_vengefulspirit_3",
+            "modifier_vengefulspirit_4",
+            "modifier_vengefulspirit_11",
+            "modifier_vengefulspirit_19",
+        },
+        ["modifier_vengefulspirit_3"] =
+        {
+            "modifier_vengefulspirit_13",
+        },
+        ["modifier_vengefulspirit_4"] =
+        {
+            "modifier_vengefulspirit_13",
+        },
+        ["modifier_vengefulspirit_11"] =
+        {
+            "modifier_vengefulspirit_13",
+        },
+        ["modifier_vengefulspirit_19"] =
+        {
+            "modifier_vengefulspirit_13",
+        },
+    },
+    ["npc_dota_hero_bounty_hunter"] =
+    {
+        ["modifier_bounty_hunter_20"] =
+        {
+            "modifier_bounty_hunter_1",
+            "modifier_bounty_hunter_5",
+            "modifier_bounty_hunter_17",
+        },
+        ["modifier_bounty_hunter_1"] =
+        {
+            "modifier_bounty_hunter_20",
+        },
+        ["modifier_bounty_hunter_5"] =
+        {
+            "modifier_bounty_hunter_20",
+        },
+        ["modifier_bounty_hunter_17"] =
+        {
+            "modifier_bounty_hunter_20",
+        },
+    },
+    ["npc_dota_hero_juggernaut"] =
+    {
+        ["modifier_juggernaut_17"] =
+        {
+            "modifier_juggernaut_5",
+        },
+        ["modifier_juggernaut_5"] =
+        {
+            "modifier_juggernaut_17",
+        },
+    },
+    ["npc_dota_hero_luna"] =
+    {
+        ["modifier_luna_14"] =
+        {
+            "modifier_luna_3",
+            "modifier_luna_4",
+            "modifier_luna_7",
+        },
+        ["modifier_luna_3"] =
+        {
+            "modifier_luna_14",
+        },
+        ["modifier_luna_4"] =
+        {
+            "modifier_luna_14",
+        },
+        ["modifier_luna_7"] =
+        {
+            "modifier_luna_14",
+        },
+    },
+    ["npc_dota_hero_terrorblade"] =
+    {
+        ["modifier_terrorblade_18"] =
+        {
+            "modifier_terrorblade_10",
+            "modifier_terrorblade_11",
+            "modifier_terrorblade_14",
+        },
+        ["modifier_terrorblade_10"] =
+        {
+            "modifier_terrorblade_18",
+        },
+        ["modifier_terrorblade_11"] =
+        {
+            "modifier_terrorblade_18",
+        },
+        ["modifier_terrorblade_14"] =
+        {
+            "modifier_terrorblade_18",
+        },
+    },
+    ["npc_dota_hero_crystal_maiden"] =
+    {
+        ["modifier_crystal_maiden_17"] =
+        {
+            "modifier_crystal_maiden_13",
+        },
+        ["modifier_crystal_maiden_7"] =
+        {
+            "modifier_crystal_maiden_13",
+        },
+    },
+    ["npc_dota_hero_lion"] =
+    {
+        ["modifier_lion_19"] =
+        {
+            "modifier_lion_9",
+        },
+        ["modifier_lion_20"] =
+        {
+            "modifier_lion_9",
+        },
+        ["modifier_lion_21"] =
+        {
+            "modifier_lion_9",
+        },
+        ["modifier_lion_12"] =
+        {
+            "modifier_lion_7",
+        },
+        ["modifier_lion_13"] =
+        {
+            "modifier_lion_7",
+        },
+    },
+    ["npc_dota_hero_warlock"] =
+    {
+        ["modifier_warlock_13"] =
+        {
+            "modifier_warlock_4",
+        },
+        ["modifier_warlock_19"] =
+        {
+            "modifier_warlock_4",
+        },
+        ["modifier_warlock_21"] =
+        {
+            "modifier_warlock_4",
+        },
+    },
+    ["npc_dota_hero_abaddon"] =
+    {
+        ["modifier_abaddon_21"] =
+        {
+            "modifier_abaddon_8",
+        },
+    },
+    ["npc_dota_hero_furion"] =
+    {
+        ["modifier_furion_1"] =
+        {
+            "modifier_furion_16",
+        },
+        ["modifier_furion_2"] =
+        {
+            "modifier_furion_16",
+        },
+        ["modifier_furion_3"] =
+        {
+            "modifier_furion_16",
+        },
+        ["modifier_furion_4"] =
+        {
+            "modifier_furion_16",
+        },
+        ["modifier_furion_5"] =
+        {
+            "modifier_furion_16",
+        },
+        ["modifier_furion_6"] =
+        {
+            "modifier_furion_16",
+        },
+        ["modifier_furion_7"] =
+        {
+            "modifier_furion_16",
+        },
+        ["modifier_furion_14"] =
+        {
+            "modifier_furion_16",
+        },
+    },
+    ["npc_dota_hero_void_spirit"] =
+    {
+        ["modifier_void_spirit_8"] =
+        {
+            "modifier_void_spirit_5",
+        },
+        ["modifier_void_spirit_11"] =
+        {
+            "modifier_void_spirit_5",
+        },
+        ["modifier_void_spirit_19"] =
+        {
+            "modifier_void_spirit_5",
+        },
+    },
+    ["npc_dota_hero_death_prophet"] =
+    {
+        ["modifier_death_prophet_14"] =
+        {
+            "modifier_death_prophet_1",
+        },
+        ["modifier_death_prophet_16"] =
+        {
+            "modifier_death_prophet_1",
+        },
+        ["modifier_death_prophet_21"] =
+        {
+            "modifier_death_prophet_1",
+        },
+        ["modifier_death_prophet_13"] =
+        {
+            "modifier_death_prophet_1",
+        },
+    },
+    ["npc_dota_hero_techies"] =
+    {
+        ["modifier_techies_17"] =
+        {
+            "modifier_techies_9",
+        },
+        ["modifier_techies_19"] =
+        {
+            "modifier_techies_9",
+        },
+    },
+    ["npc_dota_hero_wisp"] =
+    {
+        ["modifier_wisp_21"] =
+        {
+            "modifier_wisp_1",
+            "modifier_wisp_10",
+        },
+    },
+    ["npc_dota_hero_necrolyte"] =
+    {
+        ["modifier_necrolyte_8"] =
+        {
+            "modifier_necrolyte_7",
+        },
+        ["modifier_necrolyte_9"] =
+        {
+            "modifier_necrolyte_7",
+        },
+        ["modifier_necrolyte_15"] =
+        {
+            "modifier_necrolyte_7",
+        },
+        ["modifier_necrolyte_20"] =
+        {
+            "modifier_necrolyte_7",
         },
     },
 }
@@ -355,7 +859,7 @@ _G.herotalents =
 			[3] = {
 				{"empty_6"},
 				{"empty_7"},
-				{"modifier_crystal_maiden_11","#modifier_crystal_maiden_11", 3, "crystal_maiden/11", {}},
+				{"modifier_crystal_maiden_11","#modifier_crystal_maiden_11", 2, "crystal_maiden/11", {}},
 				{"modifier_woda_talent_mask1", "#woda_talent_mask1", 2, "mask1", {}},
 				{"modifier_woda_talent_yasha", "#woda_talent_yasha", 1, "yasha", {"modifier_woda_talent_agi6",1}}
 			},
@@ -421,7 +925,7 @@ _G.herotalents =
 				{"modifier_woda_talent_spellprism", "#woda_talent_spellprism", 3, "spellprism", {}},
 				{"empty_11"},
 				{"empty_12"},
-				{"modifier_crystal_maiden_12","#modifier_crystal_maiden_12", 1, "crystal_maiden/12", {}},
+				{"modifier_crystal_maiden_12","#modifier_crystal_maiden_12", 2, "crystal_maiden/12", {}},
 				{"modifier_woda_talent_int5", "#woda_talent_int5", 3, "int5", {"modifier_woda_talent_int4",1}}
 			},
 			[6] = {
@@ -474,13 +978,13 @@ _G.herotalents =
 				{"modifier_woda_talent_armor2", "#woda_talent_armor2", 3, "armor2", {}},
 				{"empty_10"},
 				{"empty_11"},
-				{"modifier_dragon_knight_5","#modifier_dragon_knight_5", 3, "dragon_knight/5", {}},
+				{"modifier_dragon_knight_5","#modifier_dragon_knight_5", 2, "dragon_knight/5", {}},
 				{"modifier_woda_talent_str5", "#woda_talent_str5", 3, "str5", {"modifier_woda_talent_str4",1}}
 			},
 			[6] = {
 				{"modifier_woda_talent_sliver", "#woda_talent_sliver", 2, "sliver", {}},
 				{"modifier_woda_talent_regenhp2", "#woda_talent_regenhp2", 3, "regenhp2", {}},
-				{"modifier_dragon_knight_6","#modifier_dragon_knight_6", 1, "dragon_knight/6", {}},
+				{"modifier_dragon_knight_6","#modifier_dragon_knight_6", 2, "dragon_knight/6", {}},
 				{"empty_15"},
 				{"empty_16"}
 			},
@@ -910,35 +1414,35 @@ _G.herotalents =
 			[1] = {
 				{"modifier_woda_talent_hp1", "#woda_talent_hp1", 3, "hp1", {}},
 				{"modifier_woda_talent_regenhp1", "#woda_talent_regenhp1", 2, "regenhp1", {}},
+				{"modifier_windrunner_1","#modifier_windrunner_1", 1, "windrunner/1", {}},
 				{"modifier_woda_talent_attack1", "#woda_talent_attack1", 3, "attack1", {}},
-				{"modifier_windrunner_1","#modifier_windrunner_1", 3, "windrunner/1", {}},
 				{"modifier_woda_talent_str3", "#woda_talent_str3", 2, "str3", {}}
 			},
 			[2] = {
 				{"empty_2"},
-				{"modifier_windrunner_2","#modifier_windrunner_2", 2, "windrunner/2", {}},
 				{"empty_3"},
+				{"modifier_windrunner_2","#modifier_windrunner_2", 2, "windrunner/2", {"modifier_windrunner_1",1}},
 				{"modifier_woda_talent_cloak", "#woda_talent_cloak", 2, "cloak", {}},
 				{"modifier_woda_talent_str6", "#woda_talent_str6", 1, "str6", {"modifier_woda_talent_str3",2}}
 			},
 			[3] = {
 				{"empty_6"},
 				{"modifier_woda_talent_quickhp", "#woda_talent_quickhp", 2, "quickhp", {}},
-				{"modifier_windrunner_3","#modifier_windrunner_3", 1, "windrunner/3", {}},
+				{"modifier_windrunner_5","#modifier_windrunner_5", 3, "windrunner/5", {"modifier_windrunner_2",2}},
 				{"empty_7"},
 				{"modifier_woda_talent_sasha", "#woda_talent_sasha", 1, "sasha", {"modifier_woda_talent_str6",1}}
 			},
 			[4] = {
 				{"modifier_woda_talent_hp2", "#woda_talent_hp2", 3, "hp2", {"modifier_woda_talent_hp1",3}},
 				{"empty_9"},
-				{"modifier_windrunner_4","#modifier_windrunner_4", 2, "windrunner/4", {"modifier_windrunner_3",1}},
+				{"modifier_windrunner_8","#modifier_windrunner_8", 3, "windrunner/8", {"modifier_windrunner_5",3}},
 				{"modifier_woda_talent_octar", "#woda_talent_octar", 2, "octar", {}},
 				{"modifier_woda_talent_str4", "#woda_talent_str4", 1, "str4", {"modifier_woda_talent_sasha",1}}
 			},
 			[5] = {
 				{"modifier_woda_talent_armor2", "#woda_talent_armor2", 3, "armor2", {}},
 				{"empty_10"},
-				{"modifier_windrunner_6","#modifier_windrunner_6", 3, "windrunner/6", {"modifier_windrunner_4",2}},
+				{"modifier_windrunner_6","#modifier_windrunner_6", 2, "windrunner/6", {"modifier_windrunner_8",3}},
 				{"empty_12"},
 				{"modifier_woda_talent_str5", "#woda_talent_str5", 3, "str5", {"modifier_woda_talent_str4",1}}
 			},
@@ -946,13 +1450,13 @@ _G.herotalents =
 				{"modifier_woda_talent_sliver", "#woda_talent_sliver", 2, "sliver", {}},
 				{"modifier_woda_talent_regenhp2", "#woda_talent_regenhp2", 3, "regenhp2", {}},
 				{"empty_14"},
-				{"modifier_windrunner_8","#modifier_windrunner_8", 2, "windrunner/8", {}},
+				{"modifier_windrunner_4","#modifier_windrunner_4", 2, "windrunner/4", {}},
 				{"empty_16"}
 			},
 			[7] = {
 				{"empty_17"},
 				{"empty_18"},
-				{"modifier_windrunner_5","#modifier_windrunner_5", 1, "windrunner/5", {}},
+				{"modifier_windrunner_3","#modifier_windrunner_3", 1, "windrunner/3", {}},
 				{"empty_20"},
 				{"empty_21"}
 			}
@@ -987,15 +1491,15 @@ _G.herotalents =
 				{"modifier_woda_talent_agi4", "#woda_talent_agi4", 1, "agi4", {"modifier_woda_talent_yasha",1}}
 			},
 			[5] = {
-				{"modifier_woda_talent_attack2", "#woda_talent_attack2", 3, "attack2", {}},
-				{"modifier_windrunner_12","#modifier_windrunner_12", 3, "windrunner/12", {}},
-				{"empty_11"},
 				{"empty_12"},
+				{"modifier_woda_talent_attack2", "#woda_talent_attack2", 3, "attack2", {}},
+				{"empty_11"},
+				{"modifier_windrunner_14","#modifier_windrunner_14", 2, "windrunner/14", {}},
 				{"modifier_woda_talent_agi5", "#woda_talent_agi5", 3, "agi5", {"modifier_woda_talent_agi4",1}}
 			},
 			[6] = {
+				{"modifier_windrunner_15","#modifier_windrunner_15", 3, "windrunner/15", {"modifier_windrunner_11",3}},
 				{"modifier_woda_talent_miss2", "#woda_talent_miss2", 2, "miss2", {}},
-				{"modifier_windrunner_14","#modifier_windrunner_14", 2, "windrunner/14", {}},
 				{"modifier_woda_talent_attackspeed2", "#woda_talent_attackspeed2", 3, "attackspeed2", {}},
 				{"empty_13"},
 				{"empty_16"}
@@ -1003,7 +1507,7 @@ _G.herotalents =
 			[7] = {
 				{"empty_17"},
 				{"empty_18"},
-				{"modifier_windrunner_15","#modifier_windrunner_15", 1, "windrunner/15", {}},
+				{"modifier_windrunner_12","#modifier_windrunner_12", 1, "windrunner/12", {}},
 				{"empty_20"},
 				{"empty_21"}
 			}
@@ -1150,7 +1654,7 @@ _G.herotalents =
 			},
 			[6] = {
 				{"modifier_woda_talent_miss2", "#woda_talent_miss2", 2, "miss2", {}},
-				{"modifier_drow_ranger_13","#modifier_drow_ranger_13", 1, "drow_ranger/13", {}},
+				{"modifier_drow_ranger_16","#modifier_drow_ranger_16", 1, "drow_ranger/16", {}},
 				{"modifier_woda_talent_attackspeed2", "#woda_talent_attackspeed2", 3, "attackspeed2", {}},
 				{"empty_13"},
 				{"empty_16"}
@@ -1158,7 +1662,7 @@ _G.herotalents =
 			[7] = {
 				{"empty_17"},
 				{"empty_18"},
-				{"modifier_drow_ranger_16","#modifier_drow_ranger_16", 1, "drow_ranger/16", {}},
+				{"modifier_drow_ranger_13","#modifier_drow_ranger_13", 1, "drow_ranger/13", {}},
 				{"empty_20"},
 				{"empty_21"}
 			}
@@ -1307,13 +1811,13 @@ _G.herotalents =
 				{"modifier_woda_talent_miss2", "#woda_talent_miss2", 2, "miss2", {}},
 				{"empty_13"},
 				{"modifier_woda_talent_attackspeed2", "#woda_talent_attackspeed2", 3, "attackspeed2", {}},
-				{"modifier_witch_doctor_13","#modifier_witch_doctor_13", 1, "witch_doctor/13", {}},
+				{"modifier_witch_doctor_14","#modifier_witch_doctor_14", 1, "witch_doctor/14", {}},
 				{"empty_16"}
 			},
 			[7] = {
 				{"empty_17"},
 				{"empty_18"},
-				{"modifier_witch_doctor_14","#modifier_witch_doctor_14", 1, "witch_doctor/14", {}},
+				{"modifier_witch_doctor_13","#modifier_witch_doctor_13", 1, "witch_doctor/13", {}},
 				{"empty_20"},
 				{"empty_21"}
 			}
@@ -1323,7 +1827,7 @@ _G.herotalents =
 				{"modifier_woda_talent_mp1", "#woda_talent_mp1", 3, "mp1", {}},
 				{"modifier_woda_talent_regenmp1", "#woda_talent_regenmp1", 2, "regenmp1", {}},
 				{"modifier_woda_talent_spell", "#woda_talent_spell", 3, "spell", {}},
-				{"modifier_witch_doctor_15","#modifier_witch_doctor_15", 3, "witch_doctor/15", {}},
+				{"modifier_witch_doctor_15","#modifier_witch_doctor_15", 2, "witch_doctor/15", {}},
 				{"modifier_woda_talent_int3", "#woda_talent_int3", 2, "int3", {}}
 			},
 			[2] = {
@@ -1343,7 +1847,7 @@ _G.herotalents =
 			[4] = {
 				{"modifier_woda_talent_mp2", "#woda_talent_mp2", 3, "mp2", {"modifier_woda_talent_mp1",3}},
 				{"modifier_woda_talent_fairy", "#woda_talent_fairy", 2, "fairy", {}},
-				{"modifier_witch_doctor_16","#modifier_witch_doctor_16", 1, "witch_doctor/16", {}},
+				{"modifier_witch_doctor_16","#modifier_witch_doctor_16", 2, "witch_doctor/16", {}},
 				{"empty_9"},
 				{"modifier_woda_talent_int4", "#woda_talent_int4", 1, "int4", {"modifier_woda_talent_kaya",1}}
 			},
@@ -1448,7 +1952,7 @@ _G.herotalents =
 				{"empty_10"},
 				{"modifier_woda_talent_speed2", "#woda_talent_speed2", 3, "speed2", {"modifier_woda_talent_speed1",2}},
 				{"modifier_woda_talent_grovebow", "#woda_talent_grovebow", 2, "grovebow", {}},
-				{"modifier_nevermore_13","#modifier_nevermore_13", 3, "nevermore/13", {}},			
+				{"modifier_nevermore_11","#modifier_nevermore_11", 3, "nevermore/11", {}},			
 				{"modifier_woda_talent_agi4", "#woda_talent_agi4", 1, "agi4", {"modifier_woda_talent_yasha",1}}
 			},
 			[5] = {
@@ -1462,13 +1966,13 @@ _G.herotalents =
 				{"modifier_woda_talent_miss2", "#woda_talent_miss2", 2, "miss2", {}},
 				{"empty_13"},
 				{"modifier_woda_talent_attackspeed2", "#woda_talent_attackspeed2", 3, "attackspeed2", {}},
-				{"modifier_nevermore_11","#modifier_nevermore_11", 3, "nevermore/11", {}},
+				{"modifier_nevermore_14","#modifier_nevermore_14", 3, "nevermore/14", {}},
 				{"empty_16"}
 			},
 			[7] = {
 				{"empty_17"},
 				{"empty_18"},
-				{"modifier_nevermore_14","#modifier_nevermore_14", 1, "nevermore/14", {}},
+				{"modifier_nevermore_13","#modifier_nevermore_13", 1, "nevermore/13", {}},
 				{"empty_20"},
 				{"empty_21"}
 			}
@@ -2333,16 +2837,16 @@ _G.herotalents =
 			[5] = {
 				{"modifier_woda_talent_armor2", "#woda_talent_armor2", 3, "armor2", {}},
 				{"empty_11"},
-				{"modifier_bounty_hunter_16","#modifier_bounty_hunter_16", 2, "bounty_hunter/16", {}},
 				{"empty_12"},
+				{"modifier_bounty_hunter_2","#modifier_bounty_hunter_2", 3, "bounty_hunter/2", {}},
 				{"modifier_woda_talent_str5", "#woda_talent_str5", 3, "str5", {"modifier_woda_talent_str4",1}}
 			},
 			[6] = {
 				{"modifier_woda_talent_sliver", "#woda_talent_sliver", 2, "sliver", {}},
 				{"modifier_woda_talent_regenhp2", "#woda_talent_regenhp2", 3, "regenhp2", {}},
-				{"empty_14"},
+				{"modifier_bounty_hunter_16","#modifier_bounty_hunter_16", 2, "bounty_hunter/16", {}},
 				{"empty_15"},
-				{"modifier_bounty_hunter_2","#modifier_bounty_hunter_2", 3, "bounty_hunter/2", {}}
+				{"empty_14"}
 			},
 			[7] = {
 				{"empty_17"},
@@ -2368,7 +2872,7 @@ _G.herotalents =
 				{"modifier_woda_talent_agi6", "#woda_talent_agi6", 1, "agi6", {"modifier_woda_talent_agi3",2}}
 			},
 			[3] = {
-				{"modifier_bounty_hunter_10","#modifier_bounty_hunter_10", 2, "bounty_hunter/10", {}},
+				{"modifier_bounty_hunter_9","#modifier_bounty_hunter_9", 1, "bounty_hunter/9", {}},
 				{"empty_7"},
 				{"empty_8"},
 				{"modifier_woda_talent_mask1", "#woda_talent_mask1", 2, "mask1", {}},
@@ -2392,7 +2896,7 @@ _G.herotalents =
 				{"modifier_woda_talent_miss2", "#woda_talent_miss2", 2, "miss2", {}},
 				{"empty_15"},
 				{"modifier_woda_talent_attackspeed2", "#woda_talent_attackspeed2", 3, "attackspeed2", {}},
-				{"modifier_bounty_hunter_9","#modifier_bounty_hunter_9", 2, "bounty_hunter/9", {}},
+				{"modifier_bounty_hunter_10","#modifier_bounty_hunter_10", 3, "bounty_hunter/10", {}},
 				{"empty_16"}
 			},
 			[7] = {
@@ -2421,7 +2925,7 @@ _G.herotalents =
 			[3] = {
 				{"empty_6"},
 				{"empty_7"},
-				{"modifier_bounty_hunter_20","#modifier_bounty_hunter_20", 2, "bounty_hunter/20", {}},
+				{"modifier_bounty_hunter_19","#modifier_bounty_hunter_19", 3, "bounty_hunter/19", {}},
 				{"modifier_woda_talent_mask2", "#woda_talent_mask2", 2, "mask2", {}},
 				{"modifier_woda_talent_kaya", "#woda_talent_kaya", 1, "kaya", {"modifier_woda_talent_int6",1}}
 			},
@@ -2429,14 +2933,14 @@ _G.herotalents =
 				{"modifier_woda_talent_mp2", "#woda_talent_mp2", 3, "mp2", {"modifier_woda_talent_mp1",3}},
 				{"modifier_woda_talent_fairy", "#woda_talent_fairy", 2, "fairy", {}},
 				{"empty_9"},
-				{"modifier_bounty_hunter_3","#modifier_bounty_hunter_3", 3, "bounty_hunter/3", {}},
+				{"modifier_bounty_hunter_21","#modifier_bounty_hunter_21", 2, "bounty_hunter/21", {}},
 				{"modifier_woda_talent_int4", "#woda_talent_int4", 1, "int4", {"modifier_woda_talent_kaya",1}}
 			},
 			[5] = {
 				{"modifier_woda_talent_spellprism", "#woda_talent_spellprism", 3, "spellprism", {}},
 				{"empty_10"},
 				{"empty_11"},
-				{"modifier_bounty_hunter_21","#modifier_bounty_hunter_21", 1, "bounty_hunter/21", {}},
+				{"modifier_bounty_hunter_3","#modifier_bounty_hunter_3", 3, "bounty_hunter/3", {}},
 				{"modifier_woda_talent_int5", "#woda_talent_int5", 3, "int5", {"modifier_woda_talent_int4",1}}
 			},
 			[6] = {
@@ -2444,7 +2948,7 @@ _G.herotalents =
 				{"modifier_woda_talent_regenmp2", "#woda_talent_regenmp2", 3, "regenmp2", {}},
 				{"empty_15"},
 				{"empty_16"},
-				{"modifier_bounty_hunter_19","#modifier_bounty_hunter_19", 3, "bounty_hunter/19", {}}
+				{"modifier_bounty_hunter_20","#modifier_bounty_hunter_20", 1, "bounty_hunter/20", {}}
 			},
 			[7] = {
 				{"empty_17"},
@@ -2575,8 +3079,8 @@ _G.herotalents =
 			},
 			[3] = {
 				{"empty_6"},
-				{"modifier_furion_16","#modifier_furion_16", 3, "furion/16", {}},
 				{"empty_7"},
+				{"modifier_furion_16","#modifier_furion_16", 3, "furion/16", {"modifier_furion_15",1}},
 				{"modifier_woda_talent_mask2", "#woda_talent_mask2", 2, "mask2", {}},
 				{"modifier_woda_talent_kaya", "#woda_talent_kaya", 1, "kaya", {"modifier_woda_talent_int6",1}}
 			},
@@ -2738,7 +3242,7 @@ _G.herotalents =
 			[4] = {
 				{"modifier_woda_talent_mp2", "#woda_talent_mp2", 3, "mp2", {"modifier_woda_talent_mp1",3}},
 				{"modifier_woda_talent_fairy", "#woda_talent_fairy", 2, "fairy", {}},
-				{"modifier_phantom_assassin_9","#modifier_phantom_assassin_9", 2, "phantom_assassin/9", {}},
+				{"modifier_phantom_assassin_9","#modifier_phantom_assassin_9", 2, "phantom_assassin/9", {"modifier_phantom_assassin_17",2}},
 				{"empty_9"},
 				{"modifier_woda_talent_int4", "#woda_talent_int4", 1, "int4", {"modifier_woda_talent_kaya",1}}
 			},
@@ -3235,14 +3739,14 @@ _G.herotalents =
 			[1] = {
 				{"modifier_woda_talent_hp1", "#woda_talent_hp1", 3, "hp1", {}},
 				{"modifier_woda_talent_regenhp1", "#woda_talent_regenhp1", 2, "regenhp1", {}},
+				{"modifier_terrorblade_3","#modifier_terrorblade_3", 2, "terrorblade/3", {}},
 				{"modifier_woda_talent_attack1", "#woda_talent_attack1", 3, "attack1", {}},
-				{"modifier_terrorblade_1","#modifier_terrorblade_1", 2, "terrorblade/1", {}},
 				{"modifier_woda_talent_str3", "#woda_talent_str3", 2, "str3", {}}
 			},
 			[2] = {
 				{"empty_2"},
 				{"empty_3"},
-				{"modifier_terrorblade_2","#modifier_terrorblade_2", 1, "terrorblade/2", {}},
+				{"modifier_terrorblade_2","#modifier_terrorblade_2", 1, "terrorblade/2", {"modifier_terrorblade_3",2}},
 				{"modifier_woda_talent_cloak", "#woda_talent_cloak", 2, "cloak", {}},
 				{"modifier_woda_talent_str6", "#woda_talent_str6", 1, "str6", {"modifier_woda_talent_str3",2}}
 			},
@@ -3250,13 +3754,13 @@ _G.herotalents =
 				{"empty_6"},
 				{"modifier_woda_talent_quickhp", "#woda_talent_quickhp", 2, "quickhp", {}},
 				{"empty_7"},
-				{"modifier_terrorblade_3","#modifier_terrorblade_3", 3, "terrorblade/3", {}},
+				{"modifier_terrorblade_1","#modifier_terrorblade_1", 2, "terrorblade/1", {}},
 				{"modifier_woda_talent_sasha", "#woda_talent_sasha", 1, "sasha", {"modifier_woda_talent_str6",1}}
 			},
 			[4] = {
 				{"modifier_woda_talent_hp2", "#woda_talent_hp2", 3, "hp2", {"modifier_woda_talent_hp1",3}},
 				{"empty_9"},
-				{"modifier_terrorblade_4","#modifier_terrorblade_4", 2, "terrorblade/4", {"modifier_terrorblade_2",1}},
+				{"modifier_terrorblade_4","#modifier_terrorblade_4", 3, "terrorblade/4", {"modifier_terrorblade_2",1}},
 				{"modifier_woda_talent_octar", "#woda_talent_octar", 2, "octar", {}},
 				{"modifier_woda_talent_str4", "#woda_talent_str4", 1, "str4", {"modifier_woda_talent_sasha",1}}
 			},
@@ -3270,7 +3774,7 @@ _G.herotalents =
 			[6] = {
 				{"modifier_woda_talent_sliver", "#woda_talent_sliver", 2, "sliver", {}},
 				{"modifier_woda_talent_regenhp2", "#woda_talent_regenhp2", 3, "regenhp2", {}},
-				{"modifier_terrorblade_6","#modifier_terrorblade_6", 3, "terrorblade/6", {"modifier_terrorblade_4",2}},
+				{"modifier_terrorblade_6","#modifier_terrorblade_6", 3, "terrorblade/6", {"modifier_terrorblade_4",3}},
 				{"empty_15"},
 				{"empty_16"}
 			},
@@ -3351,14 +3855,14 @@ _G.herotalents =
 			[3] = {
 				{"empty_6"},
 				{"empty_7"},
-				{"modifier_terrorblade_16","#modifier_terrorblade_16", 1, "terrorblade/16", {"modifier_terrorblade_21",1}},
+				{"modifier_terrorblade_16","#modifier_terrorblade_16", 3, "terrorblade/16", {"modifier_terrorblade_21",1}},
 				{"modifier_woda_talent_mask2", "#woda_talent_mask2", 2, "mask2", {}},
 				{"modifier_woda_talent_kaya", "#woda_talent_kaya", 1, "kaya", {"modifier_woda_talent_int6",1}}
 			},
 			[4] = {
 				{"modifier_woda_talent_mp2", "#woda_talent_mp2", 3, "mp2", {"modifier_woda_talent_mp1",3}},
 				{"modifier_woda_talent_fairy", "#woda_talent_fairy", 2, "fairy", {}},
-				{"modifier_terrorblade_17","#modifier_terrorblade_17", 3, "terrorblade/17", {"modifier_terrorblade_16",1}},
+				{"modifier_terrorblade_18","#modifier_terrorblade_18", 1, "terrorblade/18", {"modifier_terrorblade_16",3}},
 				{"empty_9"},
 				{"modifier_woda_talent_int4", "#woda_talent_int4", 1, "int4", {"modifier_woda_talent_kaya",1}}
 			},
@@ -3372,7 +3876,7 @@ _G.herotalents =
 			[6] = {
 				{"modifier_woda_talent_timeless", "#woda_talent_timeless", 2, "timeless", {}},
 				{"modifier_woda_talent_regenmp2", "#woda_talent_regenmp2", 3, "regenmp2", {}},
-				{"modifier_terrorblade_18","#modifier_terrorblade_18", 3, "terrorblade/18", {"modifier_terrorblade_17",3}},
+				{"modifier_terrorblade_17","#modifier_terrorblade_17", 3, "terrorblade/17", {"modifier_terrorblade_18",1}},
 				{"empty_15"},
 				{"empty_16"}
 			},
@@ -3478,12 +3982,12 @@ _G.herotalents =
 				{"empty_15"},
 				{"modifier_woda_talent_attackspeed2", "#woda_talent_attackspeed2", 3, "attackspeed2", {}},
 				{"empty_16"},
-				{"modifier_undying_9","#modifier_undying_9", 2, "undying/9", {}}
+				{"modifier_undying_13","#modifier_undying_13", 2, "undying/13", {}}
 			},
 			[7] = {
 				{"empty_17"},
 				{"empty_18"},
-				{"modifier_undying_13","#modifier_undying_13", 1, "undying/13", {}},
+				{"modifier_undying_9","#modifier_undying_9", 1, "undying/9", {}},
 				{"empty_20"},
 				{"empty_21"}
 			}
@@ -3720,7 +4224,7 @@ _G.herotalents =
 			},
 			[4] = {
 				{"modifier_woda_talent_hp2", "#woda_talent_hp2", 3, "hp2", {"modifier_woda_talent_hp1",3}},
-				{"modifier_muerta_4","#modifier_muerta_4", 3, "muerta/4", {}},
+				{"modifier_muerta_4","#modifier_muerta_4", 2, "muerta/4", {}},
 				{"empty_9"},
 				{"modifier_woda_talent_octar", "#woda_talent_octar", 2, "octar", {}},
 				{"modifier_woda_talent_str4", "#woda_talent_str4", 1, "str4", {"modifier_woda_talent_sasha",1}}
@@ -3728,7 +4232,7 @@ _G.herotalents =
 			[5] = {
 				{"modifier_woda_talent_armor2", "#woda_talent_armor2", 3, "armor2", {}},
 				{"empty_10"},
-				{"modifier_muerta_5","#modifier_muerta_5", 1, "muerta/5", {}},
+				{"modifier_muerta_5","#modifier_muerta_5", 2, "muerta/5", {}},
 				{"empty_11"},
 				{"modifier_woda_talent_str5", "#woda_talent_str5", 3, "str5", {"modifier_woda_talent_str4",1}}
 			},
@@ -4080,9 +4584,9 @@ _G.herotalents =
 				{"modifier_woda_talent_yasha", "#woda_talent_yasha", 1, "yasha", {"modifier_woda_talent_agi6",1}}
 			},
 			[4] = {
-				{"modifier_lion_11","#modifier_lion_11", 1, "lion/11", {}},
-				{"modifier_woda_talent_speed2", "#woda_talent_speed2", 3, "speed2", {"modifier_woda_talent_speed1",2}},
 				{"modifier_woda_talent_grovebow", "#woda_talent_grovebow", 2, "grovebow", {}},
+				{"modifier_woda_talent_speed2", "#woda_talent_speed2", 3, "speed2", {"modifier_woda_talent_speed1",2}},
+				{"modifier_lion_11","#modifier_lion_11", 1, "lion/11", {"modifier_lion_10",2}},
 				{"empty_10"},			
 				{"modifier_woda_talent_agi4", "#woda_talent_agi4", 1, "agi4", {"modifier_woda_talent_yasha",1}}
 			},
@@ -4134,7 +4638,7 @@ _G.herotalents =
 				{"modifier_woda_talent_mp2", "#woda_talent_mp2", 3, "mp2", {"modifier_woda_talent_mp1",3}},
 				{"modifier_woda_talent_fairy", "#woda_talent_fairy", 2, "fairy", {}},
 				{"empty_9"},
-				{"modifier_lion_16","#modifier_lion_16", 3, "lion/16", {}},
+				{"modifier_lion_18","#modifier_lion_18", 3, "lion/18", {}},
 				{"modifier_woda_talent_int4", "#woda_talent_int4", 1, "int4", {"modifier_woda_talent_kaya",1}}
 			},
 			[5] = {
@@ -4147,7 +4651,7 @@ _G.herotalents =
 			[6] = {
 				{"modifier_woda_talent_timeless", "#woda_talent_timeless", 2, "timeless", {}},
 				{"modifier_woda_talent_regenmp2", "#woda_talent_regenmp2", 3, "regenmp2", {}},
-				{"modifier_lion_18","#modifier_lion_18", 3, "lion/18", {}},
+				{"modifier_lion_16","#modifier_lion_16", 3, "lion/16", {}},
 				{"empty_15"},
 				{"empty_16"}
 			},
@@ -4390,7 +4894,7 @@ _G.herotalents =
 				{"modifier_woda_talent_yasha", "#woda_talent_yasha", 1, "yasha", {"modifier_woda_talent_agi6",1}}
 			},
 			[4] = {
-				{"modifier_kunkka_11","#modifier_kunkka_11", 2, "kunkka/11", {}},
+				{"modifier_kunkka_11","#modifier_kunkka_11", 2, "kunkka/11", {"modifier_kunkka_10",1}},
 				{"modifier_woda_talent_speed2", "#woda_talent_speed2", 3, "speed2", {"modifier_woda_talent_speed1",2}},
 				{"modifier_woda_talent_grovebow", "#woda_talent_grovebow", 2, "grovebow", {}},
 				{"empty_10"},			
@@ -4637,21 +5141,21 @@ _G.herotalents =
 			[2] = {
 				{"empty_2"},
 				{"empty_3"},
-				{"modifier_morphling_2","#modifier_morphling_2", 3, "morphling/2", {}},
+				{"modifier_morphling_2","#modifier_morphling_2", 1, "morphling/2", {}},
 				{"modifier_woda_talent_cloak", "#woda_talent_cloak", 2, "cloak", {}},
 				{"modifier_woda_talent_str6", "#woda_talent_str6", 1, "str6", {"modifier_woda_talent_str3",2}}
 			},
 			[3] = {
 				{"empty_6"},
 				{"modifier_woda_talent_quickhp", "#woda_talent_quickhp", 2, "quickhp", {}},
-				{"modifier_morphling_3","#modifier_morphling_3", 1, "morphling/3", {}},
+				{"modifier_morphling_3","#modifier_morphling_3", 3, "morphling/3", {}},
 				{"empty_9"},
 				{"modifier_woda_talent_sasha", "#woda_talent_sasha", 1, "sasha", {"modifier_woda_talent_str6",1}}
 			},
 			[4] = {
 				{"modifier_woda_talent_hp2", "#woda_talent_hp2", 3, "hp2", {"modifier_woda_talent_hp1",3}},
 				{"empty_9"},
-				{"modifier_morphling_4","#modifier_morphling_4", 3, "morphling/4", {"modifier_morphling_3",1}},
+				{"modifier_morphling_4","#modifier_morphling_4", 3, "morphling/4", {}},
 				{"modifier_woda_talent_octar", "#woda_talent_octar", 2, "octar", {}},
 				{"modifier_woda_talent_str4", "#woda_talent_str4", 1, "str4", {"modifier_woda_talent_sasha",1}}
 			},
@@ -4686,14 +5190,14 @@ _G.herotalents =
 				{"modifier_woda_talent_agi3", "#woda_talent_agi3", 2, "agi3", {}}
 			},
 			[2] = {
-				{"modifier_morphling_9","#modifier_morphling_9", 3, "morphling/9", {}},
+				{"modifier_morphling_9","#modifier_morphling_9", 2, "morphling/9", {}},
 				{"empty_3"},
 				{"empty_4"},
 				{"modifier_woda_talent_miss1", "#woda_talent_miss1", 2, "miss1", {}},
 				{"modifier_woda_talent_agi6", "#woda_talent_agi6", 1, "agi6", {"modifier_woda_talent_agi3",2}}
 			},
 			[3] = {
-				{"modifier_morphling_10","#modifier_morphling_10", 2, "morphling/10", {}},
+				{"modifier_morphling_11","#modifier_morphling_11", 2, "morphling/11", {}},
 				{"empty_7"},
 				{"empty_8"},
 				{"modifier_woda_talent_mask1", "#woda_talent_mask1", 2, "mask1", {}},
@@ -4709,7 +5213,7 @@ _G.herotalents =
 			[5] = {
 				{"modifier_woda_talent_attack2", "#woda_talent_attack2", 3, "attack2", {}},
 				{"empty_11"},
-				{"modifier_morphling_11","#modifier_morphling_11", 1, "morphling/11", {}},
+				{"modifier_morphling_10","#modifier_morphling_10", 2, "morphling/10", {}},
 				{"empty_12"},
 				{"modifier_woda_talent_agi5", "#woda_talent_agi5", 3, "agi5", {"modifier_woda_talent_agi4",1}}
 			},
@@ -4767,14 +5271,14 @@ _G.herotalents =
 			[6] = {
 				{"modifier_woda_talent_timeless", "#woda_talent_timeless", 2, "timeless", {}},
 				{"modifier_woda_talent_regenmp2", "#woda_talent_regenmp2", 3, "regenmp2", {}},
-				{"modifier_morphling_20","#modifier_morphling_20", 3, "morphling/20", {"modifier_morphling_19",2}},
+				{"modifier_morphling_16","#modifier_morphling_16", 3, "morphling/16", {"modifier_morphling_19",2}},
 				{"empty_15"},
 				{"empty_16"}
 			},
 			[7] = {
 				{"empty_17"},
 				{"empty_18"},
-				{"modifier_morphling_16","#modifier_morphling_16", 1, "morphling/16", {}},
+				{"modifier_morphling_20","#modifier_morphling_20", 1, "morphling/20", {}},
 				{"empty_20"},
 				{"empty_21"}
 			}
@@ -4908,7 +5412,7 @@ _G.herotalents =
 			[4] = {
 				{"modifier_woda_talent_mp2", "#woda_talent_mp2", 3, "mp2", {"modifier_woda_talent_mp1",3}},
 				{"modifier_woda_talent_fairy", "#woda_talent_fairy", 2, "fairy", {}},
-				{"modifier_oracle_18","#modifier_oracle_18", 3, "oracle/18", {}},
+				{"modifier_oracle_18","#modifier_oracle_18", 2, "oracle/18", {}},
 				{"empty_9"},
 				{"modifier_woda_talent_int4", "#woda_talent_int4", 1, "int4", {"modifier_woda_talent_kaya",1}}
 			},
@@ -4922,7 +5426,7 @@ _G.herotalents =
 			[6] = {
 				{"modifier_woda_talent_timeless", "#woda_talent_timeless", 2, "timeless", {}},
 				{"modifier_woda_talent_regenmp2", "#woda_talent_regenmp2", 3, "regenmp2", {}},
-				{"modifier_oracle_20","#modifier_oracle_20", 2, "oracle/20", {}},
+				{"modifier_oracle_20","#modifier_oracle_20", 3, "oracle/20", {}},
 				{"empty_14"},
 				{"empty_16"}
 			},
@@ -5204,14 +5708,14 @@ _G.herotalents =
 			[2] = {
 				{"empty_2"},
 				{"empty_3"},
-				{"modifier_juggernaut_18","#modifier_juggernaut_18", 3, "juggernaut/18", {}},
+				{"modifier_juggernaut_18","#modifier_juggernaut_18", 2, "juggernaut/18", {}},
 				{"modifier_woda_talent_blood", "#woda_talent_blood", 2, "blood", {}},
 				{"modifier_woda_talent_int6", "#woda_talent_int6", 1, "int6", {"modifier_woda_talent_int3",2}}
 			},
 			[3] = {
 				{"empty_6"},
 				{"empty_7"},
-				{"modifier_juggernaut_19","#modifier_juggernaut_19", 2, "juggernaut/19", {}},
+				{"modifier_juggernaut_21","#modifier_juggernaut_21", 1, "juggernaut/21", {}},
 				{"modifier_woda_talent_mask2", "#woda_talent_mask2", 2, "mask2", {}},
 				{"modifier_woda_talent_kaya", "#woda_talent_kaya", 1, "kaya", {"modifier_woda_talent_int6",1}}
 			},
@@ -5219,7 +5723,7 @@ _G.herotalents =
 				{"modifier_woda_talent_mp2", "#woda_talent_mp2", 3, "mp2", {"modifier_woda_talent_mp1",3}},
 				{"modifier_woda_talent_fairy", "#woda_talent_fairy", 2, "fairy", {}},
 				{"empty_9"},
-				{"modifier_juggernaut_21","#modifier_juggernaut_21", 1, "juggernaut/21", {}},
+				{"modifier_juggernaut_19","#modifier_juggernaut_19", 3, "juggernaut/19", {}},
 				{"modifier_woda_talent_int4", "#woda_talent_int4", 1, "int4", {"modifier_woda_talent_kaya",1}}
 			},
 			[5] = {
@@ -5508,12 +6012,12 @@ _G.herotalents =
 				{"modifier_woda_talent_mp1", "#woda_talent_mp1", 3, "mp1", {}},
 				{"modifier_woda_talent_regenmp1", "#woda_talent_regenmp1", 2, "regenmp1", {}},
 				{"modifier_woda_talent_spell", "#woda_talent_spell", 3, "spell", {}},
-				{"modifier_bristleback_19","#modifier_bristleback_19", 3, "bristleback/19", {}},
+				{"modifier_bristleback_15","#modifier_bristleback_15", 2, "bristleback/15", {}},
 				{"modifier_woda_talent_int3", "#woda_talent_int3", 2, "int3", {}}
 			},
 			[2] = {
 				{"empty_2"},
-				{"modifier_bristleback_15","#modifier_bristleback_15", 2, "bristleback/15", {}},
+				{"modifier_bristleback_19","#modifier_bristleback_19", 3, "bristleback/19", {}},
 				{"empty_3"},
 				{"modifier_woda_talent_blood", "#woda_talent_blood", 2, "blood", {}},
 				{"modifier_woda_talent_int6", "#woda_talent_int6", 1, "int6", {"modifier_woda_talent_int3",2}}
@@ -5566,22 +6070,22 @@ _G.herotalents =
 			},
 			[2] = {
 				{"empty_2"},
-				{"modifier_spirit_breaker_2","#modifier_spirit_breaker_2", 2, "spirit_breaker/2", {}},
 				{"empty_3"},
+				{"modifier_spirit_breaker_2","#modifier_spirit_breaker_2", 2, "spirit_breaker/2", {}},
 				{"modifier_woda_talent_cloak", "#woda_talent_cloak", 2, "cloak", {}},
 				{"modifier_woda_talent_str6", "#woda_talent_str6", 1, "str6", {"modifier_woda_talent_str3",2}}
 			},
 			[3] = {
 				{"empty_6"},
 				{"modifier_woda_talent_quickhp", "#woda_talent_quickhp", 2, "quickhp", {}},
-				{"modifier_spirit_breaker_4","#modifier_spirit_breaker_4", 3, "spirit_breaker/4", {}},
+				{"modifier_spirit_breaker_5","#modifier_spirit_breaker_5", 2, "spirit_breaker/5", {"modifier_spirit_breaker_2",2}},
 				{"empty_9"},
 				{"modifier_woda_talent_sasha", "#woda_talent_sasha", 1, "sasha", {"modifier_woda_talent_str6",1}}
 			},
 			[4] = {
 				{"modifier_woda_talent_hp2", "#woda_talent_hp2", 3, "hp2", {"modifier_woda_talent_hp1",3}},
 				{"empty_9"},
-				{"modifier_spirit_breaker_5","#modifier_spirit_breaker_5", 2, "spirit_breaker/5", {}},
+				{"modifier_spirit_breaker_4","#modifier_spirit_breaker_4", 3, "spirit_breaker/4", {"modifier_spirit_breaker_5",2}},
 				{"modifier_woda_talent_octar", "#woda_talent_octar", 2, "octar", {}},
 				{"modifier_woda_talent_str4", "#woda_talent_str4", 1, "str4", {"modifier_woda_talent_sasha",1}}
 			},
@@ -5609,21 +6113,21 @@ _G.herotalents =
 		},
 		[2] = {
 			[1] = {
-				{"modifier_woda_talent_armor1", "#woda_talent_armor1", 3, "armor1", {}},
+				{"modifier_spirit_breaker_8","#modifier_spirit_breaker_8", 1, "spirit_breaker/8", {}},
 				{"modifier_woda_talent_speed1", "#woda_talent_speed1", 2, "speed1", {}},
 				{"modifier_woda_talent_attackspeed1", "#woda_talent_attackspeed1", 3, "attackspeed1", {}},
-				{"modifier_spirit_breaker_8","#modifier_spirit_breaker_8", 2, "spirit_breaker/8", {}},
+				{"modifier_woda_talent_armor1", "#woda_talent_armor1", 3, "armor1", {}},
 				{"modifier_woda_talent_agi3", "#woda_talent_agi3", 2, "agi3", {}}
 			},
 			[2] = {
-				{"empty_2"},
+				{"modifier_spirit_breaker_13","#modifier_spirit_breaker_13", 2, "spirit_breaker/13", {"modifier_spirit_breaker_8",1}},
 				{"empty_3"},
-				{"modifier_spirit_breaker_9","#modifier_spirit_breaker_9", 3, "spirit_breaker/9", {}},
+				{"empty_2"},
 				{"modifier_woda_talent_miss1", "#woda_talent_miss1", 2, "miss1", {}},
 				{"modifier_woda_talent_agi6", "#woda_talent_agi6", 1, "agi6", {"modifier_woda_talent_agi3",2}}
 			},
 			[3] = {
-				{"modifier_spirit_breaker_12","#modifier_spirit_breaker_12", 2, "spirit_breaker/12", {}},
+				{"modifier_spirit_breaker_12","#modifier_spirit_breaker_12", 3, "spirit_breaker/12", {"modifier_spirit_breaker_13",2}},
 				{"empty_5"},
 				{"empty_6"},
 				{"modifier_woda_talent_mask1", "#woda_talent_mask1", 2, "mask1", {}},
@@ -5639,7 +6143,7 @@ _G.herotalents =
 			[5] = {
 				{"modifier_woda_talent_attack2", "#woda_talent_attack2", 3, "attack2", {}},
 				{"empty_11"},
-				{"modifier_spirit_breaker_13","#modifier_spirit_breaker_13", 2, "spirit_breaker/13", {}},
+				{"modifier_spirit_breaker_9","#modifier_spirit_breaker_9", 3, "spirit_breaker/9", {}},
 				{"empty_12"},
 				{"modifier_woda_talent_agi5", "#woda_talent_agi5", 3, "agi5", {"modifier_woda_talent_agi4",1}}
 			},
@@ -5668,7 +6172,7 @@ _G.herotalents =
 			},
 			[2] = {
 				{"empty_2"},
-				{"modifier_spirit_breaker_16","#modifier_spirit_breaker_16", 2, "spirit_breaker/16", {}},
+				{"modifier_spirit_breaker_19","#modifier_spirit_breaker_19", 3, "spirit_breaker/19", {}},
 				{"empty_3"},
 				{"modifier_woda_talent_blood", "#woda_talent_blood", 2, "blood", {}},
 				{"modifier_woda_talent_int6", "#woda_talent_int6", 1, "int6", {"modifier_woda_talent_int3",2}}
@@ -5684,7 +6188,7 @@ _G.herotalents =
 				{"modifier_woda_talent_mp2", "#woda_talent_mp2", 3, "mp2", {"modifier_woda_talent_mp1",3}},
 				{"modifier_woda_talent_fairy", "#woda_talent_fairy", 2, "fairy", {}},
 				{"empty_9"},
-				{"modifier_spirit_breaker_19","#modifier_spirit_breaker_19", 3, "spirit_breaker/19", {}},
+				{"modifier_spirit_breaker_16","#modifier_spirit_breaker_16", 2, "spirit_breaker/16", {}},
 				{"modifier_woda_talent_int4", "#woda_talent_int4", 1, "int4", {"modifier_woda_talent_kaya",1}}
 			},
 			[5] = {
@@ -6000,14 +6504,14 @@ _G.herotalents =
 			[5] = {
 				{"modifier_woda_talent_spellprism", "#woda_talent_spellprism", 3, "spellprism", {}},
 				{"empty_11"},
-				{"modifier_lich_17","#modifier_lich_17", 3, "lich/17", {"modifier_lich_16",1}},
+				{"modifier_lich_19","#modifier_lich_19", 3, "lich/19", {"modifier_lich_16",1}},
 				{"empty_12"},
 				{"modifier_woda_talent_int5", "#woda_talent_int5", 3, "int5", {"modifier_woda_talent_int4",1}}
 			},
 			[6] = {
 				{"modifier_woda_talent_timeless", "#woda_talent_timeless", 2, "timeless", {}},
 				{"modifier_woda_talent_regenmp2", "#woda_talent_regenmp2", 3, "regenmp2", {}},
-				{"modifier_lich_19","#modifier_lich_19", 3, "lich/19", {"modifier_lich_17",3}},
+				{"modifier_lich_17","#modifier_lich_17", 3, "lich/17", {"modifier_lich_19",3}},
 				{"empty_15"},
 				{"empty_16"}
 			},
@@ -6032,7 +6536,7 @@ _G.herotalents =
 			[2] = {
 				{"empty_2"},
 				{"empty_3"},
-				{"modifier_meepo_2","#modifier_meepo_2", 3, "meepo/2", {}},
+				{"modifier_meepo_4","#modifier_meepo_4", 2, "meepo/4", {}},
 				{"modifier_woda_talent_cloak", "#woda_talent_cloak", 2, "cloak", {}},
 				{"modifier_woda_talent_str6", "#woda_talent_str6", 1, "str6", {"modifier_woda_talent_str3",2}}
 			},
@@ -6046,7 +6550,7 @@ _G.herotalents =
 			[4] = {
 				{"modifier_woda_talent_hp2", "#woda_talent_hp2", 3, "hp2", {"modifier_woda_talent_hp1",3}},
 				{"empty_9"},
-				{"modifier_meepo_4","#modifier_meepo_4", 2, "meepo/4", {"modifier_meepo_2",3}},
+				{"modifier_meepo_2","#modifier_meepo_2", 3, "meepo/2", {"modifier_meepo_4",2}},
 				{"modifier_woda_talent_octar", "#woda_talent_octar", 2, "octar", {}},
 				{"modifier_woda_talent_str4", "#woda_talent_str4", 1, "str4", {"modifier_woda_talent_sasha",1}}
 			},
@@ -6060,7 +6564,7 @@ _G.herotalents =
 			[6] = {
 				{"modifier_woda_talent_sliver", "#woda_talent_sliver", 2, "sliver", {}},
 				{"modifier_woda_talent_regenhp2", "#woda_talent_regenhp2", 3, "regenhp2", {}},
-				{"modifier_meepo_6","#modifier_meepo_6", 1, "meepo/6", {"modifier_meepo_4",2}},
+				{"modifier_meepo_6","#modifier_meepo_6", 1, "meepo/6", {"modifier_meepo_2",3}},
 				{"empty_15"},
 				{"empty_16"}
 			},
@@ -6236,7 +6740,7 @@ _G.herotalents =
 				{"modifier_woda_talent_agi3", "#woda_talent_agi3", 2, "agi3", {}}
 			},
 			[2] = {
-				{"modifier_dazzle_8","#modifier_dazzle_8", 1, "dazzle/8", {}},
+				{"modifier_dazzle_8","#modifier_dazzle_8", 3, "dazzle/8", {}},
 				{"empty_3"},
 				{"empty_4"},
 				{"modifier_woda_talent_miss1", "#woda_talent_miss1", 2, "miss1", {}},
@@ -6267,7 +6771,7 @@ _G.herotalents =
 				{"modifier_woda_talent_miss2", "#woda_talent_miss2", 2, "miss2", {}},
 				{"empty_13"},
 				{"modifier_woda_talent_attackspeed2", "#woda_talent_attackspeed2", 3, "attackspeed2", {}},
-				{"modifier_dazzle_13","#modifier_dazzle_13", 3, "dazzle/13", {}},
+				{"modifier_dazzle_13","#modifier_dazzle_13", 1, "dazzle/13", {}},
 				{"empty_16"}
 			},
 			[7] = {
@@ -6708,28 +7212,28 @@ _G.herotalents =
 				{"modifier_woda_talent_agi6", "#woda_talent_agi6", 1, "agi6", {"modifier_woda_talent_agi3",2}}
 			},
 			[3] = {
-				{"modifier_abaddon_10","#modifier_abaddon_10", 1, "abaddon/10", {"modifier_abaddon_9",3}},
+				{"modifier_abaddon_10","#modifier_abaddon_10", 3, "abaddon/10", {"modifier_abaddon_9",3}},
 				{"empty_7"},
 				{"empty_8"},
 				{"modifier_woda_talent_mask1", "#woda_talent_mask1", 2, "mask1", {}},
 				{"modifier_woda_talent_yasha", "#woda_talent_yasha", 1, "yasha", {"modifier_woda_talent_agi6",1}}
 			},
 			[4] = {
-				{"modifier_abaddon_11","#modifier_abaddon_11", 3, "abaddon/11", {"modifier_abaddon_10",1}},
+				{"modifier_abaddon_11","#modifier_abaddon_11", 3, "abaddon/11", {"modifier_abaddon_10",3}},
 				{"modifier_woda_talent_speed2", "#woda_talent_speed2", 3, "speed2", {"modifier_woda_talent_speed1",2}},
 				{"modifier_woda_talent_grovebow", "#woda_talent_grovebow", 2, "grovebow", {}},
 				{"empty_10"},			
 				{"modifier_woda_talent_agi4", "#woda_talent_agi4", 1, "agi4", {"modifier_woda_talent_yasha",1}}
 			},
 			[5] = {
-				{"modifier_abaddon_12","#modifier_abaddon_12", 2, "abaddon/12", {"modifier_abaddon_11",3}},
+				{"modifier_abaddon_13","#modifier_abaddon_13", 1, "abaddon/13", {"modifier_abaddon_11",3}},
 				{"modifier_woda_talent_attack2", "#woda_talent_attack2", 3, "attack2", {}},
 				{"empty_11"},
 				{"empty_12"},
 				{"modifier_woda_talent_agi5", "#woda_talent_agi5", 3, "agi5", {"modifier_woda_talent_agi4",1}}
 			},
 			[6] = {
-				{"modifier_abaddon_13","#modifier_abaddon_13", 3, "abaddon/13", {"modifier_abaddon_12",2}},
+				{"modifier_abaddon_12","#modifier_abaddon_12", 2, "abaddon/12", {"modifier_abaddon_13",1}},
 				{"modifier_woda_talent_miss2", "#woda_talent_miss2", 2, "miss2", {}},
 				{"modifier_woda_talent_attackspeed2", "#woda_talent_attackspeed2", 3, "attackspeed2", {}},
 				{"empty_15"},
@@ -6962,21 +7466,21 @@ _G.herotalents =
 			[2] = {
 				{"empty_2"},
 				{"empty_3"},
-				{"modifier_medusa_4","#modifier_medusa_4", 3, "medusa/4", {}},
+				{"modifier_medusa_4","#modifier_medusa_4", 3, "medusa/4", {"modifier_medusa_3",1}},
 				{"modifier_woda_talent_cloak", "#woda_talent_cloak", 2, "cloak", {}},
 				{"modifier_woda_talent_str6", "#woda_talent_str6", 1, "str6", {"modifier_woda_talent_str3",2}}
 			},
 			[3] = {
 				{"empty_6"},
 				{"modifier_woda_talent_quickhp", "#woda_talent_quickhp", 2, "quickhp", {}},
-				{"modifier_medusa_6","#modifier_medusa_6", 3, "medusa/6", {}},
 				{"empty_7"},
+				{"modifier_medusa_6","#modifier_medusa_6", 3, "medusa/6", {}},
 				{"modifier_woda_talent_sasha", "#woda_talent_sasha", 1, "sasha", {"modifier_woda_talent_str6",1}}
 			},
 			[4] = {
 				{"modifier_woda_talent_hp2", "#woda_talent_hp2", 3, "hp2", {"modifier_woda_talent_hp1",3}},
 				{"empty_9"},
-				{"modifier_medusa_1","#modifier_medusa_1", 2, "medusa/1", {}},
+				{"modifier_medusa_1","#modifier_medusa_1", 2, "medusa/1", {"modifier_medusa_4",3}},
 				{"modifier_woda_talent_octar", "#woda_talent_octar", 2, "octar", {}},
 				{"modifier_woda_talent_str4", "#woda_talent_str4", 1, "str4", {"modifier_woda_talent_sasha",1}}
 			},
@@ -7035,7 +7539,7 @@ _G.herotalents =
 				{"modifier_woda_talent_attack2", "#woda_talent_attack2", 3, "attack2", {}},
 				{"empty_11"},
 				{"empty_12"},
-				{"modifier_medusa_12","#modifier_medusa_12", 1, "medusa/12", {}},
+				{"modifier_medusa_13","#modifier_medusa_13", 3, "medusa/13", {}},
 				{"modifier_woda_talent_agi5", "#woda_talent_agi5", 3, "agi5", {"modifier_woda_talent_agi4",1}}
 			},
 			[6] = {
@@ -7043,7 +7547,7 @@ _G.herotalents =
 				{"empty_13"},
 				{"modifier_woda_talent_attackspeed2", "#woda_talent_attackspeed2", 3, "attackspeed2", {}},
 				{"empty_15"},
-				{"modifier_medusa_13","#modifier_medusa_13", 3, "medusa/13", {}}
+				{"modifier_medusa_12","#modifier_medusa_12", 1, "medusa/12", {}}
 			},
 			[7] = {
 				{"empty_17"},
@@ -7110,34 +7614,34 @@ _G.herotalents =
 			[1] = {
 				{"modifier_woda_talent_hp1", "#woda_talent_hp1", 3, "hp1", {}},
 				{"modifier_woda_talent_regenhp1", "#woda_talent_regenhp1", 2, "regenhp1", {}},
-				{"modifier_woda_talent_attack1", "#woda_talent_attack1", 3, "attack1", {}},
 				{"modifier_naga_siren_2","#modifier_naga_siren_2", 3, "naga_siren/2", {}},
+				{"modifier_woda_talent_attack1", "#woda_talent_attack1", 3, "attack1", {}},
 				{"modifier_woda_talent_str3", "#woda_talent_str3", 2, "str3", {}}
 			},
 			[2] = {
 				{"empty_2"},
 				{"empty_3"},
-				{"modifier_naga_siren_3","#modifier_naga_siren_3", 3, "naga_siren/3", {}},
+				{"modifier_naga_siren_3","#modifier_naga_siren_3", 3, "naga_siren/3", {"modifier_naga_siren_2",3}},
 				{"modifier_woda_talent_cloak", "#woda_talent_cloak", 2, "cloak", {}},
 				{"modifier_woda_talent_str6", "#woda_talent_str6", 1, "str6", {"modifier_woda_talent_str3",2}}
 			},
 			[3] = {
 				{"empty_6"},
 				{"modifier_woda_talent_quickhp", "#woda_talent_quickhp", 2, "quickhp", {}},
+				{"modifier_naga_siren_4","#modifier_naga_siren_4", 1, "naga_siren/4", {"modifier_naga_siren_3",3}},
 				{"empty_7"},
-				{"modifier_naga_siren_4","#modifier_naga_siren_4", 1, "naga_siren/4", {}},
 				{"modifier_woda_talent_sasha", "#woda_talent_sasha", 1, "sasha", {"modifier_woda_talent_str6",1}}
 			},
 			[4] = {
 				{"modifier_woda_talent_hp2", "#woda_talent_hp2", 3, "hp2", {"modifier_woda_talent_hp1",3}},
 				{"empty_9"},
-				{"modifier_naga_siren_5","#modifier_naga_siren_5", 1, "naga_siren/5", {}},
+				{"modifier_naga_siren_1","#modifier_naga_siren_1", 3, "naga_siren/1", {}},
 				{"modifier_woda_talent_octar", "#woda_talent_octar", 2, "octar", {}},
 				{"modifier_woda_talent_str4", "#woda_talent_str4", 1, "str4", {"modifier_woda_talent_sasha",1}}
 			},
 			[5] = {
 				{"modifier_woda_talent_armor2", "#woda_talent_armor2", 3, "armor2", {}},
-				{"modifier_naga_siren_1","#modifier_naga_siren_1", 3, "naga_siren/1", {}},
+				{"modifier_naga_siren_5","#modifier_naga_siren_5", 1, "naga_siren/5", {}},
 				{"empty_10"},
 				{"empty_11"},
 				{"modifier_woda_talent_str5", "#woda_talent_str5", 3, "str5", {"modifier_woda_talent_str4",1}}
@@ -7590,7 +8094,7 @@ _G.herotalents =
 				{"empty_6"},
 				{"modifier_woda_talent_quickhp", "#woda_talent_quickhp", 2, "quickhp", {}},
 				{"empty_8"},
-				{"modifier_arc_warden_9","#modifier_arc_warden_9", 2, "arc_warden/9", {}},
+				{"modifier_arc_warden_14","#modifier_arc_warden_14", 2, "arc_warden/14", {}},
 				{"modifier_woda_talent_sasha", "#woda_talent_sasha", 1, "sasha", {"modifier_woda_talent_str6",1}}
 			},
 			[4] = {
@@ -7654,7 +8158,7 @@ _G.herotalents =
 			[5] = {
 				{"modifier_woda_talent_attack2", "#woda_talent_attack2", 3, "attack2", {}},
 				{"empty_12"},
-				{"modifier_arc_warden_14","#modifier_arc_warden_14", 1, "arc_warden/14", {}},
+				{"modifier_arc_warden_9","#modifier_arc_warden_9", 1, "arc_warden/9", {}},
 				{"empty_13"},
 				{"modifier_woda_talent_agi5", "#woda_talent_agi5", 3, "agi5", {"modifier_woda_talent_agi4",1}}
 			},
@@ -7852,14 +8356,14 @@ _G.herotalents =
 			},
 			[4] = {
 				{"modifier_woda_talent_mp2", "#woda_talent_mp2", 3, "mp2", {"modifier_woda_talent_mp1",3}},
-				{"modifier_necrolyte_17","#modifier_necrolyte_17", 1, "necrolyte/17", {"modifier_necrolyte_16",3}},
 				{"empty_9"},
+				{"modifier_necrolyte_17","#modifier_necrolyte_17", 2, "necrolyte/17", {}},
 				{"modifier_woda_talent_fairy", "#woda_talent_fairy", 2, "fairy", {}},
 				{"modifier_woda_talent_int4", "#woda_talent_int4", 1, "int4", {"modifier_woda_talent_kaya",1}}
 			},
 			[5] = {
 				{"modifier_woda_talent_spellprism", "#woda_talent_spellprism", 3, "spellprism", {}},
-				{"modifier_necrolyte_19","#modifier_necrolyte_19", 3, "necrolyte/19", {}},
+				{"modifier_necrolyte_19","#modifier_necrolyte_19", 2, "necrolyte/19", {}},
 				{"empty_10"},
 				{"empty_11"},
 				{"modifier_woda_talent_int5", "#woda_talent_int5", 3, "int5", {"modifier_woda_talent_int4",1}}
@@ -8274,16 +8778,16 @@ _G.herotalents =
 			[5] = {
 				{"modifier_woda_talent_attack2", "#woda_talent_attack2", 3, "attack2", {}},
 				{"empty_11"},
-				{"modifier_techies_19","#modifier_techies_19", 2, "techies/19", {}},
 				{"empty_12"},
+				{"modifier_techies_17","#modifier_techies_17", 2, "techies/17", {}},
 				{"modifier_woda_talent_agi5", "#woda_talent_agi5", 3, "agi5", {"modifier_woda_talent_agi4",1}}
 			},
 			[6] = {
 				{"modifier_woda_talent_miss2", "#woda_talent_miss2", 2, "miss2", {}},
 				{"empty_14"},
 				{"modifier_woda_talent_attackspeed2", "#woda_talent_attackspeed2", 3, "attackspeed2", {}},
-				{"empty_16"},
-				{"modifier_techies_17","#modifier_techies_17", 3, "techies/17", {}}
+				{"modifier_techies_19","#modifier_techies_19", 3, "techies/19", {"modifier_techies_17",2}},
+				{"empty_16"}
 			},
 			[7] = {
 				{"empty_17"},
@@ -8718,12 +9222,12 @@ _G.herotalents =
 			[2] = {
 				{"empty_2"},
 				{"empty_3"},
-				{"modifier_ursa_9","#modifier_ursa_9", 3, "ursa/9", {}},
+				{"modifier_ursa_9","#modifier_ursa_9", 2, "ursa/9", {}},
 				{"modifier_woda_talent_miss1", "#woda_talent_miss1", 2, "miss1", {}},
 				{"modifier_woda_talent_agi6", "#woda_talent_agi6", 1, "agi6", {"modifier_woda_talent_agi3",2}}
 			},
 			[3] = {
-				{"modifier_ursa_10","#modifier_ursa_10", 2, "ursa/10", {}},
+				{"modifier_ursa_10","#modifier_ursa_10", 3, "ursa/10", {}},
 				{"empty_7"},
 				{"empty_8"},
 				{"modifier_woda_talent_mask1", "#woda_talent_mask1", 2, "mask1", {}},
@@ -8836,7 +9340,7 @@ _G.herotalents =
 			[4] = {
 				{"modifier_woda_talent_hp2", "#woda_talent_hp2", 3, "hp2", {"modifier_woda_talent_hp1",3}},
 				{"empty_9"},
-				{"modifier_warlock_4","#modifier_warlock_4", 3, "warlock/4", {}},
+				{"modifier_warlock_4","#modifier_warlock_4", 3, "warlock/4", {"modifier_warlock_2",3}},
 				{"modifier_woda_talent_octar", "#woda_talent_octar", 2, "octar", {}},
 				{"modifier_woda_talent_str4", "#woda_talent_str4", 1, "str4", {"modifier_woda_talent_sasha",1}}
 			},
@@ -8850,14 +9354,14 @@ _G.herotalents =
 			[6] = {
 				{"modifier_woda_talent_sliver", "#woda_talent_sliver", 2, "sliver", {}},
 				{"modifier_woda_talent_regenhp2", "#woda_talent_regenhp2", 3, "regenhp2", {}},
-				{"modifier_warlock_6","#modifier_warlock_6", 1, "warlock/6", {}},
+				{"modifier_warlock_7","#modifier_warlock_7", 1, "warlock/7", {"modifier_warlock_4",3}},
 				{"empty_15"},
 				{"empty_16"}
 			},
 			[7] = {
 				{"empty_17"},
 				{"empty_18"},
-				{"modifier_warlock_7","#modifier_warlock_7", 1, "warlock/7", {}},
+				{"modifier_warlock_6","#modifier_warlock_6", 1, "warlock/6", {}},
 				{"empty_20"},
 				{"empty_21"}
 			}
@@ -9906,7 +10410,7 @@ _G.herotalents =
 			},
 			[2] = {
 				{"empty_2"},
-				{"modifier_axe_2","#modifier_axe_2", 1, "axe/2", {}},
+				{"modifier_axe_7","#modifier_axe_7", 1, "axe/7", {}},
 				{"empty_3"},
 				{"modifier_woda_talent_cloak", "#woda_talent_cloak", 2, "cloak", {}},
 				{"modifier_woda_talent_str6", "#woda_talent_str6", 1, "str6", {"modifier_woda_talent_str3",2}}
@@ -9942,7 +10446,7 @@ _G.herotalents =
 			[7] = {
 				{"empty_17"},
 				{"empty_18"},
-				{"modifier_axe_7","#modifier_axe_7", 1, "axe/7", {}},
+				{"modifier_axe_2","#modifier_axe_2", 1, "axe/2", {}},
 				{"empty_20"},
 				{"empty_21"}
 			}
@@ -10009,14 +10513,14 @@ _G.herotalents =
 			[2] = {
 				{"empty_2"},
 				{"empty_3"},
-				{"modifier_axe_16","#modifier_axe_16", 3, "axe/16", {}},
+				{"modifier_axe_18","#modifier_axe_18", 1, "axe/18", {}},
 				{"modifier_woda_talent_blood", "#woda_talent_blood", 2, "blood", {}},
 				{"modifier_woda_talent_int6", "#woda_talent_int6", 1, "int6", {"modifier_woda_talent_int3",2}}
 			},
 			[3] = {
 				{"empty_6"},
 				{"empty_7"},
-				{"modifier_axe_18","#modifier_axe_18", 1, "axe/18", {}},
+				{"modifier_axe_16","#modifier_axe_16", 3, "axe/16", {"modifier_axe_18",1}},
 				{"modifier_woda_talent_mask2", "#woda_talent_mask2", 2, "mask2", {}},
 				{"modifier_woda_talent_kaya", "#woda_talent_kaya", 1, "kaya", {"modifier_woda_talent_int6",1}}
 			},
@@ -10210,42 +10714,42 @@ _G.herotalents =
 			[1] = {
 				{"modifier_woda_talent_hp1", "#woda_talent_hp1", 3, "hp1", {}},
 				{"modifier_woda_talent_regenhp1", "#woda_talent_regenhp1", 2, "regenhp1", {}},
-				{"modifier_woda_talent_attack1", "#woda_talent_attack1", 3, "attack1", {}},
 				{"modifier_void_spirit_1","#modifier_void_spirit_1", 1, "void_spirit/1", {}},
+				{"modifier_woda_talent_attack1", "#woda_talent_attack1", 3, "attack1", {}},
 				{"modifier_woda_talent_str3", "#woda_talent_str3", 2, "str3", {}}
 			},
 			[2] = {
 				{"empty_2"},
 				{"empty_3"},
-				{"modifier_void_spirit_2","#modifier_void_spirit_2", 3, "void_spirit/2", {}},
+				{"modifier_void_spirit_2","#modifier_void_spirit_2", 3, "void_spirit/2", {"modifier_void_spirit_1",1}},
 				{"modifier_woda_talent_cloak", "#woda_talent_cloak", 2, "cloak", {}},
 				{"modifier_woda_talent_str6", "#woda_talent_str6", 1, "str6", {"modifier_woda_talent_str3",2}}
 			},
 			[3] = {
 				{"empty_6"},
 				{"modifier_woda_talent_quickhp", "#woda_talent_quickhp", 2, "quickhp", {}},
-				{"modifier_void_spirit_3","#modifier_void_spirit_3", 3, "void_spirit/3", {}},
 				{"empty_8"},
+				{"modifier_void_spirit_3","#modifier_void_spirit_3", 3, "void_spirit/3", {}},
 				{"modifier_woda_talent_sasha", "#woda_talent_sasha", 1, "sasha", {"modifier_woda_talent_str6",1}}
 			},
 			[4] = {
 				{"modifier_woda_talent_hp2", "#woda_talent_hp2", 3, "hp2", {"modifier_woda_talent_hp1",3}},
 				{"empty_9"},
-				{"modifier_void_spirit_4","#modifier_void_spirit_4", 1, "void_spirit/4", {}},
+				{"modifier_void_spirit_5","#modifier_void_spirit_5", 3, "void_spirit/5", {"modifier_void_spirit_2",3}},
 				{"modifier_woda_talent_octar", "#woda_talent_octar", 2, "octar", {}},
 				{"modifier_woda_talent_str4", "#woda_talent_str4", 1, "str4", {"modifier_woda_talent_sasha",1}}
 			},
 			[5] = {
 				{"modifier_woda_talent_armor2", "#woda_talent_armor2", 3, "armor2", {}},
 				{"empty_11"},
+				{"modifier_void_spirit_4","#modifier_void_spirit_4", 1, "void_spirit/4", {"modifier_void_spirit_5",3}},
 				{"empty_12"},
-				{"modifier_void_spirit_5","#modifier_void_spirit_5", 3, "void_spirit/5", {}},
 				{"modifier_woda_talent_str5", "#woda_talent_str5", 3, "str5", {"modifier_woda_talent_str4",1}}
 			},
 			[6] = {
 				{"modifier_woda_talent_sliver", "#woda_talent_sliver", 2, "sliver", {}},
 				{"modifier_woda_talent_regenhp2", "#woda_talent_regenhp2", 3, "regenhp2", {}},
-				{"modifier_void_spirit_6","#modifier_void_spirit_6", 2, "void_spirit/6", {}},
+				{"modifier_void_spirit_6","#modifier_void_spirit_6", 2, "void_spirit/6", {"modifier_void_spirit_4",1}},
 				{"empty_15"},
 				{"empty_16"}
 			},
@@ -10290,7 +10794,7 @@ _G.herotalents =
 				{"modifier_woda_talent_attack2", "#woda_talent_attack2", 3, "attack2", {}},
 				{"empty_11"},
 				{"empty_12"},
-				{"modifier_void_spirit_12","#modifier_void_spirit_12", 3, "void_spirit/12", {}},
+				{"modifier_void_spirit_19","#modifier_void_spirit_19", 3, "void_spirit/19", {}},
 				{"modifier_woda_talent_agi5", "#woda_talent_agi5", 3, "agi5", {"modifier_woda_talent_agi4",1}}
 			},
 			[6] = {
@@ -10341,13 +10845,13 @@ _G.herotalents =
 				{"modifier_woda_talent_spellprism", "#woda_talent_spellprism", 3, "spellprism", {}},
 				{"empty_10"},
 				{"empty_11"},
-				{"modifier_void_spirit_20","#modifier_void_spirit_20", 3, "void_spirit/20", {}},
+				{"modifier_void_spirit_20","#modifier_void_spirit_20", 2, "void_spirit/20", {}},
 				{"modifier_woda_talent_int5", "#woda_talent_int5", 3, "int5", {"modifier_woda_talent_int4",1}}
 			},
 			[6] = {
 				{"modifier_woda_talent_timeless", "#woda_talent_timeless", 2, "timeless", {}},
 				{"modifier_woda_talent_regenmp2", "#woda_talent_regenmp2", 3, "regenmp2", {}},
-				{"modifier_void_spirit_19","#modifier_void_spirit_19", 1, "void_spirit/19", {}},
+				{"modifier_void_spirit_12","#modifier_void_spirit_12", 2, "void_spirit/12", {}},
 				{"empty_15"},
 				{"empty_16"}
 			},
@@ -10481,28 +10985,28 @@ _G.herotalents =
 			[3] = {
 				{"empty_6"},
 				{"empty_7"},
-				{"modifier_phoenix_17","#modifier_phoenix_17", 2, "phoenix/17", {"modifier_phoenix_16",2}},
+				{"modifier_phoenix_19","#modifier_phoenix_19", 2, "phoenix/19", {"modifier_phoenix_16",2}},
 				{"modifier_woda_talent_mask2", "#woda_talent_mask2", 2, "mask2", {}},
 				{"modifier_woda_talent_kaya", "#woda_talent_kaya", 1, "kaya", {"modifier_woda_talent_int6",1}}
 			},
 			[4] = {
 				{"modifier_woda_talent_mp2", "#woda_talent_mp2", 3, "mp2", {"modifier_woda_talent_mp1",3}},
 				{"modifier_woda_talent_fairy", "#woda_talent_fairy", 2, "fairy", {}},
-				{"modifier_phoenix_18","#modifier_phoenix_18", 1, "phoenix/18", {"modifier_phoenix_17",2}},
+				{"modifier_phoenix_18","#modifier_phoenix_18", 1, "phoenix/18", {"modifier_phoenix_19",2}},
 				{"empty_9"},
 				{"modifier_woda_talent_int4", "#woda_talent_int4", 1, "int4", {"modifier_woda_talent_kaya",1}}
 			},
 			[5] = {
 				{"modifier_woda_talent_spellprism", "#woda_talent_spellprism", 3, "spellprism", {}},
 				{"empty_10"},
-				{"modifier_phoenix_19","#modifier_phoenix_19", 2, "phoenix/19", {"modifier_phoenix_18",1}},
+				{"modifier_phoenix_17","#modifier_phoenix_17", 2, "phoenix/17", {"modifier_phoenix_18",1}},
 				{"empty_11"},
 				{"modifier_woda_talent_int5", "#woda_talent_int5", 3, "int5", {"modifier_woda_talent_int4",1}}
 			},
 			[6] = {
 				{"modifier_woda_talent_timeless", "#woda_talent_timeless", 2, "timeless", {}},
 				{"modifier_woda_talent_regenmp2", "#woda_talent_regenmp2", 3, "regenmp2", {}},
-				{"modifier_phoenix_20","#modifier_phoenix_20", 3, "phoenix/20", {"modifier_phoenix_19",2}},
+				{"modifier_phoenix_20","#modifier_phoenix_20", 3, "phoenix/20", {"modifier_phoenix_17",2}},
 				{"empty_15"},
 				{"empty_16"}
 			},
@@ -11093,14 +11597,14 @@ _G.herotalents =
 			},
 			[2] = {
 				{"empty_2"},
-				{"modifier_monkey_king_16","#modifier_monkey_king_16", 2, "monkey_king/16", {}},
+				{"modifier_monkey_king_19","#modifier_monkey_king_19", 2, "monkey_king/19", {}},
 				{"empty_4"},
 				{"modifier_woda_talent_blood", "#woda_talent_blood", 2, "blood", {}},
 				{"modifier_woda_talent_int6", "#woda_talent_int6", 1, "int6", {"modifier_woda_talent_int3",2}}
 			},
 			[3] = {
 				{"empty_6"},
-				{"modifier_monkey_king_19","#modifier_monkey_king_19", 2, "monkey_king/19", {}},
+				{"modifier_monkey_king_17","#modifier_monkey_king_17", 2, "monkey_king/17", {}},
 				{"empty_7"},
 				{"modifier_woda_talent_mask2", "#woda_talent_mask2", 2, "mask2", {}},
 				{"modifier_woda_talent_kaya", "#woda_talent_kaya", 1, "kaya", {"modifier_woda_talent_int6",1}}
@@ -11109,7 +11613,7 @@ _G.herotalents =
 				{"modifier_woda_talent_mp2", "#woda_talent_mp2", 3, "mp2", {"modifier_woda_talent_mp1",3}},
 				{"modifier_woda_talent_fairy", "#woda_talent_fairy", 2, "fairy", {}},
 				{"empty_8"},
-				{"modifier_monkey_king_17","#modifier_monkey_king_17", 2, "monkey_king/17", {}},
+				{"modifier_monkey_king_16","#modifier_monkey_king_16", 2, "monkey_king/16", {}},
 				{"modifier_woda_talent_int4", "#woda_talent_int4", 1, "int4", {"modifier_woda_talent_kaya",1}}
 			},
 			[5] = {
@@ -11140,49 +11644,49 @@ _G.herotalents =
             [1] = {
                 {"modifier_woda_talent_hp1", "#woda_talent_hp1", 3, "hp1", {}},
                 {"modifier_woda_talent_regenhp1", "#woda_talent_regenhp1", 2, "regenhp1", {}},
+                {"modifier_riki_3","#modifier_riki_3", 2, "riki/3", {}},
                 {"modifier_woda_talent_attack1", "#woda_talent_attack1", 3, "attack1", {}},
-                {"modifier_riki_1","#modifier_riki_1", 1, "riki/1", {}},
                 {"modifier_woda_talent_str3", "#woda_talent_str3", 2, "str3", {}}
             },
             [2] = {
                 {"empty_2"},
+                {"modifier_riki_1","#modifier_riki_1", 2, "riki/1", {}},
                 {"empty_3"},
-                {"modifier_riki_3","#modifier_riki_3", 2, "riki/3", {}},
                 {"modifier_woda_talent_cloak", "#woda_talent_cloak", 2, "cloak", {}},
                 {"modifier_woda_talent_str6", "#woda_talent_str6", 1, "str6", {"modifier_woda_talent_str3",2}}
             },
             [3] = {
                 {"empty_6"},
                 {"modifier_woda_talent_quickhp", "#woda_talent_quickhp", 2, "quickhp", {}},
-                {"modifier_riki_4","#modifier_riki_4", 3, "riki/4", {}},
+                {"modifier_riki_4","#modifier_riki_4", 3, "riki/4", {"modifier_riki_3",2}},
                 {"empty_7"},
                 {"modifier_woda_talent_sasha", "#woda_talent_sasha", 1, "sasha", {"modifier_woda_talent_str6",1}}
             },
             [4] = {
                 {"modifier_woda_talent_hp2", "#woda_talent_hp2", 3, "hp2", {"modifier_woda_talent_hp1",3}},
-                {"modifier_riki_2","#modifier_riki_2", 3, "riki/2", {}},
                 {"empty_9"},
+                {"modifier_riki_7","#modifier_riki_7", 2, "riki/7", {"modifier_riki_4",3}},
                 {"modifier_woda_talent_octar", "#woda_talent_octar", 2, "octar", {}},
                 {"modifier_woda_talent_str4", "#woda_talent_str4", 1, "str4", {"modifier_woda_talent_sasha",1}}
             },
             [5] = {
                 {"modifier_woda_talent_armor2", "#woda_talent_armor2", 3, "armor2", {}},
                 {"empty_10"},
-                {"modifier_riki_5","#modifier_riki_5", 2, "riki/5", {"modifier_riki_4",3}},
                 {"empty_12"},
+                {"modifier_riki_5","#modifier_riki_5", 2, "riki/5", {}},
                 {"modifier_woda_talent_str5", "#woda_talent_str5", 3, "str5", {"modifier_woda_talent_str4",1}}
             },
             [6] = {
                 {"modifier_woda_talent_sliver", "#woda_talent_sliver", 2, "sliver", {}},
                 {"modifier_woda_talent_regenhp2", "#woda_talent_regenhp2", 3, "regenhp2", {}},
-                {"modifier_riki_6","#modifier_riki_6", 2, "riki/6", {"modifier_riki_5",2}},
+                {"modifier_riki_6","#modifier_riki_6", 2, "riki/6", {"modifier_riki_7",2}},
                 {"empty_15"},
                 {"empty_16"}
             },
             [7] = {
                 {"empty_17"},
                 {"empty_18"},
-                {"modifier_riki_7","#modifier_riki_7", 1, "riki/7", {}},
+                {"modifier_riki_2","#modifier_riki_2", 1, "riki/2", {}},
                 {"empty_20"},
                 {"empty_21"}
             }
@@ -11611,29 +12115,29 @@ _G.herotalents =
             },
             [2] = {
                 {"empty_2"},
-                {"modifier_keeper_of_the_light_2","#modifier_keeper_of_the_light_2", 3, "keeper_of_the_light/2", {}},
-                {"empty_4"},
+                {"empty_10"},
+                {"modifier_keeper_of_the_light_3","#modifier_keeper_of_the_light_3", 2, "keeper_of_the_light/3", {}},
                 {"modifier_woda_talent_cloak", "#woda_talent_cloak", 2, "cloak", {}},
                 {"modifier_woda_talent_str6", "#woda_talent_str6", 1, "str6", {"modifier_woda_talent_str3",2}}
             },
             [3] = {
                 {"empty_6"},
                 {"modifier_woda_talent_quickhp", "#woda_talent_quickhp", 2, "quickhp", {}},
-                {"modifier_keeper_of_the_light_3","#modifier_keeper_of_the_light_3", 2, "keeper_of_the_light/3", {}},
-                {"empty_8"},
+                {"empty_4"},
+                {"modifier_keeper_of_the_light_4","#modifier_keeper_of_the_light_4", 2, "keeper_of_the_light/4", {}},
                 {"modifier_woda_talent_sasha", "#woda_talent_sasha", 1, "sasha", {"modifier_woda_talent_str6",1}}
             },
             [4] = {
                 {"modifier_woda_talent_hp2", "#woda_talent_hp2", 3, "hp2", {"modifier_woda_talent_hp1",3}},
-                {"modifier_keeper_of_the_light_4","#modifier_keeper_of_the_light_4", 2, "keeper_of_the_light/4", {}},
-                {"empty_9"},
+                {"empty_8"},
+                {"modifier_keeper_of_the_light_5","#modifier_keeper_of_the_light_5", 2, "keeper_of_the_light/5", {"modifier_keeper_of_the_light_3",2}},
                 {"modifier_woda_talent_octar", "#woda_talent_octar", 2, "octar", {}},
                 {"modifier_woda_talent_str4", "#woda_talent_str4", 1, "str4", {"modifier_woda_talent_sasha",1}}
             },
             [5] = {
                 {"modifier_woda_talent_armor2", "#woda_talent_armor2", 3, "armor2", {}},
-                {"empty_10"},
-                {"modifier_keeper_of_the_light_5","#modifier_keeper_of_the_light_5", 2, "keeper_of_the_light/5", {"modifier_keeper_of_the_light_3",2}},
+                {"modifier_keeper_of_the_light_2","#modifier_keeper_of_the_light_2", 3, "keeper_of_the_light/2", {}},
+                {"empty_9"},
                 {"empty_12"},
                 {"modifier_woda_talent_str5", "#woda_talent_str5", 3, "str5", {"modifier_woda_talent_str4",1}}
             },
@@ -11656,21 +12160,21 @@ _G.herotalents =
             [1] = {
                 {"modifier_woda_talent_armor1", "#woda_talent_armor1", 3, "armor1", {}},
                 {"modifier_woda_talent_speed1", "#woda_talent_speed1", 2, "speed1", {}},
-                {"modifier_keeper_of_the_light_8","#modifier_keeper_of_the_light_8", 1, "keeper_of_the_light/8", {}},
+                {"modifier_keeper_of_the_light_8","#modifier_keeper_of_the_light_8", 2, "keeper_of_the_light/8", {}},
                 {"modifier_woda_talent_attackspeed1", "#woda_talent_attackspeed1", 3, "attackspeed1", {}},
                 {"modifier_woda_talent_agi3", "#woda_talent_agi3", 2, "agi3", {}}
             },
             [2] = {
                 {"empty_2"},
                 {"empty_3"},
-                {"modifier_keeper_of_the_light_9","#modifier_keeper_of_the_light_9", 3, "keeper_of_the_light/9", {"modifier_keeper_of_the_light_8",1}},
+                {"modifier_keeper_of_the_light_9","#modifier_keeper_of_the_light_9", 2, "keeper_of_the_light/9", {"modifier_keeper_of_the_light_8",2}},
                 {"modifier_woda_talent_miss1", "#woda_talent_miss1", 2, "miss1", {}},
                 {"modifier_woda_talent_agi6", "#woda_talent_agi6", 1, "agi6", {"modifier_woda_talent_agi3",2}}
             },
             [3] = {
                 {"empty_6"},
                 {"empty_7"},
-                {"modifier_keeper_of_the_light_10","#modifier_keeper_of_the_light_10", 3, "keeper_of_the_light/10", {"modifier_keeper_of_the_light_9",3}},
+                {"modifier_keeper_of_the_light_10","#modifier_keeper_of_the_light_10", 3, "keeper_of_the_light/10", {"modifier_keeper_of_the_light_9",2}},
                 {"modifier_woda_talent_mask1", "#woda_talent_mask1", 2, "mask1", {}},
                 {"modifier_woda_talent_yasha", "#woda_talent_yasha", 1, "yasha", {"modifier_woda_talent_agi6",1}}
             },
@@ -12193,15 +12697,15 @@ _G.herotalents =
 			[4] = {
 				{"modifier_woda_talent_mp2", "#woda_talent_mp2", 3, "mp2", {"modifier_woda_talent_mp1",3}},
 				{"modifier_woda_talent_fairy", "#woda_talent_fairy", 2, "fairy", {}},
-				{"modifier_ogre_magi_18","#modifier_ogre_magi_18", 3, "ogre_magi/18", {}},
-				{"empty_9"},
+				{"empty_11"},
+				{"modifier_ogre_magi_19","#modifier_ogre_magi_19", 2, "ogre_magi/19", {}},
 				{"modifier_woda_talent_int4", "#woda_talent_int4", 1, "int4", {"modifier_woda_talent_kaya",1}}
 			},
 			[5] = {
 				{"modifier_woda_talent_spellprism", "#woda_talent_spellprism", 3, "spellprism", {}},
 				{"empty_10"},
-				{"empty_11"},
-				{"modifier_ogre_magi_19","#modifier_ogre_magi_19", 2, "ogre_magi/19", {}},
+				{"modifier_ogre_magi_18","#modifier_ogre_magi_18", 3, "ogre_magi/18", {}},
+				{"empty_9"},
 				{"modifier_woda_talent_int5", "#woda_talent_int5", 3, "int5", {"modifier_woda_talent_int4",1}}
 			},
 			[6] = {
@@ -12334,7 +12838,7 @@ _G.herotalents =
 			[2] = {
 				{"empty_2"},
 				{"empty_3"},
-				{"modifier_visage_15","#modifier_visage_15", 2, "visage/15", {}},
+				{"modifier_visage_15","#modifier_visage_15", 1, "visage/15", {}},
 				{"modifier_woda_talent_blood", "#woda_talent_blood", 2, "blood", {}},
 				{"modifier_woda_talent_int6", "#woda_talent_int6", 1, "int6", {"modifier_woda_talent_int3",2}}
 			},
@@ -12349,7 +12853,7 @@ _G.herotalents =
 				{"modifier_woda_talent_mp2", "#woda_talent_mp2", 3, "mp2", {"modifier_woda_talent_mp1",3}},
 				{"modifier_woda_talent_fairy", "#woda_talent_fairy", 2, "fairy", {}},
 				{"empty_9"},
-				{"modifier_visage_20","#modifier_visage_20", 2, "visage/20", {}},
+				{"modifier_visage_19","#modifier_visage_19", 3, "visage/19", {}},
 				{"modifier_woda_talent_int4", "#woda_talent_int4", 1, "int4", {"modifier_woda_talent_kaya",1}}
 			},
 			[5] = {
@@ -12362,7 +12866,7 @@ _G.herotalents =
 			[6] = {
 				{"modifier_woda_talent_timeless", "#woda_talent_timeless", 2, "timeless", {}},
 				{"modifier_woda_talent_regenmp2", "#woda_talent_regenmp2", 3, "regenmp2", {}},
-				{"modifier_visage_19","#modifier_visage_19", 2, "visage/19", {}},
+				{"modifier_visage_20","#modifier_visage_20", 2, "visage/20", {}},
 				{"empty_14"},
 				{"empty_16"}
 			},
@@ -12370,6 +12874,626 @@ _G.herotalents =
 				{"empty_17"},
 				{"empty_18"},
 				{"modifier_visage_21","#modifier_visage_21", 1, "visage/21", {}},
+				{"empty_20"},
+				{"empty_21"}
+			}
+		}
+	},
+	["npc_dota_hero_sven"] = {
+		[1] = {
+			[1] = {
+				{"modifier_woda_talent_hp1", "#woda_talent_hp1", 3, "hp1", {}},
+				{"modifier_woda_talent_regenhp1", "#woda_talent_regenhp1", 2, "regenhp1", {}},
+				{"modifier_woda_talent_attack1", "#woda_talent_attack1", 3, "attack1", {}},
+				{"modifier_sven_1","#modifier_sven_1", 2, "sven/1", {}},
+				{"modifier_woda_talent_str3", "#woda_talent_str3", 2, "str3", {}}
+			},
+			[2] = {
+				{"empty_2"},
+				{"empty_3"},
+				{"modifier_sven_2","#modifier_sven_2", 1, "sven/2", {}},
+				{"modifier_woda_talent_cloak", "#woda_talent_cloak", 2, "cloak", {}},
+				{"modifier_woda_talent_str6", "#woda_talent_str6", 1, "str6", {"modifier_woda_talent_str3",2}}
+			},
+			[3] = {
+				{"empty_6"},
+				{"modifier_woda_talent_quickhp", "#woda_talent_quickhp", 2, "quickhp", {}},
+				{"empty_7"},
+				{"modifier_sven_3","#modifier_sven_3", 3, "sven/3", {}},
+				{"modifier_woda_talent_sasha", "#woda_talent_sasha", 1, "sasha", {"modifier_woda_talent_str6",1}}
+			},
+			[4] = {
+				{"modifier_woda_talent_hp2", "#woda_talent_hp2", 3, "hp2", {"modifier_woda_talent_hp1",3}},
+				{"empty_8"},
+				{"modifier_sven_4","#modifier_sven_4", 2, "sven/4", {"modifier_sven_2",1}},
+				{"modifier_woda_talent_octar", "#woda_talent_octar", 2, "octar", {}},
+				{"modifier_woda_talent_str4", "#woda_talent_str4", 1, "str4", {"modifier_woda_talent_sasha",1}}
+			},
+			[5] = {
+				{"modifier_woda_talent_armor2", "#woda_talent_armor2", 3, "armor2", {}},
+				{"empty_10"},
+				{"empty_11"},
+				{"modifier_sven_5","#modifier_sven_5", 2, "sven/5", {}},
+				{"modifier_woda_talent_str5", "#woda_talent_str5", 3, "str5", {"modifier_woda_talent_str4",1}}
+			},
+			[6] = {
+				{"modifier_woda_talent_sliver", "#woda_talent_sliver", 2, "sliver", {}},
+				{"modifier_woda_talent_regenhp2", "#woda_talent_regenhp2", 3, "regenhp2", {}},
+				{"modifier_sven_6","#modifier_sven_6", 3, "sven/6", {"modifier_sven_4",2}},
+				{"empty_15"},
+				{"empty_16"}
+			},
+			[7] = {
+				{"empty_17"},
+				{"empty_18"},
+				{"modifier_sven_7","#modifier_sven_7", 1, "sven/7", {}},
+				{"empty_20"},
+				{"empty_21"}
+			}
+		},
+		[2] = {
+			[1] = {
+				{"modifier_sven_8","#modifier_sven_8", 2, "sven/8", {}},
+				{"modifier_woda_talent_speed1", "#woda_talent_speed1", 2, "speed1", {}},
+				{"modifier_woda_talent_attackspeed1", "#woda_talent_attackspeed1", 3, "attackspeed1", {}},
+				{"modifier_woda_talent_armor1", "#woda_talent_armor1", 3, "armor1", {}},
+				{"modifier_woda_talent_agi3", "#woda_talent_agi3", 2, "agi3", {}}
+			},
+			[2] = {
+				{"modifier_sven_9","#modifier_sven_9", 3, "sven/9", {"modifier_sven_8",2}},
+				{"empty_3"},
+				{"empty_4"},
+				{"modifier_woda_talent_miss1", "#woda_talent_miss1", 2, "miss1", {}},
+				{"modifier_woda_talent_agi6", "#woda_talent_agi6", 1, "agi6", {"modifier_woda_talent_agi3",2}}
+			},
+			[3] = {
+				{"modifier_sven_10","#modifier_sven_10", 3, "sven/10", {"modifier_sven_9",3}},
+				{"empty_7"},
+				{"empty_8"},
+				{"modifier_woda_talent_mask1", "#woda_talent_mask1", 2, "mask1", {}},
+				{"modifier_woda_talent_yasha", "#woda_talent_yasha", 1, "yasha", {"modifier_woda_talent_agi6",1}}
+			},
+			[4] = {
+				{"modifier_sven_11","#modifier_sven_11", 1, "sven/11", {"modifier_sven_10",3}},
+				{"modifier_woda_talent_speed2", "#woda_talent_speed2", 3, "speed2", {"modifier_woda_talent_speed1",2}},
+				{"modifier_woda_talent_grovebow", "#woda_talent_grovebow", 2, "grovebow", {}},
+				{"empty_10"},			
+				{"modifier_woda_talent_agi4", "#woda_talent_agi4", 1, "agi4", {"modifier_woda_talent_yasha",1}}
+			},
+			[5] = {
+				{"modifier_woda_talent_attack2", "#woda_talent_attack2", 3, "attack2", {}},
+				{"empty_11"},
+				{"empty_12"},
+				{"modifier_sven_12","#modifier_sven_12", 3, "sven/12", {}},
+				{"modifier_woda_talent_agi5", "#woda_talent_agi5", 3, "agi5", {"modifier_woda_talent_agi4",1}}
+			},
+			[6] = {
+				{"modifier_woda_talent_miss2", "#woda_talent_miss2", 2, "miss2", {}},
+				{"empty_14"},
+				{"modifier_woda_talent_attackspeed2", "#woda_talent_attackspeed2", 3, "attackspeed2", {}},
+				{"empty_15"},
+				{"modifier_sven_13","#modifier_sven_13", 1, "sven/13", {}}
+			},
+			[7] = {
+				{"empty_17"},
+				{"empty_18"},
+				{"modifier_sven_14","#modifier_sven_14", 1, "sven/14", {}},
+				{"empty_20"},
+				{"empty_21"}
+			}
+		},
+		[3] = {
+			[1] = {
+				{"modifier_woda_talent_mp1", "#woda_talent_mp1", 3, "mp1", {}},
+				{"modifier_woda_talent_regenmp1", "#woda_talent_regenmp1", 2, "regenmp1", {}},
+				{"modifier_woda_talent_spell", "#woda_talent_spell", 3, "spell", {}},
+				{"modifier_sven_15","#modifier_sven_15", 2, "sven/15", {}},
+				{"modifier_woda_talent_int3", "#woda_talent_int3", 2, "int3", {}}
+			},
+			[2] = {
+				{"empty_2"},
+				{"empty_3"},
+				{"modifier_sven_16","#modifier_sven_16", 3, "sven/16", {}},
+				{"modifier_woda_talent_blood", "#woda_talent_blood", 2, "blood", {}},
+				{"modifier_woda_talent_int6", "#woda_talent_int6", 1, "int6", {"modifier_woda_talent_int3",2}}
+			},
+			[3] = {
+				{"empty_6"},
+				{"empty_7"},
+				{"modifier_sven_17","#modifier_sven_17", 1, "sven/17", {}},
+				{"modifier_woda_talent_mask2", "#woda_talent_mask2", 2, "mask2", {}},
+				{"modifier_woda_talent_kaya", "#woda_talent_kaya", 1, "kaya", {"modifier_woda_talent_int6",1}}
+			},
+			[4] = {
+				{"modifier_woda_talent_mp2", "#woda_talent_mp2", 3, "mp2", {"modifier_woda_talent_mp1",3}},
+				{"modifier_woda_talent_fairy", "#woda_talent_fairy", 2, "fairy", {}},
+				{"empty_9"},
+				{"modifier_sven_18","#modifier_sven_18", 3, "sven/18", {}},
+				{"modifier_woda_talent_int4", "#woda_talent_int4", 1, "int4", {"modifier_woda_talent_kaya",1}}
+			},
+			[5] = {
+				{"modifier_woda_talent_spellprism", "#woda_talent_spellprism", 3, "spellprism", {}},
+				{"empty_10"},
+				{"modifier_sven_19","#modifier_sven_19", 1, "sven/19", {}},
+				{"empty_12"},
+				{"modifier_woda_talent_int5", "#woda_talent_int5", 3, "int5", {"modifier_woda_talent_int4",1}}
+			},
+			[6] = {
+				{"modifier_woda_talent_timeless", "#woda_talent_timeless", 2, "timeless", {}},
+				{"modifier_woda_talent_regenmp2", "#woda_talent_regenmp2", 3, "regenmp2", {}},
+				{"empty_14"},
+				{"empty_15"},
+				{"modifier_sven_20","#modifier_sven_20", 3, "sven/20", {}}
+			},
+			[7] = {
+				{"empty_17"},
+				{"empty_18"},
+				{"modifier_sven_21","#modifier_sven_21", 1, "sven/21", {}},
+				{"empty_20"},
+				{"empty_21"}
+			}
+		}
+	},
+	["npc_dota_hero_mirana"] = {
+		[1] = {
+			[1] = {
+				{"modifier_woda_talent_hp1", "#woda_talent_hp1", 3, "hp1", {}},
+				{"modifier_woda_talent_regenhp1", "#woda_talent_regenhp1", 2, "regenhp1", {}},
+				{"modifier_woda_talent_attack1", "#woda_talent_attack1", 3, "attack1", {}},
+				{"modifier_mirana_1","#modifier_mirana_1", 2, "mirana/1", {}},
+				{"modifier_woda_talent_str3", "#woda_talent_str3", 2, "str3", {}}
+			},
+			[2] = {
+				{"empty_2"},
+				{"modifier_mirana_2","#modifier_mirana_2", 2, "mirana/2", {}},
+				{"empty_3"},
+				{"modifier_woda_talent_cloak", "#woda_talent_cloak", 2, "cloak", {}},
+				{"modifier_woda_talent_str6", "#woda_talent_str6", 1, "str6", {"modifier_woda_talent_str3",2}}
+			},
+			[3] = {
+				{"empty_6"},
+				{"modifier_woda_talent_quickhp", "#woda_talent_quickhp", 2, "quickhp", {}},
+				{"modifier_mirana_3","#modifier_mirana_3", 2, "mirana/3", {}},
+				{"empty_7"},
+				{"modifier_woda_talent_sasha", "#woda_talent_sasha", 1, "sasha", {"modifier_woda_talent_str6",1}}
+			},
+			[4] = {
+				{"modifier_woda_talent_hp2", "#woda_talent_hp2", 3, "hp2", {"modifier_woda_talent_hp1",3}},
+				{"empty_8"},
+				{"modifier_mirana_4","#modifier_mirana_4", 3, "mirana/4", {"modifier_mirana_3",2}},
+				{"modifier_woda_talent_octar", "#woda_talent_octar", 2, "octar", {}},
+				{"modifier_woda_talent_str4", "#woda_talent_str4", 1, "str4", {"modifier_woda_talent_sasha",1}}
+			},
+			[5] = {
+				{"modifier_woda_talent_armor2", "#woda_talent_armor2", 3, "armor2", {}},
+				{"empty_10"},
+				{"empty_11"},
+				{"modifier_mirana_5","#modifier_mirana_5", 1, "mirana/5", {}},
+				{"modifier_woda_talent_str5", "#woda_talent_str5", 3, "str5", {"modifier_woda_talent_str4",1}}
+			},
+			[6] = {
+				{"modifier_woda_talent_sliver", "#woda_talent_sliver", 2, "sliver", {}},
+				{"modifier_woda_talent_regenhp2", "#woda_talent_regenhp2", 3, "regenhp2", {}},
+				{"modifier_mirana_6","#modifier_mirana_6", 3, "mirana/6", {"modifier_mirana_4",3}},
+				{"empty_15"},
+				{"empty_16"}
+			},
+			[7] = {
+				{"empty_17"},
+				{"empty_18"},
+				{"modifier_mirana_7","#modifier_mirana_7", 1, "mirana/7", {}},
+				{"empty_20"},
+				{"empty_21"}
+			}
+		},
+		[2] = {
+			[1] = {
+				{"modifier_woda_talent_armor1", "#woda_talent_armor1", 3, "armor1", {}},
+				{"modifier_woda_talent_speed1", "#woda_talent_speed1", 2, "speed1", {}},
+				{"modifier_woda_talent_attackspeed1", "#woda_talent_attackspeed1", 3, "attackspeed1", {}},
+				{"modifier_mirana_8","#modifier_mirana_8", 2, "mirana/8", {}},
+				{"modifier_woda_talent_agi3", "#woda_talent_agi3", 2, "agi3", {}}
+			},
+			[2] = {
+				{"modifier_mirana_9","#modifier_mirana_9", 2, "mirana/9", {}},
+				{"empty_3"},
+				{"empty_4"},
+				{"modifier_woda_talent_miss1", "#woda_talent_miss1", 2, "miss1", {}},
+				{"modifier_woda_talent_agi6", "#woda_talent_agi6", 1, "agi6", {"modifier_woda_talent_agi3",2}}
+			},
+			[3] = {
+				{"empty_6"},
+				{"empty_7"},
+				{"modifier_mirana_10","#modifier_mirana_10", 2, "mirana/10", {}},
+				{"modifier_woda_talent_mask1", "#woda_talent_mask1", 2, "mask1", {}},
+				{"modifier_woda_talent_yasha", "#woda_talent_yasha", 1, "yasha", {"modifier_woda_talent_agi6",1}}
+			},
+			[4] = {
+				{"empty_9"},
+				{"modifier_woda_talent_speed2", "#woda_talent_speed2", 3, "speed2", {"modifier_woda_talent_speed1",2}},
+				{"modifier_woda_talent_grovebow", "#woda_talent_grovebow", 2, "grovebow", {}},
+				{"modifier_mirana_11","#modifier_mirana_11", 2, "mirana/11", {}},			
+				{"modifier_woda_talent_agi4", "#woda_talent_agi4", 1, "agi4", {"modifier_woda_talent_yasha",1}}
+			},
+			[5] = {
+				{"modifier_woda_talent_attack2", "#woda_talent_attack2", 3, "attack2", {}},
+				{"empty_11"},
+				{"modifier_mirana_12","#modifier_mirana_12", 3, "mirana/12", {}},
+				{"empty_13"},
+				{"modifier_woda_talent_agi5", "#woda_talent_agi5", 3, "agi5", {"modifier_woda_talent_agi4",1}}
+			},
+			[6] = {
+				{"modifier_woda_talent_miss2", "#woda_talent_miss2", 2, "miss2", {}},
+				{"empty_14"},
+				{"modifier_woda_talent_attackspeed2", "#woda_talent_attackspeed2", 3, "attackspeed2", {}},
+				{"modifier_mirana_13","#modifier_mirana_13", 2, "mirana/13", {}},
+				{"empty_16"}
+			},
+			[7] = {
+				{"empty_17"},
+				{"empty_18"},
+				{"modifier_mirana_14","#modifier_mirana_14", 1, "mirana/14", {}},
+				{"empty_20"},
+				{"empty_21"}
+			}
+		},
+		[3] = {
+			[1] = {
+				{"modifier_woda_talent_mp1", "#woda_talent_mp1", 3, "mp1", {}},
+				{"modifier_woda_talent_regenmp1", "#woda_talent_regenmp1", 2, "regenmp1", {}},
+				{"modifier_mirana_15","#modifier_mirana_15", 3, "mirana/15", {}},
+				{"modifier_woda_talent_spell", "#woda_talent_spell", 3, "spell", {}},
+				{"modifier_woda_talent_int3", "#woda_talent_int3", 2, "int3", {}}
+			},
+			[2] = {
+				{"empty_2"},
+				{"modifier_mirana_16","#modifier_mirana_16", 1, "mirana/16", {}},
+				{"empty_4"},
+				{"modifier_woda_talent_blood", "#woda_talent_blood", 2, "blood", {}},
+				{"modifier_woda_talent_int6", "#woda_talent_int6", 1, "int6", {"modifier_woda_talent_int3",2}}
+			},
+			[3] = {
+				{"empty_6"},
+				{"empty_7"},
+				{"modifier_mirana_17","#modifier_mirana_17", 3, "mirana/17", {"modifier_mirana_15",3}},
+				{"modifier_woda_talent_mask2", "#woda_talent_mask2", 2, "mask2", {}},
+				{"modifier_woda_talent_kaya", "#woda_talent_kaya", 1, "kaya", {"modifier_woda_talent_int6",1}}
+			},
+			[4] = {
+				{"modifier_woda_talent_mp2", "#woda_talent_mp2", 3, "mp2", {"modifier_woda_talent_mp1",3}},
+				{"modifier_woda_talent_fairy", "#woda_talent_fairy", 2, "fairy", {}},
+				{"empty_9"},
+				{"modifier_mirana_18","#modifier_mirana_18", 2, "mirana/18", {}},
+				{"modifier_woda_talent_int4", "#woda_talent_int4", 1, "int4", {"modifier_woda_talent_kaya",1}}
+			},
+			[5] = {
+				{"modifier_woda_talent_spellprism", "#woda_talent_spellprism", 3, "spellprism", {}},
+				{"modifier_mirana_19","#modifier_mirana_19", 3, "mirana/19", {}},
+				{"empty_10"},
+				{"empty_12"},
+				{"modifier_woda_talent_int5", "#woda_talent_int5", 3, "int5", {"modifier_woda_talent_int4",1}}
+			},
+			[6] = {
+				{"modifier_woda_talent_timeless", "#woda_talent_timeless", 2, "timeless", {}},
+				{"modifier_woda_talent_regenmp2", "#woda_talent_regenmp2", 3, "regenmp2", {}},
+				{"modifier_mirana_20","#modifier_mirana_20", 1, "mirana/20", {}},
+				{"empty_14"},
+				{"empty_16"}
+			},
+			[7] = {
+				{"empty_17"},
+				{"empty_18"},
+				{"modifier_mirana_21","#modifier_mirana_21", 1, "mirana/21", {}},
+				{"empty_20"},
+				{"empty_21"}
+			}
+		}
+	},
+	["npc_dota_hero_life_stealer"] = {
+		[1] = {
+			[1] = {
+				{"modifier_woda_talent_hp1", "#woda_talent_hp1", 3, "hp1", {}},
+				{"modifier_woda_talent_regenhp1", "#woda_talent_regenhp1", 2, "regenhp1", {}},
+				{"modifier_woda_talent_attack1", "#woda_talent_attack1", 3, "attack1", {}},
+				{"modifier_life_stealer_1","#modifier_life_stealer_1", 2, "life_stealer/1", {}},
+				{"modifier_woda_talent_str3", "#woda_talent_str3", 2, "str3", {}}
+			},
+			[2] = {
+				{"empty_2"},
+				{"empty_3"},
+				{"modifier_life_stealer_2","#modifier_life_stealer_2", 2, "life_stealer/2", {}},
+				{"modifier_woda_talent_cloak", "#woda_talent_cloak", 2, "cloak", {}},
+				{"modifier_woda_talent_str6", "#woda_talent_str6", 1, "str6", {"modifier_woda_talent_str3",2}}
+			},
+			[3] = {
+				{"empty_6"},
+				{"modifier_woda_talent_quickhp", "#woda_talent_quickhp", 2, "quickhp", {}},
+				{"empty_7"},
+				{"modifier_life_stealer_3","#modifier_life_stealer_3", 1, "life_stealer/3", {}},
+				{"modifier_woda_talent_sasha", "#woda_talent_sasha", 1, "sasha", {"modifier_woda_talent_str6",1}}
+			},
+			[4] = {
+				{"modifier_woda_talent_hp2", "#woda_talent_hp2", 3, "hp2", {"modifier_woda_talent_hp1",3}},
+				{"empty_8"},
+				{"modifier_life_stealer_4","#modifier_life_stealer_4", 2, "life_stealer/4", {"modifier_life_stealer_2",2}},
+				{"modifier_woda_talent_octar", "#woda_talent_octar", 2, "octar", {}},
+				{"modifier_woda_talent_str4", "#woda_talent_str4", 1, "str4", {"modifier_woda_talent_sasha",1}}
+			},
+			[5] = {
+				{"modifier_woda_talent_armor2", "#woda_talent_armor2", 3, "armor2", {}},
+				{"empty_10"},
+				{"empty_11"},
+				{"modifier_life_stealer_5","#modifier_life_stealer_5", 3, "life_stealer/5", {}},
+				{"modifier_woda_talent_str5", "#woda_talent_str5", 3, "str5", {"modifier_woda_talent_str4",1}}
+			},
+			[6] = {
+				{"modifier_woda_talent_sliver", "#woda_talent_sliver", 2, "sliver", {}},
+				{"modifier_woda_talent_regenhp2", "#woda_talent_regenhp2", 3, "regenhp2", {}},
+				{"modifier_life_stealer_6","#modifier_life_stealer_6", 3, "life_stealer/6", {"modifier_life_stealer_4",2}},
+				{"empty_15"},
+				{"empty_16"}
+			},
+			[7] = {
+				{"empty_17"},
+				{"empty_18"},
+				{"modifier_life_stealer_7","#modifier_life_stealer_7", 1, "life_stealer/7", {}},
+				{"empty_20"},
+				{"empty_21"}
+			}
+		},
+		[2] = {
+			[1] = {
+				{"modifier_woda_talent_armor1", "#woda_talent_armor1", 3, "armor1", {}},
+				{"modifier_woda_talent_speed1", "#woda_talent_speed1", 2, "speed1", {}},
+				{"modifier_woda_talent_attackspeed1", "#woda_talent_attackspeed1", 3, "attackspeed1", {}},
+				{"modifier_life_stealer_8","#modifier_life_stealer_8", 2, "life_stealer/8", {}},
+				{"modifier_woda_talent_agi3", "#woda_talent_agi3", 2, "agi3", {}}
+			},
+			[2] = {
+				{"empty_2"},
+				{"empty_3"},
+				{"modifier_life_stealer_9","#modifier_life_stealer_9", 2, "life_stealer/9", {}},
+				{"modifier_woda_talent_miss1", "#woda_talent_miss1", 2, "miss1", {}},
+				{"modifier_woda_talent_agi6", "#woda_talent_agi6", 1, "agi6", {"modifier_woda_talent_agi3",2}}
+			},
+			[3] = {
+				{"modifier_life_stealer_10","#modifier_life_stealer_10", 3, "life_stealer/10", {}},
+				{"empty_7"},
+				{"empty_8"},
+				{"modifier_woda_talent_mask1", "#woda_talent_mask1", 2, "mask1", {}},
+				{"modifier_woda_talent_yasha", "#woda_talent_yasha", 1, "yasha", {"modifier_woda_talent_agi6",1}}
+			},
+			[4] = {
+				{"empty_9"},
+				{"modifier_woda_talent_speed2", "#woda_talent_speed2", 3, "speed2", {"modifier_woda_talent_speed1",2}},
+				{"modifier_woda_talent_grovebow", "#woda_talent_grovebow", 2, "grovebow", {}},
+				{"modifier_life_stealer_11","#modifier_life_stealer_11", 2, "life_stealer/11", {}},			
+				{"modifier_woda_talent_agi4", "#woda_talent_agi4", 1, "agi4", {"modifier_woda_talent_yasha",1}}
+			},
+			[5] = {
+				{"modifier_woda_talent_attack2", "#woda_talent_attack2", 3, "attack2", {}},
+				{"empty_11"},
+				{"modifier_life_stealer_12","#modifier_life_stealer_12", 2, "life_stealer/12", {}},
+				{"empty_13"},
+				{"modifier_woda_talent_agi5", "#woda_talent_agi5", 3, "agi5", {"modifier_woda_talent_agi4",1}}
+			},
+			[6] = {
+				{"modifier_woda_talent_miss2", "#woda_talent_miss2", 2, "miss2", {}},
+				{"modifier_life_stealer_13","#modifier_life_stealer_13", 2, "life_stealer/13", {}},
+				{"modifier_woda_talent_attackspeed2", "#woda_talent_attackspeed2", 3, "attackspeed2", {}},
+				{"empty_15"},
+				{"empty_13"}
+			},
+			[7] = {
+				{"empty_17"},
+				{"empty_18"},
+				{"modifier_life_stealer_14","#modifier_life_stealer_14", 1, "life_stealer/14", {}},
+				{"empty_20"},
+				{"empty_21"}
+			}
+		},
+		[3] = {
+			[1] = {
+				{"modifier_woda_talent_mp1", "#woda_talent_mp1", 3, "mp1", {}},
+				{"modifier_woda_talent_regenmp1", "#woda_talent_regenmp1", 2, "regenmp1", {}},
+				{"modifier_woda_talent_spell", "#woda_talent_spell", 3, "spell", {}},
+				{"modifier_life_stealer_15","#modifier_life_stealer_15", 3, "life_stealer/15", {}},
+				{"modifier_woda_talent_int3", "#woda_talent_int3", 2, "int3", {}}
+			},
+			[2] = {
+				{"empty_2"},
+				{"modifier_life_stealer_16","#modifier_life_stealer_16", 2, "life_stealer/16", {}},
+				{"empty_4"},
+				{"modifier_woda_talent_blood", "#woda_talent_blood", 2, "blood", {}},
+				{"modifier_woda_talent_int6", "#woda_talent_int6", 1, "int6", {"modifier_woda_talent_int3",2}}
+			},
+			[3] = {
+				{"empty_6"},
+				{"empty_7"},
+				{"modifier_life_stealer_17","#modifier_life_stealer_17", 3, "life_stealer/17", {}},
+				{"modifier_woda_talent_mask2", "#woda_talent_mask2", 2, "mask2", {}},
+				{"modifier_woda_talent_kaya", "#woda_talent_kaya", 1, "kaya", {"modifier_woda_talent_int6",1}}
+			},
+			[4] = {
+				{"modifier_woda_talent_mp2", "#woda_talent_mp2", 3, "mp2", {"modifier_woda_talent_mp1",3}},
+				{"modifier_woda_talent_fairy", "#woda_talent_fairy", 2, "fairy", {}},
+				{"empty_9"},
+				{"modifier_life_stealer_18","#modifier_life_stealer_18", 2, "life_stealer/18", {}},
+				{"modifier_woda_talent_int4", "#woda_talent_int4", 1, "int4", {"modifier_woda_talent_kaya",1}}
+			},
+			[5] = {
+				{"modifier_woda_talent_spellprism", "#woda_talent_spellprism", 3, "spellprism", {}},
+				{"modifier_life_stealer_19","#modifier_life_stealer_19", 2, "life_stealer/19", {}},
+				{"empty_10"},
+				{"empty_12"},
+				{"modifier_woda_talent_int5", "#woda_talent_int5", 3, "int5", {"modifier_woda_talent_int4",1}}
+			},
+			[6] = {
+				{"modifier_woda_talent_timeless", "#woda_talent_timeless", 2, "timeless", {}},
+				{"modifier_woda_talent_regenmp2", "#woda_talent_regenmp2", 3, "regenmp2", {}},
+				{"modifier_life_stealer_20","#modifier_life_stealer_20", 1, "life_stealer/20", {}},
+				{"empty_14"},
+				{"empty_16"}
+			},
+			[7] = {
+				{"empty_17"},
+				{"empty_18"},
+				{"modifier_life_stealer_21","#modifier_life_stealer_21", 1, "life_stealer/21", {}},
+				{"empty_20"},
+				{"empty_21"}
+			}
+		}
+	},
+	["npc_dota_hero_templar_assassin"] = {
+		[1] = {
+			[1] = {
+				{"modifier_woda_talent_hp1", "#woda_talent_hp1", 3, "hp1", {}},
+				{"modifier_woda_talent_regenhp1", "#woda_talent_regenhp1", 2, "regenhp1", {}},
+				{"modifier_templar_assassin_1","#modifier_templar_assassin_1", 1, "templar_assassin/1", {}},
+				{"modifier_woda_talent_attack1", "#woda_talent_attack1", 3, "attack1", {}},
+				{"modifier_woda_talent_str3", "#woda_talent_str3", 2, "str3", {}}
+			},
+			[2] = {
+				{"empty_1"},
+				{"empty_2"},
+				{"modifier_templar_assassin_2","#modifier_templar_assassin_2", 2, "templar_assassin/2", {"modifier_templar_assassin_1",1}},
+				{"modifier_woda_talent_cloak", "#woda_talent_cloak", 2, "cloak", {}},
+				{"modifier_woda_talent_str6", "#woda_talent_str6", 1, "str6", {"modifier_woda_talent_str3",2}}
+			},
+			[3] = {
+				{"empty_6"},
+				{"modifier_woda_talent_quickhp", "#woda_talent_quickhp", 2, "quickhp", {}},
+				{"empty_7"},
+				{"modifier_templar_assassin_3","#modifier_templar_assassin_3", 3, "templar_assassin/3", {}},
+				{"modifier_woda_talent_sasha", "#woda_talent_sasha", 1, "sasha", {"modifier_woda_talent_str6",1}}
+			},
+			[4] = {
+				{"modifier_woda_talent_hp2", "#woda_talent_hp2", 3, "hp2", {"modifier_woda_talent_hp1",3}},
+				{"modifier_templar_assassin_4","#modifier_templar_assassin_4", 3, "templar_assassin/4", {}},
+				{"empty_8"},
+				{"modifier_woda_talent_octar", "#woda_talent_octar", 2, "octar", {}},
+				{"modifier_woda_talent_str4", "#woda_talent_str4", 1, "str4", {"modifier_woda_talent_sasha",1}}
+			},
+			[5] = {
+				{"modifier_woda_talent_armor2", "#woda_talent_armor2", 3, "armor2", {}},
+				{"modifier_templar_assassin_5","#modifier_templar_assassin_5", 3, "templar_assassin/5", {}},
+				{"empty_10"},
+				{"empty_11"},
+				{"modifier_woda_talent_str5", "#woda_talent_str5", 3, "str5", {"modifier_woda_talent_str4",1}}
+			},
+			[6] = {
+				{"modifier_woda_talent_sliver", "#woda_talent_sliver", 2, "sliver", {}},
+				{"modifier_woda_talent_regenhp2", "#woda_talent_regenhp2", 3, "regenhp2", {}},
+				{"modifier_templar_assassin_6","#modifier_templar_assassin_6", 1, "templar_assassin/6", {"modifier_templar_assassin_2",2}},
+				{"empty_15"},
+				{"empty_16"}
+			},
+			[7] = {
+				{"empty_17"},
+				{"empty_18"},
+				{"modifier_templar_assassin_7","#modifier_templar_assassin_7", 1, "templar_assassin/7", {}},
+				{"empty_20"},
+				{"empty_21"}
+			}
+		},
+		[2] = {
+			[1] = {
+				{"modifier_woda_talent_armor1", "#woda_talent_armor1", 3, "armor1", {}},
+				{"modifier_woda_talent_speed1", "#woda_talent_speed1", 2, "speed1", {}},
+				{"modifier_templar_assassin_8","#modifier_templar_assassin_8", 2, "templar_assassin/8", {}},
+				{"modifier_woda_talent_attackspeed1", "#woda_talent_attackspeed1", 3, "attackspeed1", {}},
+				{"modifier_woda_talent_agi3", "#woda_talent_agi3", 2, "agi3", {}}
+			},
+			[2] = {
+				{"empty_2"},
+				{"empty_3"},
+				{"modifier_templar_assassin_9","#modifier_templar_assassin_9", 1, "templar_assassin/9", {"modifier_templar_assassin_8",2}},
+				{"modifier_woda_talent_miss1", "#woda_talent_miss1", 2, "miss1", {}},
+				{"modifier_woda_talent_agi6", "#woda_talent_agi6", 1, "agi6", {"modifier_woda_talent_agi3",2}}
+			},
+			[3] = {
+				{"empty_6"},
+				{"empty_7"},
+				{"modifier_templar_assassin_10","#modifier_templar_assassin_10", 3, "templar_assassin/10", {"modifier_templar_assassin_9",1}},
+				{"modifier_woda_talent_mask1", "#woda_talent_mask1", 2, "mask1", {}},
+				{"modifier_woda_talent_yasha", "#woda_talent_yasha", 1, "yasha", {"modifier_woda_talent_agi6",1}}
+			},
+			[4] = {
+				{"modifier_templar_assassin_11","#modifier_templar_assassin_11", 3, "templar_assassin/11", {}},
+				{"modifier_woda_talent_speed2", "#woda_talent_speed2", 3, "speed2", {"modifier_woda_talent_speed1",2}},
+				{"empty_10"},
+				{"modifier_woda_talent_grovebow", "#woda_talent_grovebow", 2, "grovebow", {}},			
+				{"modifier_woda_talent_agi4", "#woda_talent_agi4", 1, "agi4", {"modifier_woda_talent_yasha",1}}
+			},
+			[5] = {
+				{"modifier_woda_talent_attack2", "#woda_talent_attack2", 3, "attack2", {}},
+				{"empty_11"},
+				{"modifier_templar_assassin_12","#modifier_templar_assassin_12", 1, "templar_assassin/12", {"modifier_templar_assassin_10",3}},
+				{"empty_13"},
+				{"modifier_woda_talent_agi5", "#woda_talent_agi5", 3, "agi5", {"modifier_woda_talent_agi4",1}}
+			},
+			[6] = {
+				{"modifier_woda_talent_miss2", "#woda_talent_miss2", 2, "miss2", {}},
+				{"empty_14"},
+				{"modifier_templar_assassin_13","#modifier_templar_assassin_13", 3, "templar_assassin/13", {"modifier_templar_assassin_12",1}},
+				{"empty_15"},
+				{"empty_13"}
+			},
+			[7] = {
+				{"empty_17"},
+				{"empty_18"},
+				{"modifier_templar_assassin_14","#modifier_templar_assassin_14", 1, "templar_assassin/14", {}},
+				{"empty_20"},
+				{"empty_21"}
+			}
+		},
+		[3] = {
+			[1] = {
+				{"modifier_woda_talent_mp1", "#woda_talent_mp1", 3, "mp1", {}},
+				{"modifier_woda_talent_regenmp1", "#woda_talent_regenmp1", 2, "regenmp1", {}},
+				{"modifier_woda_talent_spell", "#woda_talent_spell", 3, "spell", {}},
+				{"modifier_templar_assassin_15","#modifier_templar_assassin_15", 3, "templar_assassin/15", {}},
+				{"modifier_woda_talent_int3", "#woda_talent_int3", 2, "int3", {}}
+			},
+			[2] = {
+				{"empty_2"},
+				{"modifier_templar_assassin_16","#modifier_templar_assassin_16", 2, "templar_assassin/16", {}},
+				{"empty_4"},
+				{"modifier_woda_talent_blood", "#woda_talent_blood", 2, "blood", {}},
+				{"modifier_woda_talent_int6", "#woda_talent_int6", 1, "int6", {"modifier_woda_talent_int3",2}}
+			},
+			[3] = {
+				{"empty_6"},
+				{"empty_7"},
+				{"modifier_templar_assassin_17","#modifier_templar_assassin_17", 2, "templar_assassin/17", {}},
+				{"modifier_woda_talent_mask2", "#woda_talent_mask2", 2, "mask2", {}},
+				{"modifier_woda_talent_kaya", "#woda_talent_kaya", 1, "kaya", {"modifier_woda_talent_int6",1}}
+			},
+			[4] = {
+				{"modifier_woda_talent_mp2", "#woda_talent_mp2", 3, "mp2", {"modifier_woda_talent_mp1",3}},
+				{"modifier_woda_talent_fairy", "#woda_talent_fairy", 2, "fairy", {}},
+				{"empty_9"},
+				{"modifier_templar_assassin_18","#modifier_templar_assassin_18", 2, "templar_assassin/18", {}},
+				{"modifier_woda_talent_int4", "#woda_talent_int4", 1, "int4", {"modifier_woda_talent_kaya",1}}
+			},
+			[5] = {
+				{"modifier_woda_talent_spellprism", "#woda_talent_spellprism", 3, "spellprism", {}},
+				{"empty_10"},
+				{"modifier_templar_assassin_19","#modifier_templar_assassin_19", 3, "templar_assassin/19", {}},
+				{"empty_12"},
+				{"modifier_woda_talent_int5", "#woda_talent_int5", 3, "int5", {"modifier_woda_talent_int4",1}}
+			},
+			[6] = {
+				{"modifier_woda_talent_timeless", "#woda_talent_timeless", 2, "timeless", {}},
+				{"modifier_woda_talent_regenmp2", "#woda_talent_regenmp2", 3, "regenmp2", {}},
+				{"empty_14"},
+				{"empty_15"},
+				{"modifier_templar_assassin_20","#modifier_templar_assassin_20", 1, "templar_assassin/20", {}}
+			},
+			[7] = {
+				{"empty_17"},
+				{"empty_18"},
+				{"modifier_templar_assassin_21","#modifier_templar_assassin_21", 1, "templar_assassin/21", {}},
 				{"empty_20"},
 				{"empty_21"}
 			}

@@ -2,6 +2,266 @@
   "hero": "spirit_breaker",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "spirit_breaker_charge_of_darkness_custom",
+          "name": "Charge of Darkness",
+          "image": "spirit_breaker_charge_of_darkness.webp",
+          "ability_notes": [
+            {
+              "parameter": "bash_radius",
+              "note": "Радіус оглушення зменшено з 300 до 275"
+            }
+          ]
+        },
+        {
+          "ability_id": "spirit_breaker_bulldoze_custom",
+          "name": "Bulldoze",
+          "image": "spirit_breaker_bulldoze.webp",
+          "ability_notes": [
+            {
+              "parameter": "duration",
+              "note": "Тривалість зменшено з 8 до 7 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "spirit_breaker_greater_bash_custom",
+          "name": "Greater Bash",
+          "image": "spirit_breaker_greater_bash.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage",
+              "note": "Множник шкоди за швидкість зменшено з 25%/30%/35%/40% до 24%/28%/32%/36%"
+            }
+          ]
+        },
+        {
+          "ability_id": "spirit_breaker_astral_charge",
+          "name": "Astral Charge",
+          "image": "spellicons_spirit_breaker_10.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку зменшено з 24 до 20 секунд"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_spirit_breaker_10",
+            "text": "Нова Активна Здібність: Astral Charge\n\nВідправляє астральну копію на ворога, ігноруючи перешкоди на своєму шляху. Greater Bash спрацює на цілі розбігу та всіх ворогах, яких вона зачепить. Якщо ціль помре раніше, ніж копія добіжить до неї, новою ціллю стане найближчий ворог.\n\nДод. Швидкість під час Розбігу: 400\nТривалість Оглушення: 1.8 сек.\nПерезарядка: 20 сек."
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_spirit_breaker_2",
+            "image": "spirit_breaker_2.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер не можна вивчити разом із «Талант 1», «Талант 6» та «Талант 7» з гілки Спритності"
+              },
+              {
+                "note": "Тепер прибирає Charge of Darkness"
+              },
+              {
+                "note": "Магічну шкоду за секунду збільшено з 20 до 25"
+              },
+              {
+                "note": "Радіус збільшено з 300 до 320"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Прибирає Charge of Darkness. </font></b>\n\nBulldoze завдає Магічної Шкоди щосекунди ворогам поруч із вами: 25 + 100%/150% від Відновлення Здоров’я\n\nРадіус: 320"
+          },
+          {
+            "talent_id": "modifier_spirit_breaker_5",
+            "image": "spirit_breaker_5.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Тепер потребує прокачування «Талант 2»"
+              },
+              {
+                "note": "«Застосування Bulldoze накладає на героя щит, що поглинає будь-яку шкоду: 150/300/450» замінено на «Збільшення Швидкості Пересування Bulldoze: 6%/12%. Збільшення Опору Ефектам Bulldoze: 6%/12%»"
+              }
+            ],
+            "talent_text": "Збільшення Швидкості Пересування Bulldoze: 6%/12%\n\nЗбільшення Опору Ефектам Bulldoze: 6%/12%"
+          },
+          {
+            "talent_id": "modifier_spirit_breaker_4",
+            "image": "spirit_breaker_4.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Тепер потребує прокачування «Талант 3»"
+              },
+              {
+                "note": "«Прибирає Charge of Darkness. Збільшення Швидкості Пересування Bulldoze: 7%/14%. Збільшення Опір Ефектам Bulldoze: 7%/14%» замінено на «Bulldoze зменшує Спротив до Магії ворогів: 5%/10%/15%»"
+              }
+            ],
+            "talent_text": "Bulldoze зменшує Спротив до Магії ворогів: 5%/10%/15%"
+          },
+          {
+            "talent_id": "modifier_spirit_breaker_3",
+            "image": "spirit_breaker_3.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер не можна вивчити разом із «Талант 1» з гілки Спритності"
+              }
+            ],
+            "talent_text": "Зменшення Часу Перезаряджання Bulldoze: 3/6/9 сек."
+          },
+          {
+            "talent_id": "modifier_spirit_breaker_7",
+            "image": "spirit_breaker_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "«Bulldoze неможливо розвіяти» замінено на «Відновлення Здоров'я та Мани: 25»"
+              }
+            ],
+            "talent_text": "Відновлення Здоров'я та Мани: 25"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_spirit_breaker_8",
+            "image": "spirit_breaker_8.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер не можна вивчити разом із «Талант 2» та «Талант 5» з гілки Сили"
+              },
+              {
+                "note": "Тепер прибирає Bulldoze"
+              },
+              {
+                "note": "Кількість ударів Greater Bash для викривлення простору змінено з 30/15 на 20",
+                "parameter": "talent"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Прибирає Bulldoze. </font></b>\n\nКожен 20 удар Greater Bash викривляє простір і розкриває найближчого до вас ворожого героя на 5 сек.\n\nGreater Bash додатково спрацьовує навколо мети у Радіусі: 300"
+          },
+          {
+            "talent_id": "modifier_spirit_breaker_13",
+            "image": "spirit_breaker_13.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Тепер потребує прокачування «Талант 1»"
+              },
+              {
+                "note": "«Базовий час атаки: 1,8/1,75/1,7. Збільшення тривалості оглушення Greater Bash: 0,1/0,2/0,3 с» замінено на «Greater Bash можна активувати. Створює Світильник Часу, який герой може атакувати з +350 Швидкістю Атаки. Кожна атака по світильнику відновлює 3% від Максимального Здоров’я та збільшує Швидкість Атаки на 4/6. Тривалість додаткової Швидкості Атаки: 10 сек. Тривалість Світильника: 20 сек. Перезарядка: 20 сек»"
+              }
+            ],
+            "talent_text": "Greater Bash можна активувати.\n\nСтворює Світильник Часу, який герой може атакувати з +350 Швидкістю Атаки. Кожна атака по світильнику відновлює 3% від Максимального Здоров’я та збільшує Швидкість Атаки на 4/6.\n\nТривалість додаткової Швидкості Атаки: 10 сек.\nТривалість Світильника: 20 сек.\nПерезарядка: 20 сек."
+          },
+          {
+            "talent_id": "modifier_spirit_breaker_12",
+            "image": "spirit_breaker_12.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Тепер потребує прокачування «Талант 2»"
+              },
+              {
+                "note": "Тепер дає 10%/15%/20% до швидкості пересування та 10%/15%/20% до опору ефектам"
+              },
+              {
+                "note": "Більше не накопичує заряди швидкості пересування під час стояння на місці"
+              }
+            ],
+            "talent_text": "Швидкість Руху: 10%/15%/20%\n\nОпір Ефектам: 10%/15%/20%"
+          },
+          {
+            "talent_id": "modifier_spirit_breaker_9",
+            "image": "spirit_breaker_9.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Прибирає Nether Strike. Greater Bash можна активувати. Створює Світильник Часу, який герой може атакувати з +350 Швидкістю Атаки. Кожна атака по світильнику відновлює 3% від Максимального Здоров’я та збільшує Швидкість Атаки на 4/6. Тривалість додаткової Швидкості Атаки: 10 сек. Тривалість Світильника: 20 сек. Перезарядка: 20 сек» замінено на «Базовий час атаки: 1,8/1,7/1,6. Збільшення тривалості оглушення Greater Bash: 0,1/0,2/0,3 с»"
+              }
+            ],
+            "talent_text": "Базовий час атаки: 1.8/1.7/1.6\n\nЗбільшення тривалості оглушення Greater Bash: 0.1/0.2/0.3 с."
+          },
+          {
+            "talent_id": "modifier_spirit_breaker_20",
+            "image": "spirit_breaker_20.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер не можна вивчити разом із «Талант 2» з гілки Сили"
+              }
+            ],
+            "talent_text": "Захищає власника від дії негативних ефектів під час розгону Charge of Darkness.\n\nЗдоров’я: 300"
+          },
+          {
+            "talent_id": "modifier_spirit_breaker_11",
+            "image": "spirit_breaker_11.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер не можна вивчити разом із «Талант 2» з гілки Сили"
+              }
+            ],
+            "talent_text": "Прискорення Charge of Darkness діє ще 3 секунди після закінчення розбігу."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_spirit_breaker_15",
+            "image": "spirit_breaker_15.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Магічну шкоду Charge of Darkness та Astral Charge збільшено з 50 + 8%/12%/16% до 50 + 10%/15%/20% від поточної мани"
+              }
+            ],
+            "talent_text": "Charge of Darkness та Astral Charge завдають Магічної Шкоди всім противникам на своєму шляху: 50 + 10%/15%/20% від Поточної Мани"
+          },
+          {
+            "talent_id": "modifier_spirit_breaker_19",
+            "image": "spirit_breaker_19.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "«Ухилення: 7%/14%. Мана: 200/400» замінено на «Зменшення затримки перед застосуванням здібностей: 10%/20%/30%. Зменшення перезарядки Nether Strike: 4/6/8 сек»"
+              }
+            ],
+            "talent_text": "Зменшення затримки перед застосуванням здібностей: 10%/20%/30%\n\nЗменшення Часу Перезаряджання Nether Strike: 4/6/8 сек."
+          },
+          {
+            "talent_id": "modifier_spirit_breaker_16",
+            "image": "spirit_breaker_16.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Зменшення затримки перед застосуванням здібностей: 10%/20%/30%. Зменшення перезарядки Nether Strike: 4/6/8 сек» замінено на «Ухилення: 5%/10%. Мана: 250/500»"
+              }
+            ],
+            "talent_text": "Ухилення: 5%/10%\n\nМана: 250/500"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01",
       "patch_number": "2.01",
       "patch_name": "2.01",

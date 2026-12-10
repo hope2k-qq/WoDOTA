@@ -2,6 +2,209 @@
   "hero": "crystal_maiden",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "crystal_maiden_freezing_field_custom",
+          "name": "Freezing Field",
+          "image": "crystal_maiden_freezing_field.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку збільшено зі 100/95/90 до 110/100/90 секунд"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Витрати мани збільшено з 200/400/600 до 250/425/600"
+            },
+            {
+              "parameter": "damage",
+              "note": "Шкоду від вибуху збільшено зі 110/180/250 до 130/190/250"
+            }
+          ]
+        },
+        {
+          "ability_id": "crystal_maiden_easy_freezy",
+          "name": "Easy Freezy",
+          "image": "pages/patches/standard_ability.webp",
+          "description": [
+            "У вказаній області відбувається 5 крижаних вибухів, що сповільнюють ворогів і завдають магічної шкоди. Радіус: 320. Сповільнення пересування: -40%. Сповільнення атаки: -80 / -120. Шкода: 120/180. Тривалість: 5. Перезарядка: 20. Дальність застосування: 700. Витрати мани: 120."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Нова здібність від таланту, Активна."
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_crystal_maiden_17",
+            "text": "<b><font color='#ff0000'> Прибирає Freezing Field. </font></b>\n\nНова активна здібність: Easy Freezy\n\nУ вказаній області відбувається 5 крижаних вибухів, що сповільнюють ворогів і завдають магічної шкоди.\n\nРадіус: 320\nСповільнення Пересування: 40%\nСповільнення Атаки: 80/120\nШкода: 120/180\nТривалість: 5 сек.\nВитрати мани: 120\nПерезарядка: 20 сек."
+          }
+        },
+        {
+          "ability_id": "crystal_maiden_mass_frostbite",
+          "name": "Crystal Clone",
+          "image": "spellicons_crystal_maiden_14.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку зменшено з 15 до 14 секунд"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Витрати мани зменшено з 150 до 100"
+            },
+            {
+              "parameter": "radius",
+              "note": "Радіус зменшено з 450 до 425"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_crystal_maiden_14",
+            "text": "Нова активна здібність: Crystal Clone\n\nГерой відскакує у вибраному напрямку, ухиляючись від снарядів, і залишає кристального клона. Коли час існування клона закінчується або його знищують, на всіх ворогів у радіусі 425 накладається Frostbite. Інші здібності героя також можуть завдавати шкоди клону.\n\nДальність: 275\nПерезарядка: 14 сек.\nВитрати мани: 100\nТривалість клона: 5 сек.\nЗдоров'я клона: 150"
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_crystal_maiden_6",
+            "image": "crystal_maiden_6.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Відновлення здоров'я від застосування Crystal Nova збільшено з 10/15/20 до 10/20/30"
+              },
+              {
+                "note": "Тривалість зменшено з 5 до 4 секунд"
+              }
+            ],
+            "talent_text": "Застосування Crystal Nova збільшує відновлення здоров'я: 10/20/30\n\nТривалість: 4 сек."
+          },
+          {
+            "talent_id": "modifier_crystal_maiden_5",
+            "image": "crystal_maiden_5.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Тривалість зменшено з 5 до 4 секунд"
+              }
+            ],
+            "talent_text": "Crystal Nova зменшує поповнення здоров'я ворогів: 10%/20%/30%\n\nТривалість: 4 сек."
+          },
+          {
+            "talent_id": "modifier_crystal_maiden_7",
+            "image": "crystal_maiden_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер не можна вивчити, якщо вже вивчено «Талант 5» з гілки Спритності"
+              },
+              {
+                "note": "Витрату здоров'я під час підтримання Freezing Field зменшено з 12% до 11% від максимального здоров'я за секунду"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Прибирає Arcane Aura. </font></b>\n\nFreezing Field стає перемикальною здібністю. Її більше не можна перервати. Не витрачає Манy. Дозволяє рухатися, атакувати та застосовувати заклинання під час дії.\n\nПідтримка здібності віднімає 11% від Максимального Здоров’я у вигляді Магічної Шкоди щосекунди."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_crystal_maiden_11",
+            "image": "crystal_maiden_11.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Збільшення шкоди Frostbite за секунду змінено з 40%/60%/80% на 45%/90% від спритності"
+              }
+            ],
+            "talent_text": "Збільшує шкоду Frostbite за секунду: 45%/90% від спритності"
+          },
+          {
+            "talent_id": "modifier_crystal_maiden_13",
+            "image": "crystal_maiden_13.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Тепер прибирає Freezing Field та Easy Freezy"
+              },
+              {
+                "note": "Швидкість атаки збільшено з 50/100/150 до 90/135/180"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Прибирає Freezing Field та Easy Freezy. </font></b>\n\nШвидкість Атаки: 90/135/180"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_crystal_maiden_16",
+            "image": "crystal_maiden_16.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Відновлення здоров'я та мани збільшено з 3/6 до 4/8"
+              }
+            ],
+            "talent_text": "Відновлення здоров'я та мани: 4/8"
+          },
+          {
+            "talent_id": "modifier_crystal_maiden_17",
+            "image": "crystal_maiden_17.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер не можна вивчити, якщо вже вивчено «Талант 5» з гілки Спритності"
+              },
+              {
+                "note": "«Посилення відновлення мани Arcane Aura: 10%/20%. Відновлення здоров'я: 15%/30% від відновлення мани» замінено на «Прибирає Freezing Field. Нова активна здібність: Easy Freezy. У вказаній області відбувається 5 крижаних вибухів, що сповільнюють ворогів і завдають магічної шкоди. Радіус: 320. Сповільнення Пересування: 40%. Сповільнення Атаки: 80/120. Шкода: 120/180. Тривалість: 5 сек. Витрати мани: 120. Перезарядка: 20 сек»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Прибирає Freezing Field. </font></b>\n\nНова активна здібність: Easy Freezy\n\nУ вказаній області відбувається 5 крижаних вибухів, що сповільнюють ворогів і завдають магічної шкоди.\n\nРадіус: 320\nСповільнення Пересування: 40%\nСповільнення Атаки: 80/120\nШкода: 120/180\nТривалість: 5 сек.\nВитрати мани: 120\nПерезарядка: 20 сек."
+          },
+          {
+            "talent_id": "modifier_crystal_maiden_19",
+            "image": "crystal_maiden_19.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Тепер також збільшує витрати та втрату мани на 10%/15%/20%"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Збільшення Витрати та Втрати Мани: 10%/15%/20% </font></b>\n\nGlacial Guard поглинає всю шкоду.\n\nЗбільшує бар'єр Glacial Guard залежно від витраченої мани: 5%/10%/15%"
+          },
+          {
+            "talent_id": "modifier_crystal_maiden_18",
+            "image": "crystal_maiden_18.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Тепер діє й на супротивників під ефектом Easy Freezy"
+              }
+            ],
+            "talent_text": "Противники, що знаходяться під ефектом Freezing Field або Easy Freezy 2 сек., отримують Frostbite"
+          },
+          {
+            "talent_id": "modifier_crystal_maiden_12",
+            "image": "crystal_maiden_12.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Збільшує Тривалість Frostbite: 0,5 сек. Додаткова Дальність Заклять: 100» замінено на «Зменшення Затримки перед Застосуванням Здібностей: 15%/30%. Додаткова Дальність Заклять: 50/100»"
+              }
+            ],
+            "talent_text": "Зменшення Затримки перед Застосуванням Здібностей: 15%/30%\n\nДодаткова Дальність Заклять: 50/100"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01",
       "patch_number": "2.01",
       "patch_name": "2.01",

@@ -2,10 +2,226 @@
   "hero": "marci",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "marci_special_delivery_custom",
+          "name": "Special Delivery",
+          "image": "marci_special_delivery.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена с 245 - 5 за уровень до 200 - 5 за уровень"
+            }
+          ],
+          "innate": true
+        },
+        {
+          "ability_id": "marci_guardian_custom",
+          "name": "Bodyguard",
+          "image": "marci_guardian.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка изменена с 20 на 21/20/19/18 секунд"
+            },
+            {
+              "parameter": "shared_barrier",
+              "note": "Здоровье общего барьера увеличено с 90/160/230/300 до 120/180/240/300"
+            }
+          ]
+        },
+        {
+          "ability_id": "marci_beatiful_illusion_custom",
+          "name": "Beautiful Illusion",
+          "image": "spellicons_marci_beatiful_illusion_custom.webp",
+          "ability_notes": [
+            {
+              "parameter": "illusion_effectiveness",
+              "note": "Действенность предметов у иллюзии составляет 100%"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_marci_15",
+            "text": "<b><font color='#ff0000'> Убирает Unleash. </font></b>\n\nЗдоровье: 100/150/200\n\nНовая Активная Способность: Beautiful Illusion\n\nКрасоты много не бывает! Создаёт иллюзию героя.\n\nМаксимум Иллюзий: 1\nУрон Иллюзии: 50%/75%/100%\nУрон по Иллюзии: 100%\nДейственность Предметов у Иллюзии: 100%\nДлительность: 20 сек.\nВремя Перезарядки: 10 сек.\nЗатраты Маны: 50"
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_marci_1",
+            "image": "marci_1.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "«Увеличение Урона Dispose: 70/140» заменено на «Сила: 5/10»"
+              }
+            ],
+            "talent_text": "Сила: 5/10"
+          },
+          {
+            "talent_id": "modifier_marci_4",
+            "image": "marci_4.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Увеличение восстановления здоровья барьера усилено с 10%/20% до 15%/30%"
+              }
+            ],
+            "talent_text": "Bodyguard работает только на героя.\n\nУвеличение Восстановления Здоровья Барьера: 15%/30%\n\nУвеличение Здоровья Общего Барьера: 100/200"
+          },
+          {
+            "talent_id": "modifier_marci_3",
+            "image": "marci_3.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 1» из ветки Интеллекта"
+              },
+              {
+                "note": "Увеличение длительности Unleash усилено с 4/8 до 6/12 секунд"
+              },
+              {
+                "note": "Больше не даёт 3/6 к восстановлению маны"
+              }
+            ],
+            "talent_text": "Увеличение Длительности Unleash: 6/12 сек."
+          },
+          {
+            "talent_id": "modifier_marci_2",
+            "image": "marci_2.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Сопротивление Эффектам увеличено с 5%/10% до 7,5%/15%"
+              }
+            ],
+            "talent_text": "Скорость Передвижения: 15/30\n\nСопротивление Эффектам: 7.5%/15%"
+          },
+          {
+            "talent_id": "modifier_marci_5",
+            "image": "marci_5.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 1» из ветки Интеллекта"
+              },
+              {
+                "note": "Кража силы у героев изменена с 5 на 3/6/9"
+              },
+              {
+                "note": "Длительность изменена с 5/10/15 на 10 секунд"
+              }
+            ],
+            "talent_text": "Пульсации Unleash воруют Силу у Героев: 3/6/9\n\nДлительность: 10 сек.\n\nУвеличение Урона Пульсации Unleash по Крипам: 50/100/150"
+          },
+          {
+            "talent_id": "modifier_marci_7",
+            "image": "marci_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 1» из ветки Интеллекта"
+              },
+              {
+                "note": "Длительность безмолвия увеличена с 1 до 1,5 секунды"
+              },
+              {
+                "note": "Больше не даёт 20 к силе"
+              }
+            ],
+            "talent_text": "Во время Unleash применение других способностей создаёт пульсацию.\n\nПульсации Unleash накладывают на противников Безмолвие: 1.5 сек.\n\nРаботает сквозь Невосприимчивость к Магии."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_marci_12",
+            "image": "marci_12.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Вместо прироста скорости атаки от уклонения теперь даёт 30/60 к скорости атаки"
+              }
+            ],
+            "talent_text": "Скорость Атаки: 30/60"
+          },
+          {
+            "talent_id": "modifier_marci_11",
+            "image": "marci_11.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Уменьшение перезарядки Rebound усилено с 30%/60% до 35%/70% от уклонения"
+              }
+            ],
+            "talent_text": "Уменьшение Времени Перезарядки Rebound: 35%/70% от Уклонения"
+          },
+          {
+            "talent_id": "modifier_marci_13",
+            "image": "marci_13.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Увеличение длительности оглушения Rebound усилено с 0,2/0,4/0,6 до 0,3/0,6/0,9 секунды"
+              }
+            ],
+            "talent_text": "Увеличение Длительности Оглушения Rebound: 0.3/0.6/0.9 сек."
+          },
+          {
+            "talent_id": "modifier_marci_14",
+            "image": "marci_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Теперь скорость атаки увеличивается на 1 за каждый 1% уклонения"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Unleash не увеличивает Скорость Атаки. </font></b>\n\nUnleash становится Пассивной Способностью.\n\nУбирает задержку между комбинациями Unleash.\n\nУвеличение Скорости Атаки на 1 за каждые 1% Уклонения."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_marci_16",
+            "image": "marci_16.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Теперь также даёт ауру на 50 скорости атаки в радиусе 1200"
+              },
+              {
+                "note": "Радиус увеличен с 500 до 600"
+              }
+            ],
+            "talent_text": "Герой получает Ауру на Скорость Атаки: 50\n\nРадиус: 1200\n\nПрименение Dispose на союзника бросает его в ближайшего противника. В первую очередь в героев.\n\nРадиус: 600 + 20% от Максимальной Маны"
+          },
+          {
+            "talent_id": "modifier_marci_17",
+            "image": "marci_17.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Больше не даёт 15/30/45 к скорости атаки"
+              }
+            ],
+            "talent_text": "Иллюзии Героя при смерти наносят Магический Урон: 10%/15%/20% от Максимальной Маны\n\nРадиус: 400"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.02",
       "patch_number": "2.02",
       "patch_name": "2.02",
-      "patch_timestamp": 1791672602,
+      "patch_timestamp": 1796161468,
       "hero_notes": [],
       "abilities": [],
       "talents": {

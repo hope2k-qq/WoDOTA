@@ -2,6 +2,258 @@
   "hero": "nature's_prophet",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "nature's_prophet_sprout_custom",
+          "name": "Sprout",
+          "image": "nature's_prophet_sprout.webp",
+          "ability_notes": [
+            {
+              "parameter": "sprout_damage",
+              "note": "Damage increased from 70/130/190/250 to 70/140/210/280"
+            }
+          ]
+        },
+        {
+          "ability_id": "nature's_prophet_teleportation_custom",
+          "name": "Teleportation",
+          "image": "nature's_prophet_teleportation.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown increased from 65/50/35/20s to 80/60/40/20s"
+            },
+            {
+              "parameter": "barrier",
+              "note": "No longer grants a 70/130/190/250 barrier for 15s on arrival"
+            }
+          ]
+        },
+        {
+          "ability_id": "nature's_prophet_force_of_nature_custom",
+          "name": "Nature's Call",
+          "image": "nature's_prophet_force_of_nature.webp",
+          "ability_notes": [
+            {
+              "parameter": "treant_armor",
+              "note": "Treants now gain 1/2/3/4 armor"
+            },
+            {
+              "parameter": "treant_bonus_hero_damage",
+              "note": "Treant bonus damage against heroes rescaled from 6/10/14/18 to 5/10/15/20"
+            },
+            {
+              "parameter": "treant_health_tooltip",
+              "note": "Treant health rescaled from 450 to 425/450/475/500"
+            },
+            {
+              "parameter": "treant_dmg_tooltip",
+              "note": "Treant damage rescaled from 16/25/34/43 to 15/25/35/45"
+            }
+          ]
+        },
+        {
+          "ability_id": "nature's_prophet_curse_of_the_forest_custom",
+          "name": "Curse of the Oldgrowth",
+          "image": "spellicons_furion_curse_of_the_forest.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now passively applied by the hero's and treants' attacks instead of being cast on all enemy heroes within 600 range"
+            },
+            {
+              "parameter": "damage_per_second",
+              "note": "The hex from the hero's attacks deals 24 damage per second and slows movement by 10%"
+            },
+            {
+              "parameter": "treant_damage_per_second",
+              "note": "The hex from treants' attacks deals 12 damage per second and slows movement by 5%"
+            },
+            {
+              "parameter": "damage_per_tree",
+              "note": "Damage and slow no longer depend on the number of nearby trees"
+            },
+            {
+              "parameter": "talent_moved",
+              "note": "Hexes from different units stack, repeated attacks from the same unit only refresh the duration"
+            },
+            {
+              "parameter": "duration",
+              "note": "Duration decreased from 7s to 5s"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_nature's_prophet_15",
+            "text": "New Passive Ability: Curse of the Oldgrowth\n\nNature's Prophet and his treants curse enemies they attack, slowing them and dealing damage per second. Curses from different attackers stack. Each attacker's curse has an independent duration that can be refreshed by further attacks from the same unit that applied it.\n\nDamage per Second: 24\nDamage per Second (Treants): 12\nMovement Slow: 10%\nMovement Slow (Treants): 5%\nDuration: 5 seconds"
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_nature's_prophet_1",
+            "image": "nature's_prophet_1.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 3» from the Intelligence branch is already learned"
+              }
+            ],
+            "talent_text": "Nature's Call Treants gain a barrier that absorbs all damage on spawn: 10%/20% of the Treant's Max Health"
+          },
+          {
+            "talent_id": "modifier_nature's_prophet_3",
+            "image": "nature's_prophet_3.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 3» from the Intelligence branch is already learned"
+              }
+            ],
+            "talent_text": "Nature's Call Treants deal Magical Damage around themselves per second: 1%/1.5%/2% of the Treant's Max Health\n\nRadius: 300\nEffects stack."
+          },
+          {
+            "talent_id": "modifier_nature's_prophet_2",
+            "image": "nature's_prophet_2.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 3» from the Intelligence branch is already learned"
+              }
+            ],
+            "talent_text": "Nature's Call Treant Health Increase: 11%/22%/33% of the Hero's Max Health"
+          },
+          {
+            "talent_id": "modifier_nature's_prophet_4",
+            "image": "nature's_prophet_4.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 3» from the Intelligence branch is already learned"
+              }
+            ],
+            "talent_text": "Nature's Call Treants explode on death, dealing Magic Damage: 30%/50% of the Treant's Max Health\n\nRadius: 300"
+          },
+          {
+            "talent_id": "modifier_nature's_prophet_6",
+            "image": "nature's_prophet_6.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 3» from the Intelligence branch is already learned"
+              }
+            ],
+            "talent_text": "Hero Health cannot drop below 1 while at least one Nature's Call Treant is within a 600 radius."
+          },
+          {
+            "talent_id": "modifier_nature's_prophet_5",
+            "image": "nature's_prophet_5.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 3» from the Intelligence branch is already learned"
+              }
+            ],
+            "talent_text": "Nature's Call Treant Movement Speed Increase: 70/140"
+          },
+          {
+            "talent_id": "modifier_nature's_prophet_7",
+            "image": "nature's_prophet_7.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 3» from the Intelligence branch is already learned"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Nature's Call Treant lifetime reduced to 7 sec. </font></b>\n\nNature's Call Cooldown reduced to 7 sec."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_nature's_prophet_8",
+            "image": "nature's_prophet_8.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Instead of increasing barrier health by 60%/100%, Teleportation now grants an all-damage barrier equal to 80%/120% of attack speed"
+              },
+              {
+                "note": "The barrier lasts 6s"
+              }
+            ],
+            "talent_text": "Casting Teleportation grants a barrier that absorbs all damage: 80%/120% of Attack Speed\n\nBarrier Duration: 6 seconds"
+          },
+          {
+            "talent_id": "modifier_nature's_prophet_11",
+            "image": "nature's_prophet_11.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "The bonus now increases base damage per tree instead of attack damage"
+              }
+            ],
+            "talent_text": "Spirit of the Forest Tree Search Radius Increase: 100\n\nSpirit of the Forest Base Damage per Tree Increase: 1%"
+          },
+          {
+            "talent_id": "modifier_nature's_prophet_14",
+            "image": "nature's_prophet_14.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 3» from the Intelligence branch is already learned"
+              },
+              {
+                "note": "Wrath of Nature now makes 1 attack instead of 2"
+              }
+            ],
+            "talent_text": "Wrath of Nature Target Search Radius Increase: 900\n\nWrath of Nature performs 1 attack on affected targets.\n\nCasting Wrath of Nature grants unobstructed vision in a 2700 radius for 6 seconds."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_nature's_prophet_16",
+            "image": "nature's_prophet_16.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Now requires upgrading «Talent 2»"
+              },
+              {
+                "note": "«Health: 100/200/300. Health and Mana Regeneration Increase for allies inside Sprout: 15/30/45» replaced with «Removes Nature's Call and Wrath of Nature. Curse of the Oldgrowth Damage per Second Increase: 10%/20%/30% of Intelligence. Curse of the Oldgrowth Movement Slow Increase: 5%/10%/15%»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Removes Nature's Call and Wrath of Nature. </font></b>\n\nCurse of the Oldgrowth Damage per Second Increase: 10%/20%/30% of Intelligence\n\nCurse of the Oldgrowth Movement Slow Increase: 5%/10%/15%"
+          },
+          {
+            "talent_id": "modifier_nature's_prophet_18",
+            "image": "nature's_prophet_18.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "Now also grants 100/200/300 health"
+              }
+            ],
+            "talent_text": "Casting Sprout grants immunity to negative effects: 1/2/3 seconds\n\nHealth: 100/200/300"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01",
       "patch_number": "2.01",
       "patch_name": "2.01",

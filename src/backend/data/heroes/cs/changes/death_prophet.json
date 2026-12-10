@@ -2,6 +2,179 @@
   "hero": "death_prophet",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "death_prophet_witchcraft_custom",
+          "name": "Witchcraft",
+          "image": "death_prophet_witchcraft.webp",
+          "ability_notes": [
+            {
+              "parameter": "spirits",
+              "note": "Now whenever Death Prophet attacks an enemy, a ghost flies out, hits the enemy for 15% + 1% per level of her attack damage and returns to her, healing for 50% of the damage"
+            },
+            {
+              "parameter": "cooldown_reduction_pct",
+              "note": "No longer provides 0.25% ability cooldown reduction per hero level"
+            }
+          ],
+          "innate": true
+        },
+        {
+          "ability_id": "death_prophet_carrion_swarm_custom",
+          "name": "Crypt Swarm",
+          "image": "death_prophet_carrion_swarm.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown increased from 9/8/7/6s to 10/9/8/7s"
+            }
+          ]
+        },
+        {
+          "ability_id": "death_prophet_silence_custom",
+          "name": "Silence",
+          "image": "death_prophet_silence.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown rescaled from 15/14/13/12s to 17/15/13/11s"
+            }
+          ]
+        },
+        {
+          "ability_id": "death_prophet_spirit_siphon_custom",
+          "name": "Spirit Siphon",
+          "image": "death_prophet_spirit_siphon.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityChargeRestoreTime",
+              "note": "Base charge restore time decreased from 40s to 35s"
+            }
+          ]
+        },
+        {
+          "ability_id": "death_prophet_exorcism_custom",
+          "name": "Exorcism",
+          "image": "death_prophet_exorcism.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown decreased from 150s to 145/135/125s"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_death_prophet_1",
+            "image": "death_prophet_1.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "Strength, Agility and Intelligence increased from 10 to 10/15/20"
+              },
+              {
+                "note": "Total outgoing damage increase changed from 3%/6%/9% to 10% per active curse"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Removes all abilities.</font></b>\n\nStrength, Agility, Intellect: 10/15/20\n\nTotal Damage Increased: 10% per Active Curse"
+          },
+          {
+            "talent_id": "modifier_death_prophet_7",
+            "image": "death_prophet_7.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Strength, Agility and Intelligence with 5 active curses increased from 25 to 30"
+              }
+            ],
+            "talent_text": "If you have 3 Active Curses, then:\nGrants Unobstructed Vision, allows you to walk Through Trees and Increases Movement Speed: 25%\n\nIf you have 5 Active Curses, then:\nStrength, Agility, Intellect: 30"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_death_prophet_11",
+            "image": "death_prophet_11.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "«Every time the hero hits an enemy with an ability, the Spirit from the Exorcism ability flies to the affected enemy. More Spirit Damage: 50%/100%» replaced with «Witchcraft Spirit Heal Increase: 15%/30%. Agility: 10/20»"
+              }
+            ],
+            "talent_text": "Witchcraft Spirit Heal Increase: 15%/30%\n\nAgility: 10/20"
+          },
+          {
+            "talent_id": "modifier_death_prophet_13",
+            "image": "death_prophet_13.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 1» from the Strength branch is already learned"
+              },
+              {
+                "note": "«Every time the hero attacks an enemy, the Spirit from the Exorcism ability flies to the affected enemy. More Spirit Damage: 50%/100%» replaced with «Witchcraft Attack Damage Share Increase: 10%/20%»"
+              }
+            ],
+            "talent_text": "Witchcraft Attack Damage Share Increase: 10%/20%"
+          },
+          {
+            "talent_id": "modifier_death_prophet_14",
+            "image": "death_prophet_14.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 1» from the Strength branch is already learned"
+              },
+              {
+                "note": "No longer grants 30 Agility"
+              }
+            ],
+            "talent_text": "Silence dispels Buffs from enemies the moment it is cast."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_death_prophet_16",
+            "image": "death_prophet_16.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 1» from the Strength branch is already learned"
+              },
+              {
+                "note": "Crypt Swarm cooldown reduction increased from 0.75/1.5s to 1/2s"
+              }
+            ],
+            "talent_text": "Crypt Swarm Cooldown Reduction: 1/2 sec."
+          },
+          {
+            "talent_id": "modifier_death_prophet_21",
+            "image": "death_prophet_21.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 1» from the Strength branch is already learned"
+              },
+              {
+                "note": "«Exorcism deals Magic Damage instead of Physical. New Passive Ability: Astral Mind. Astral Mind reduces enemy Magic Resistance within 1200 radius around the Hero: 20%» replaced with «Exorcism deals Magic Damage instead of Physical. Exorcism Cooldown Reduction: 15s»"
+              }
+            ],
+            "talent_text": "Exorcism deals Magic Damage instead of Physical.\n\nExorcism Cooldown Reduction: 15 sec."
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01b",
       "patch_number": "2.01b",
       "patch_name": "2.01b",

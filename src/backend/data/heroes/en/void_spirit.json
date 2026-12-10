@@ -17,17 +17,17 @@
           "relatedTalent": {}
         },
         {
-          "id": "modifier_woda_talent_attack1",
-          "talentInfo": "#woda_talent_attack1",
-          "level": "3",
-          "imagePath": "attack1",
-          "relatedTalent": {}
-        },
-        {
           "id": "modifier_void_spirit_1",
           "talentInfo": "#modifier_void_spirit_1",
           "level": "1",
           "imagePath": "void_spirit/1",
+          "relatedTalent": {}
+        },
+        {
+          "id": "modifier_woda_talent_attack1",
+          "talentInfo": "#woda_talent_attack1",
+          "level": "3",
+          "imagePath": "attack1",
           "relatedTalent": {}
         },
         {
@@ -50,7 +50,10 @@
           "talentInfo": "#modifier_void_spirit_2",
           "level": "3",
           "imagePath": "void_spirit/2",
-          "relatedTalent": {}
+          "relatedTalent": {
+            "relatedTalentName": "modifier_void_spirit_1",
+            "requiredTalentLevel": "1"
+          }
         },
         {
           "id": "modifier_woda_talent_cloak",
@@ -82,14 +85,14 @@
           "relatedTalent": {}
         },
         {
+          "id": "empty_8"
+        },
+        {
           "id": "modifier_void_spirit_3",
           "talentInfo": "#modifier_void_spirit_3",
           "level": "3",
           "imagePath": "void_spirit/3",
           "relatedTalent": {}
-        },
-        {
-          "id": "empty_8"
         },
         {
           "id": "modifier_woda_talent_sasha",
@@ -117,11 +120,14 @@
           "id": "empty_9"
         },
         {
-          "id": "modifier_void_spirit_4",
-          "talentInfo": "#modifier_void_spirit_4",
-          "level": "1",
-          "imagePath": "void_spirit/4",
-          "relatedTalent": {}
+          "id": "modifier_void_spirit_5",
+          "talentInfo": "#modifier_void_spirit_5",
+          "level": "3",
+          "imagePath": "void_spirit/5",
+          "relatedTalent": {
+            "relatedTalentName": "modifier_void_spirit_2",
+            "requiredTalentLevel": "3"
+          }
         },
         {
           "id": "modifier_woda_talent_octar",
@@ -153,14 +159,17 @@
           "id": "empty_11"
         },
         {
-          "id": "empty_12"
+          "id": "modifier_void_spirit_4",
+          "talentInfo": "#modifier_void_spirit_4",
+          "level": "1",
+          "imagePath": "void_spirit/4",
+          "relatedTalent": {
+            "relatedTalentName": "modifier_void_spirit_5",
+            "requiredTalentLevel": "3"
+          }
         },
         {
-          "id": "modifier_void_spirit_5",
-          "talentInfo": "#modifier_void_spirit_5",
-          "level": "3",
-          "imagePath": "void_spirit/5",
-          "relatedTalent": {}
+          "id": "empty_12"
         },
         {
           "id": "modifier_woda_talent_str5",
@@ -193,7 +202,10 @@
           "talentInfo": "#modifier_void_spirit_6",
           "level": "2",
           "imagePath": "void_spirit/6",
-          "relatedTalent": {}
+          "relatedTalent": {
+            "relatedTalentName": "modifier_void_spirit_4",
+            "requiredTalentLevel": "1"
+          }
         },
         {
           "id": "empty_15"
@@ -252,7 +264,10 @@
           "talentInfo": "#modifier_void_spirit_8",
           "level": "2",
           "imagePath": "void_spirit/8",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_void_spirit_5"
+          ]
         },
         {
           "id": "modifier_woda_talent_agi3",
@@ -332,7 +347,10 @@
           "talentInfo": "#modifier_void_spirit_11",
           "level": "2",
           "imagePath": "void_spirit/11",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_void_spirit_5"
+          ]
         },
         {
           "id": "modifier_woda_talent_speed2",
@@ -380,11 +398,14 @@
           "id": "empty_12"
         },
         {
-          "id": "modifier_void_spirit_12",
-          "talentInfo": "#modifier_void_spirit_12",
+          "id": "modifier_void_spirit_19",
+          "talentInfo": "#modifier_void_spirit_19",
           "level": "3",
-          "imagePath": "void_spirit/12",
-          "relatedTalent": {}
+          "imagePath": "void_spirit/19",
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_void_spirit_5"
+          ]
         },
         {
           "id": "modifier_woda_talent_agi5",
@@ -606,7 +627,7 @@
         {
           "id": "modifier_void_spirit_20",
           "talentInfo": "#modifier_void_spirit_20",
-          "level": "3",
+          "level": "2",
           "imagePath": "void_spirit/20",
           "relatedTalent": {}
         },
@@ -637,10 +658,10 @@
           "relatedTalent": {}
         },
         {
-          "id": "modifier_void_spirit_19",
-          "talentInfo": "#modifier_void_spirit_19",
-          "level": "1",
-          "imagePath": "void_spirit/19",
+          "id": "modifier_void_spirit_12",
+          "talentInfo": "#modifier_void_spirit_12",
+          "level": "2",
+          "imagePath": "void_spirit/12",
           "relatedTalent": {}
         },
         {
@@ -674,8 +695,8 @@
     }
   },
   "talents_description": {
-    "modifier_void_spirit_1_0": "Aether Remnant becomes a toggle ability. \n\n When activated, it creates illusions that do not pull but instead deal 30% damage per second with their gaze. The lifetime of such an illusion is halved.",
-    "modifier_void_spirit_1_1": "Aether Remnant becomes a <b><font color='#eabe10'>toggle</font></b> ability. \n\n When activated, it creates illusions that do not pull but instead deal <b><font color='#eabe10'>30%</font></b> damage per second with their gaze. The lifetime of such an illusion is <b><font color='#eabe10'>halved</font></b>.",
+    "modifier_void_spirit_1_0": "Aether Remnant creates illusions that do not pull but instead deal 40% damage per second with their gaze.",
+    "modifier_void_spirit_1_1": "Aether Remnant creates illusions that do not pull but instead deal <b><font color='#eabe10'>40%</font></b> damage per second with their gaze.",
     "modifier_void_spirit_2_0": "Increased Aether Remnant Damage: 50%/100%/150% of Strength",
     "modifier_void_spirit_2_1": "Increased Aether Remnant Damage: <b><font color='#eabe10'>50%</font></b>/100%/150% of Strength",
     "modifier_void_spirit_2_2": "Increased Aether Remnant Damage: 50%/<b><font color='#eabe10'>100%</font></b>/150% of Strength",
@@ -684,20 +705,20 @@
     "modifier_void_spirit_3_1": "<b><font color='#ff0000'> Fire. </font></b> \n\n Using Aether Remnant increases All Damage Dealt: <b><font color='#eabe10'>5%</font></b>/10%/15% \n\n Duration: 5 sec.",
     "modifier_void_spirit_3_2": "<b><font color='#ff0000'> Fire. </font></b> \n\n Using Aether Remnant increases All Damage Dealt: 5%/<b><font color='#eabe10'>10%</font></b>/15% \n\n Duration: 5 sec.",
     "modifier_void_spirit_3_3": "<b><font color='#ff0000'> Fire. </font></b> \n\n Using Aether Remnant increases All Damage Dealt: 5%/10%/<b><font color='#eabe10'>15%</font></b> \n\n Duration: 5 sec.",
-    "modifier_void_spirit_4_0": "<b><font color='#ff0000'> Removes Resonant Pulse. </font></b> \n\n Aether Remnant Charge Increase: 1",
-    "modifier_void_spirit_4_1": "<b><font color='#ff0000'> Removes Resonant Pulse. </font></b> \n\n Aether Remnant Charge Increase: <b><font color='#eabe10'>1</font></b>",
-    "modifier_void_spirit_5_0": "Aether Remnant creates an additional line of vision that rotates around the illusion. \n\n Strength: 0/10/20",
-    "modifier_void_spirit_5_1": "Aether Remnant creates a <b><font color='#eabe10'>additional</font></b> line of vision that rotates around the illusion. \n\n Strength: <b><font color='#eabe10'>0</font></b>/10/20",
-    "modifier_void_spirit_5_2": "Aether Remnant creates a <b><font color='#eabe10'>additional</font></b> line of vision that rotates around the illusion. \n\n Strength: 0/<b><font color='#eabe10'>10</font></b>/20",
-    "modifier_void_spirit_5_3": "Aether Remnant creates a <b><font color='#eabe10'>additional</font></b> line of vision that rotates around the illusion. \n\n Strength: 0/10/<b><font color='#eabe10'>20</font></b>",
-    "modifier_void_spirit_6_0": "When the hero exits any Dissimilate portal except the central one, Aether Remnant copies of the hero are created at the 1/3 farthest portals from the exit point. \n\n Duration: 4 sec.",
-    "modifier_void_spirit_6_1": "When the hero exits any Dissimilate portal except the central one, Aether Remnant copies of the hero are created at the <b><font color='#eabe10'>1</font></b>/3 farthest portals from the exit point. \n\n Duration: 4 sec.",
-    "modifier_void_spirit_6_2": "When the hero exits any Dissimilate portal except the central one, Aether Remnant copies of the hero are created at the 1/<b><font color='#eabe10'>3</font></b> farthest portals from the exit point. \n\n Duration: 4 sec.",
-    "modifier_void_spirit_7_0": "Astral Step creates an Aether Remnant in the cast direction. \n\n Duration: 4 sec.",
-    "modifier_void_spirit_7_1": "Astral Step creates an <b><font color='#eabe10'>Aether Remnant</font></b> in the cast direction. \n\n Duration: 4 sec.",
-    "modifier_void_spirit_8_0": "The Resonant Pulse barrier cannot be dispelled and absorbs all damage. \n\n Resonant Pulse Barrier Increase: 75%/150% of Agility",
-    "modifier_void_spirit_8_1": "The Resonant Pulse barrier cannot be <b><font color='#eabe10'>dispelled</font></b> and absorbs <b><font color='#eabe10'>all damage</font></b>. \n\n Resonant Pulse Barrier Increase: <b><font color='#eabe10'>75%</font></b>/150% of Agility",
-    "modifier_void_spirit_8_2": "The Resonant Pulse barrier cannot be <b><font color='#eabe10'>dispelled</font></b> and absorbs <b><font color='#eabe10'>all damage</font></b>. \n\n Resonant Pulse Barrier Increase: 75%/<b><font color='#eabe10'>150%</font></b> of Agility",
+    "modifier_void_spirit_4_0": "Aether Remnant Charge Increase: 1",
+    "modifier_void_spirit_4_1": "Aether Remnant Charge Increase: <b><font color='#eabe10'>1</font></b>",
+    "modifier_void_spirit_5_0": "<b><font color='#ff0000'> Removes Resonant Pulse. </font></b> \n\n Aether Remnant creates an additional line of vision that rotates around the illusion. \n\n Aether Remnant reduces enemy Movement Speed, piercing Debuff Immunity: 10%/20%/30%",
+    "modifier_void_spirit_5_1": "<b><font color='#ff0000'> Removes Resonant Pulse. </font></b> \n\n Aether Remnant creates an <b><font color='#eabe10'>additional</font></b> line of vision that rotates around the illusion. \n\n Aether Remnant reduces enemy Movement Speed, piercing Debuff Immunity: <b><font color='#eabe10'>10%</font></b>/20%/30%",
+    "modifier_void_spirit_5_2": "<b><font color='#ff0000'> Removes Resonant Pulse. </font></b> \n\n Aether Remnant creates an <b><font color='#eabe10'>additional</font></b> line of vision that rotates around the illusion. \n\n Aether Remnant reduces enemy Movement Speed, piercing Debuff Immunity: 10%/<b><font color='#eabe10'>20%</font></b>/30%",
+    "modifier_void_spirit_5_3": "<b><font color='#ff0000'> Removes Resonant Pulse. </font></b> \n\n Aether Remnant creates an <b><font color='#eabe10'>additional</font></b> line of vision that rotates around the illusion. \n\n Aether Remnant reduces enemy Movement Speed, piercing Debuff Immunity: 10%/20%/<b><font color='#eabe10'>30%</font></b>",
+    "modifier_void_spirit_6_0": "When the hero exits any Dissimilate portal except the central one, Aether Remnant copies of the hero are created at the 1/3 farthest portals from the exit point. \n\n Duration: 6 sec.",
+    "modifier_void_spirit_6_1": "When the hero exits any Dissimilate portal except the central one, Aether Remnant copies of the hero are created at the <b><font color='#eabe10'>1</font></b>/3 farthest portals from the exit point. \n\n Duration: 6 sec.",
+    "modifier_void_spirit_6_2": "When the hero exits any Dissimilate portal except the central one, Aether Remnant copies of the hero are created at the 1/<b><font color='#eabe10'>3</font></b> farthest portals from the exit point. \n\n Duration: 6 sec.",
+    "modifier_void_spirit_7_0": "Astral Step creates an Aether Remnant in the cast direction. \n\n Duration: 6 sec.",
+    "modifier_void_spirit_7_1": "Astral Step creates an <b><font color='#eabe10'>Aether Remnant</font></b> in the cast direction. \n\n Duration: 6 sec.",
+    "modifier_void_spirit_8_0": "The Resonant Pulse barrier cannot be dispelled and absorbs all damage. \n\n Resonant Pulse Barrier Increase: 60%/120% of Agility",
+    "modifier_void_spirit_8_1": "The Resonant Pulse barrier cannot be <b><font color='#eabe10'>dispelled</font></b> and absorbs <b><font color='#eabe10'>all damage</font></b>. \n\n Resonant Pulse Barrier Increase: <b><font color='#eabe10'>60%</font></b>/120% of Agility",
+    "modifier_void_spirit_8_2": "The Resonant Pulse barrier cannot be <b><font color='#eabe10'>dispelled</font></b> and absorbs <b><font color='#eabe10'>all damage</font></b>. \n\n Resonant Pulse Barrier Increase: 60%/<b><font color='#eabe10'>120%</font></b> of Agility",
     "modifier_void_spirit_9_0": "Each attack has a chance to apply an Astral Step Void Mark to the enemy. \n\n Mark Chance: 8%/12% \n\n If Astral Step is not learned: \n Damage: 65 \n Movement Slow: 20%",
     "modifier_void_spirit_9_1": "Each attack has a chance to apply an Astral Step Void Mark to the enemy. \n\n Mark Chance: <b><font color='#eabe10'>8%</font></b>/12% \n\n If Astral Step is not learned: \n Damage: <b><font color='#eabe10'>65</font></b> \n Movement Slow: <b><font color='#eabe10'>20%</font></b>",
     "modifier_void_spirit_9_2": "Each attack has a chance to apply an Astral Step Void Mark to the enemy. \n\n Mark Chance: 8%/<b><font color='#eabe10'>12%</font></b> \n\n If Astral Step is not learned: \n Damage: <b><font color='#eabe10'>65</font></b> \n Movement Slow: <b><font color='#eabe10'>20%</font></b>",
@@ -706,10 +727,9 @@
     "modifier_void_spirit_11_0": "Resonant Pulse silences enemies: 1/1.5 sec.",
     "modifier_void_spirit_11_1": "Resonant Pulse silences enemies: <b><font color='#eabe10'>1</font></b>/1.5 sec.",
     "modifier_void_spirit_11_2": "Resonant Pulse silences enemies: 1/<b><font color='#eabe10'>1.5</font></b> sec.",
-    "modifier_void_spirit_12_0": "Astral Step leaves a Rift that deals Magic Damage per second: 25%/50%/75% of Agility \n\n Rift Width: 250 \n Rift Duration: 3 sec.",
-    "modifier_void_spirit_12_1": "Astral Step leaves a Rift that deals Magic Damage per second: <b><font color='#eabe10'>25%</font></b>/50%/75% of Agility \n\n Rift Width: 250 \n Rift Duration: 3 sec.",
-    "modifier_void_spirit_12_2": "Astral Step leaves a Rift that deals Magic Damage per second: 25%/<b><font color='#eabe10'>50%</font></b>/75% of Agility \n\n Rift Width: 250 \n Rift Duration: 3 sec.",
-    "modifier_void_spirit_12_3": "Astral Step leaves a Rift that deals Magic Damage per second: 25%/50%/<b><font color='#eabe10'>75%</font></b> of Agility \n\n Rift Width: 250 \n Rift Duration: 3 sec.",
+    "modifier_void_spirit_12_0": "Astral Step leaves a Rift that deals Magic Damage per second: 25%/50% of Intelligence \n\n Rift Width: 250 \n Rift Duration: 3 sec.",
+    "modifier_void_spirit_12_1": "Astral Step leaves a Rift that deals Magic Damage per second: <b><font color='#eabe10'>25%</font></b>/50% of Intelligence \n\n Rift Width: 250 \n Rift Duration: 3 sec.",
+    "modifier_void_spirit_12_2": "Astral Step leaves a Rift that deals Magic Damage per second: 25%/<b><font color='#eabe10'>50%</font></b> of Intelligence \n\n Rift Width: 250 \n Rift Duration: 3 sec.",
     "modifier_void_spirit_13_0": "<b><font color='#ff0000'> Removes Dissimilate. </font></b> \n\n Astral Step has a chance to have no Cooldown: 8%/16%/24% \n\n Mana Regeneration: 5/10/15",
     "modifier_void_spirit_13_1": "<b><font color='#ff0000'> Removes Dissimilate. </font></b> \n\n Astral Step has a chance to have no Cooldown: <b><font color='#eabe10'>8%</font></b>/16%/24% \n\n Mana Regeneration: <b><font color='#eabe10'>5</font></b>/10/15",
     "modifier_void_spirit_13_2": "<b><font color='#ff0000'> Removes Dissimilate. </font></b> \n\n Astral Step has a chance to have no Cooldown: 8%/<b><font color='#eabe10'>16%</font></b>/24% \n\n Mana Regeneration: 5/<b><font color='#eabe10'>10</font></b>/15",
@@ -723,18 +743,19 @@
     "modifier_void_spirit_16_0": "Strength, Agility: 5/10",
     "modifier_void_spirit_16_1": "Strength, Agility: <b><font color='#eabe10'>5</font></b>/10",
     "modifier_void_spirit_16_2": "Strength, Agility: 5/<b><font color='#eabe10'>10</font></b>",
-    "modifier_void_spirit_17_0": "<b><font color='#ff0000'> Earth. </font></b> \n\n Dissimilate applies a Basic Dispel and restores Health: 100",
-    "modifier_void_spirit_17_1": "<b><font color='#ff0000'> Earth. </font></b> \n\n Dissimilate applies a <b><font color='#eabe10'>Basic Dispel</font></b> and restores Health: <b><font color='#eabe10'>100</font></b>",
-    "modifier_void_spirit_18_0": "Increases Dissimilate Damage: 4%/6%/8% of Current Mana",
-    "modifier_void_spirit_18_1": "Increases Dissimilate Damage: <b><font color='#eabe10'>4%</font></b>/6%/8% of Current Mana",
-    "modifier_void_spirit_18_2": "Increases Dissimilate Damage: 4%/<b><font color='#eabe10'>6%</font></b>/8% of Current Mana",
-    "modifier_void_spirit_18_3": "Increases Dissimilate Damage: 4%/6%/<b><font color='#eabe10'>8%</font></b> of Current Mana",
-    "modifier_void_spirit_19_0": "Increases Resonant Pulse Charges: 1",
-    "modifier_void_spirit_19_1": "Increases Resonant Pulse Charges: <b><font color='#eabe10'>1</font></b>",
-    "modifier_void_spirit_20_0": "Dissimilate creates an additional outer ring. \n\n Dissimilate applies Stun to enemies: 0/0.5/1 sec.",
-    "modifier_void_spirit_20_1": "Dissimilate creates an <b><font color='#eabe10'>additional</font></b> outer ring. \n\n Dissimilate applies Stun to enemies: <b><font color='#eabe10'>0</font></b>/0.5/1 sec.",
-    "modifier_void_spirit_20_2": "Dissimilate creates an <b><font color='#eabe10'>additional</font></b> outer ring. \n\n Dissimilate applies Stun to enemies: 0/<b><font color='#eabe10'>0.5</font></b>/1 sec.",
-    "modifier_void_spirit_20_3": "Dissimilate creates an <b><font color='#eabe10'>additional</font></b> outer ring. \n\n Dissimilate applies Stun to enemies: 0/0.5/<b><font color='#eabe10'>1</font></b> sec.",
+    "modifier_void_spirit_17_0": "<b><font color='#ff0000'> Earth. </font></b> \n\n Dissimilate applies a Basic Dispel and restores Health: 200",
+    "modifier_void_spirit_17_1": "<b><font color='#ff0000'> Earth. </font></b> \n\n Dissimilate applies a <b><font color='#eabe10'>Basic Dispel</font></b> and restores Health: <b><font color='#eabe10'>200</font></b>",
+    "modifier_void_spirit_18_0": "Increases Dissimilate Damage: 30%/45%/60% of Intelligence",
+    "modifier_void_spirit_18_1": "Increases Dissimilate Damage: <b><font color='#eabe10'>30%</font></b>/45%/60% of Intelligence",
+    "modifier_void_spirit_18_2": "Increases Dissimilate Damage: 30%/<b><font color='#eabe10'>45%</font></b>/60% of Intelligence",
+    "modifier_void_spirit_18_3": "Increases Dissimilate Damage: 30%/45%/<b><font color='#eabe10'>60%</font></b> of Intelligence",
+    "modifier_void_spirit_19_0": "Increases Resonant Pulse Charges: 1 \n\n <b><font color='#ff0000'> Increases Resonant Pulse Cooldown: 4/0/-4 sec. </font></b>",
+    "modifier_void_spirit_19_1": "Increases Resonant Pulse Charges: <b><font color='#eabe10'>1</font></b> \n\n <b><font color='#ff0000'> Increases Resonant Pulse Cooldown: <b><font color='#eabe10'>4</font></b>/0/-4 sec. </font></b>",
+    "modifier_void_spirit_19_2": "Increases Resonant Pulse Charges: <b><font color='#eabe10'>1</font></b> \n\n <b><font color='#ff0000'> Increases Resonant Pulse Cooldown: 4/<b><font color='#eabe10'>0</font></b>/-4 sec. </font></b>",
+    "modifier_void_spirit_19_3": "Increases Resonant Pulse Charges: <b><font color='#eabe10'>1</font></b> \n\n <b><font color='#ff0000'> Increases Resonant Pulse Cooldown: 4/0/<b><font color='#eabe10'>-4</font></b> sec. </font></b>",
+    "modifier_void_spirit_20_0": "Dissimilate creates an additional outer ring. \n\n Dissimilate applies Root to enemies: 0.5/1 sec.",
+    "modifier_void_spirit_20_1": "Dissimilate creates an <b><font color='#eabe10'>additional</font></b> outer ring. \n\n Dissimilate applies Root to enemies: <b><font color='#eabe10'>0.5</font></b>/1 sec.",
+    "modifier_void_spirit_20_2": "Dissimilate creates an <b><font color='#eabe10'>additional</font></b> outer ring. \n\n Dissimilate applies Root to enemies: 0.5/<b><font color='#eabe10'>1</font></b> sec.",
     "modifier_void_spirit_21_0": "New Active Ability: Dissimilate Burst \n\n After a short delay, triggers a Dissimilate explosion at the target location. \n\n Damage: 150% of Dissimilate Damage \n Cooldown: 30 sec \n Cast Range: 700 \n Mana Cost: 120",
     "modifier_void_spirit_21_1": "New Active Ability: <b><font color='#eabe10'>Dissimilate Burst</font></b> \n\n After a short delay, triggers a Dissimilate explosion at the target location. \n\n Damage: <b><font color='#eabe10'>150%</font></b> of Dissimilate Damage \n Cooldown: 30 sec \n Cast Range: 700 \n Mana Cost: 120"
   },
@@ -749,8 +770,9 @@
       "values": {
         "secondary_stat_bonus_pct": "30",
         "damage_stat_bonus_pct": "15",
-        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_show_in_guides dota_ability_behavior_skip_for_keybinds",
-        "abilityunitdamagetype": "damage_type_none"
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_show_in_guides dota_ability_behavior_skip_for_keybinds dota_ability_behavior_hidden dota_ability_behavior_force_no_innate_ui",
+        "abilityunitdamagetype": "damage_type_none",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -865,7 +887,7 @@
         "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitycooldown": "20 17 14 11",
         "abilitydamage": "105 185 265 345",
-        "abilitymanacost": "120"
+        "abilitymanacost": "110"
       },
       "valuesInfo": {
         "descriptions": {
@@ -898,7 +920,7 @@
         "speed": "1200",
         "damage": "60 110 160 210",
         "buff_duration": "10",
-        "base_absorb_amount": "25 50 75 100",
+        "base_absorb_amount": "40 60 80 100",
         "absorb_per_hero_hit": "50 70 90 110",
         "is_all_barrier": "0",
         "return_projectile_speed": "900",
@@ -932,7 +954,7 @@
           "radius": "500",
           "damage": "60 / 110 / 160 / 210",
           "buff_duration": "10",
-          "base_absorb_amount": "25 / 50 / 75 / 100",
+          "base_absorb_amount": "40 / 60 / 80 / 100",
           "absorb_per_hero_hit": "50 / 70 / 90 / 110",
           "charge_restore_time": "18",
           "silence_duration_scepter": "2"
@@ -941,12 +963,13 @@
     },
     "void_spirit_astral_step": {
       "name": "Astral Step",
-      "description": "Void Spirit tears a rift through the astral plane to appear at the target location, attacking all enemies along the path. This attack inflicts a void mark that slows for %pop_damage_delay% seconds and then detonates.",
+      "description": "Void Spirit tears a rift through the astral plane to appear at the target location, attacking all enemies along the path with bonus item potency. This attack inflicts a void mark that slows for %pop_damage_delay% seconds and then detonates.",
       "note0": "Attacks from this ability do not deal cleave damage.",
       "lore": "A single step by Inai brings devastation to the mortal realm.",
       "max_travel_distance": "DISTANCE:",
       "pop_damage": "VOID MARK DAMAGE:",
       "movement_slow_pct": "%MOVEMENT SLOW:",
+      "bonus_potency": "%BONUS ITEM POTENCY:",
       "values": {
         "radius": "170",
         "abilitychargerestoretime": "25 20 15",
@@ -958,6 +981,7 @@
         "movement_slow_pct": "40 60 80",
         "ability_chance_pct": "0",
         "attack_chance_pct": "0",
+        "bonus_potency": "25",
         "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_ignore_backswing dota_ability_behavior_root_disables",
         "spellimmunitytype": "spell_immunity_enemies_yes",
         "abilityunittargetteam": "dota_unit_target_team_enemy",
@@ -973,14 +997,16 @@
           "abilitychargerestoretime": "BASE CHARGE RESTORE TIME:",
           "max_travel_distance": "DISTANCE:",
           "pop_damage": "VOID MARK DAMAGE:",
-          "movement_slow_pct": "%MOVEMENT SLOW:"
+          "movement_slow_pct": "%MOVEMENT SLOW:",
+          "bonus_potency": "%BONUS ITEM POTENCY:"
         },
         "values": {
           "abilitycharges": "2",
           "abilitychargerestoretime": "25 / 20 / 15",
           "max_travel_distance": "800 / 900 / 1000",
           "pop_damage": "130 / 230 / 330",
-          "movement_slow_pct": "40 / 60 / 80"
+          "movement_slow_pct": "40 / 60 / 80",
+          "bonus_potency": "25"
         }
       }
     }
@@ -1027,7 +1053,19 @@
   "talent_affects": {
     "void_spirit_aether_remnant": {
       "impact_damage": [
-        2
+        2,
+        3
+      ],
+      "duration": [
+        5
+      ]
+    },
+    "void_spirit_astral_step": {
+      "pop_damage": [
+        12
+      ],
+      "radius": [
+        10
       ]
     },
     "void_spirit_dissimilate_burst": {
@@ -1036,6 +1074,9 @@
       ]
     },
     "void_spirit_dissimilate": {
+      "phase_duration": [
+        6
+      ],
       "portals_per_ring": [
         20
       ],

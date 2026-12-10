@@ -1,9 +1,12 @@
 {
   "patch_number": "2.02",
   "patch_name": "2.02",
-  "patch_timestamp": 1791672602,
+  "patch_timestamp": 1796161468,
   "general": {
     "global_changes": []
+  },
+  "arena": {
+    "runes": []
   },
   "neutral_creeps": [],
   "items": {
@@ -36,9 +39,13 @@
   },
   "bosses": [
     {
-      "boss_id": "boss_beastmaster",
-      "name": "boss beastmaster",
-      "image": "images/heroes/heroesPreview/beastmaster.webp",
+      "boss_id": "boss_beastmaster_pve",
+      "name": {
+        "ru": "Бистмастер",
+        "en": "Beastmaster",
+        "uk": "Бістмастер"
+      },
+      "image": "pages/patches/standard_hero.webp",
       "is_new": true,
       "abilities": [
         {
@@ -187,9 +194,13 @@
       ]
     },
     {
-      "boss_id": "boss_brewmaster",
-      "name": "boss brewmaster",
-      "image": "images/heroes/heroesPreview/brewmaster.webp",
+      "boss_id": "boss_brewmaster_pve",
+      "name": {
+        "ru": "Хмельной Мастер Мангикс",
+        "en": "Mangix the Brewmaster",
+        "uk": "Хмільний Майстер Мангікс"
+      },
+      "image": "pages/patches/standard_hero.webp",
       "is_new": true,
       "abilities": [
         {
@@ -414,9 +425,13 @@
       ]
     },
     {
-      "boss_id": "boss_broodmother",
-      "name": "boss broodmother",
-      "image": "images/heroes/heroesPreview/broodmother.webp",
+      "boss_id": "boss_broodmother_pve",
+      "name": {
+        "ru": "Арахния",
+        "en": "Arachnia",
+        "uk": "Арахнія"
+      },
+      "image": "pages/patches/standard_hero.webp",
       "is_new": true,
       "abilities": [
         {
@@ -562,9 +577,206 @@
       ]
     },
     {
-      "boss_id": "boss_clockwerk",
-      "name": "boss clockwerk",
-      "image": "images/heroes/heroesPreview/clockwerk.webp",
+      "boss_id": "boss_chen_pve",
+      "name": {
+        "ru": "Чен, Верующий",
+        "en": "Chen, the Faithful",
+        "uk": "Чен, Вірянин"
+      },
+      "image": "pages/patches/standard_hero.webp",
+      "is_new": true,
+      "abilities": [
+        {
+          "ability_id": "boss_chen_holy_persuasion",
+          "name": "Holy Persuasion",
+          "image": "images/heroes/talents/spellicons/chen_holy_persuasion.webp",
+          "description": [
+            {
+              "ru": "Чен сражается вместе с тремя неуязвимыми существами. Они атакуют ближайших врагов. Урон существ от урона чена: 20%.",
+              "en": "Chen fights alongside three invulnerable creatures. They attack the nearest enemies. Creature damage per chen's damage: 20%.",
+              "uk": "Чен б'ється разом із трьома невразливими істотами. Вони атакують найближчих ворогів. Шкода істот від шкоди чена: 20%."
+            }
+          ],
+          "ability_notes": [
+            {
+              "old_raw_value": null,
+              "new_raw_value": {
+                "BaseClass": "ability_lua",
+                "AbilityTextureName": "chen_holy_persuasion",
+                "ScriptFile": "neutrals/arena_bosses/boss_chen",
+                "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+                "MaxLevel": "1",
+                "AbilityValues": {
+                  "pet_health_pct": "10",
+                  "pet_damage_pct": "20",
+                  "pet_respawn": "10",
+                  "pet_leash": "900",
+                  "pet_teleport": "1200"
+                }
+              },
+              "note": {
+                "ru": "Новая способность, Пассивная.",
+                "en": "New ability, Passive.",
+                "uk": "Нова здібність, Пасивна."
+              }
+            }
+          ]
+        },
+        {
+          "ability_id": "boss_chen_command",
+          "name": "Divine Command",
+          "image": "images/heroes/talents/spellicons/chen_divine_favor.webp",
+          "description": [
+            {
+              "ru": "Чен по очереди приказывает своим существам применить способность: War Stomp, Ensnare, Thunder Clap. Перезарядка: 4.",
+              "en": "Chen orders his creatures to cast their abilities one after another: War Stomp, Ensnare, Thunder Clap. Cooldown: 4.",
+              "uk": "Чен по черзі наказує своїм істотам застосувати здібність: War Stomp, Ensnare, Thunder Clap. Перезарядка: 4."
+            }
+          ],
+          "ability_notes": [
+            {
+              "old_raw_value": null,
+              "new_raw_value": {
+                "BaseClass": "ability_lua",
+                "AbilityTextureName": "chen_divine_favor",
+                "ScriptFile": "neutrals/arena_bosses/boss_chen",
+                "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+                "MaxLevel": "1",
+                "AbilityCooldown": "4",
+                "AbilityValues": {
+                  "first_delay": "4"
+                }
+              },
+              "note": {
+                "ru": "Новая способность, Пассивная.",
+                "en": "New ability, Passive.",
+                "uk": "Нова здібність, Пасивна."
+              }
+            }
+          ]
+        },
+        {
+          "ability_id": "boss_chen_pet_war_stomp",
+          "name": "War Stomp",
+          "image": "images/heroes/talents/spellicons/centaur_khan_war_stomp.webp",
+          "description": [
+            {
+              "ru": "Сотрясает землю ударом мощных копыт, оглушая ближайших врагов и нанося им урон. Радиус: 325. Длительность оглушения: 1,5. Урон от максимума здоровья: 25%. Задержка: 1,3.",
+              "en": "Stomps the ground with powerful hooves, stunning and damaging nearby enemies. Radius: 325. Stun duration: 1.5. Damage per max health: 25%. Delay: 1.3.",
+              "uk": "Потужно вдаряє по землі могутніми ратицями, приголомшуючи найближчих ворогів і завдаючи їм шкоди. Радіус: 325. Тривалість оглушення: 1,5. Шкода від максимуму здоров'я: 25%. Затримка: 1,3."
+            }
+          ],
+          "ability_notes": [
+            {
+              "old_raw_value": null,
+              "new_raw_value": {
+                "BaseClass": "ability_lua",
+                "AbilityTextureName": "centaur_khan_war_stomp",
+                "ScriptFile": "neutrals/arena_bosses/boss_chen",
+                "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+                "AbilityUnitDamageType": "DAMAGE_TYPE_MAGICAL",
+                "SpellImmunityType": "SPELL_IMMUNITY_ENEMIES_NO",
+                "MaxLevel": "1",
+                "AbilityValues": {
+                  "radius": "325",
+                  "stun_duration": "1.5",
+                  "damage": "25",
+                  "delay": "1.3"
+                }
+              },
+              "note": {
+                "ru": "Новая способность, Пассивная.",
+                "en": "New ability, Passive.",
+                "uk": "Нова здібність, Пасивна."
+              }
+            }
+          ]
+        },
+        {
+          "ability_id": "boss_chen_pet_ensnare",
+          "name": "Ensnare",
+          "image": "abilities/dark_troll_warlord_ensnare.webp",
+          "description": [
+            {
+              "ru": "Опутывает врага сетью, ненадолго приковывая его к земле, однако не запрещая применять способности или атаковать. Длительность сети: 2,5. Дальность: 1100. Задержка: 1,2.",
+              "en": "Tosses netting around an enemy's feet, briefly immobilizing them, though they can still attack and use abilities. Root duration: 2.5. Cast range: 1100. Delay: 1.2.",
+              "uk": "Кидає тенета під ноги ворогу, ненадовго знерухомлюючи його. Спійманий ворог може атакувати та використовувати здібності. Тривалість сітки: 2,5. Дальність: 1100. Затримка: 1,2."
+            }
+          ],
+          "ability_notes": [
+            {
+              "old_raw_value": null,
+              "new_raw_value": {
+                "BaseClass": "ability_lua",
+                "AbilityTextureName": "dark_troll_warlord_ensnare",
+                "ScriptFile": "neutrals/arena_bosses/boss_chen",
+                "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+                "SpellImmunityType": "SPELL_IMMUNITY_ENEMIES_NO",
+                "MaxLevel": "1",
+                "AbilityValues": {
+                  "root_duration": "2.5",
+                  "cast_range": "1100",
+                  "delay": "1.2",
+                  "net_speed": "1500"
+                }
+              },
+              "note": {
+                "ru": "Новая способность, Пассивная.",
+                "en": "New ability, Passive.",
+                "uk": "Нова здібність, Пасивна."
+              }
+            }
+          ]
+        },
+        {
+          "ability_id": "boss_chen_pet_thunder_clap",
+          "name": "Thunder Clap",
+          "image": "abilities/polar_furbolg_ursa_warrior_thunder_clap.webp",
+          "description": [
+            {
+              "ru": "Оглушительно хлопает огромными лапами, замедляя врагов вокруг и нанося им урон. Радиус: 325. Замедление передвижения: 40%. Замедление атаки: 60. Длительность замедления: 3. Урон от максимума здоровья: 50%. Задержка: 1,2.",
+              "en": "Claps its massive paws together with a deafening blast, slowing nearby enemies and damaging them. Radius: 325. Movement slow: 40%. Attack slow: 60. Slow duration: 3. Damage per max health: 50%. Delay: 1.2.",
+              "uk": "Оглушливо плескає величезними лапами, сповільнюючи ворогів навколо й завдаючи їм шкоди. Радіус: 325. Сповільнення пересування: 40%. Сповільнення атаки: 60. Тривалість сповільнення: 3. Шкода від максимуму здоров'я: 50%. Затримка: 1,2."
+            }
+          ],
+          "ability_notes": [
+            {
+              "old_raw_value": null,
+              "new_raw_value": {
+                "BaseClass": "ability_lua",
+                "AbilityTextureName": "polar_furbolg_ursa_warrior_thunder_clap",
+                "ScriptFile": "neutrals/arena_bosses/boss_chen",
+                "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
+                "AbilityUnitDamageType": "DAMAGE_TYPE_MAGICAL",
+                "SpellImmunityType": "SPELL_IMMUNITY_ENEMIES_NO",
+                "MaxLevel": "1",
+                "AbilityValues": {
+                  "radius": "325",
+                  "move_slow": "40",
+                  "attack_slow": "60",
+                  "slow_duration": "3",
+                  "damage": "50",
+                  "delay": "1.2"
+                }
+              },
+              "note": {
+                "ru": "Новая способность, Пассивная.",
+                "en": "New ability, Passive.",
+                "uk": "Нова здібність, Пасивна."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boss_id": "boss_clockwerk_pve",
+      "name": {
+        "ru": "Реактивный Клокверк",
+        "en": "Jet-Powered Clockwerk",
+        "uk": "Реактивний Клокверк"
+      },
+      "image": "pages/patches/standard_hero.webp",
       "is_new": true,
       "abilities": [
         {
@@ -693,9 +905,13 @@
       ]
     },
     {
-      "boss_id": "boss_cm_wolf",
-      "name": "boss cm wolf",
-      "image": "images/heroes/heroesPreview/crystal_maiden.webp",
+      "boss_id": "boss_cm_wolf_pve",
+      "name": {
+        "ru": "Рилай",
+        "en": "Rylai",
+        "uk": "Рилай"
+      },
+      "image": "pages/patches/standard_hero.webp",
       "is_new": true,
       "abilities": [
         {
@@ -832,9 +1048,13 @@
       ]
     },
     {
-      "boss_id": "boss_cosmic_roshan",
-      "name": "boss cosmic roshan",
-      "image": "images/heroes/heroesPreview/roshan.webp",
+      "boss_id": "boss_cosmic_roshan_pve",
+      "name": {
+        "ru": "Космический Рошан",
+        "en": "Cosmic Roshan",
+        "uk": "Космічний Рошан"
+      },
+      "image": "pages/patches/standard_hero.webp",
       "is_new": true,
       "abilities": [
         {
@@ -990,197 +1210,12 @@
       ]
     },
     {
-      "boss_id": "boss_creep",
-      "name": "boss creep",
-      "image": "images/heroes/heroesPreview/creep.webp",
-      "is_new": true,
-      "abilities": [
-        {
-          "ability_id": "boss_creep_holy_persuasion",
-          "name": "Holy Persuasion",
-          "image": "images/heroes/talents/spellicons/chen_holy_persuasion.webp",
-          "description": [
-            {
-              "ru": "Чен сражается вместе с тремя неуязвимыми существами. Они атакуют ближайших врагов. Урон существ от урона чена: 20%.",
-              "en": "Chen fights alongside three invulnerable creatures. They attack the nearest enemies. Creature damage per chen's damage: 20%.",
-              "uk": "Чен б'ється разом із трьома невразливими істотами. Вони атакують найближчих ворогів. Шкода істот від шкоди чена: 20%."
-            }
-          ],
-          "ability_notes": [
-            {
-              "old_raw_value": null,
-              "new_raw_value": {
-                "BaseClass": "ability_lua",
-                "AbilityTextureName": "chen_holy_persuasion",
-                "ScriptFile": "neutrals/arena_bosses/boss_chen",
-                "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
-                "MaxLevel": "1",
-                "AbilityValues": {
-                  "pet_health_pct": "10",
-                  "pet_damage_pct": "20",
-                  "pet_respawn": "10",
-                  "pet_leash": "900",
-                  "pet_teleport": "1200"
-                }
-              },
-              "note": {
-                "ru": "Новая способность, Пассивная.",
-                "en": "New ability, Passive.",
-                "uk": "Нова здібність, Пасивна."
-              }
-            }
-          ]
-        },
-        {
-          "ability_id": "boss_creep_command",
-          "name": "Divine Command",
-          "image": "images/heroes/talents/spellicons/chen_divine_favor.webp",
-          "description": [
-            {
-              "ru": "Чен по очереди приказывает своим существам применить способность: War Stomp, Ensnare, Thunder Clap. Перезарядка: 4.",
-              "en": "Chen orders his creatures to cast their abilities one after another: War Stomp, Ensnare, Thunder Clap. Cooldown: 4.",
-              "uk": "Чен по черзі наказує своїм істотам застосувати здібність: War Stomp, Ensnare, Thunder Clap. Перезарядка: 4."
-            }
-          ],
-          "ability_notes": [
-            {
-              "old_raw_value": null,
-              "new_raw_value": {
-                "BaseClass": "ability_lua",
-                "AbilityTextureName": "chen_divine_favor",
-                "ScriptFile": "neutrals/arena_bosses/boss_chen",
-                "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
-                "MaxLevel": "1",
-                "AbilityCooldown": "4",
-                "AbilityValues": {
-                  "first_delay": "4"
-                }
-              },
-              "note": {
-                "ru": "Новая способность, Пассивная.",
-                "en": "New ability, Passive.",
-                "uk": "Нова здібність, Пасивна."
-              }
-            }
-          ]
-        },
-        {
-          "ability_id": "boss_creep_pet_war_stomp",
-          "name": "War Stomp",
-          "image": "images/heroes/talents/spellicons/centaur_khan_war_stomp.webp",
-          "description": [
-            {
-              "ru": "Сотрясает землю ударом мощных копыт, оглушая ближайших врагов и нанося им урон. Радиус: 325. Длительность оглушения: 1,5. Урон от максимума здоровья: 25%. Задержка: 1,3.",
-              "en": "Stomps the ground with powerful hooves, stunning and damaging nearby enemies. Radius: 325. Stun duration: 1.5. Damage per max health: 25%. Delay: 1.3.",
-              "uk": "Потужно вдаряє по землі могутніми ратицями, приголомшуючи найближчих ворогів і завдаючи їм шкоди. Радіус: 325. Тривалість оглушення: 1,5. Шкода від максимуму здоров'я: 25%. Затримка: 1,3."
-            }
-          ],
-          "ability_notes": [
-            {
-              "old_raw_value": null,
-              "new_raw_value": {
-                "BaseClass": "ability_lua",
-                "AbilityTextureName": "centaur_khan_war_stomp",
-                "ScriptFile": "neutrals/arena_bosses/boss_chen",
-                "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
-                "AbilityUnitDamageType": "DAMAGE_TYPE_MAGICAL",
-                "SpellImmunityType": "SPELL_IMMUNITY_ENEMIES_NO",
-                "MaxLevel": "1",
-                "AbilityValues": {
-                  "radius": "325",
-                  "stun_duration": "1.5",
-                  "damage": "25",
-                  "delay": "1.3"
-                }
-              },
-              "note": {
-                "ru": "Новая способность, Пассивная.",
-                "en": "New ability, Passive.",
-                "uk": "Нова здібність, Пасивна."
-              }
-            }
-          ]
-        },
-        {
-          "ability_id": "boss_creep_pet_ensnare",
-          "name": "Ensnare",
-          "image": "abilities/dark_troll_warlord_ensnare.webp",
-          "description": [
-            {
-              "ru": "Опутывает врага сетью, ненадолго приковывая его к земле, однако не запрещая применять способности или атаковать. Длительность сети: 2,5. Дальность: 1100. Задержка: 1,2.",
-              "en": "Tosses netting around an enemy's feet, briefly immobilizing them, though they can still attack and use abilities. Root duration: 2.5. Cast range: 1100. Delay: 1.2.",
-              "uk": "Кидає тенета під ноги ворогу, ненадовго знерухомлюючи його. Спійманий ворог може атакувати та використовувати здібності. Тривалість сітки: 2,5. Дальність: 1100. Затримка: 1,2."
-            }
-          ],
-          "ability_notes": [
-            {
-              "old_raw_value": null,
-              "new_raw_value": {
-                "BaseClass": "ability_lua",
-                "AbilityTextureName": "dark_troll_warlord_ensnare",
-                "ScriptFile": "neutrals/arena_bosses/boss_chen",
-                "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
-                "SpellImmunityType": "SPELL_IMMUNITY_ENEMIES_NO",
-                "MaxLevel": "1",
-                "AbilityValues": {
-                  "root_duration": "2.5",
-                  "cast_range": "1100",
-                  "delay": "1.2",
-                  "net_speed": "1500"
-                }
-              },
-              "note": {
-                "ru": "Новая способность, Пассивная.",
-                "en": "New ability, Passive.",
-                "uk": "Нова здібність, Пасивна."
-              }
-            }
-          ]
-        },
-        {
-          "ability_id": "boss_creep_pet_thunder_clap",
-          "name": "Thunder Clap",
-          "image": "abilities/polar_furbolg_ursa_warrior_thunder_clap.webp",
-          "description": [
-            {
-              "ru": "Оглушительно хлопает огромными лапами, замедляя врагов вокруг и нанося им урон. Радиус: 325. Замедление передвижения: 40%. Замедление атаки: 60. Длительность замедления: 3. Урон от максимума здоровья: 50%. Задержка: 1,2.",
-              "en": "Claps its massive paws together with a deafening blast, slowing nearby enemies and damaging them. Radius: 325. Movement slow: 40%. Attack slow: 60. Slow duration: 3. Damage per max health: 50%. Delay: 1.2.",
-              "uk": "Оглушливо плескає величезними лапами, сповільнюючи ворогів навколо й завдаючи їм шкоди. Радіус: 325. Сповільнення пересування: 40%. Сповільнення атаки: 60. Тривалість сповільнення: 3. Шкода від максимуму здоров'я: 50%. Затримка: 1,2."
-            }
-          ],
-          "ability_notes": [
-            {
-              "old_raw_value": null,
-              "new_raw_value": {
-                "BaseClass": "ability_lua",
-                "AbilityTextureName": "polar_furbolg_ursa_warrior_thunder_clap",
-                "ScriptFile": "neutrals/arena_bosses/boss_chen",
-                "AbilityBehavior": "DOTA_ABILITY_BEHAVIOR_PASSIVE",
-                "AbilityUnitDamageType": "DAMAGE_TYPE_MAGICAL",
-                "SpellImmunityType": "SPELL_IMMUNITY_ENEMIES_NO",
-                "MaxLevel": "1",
-                "AbilityValues": {
-                  "radius": "325",
-                  "move_slow": "40",
-                  "attack_slow": "60",
-                  "slow_duration": "3",
-                  "damage": "50",
-                  "delay": "1.2"
-                }
-              },
-              "note": {
-                "ru": "Новая способность, Пассивная.",
-                "en": "New ability, Passive.",
-                "uk": "Нова здібність, Пасивна."
-              }
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "boss_id": "boss_dark_gravel",
-      "name": "boss dark gravel",
+      "boss_id": "boss_dark_gravel_pve",
+      "name": {
+        "ru": "Тёмный Грявол",
+        "en": "Dark Gravol",
+        "uk": "Темний Грявол"
+      },
       "image": "pages/patches/standard_hero.webp",
       "is_new": true,
       "abilities": [
@@ -1298,8 +1333,12 @@
       ]
     },
     {
-      "boss_id": "boss_dire_tower",
-      "name": "boss dire tower",
+      "boss_id": "boss_dire_tower_pve",
+      "name": {
+        "ru": "Башня Сил Тьмы",
+        "en": "Dire Tower",
+        "uk": "Вежа Сил Темряви"
+      },
       "image": "pages/patches/standard_hero.webp",
       "is_new": true,
       "abilities": [
@@ -1414,9 +1453,13 @@
       ]
     },
     {
-      "boss_id": "boss_earth_spirit",
-      "name": "boss earth spirit",
-      "image": "images/heroes/heroesPreview/earth_spirit.webp",
+      "boss_id": "boss_earth_spirit_pve",
+      "name": {
+        "ru": "Каолин, Дух Земли",
+        "en": "Kaolin, the Earth Spirit",
+        "uk": "Каолін, Дух Землі"
+      },
+      "image": "pages/patches/standard_hero.webp",
       "is_new": true,
       "abilities": [
         {
@@ -1543,9 +1586,13 @@
       ]
     },
     {
-      "boss_id": "boss_elder_titan",
-      "name": "boss elder titan",
-      "image": "images/heroes/heroesPreview/elder_titan.webp",
+      "boss_id": "boss_elder_titan_pve",
+      "name": {
+        "ru": "Древний Титан",
+        "en": "Elder Titan",
+        "uk": "Древній Титан"
+      },
+      "image": "pages/patches/standard_hero.webp",
       "is_new": true,
       "abilities": [
         {
@@ -1673,8 +1720,12 @@
       ]
     },
     {
-      "boss_id": "boss_golden_tomb",
-      "name": "boss golden tomb",
+      "boss_id": "boss_golden_tomb_pve",
+      "name": {
+        "ru": "Золотая Томба",
+        "en": "Golden Tombstone",
+        "uk": "Золота Томба"
+      },
       "image": "pages/patches/standard_hero.webp",
       "is_new": true,
       "abilities": [
@@ -1754,9 +1805,13 @@
       ]
     },
     {
-      "boss_id": "boss_lifestealer",
-      "name": "boss lifestealer",
-      "image": "images/heroes/heroesPreview/lifestealer.webp",
+      "boss_id": "boss_lifestealer_pve",
+      "name": {
+        "ru": "Н'эйкс",
+        "en": "N'aix",
+        "uk": "Найкс"
+      },
+      "image": "pages/patches/standard_hero.webp",
       "is_new": true,
       "abilities": [
         {
@@ -1868,9 +1923,13 @@
       ]
     },
     {
-      "boss_id": "boss_mars",
-      "name": "boss mars",
-      "image": "images/heroes/heroesPreview/mars.webp",
+      "boss_id": "boss_mars_pve",
+      "name": {
+        "ru": "Марс, Бог Войны",
+        "en": "Mars, the God of War",
+        "uk": "Марс, Бог Війни"
+      },
+      "image": "pages/patches/standard_hero.webp",
       "is_new": true,
       "abilities": [
         {
@@ -1991,9 +2050,13 @@
       ]
     },
     {
-      "boss_id": "boss_mirana",
-      "name": "boss mirana",
-      "image": "images/heroes/heroesPreview/mirana.webp",
+      "boss_id": "boss_mirana_pve",
+      "name": {
+        "ru": "Принцесса Мирана",
+        "en": "Princess Mirana",
+        "uk": "Принцеса Мірана"
+      },
+      "image": "pages/patches/standard_hero.webp",
       "is_new": true,
       "abilities": [
         {
@@ -2110,8 +2173,12 @@
       ]
     },
     {
-      "boss_id": "boss_nian",
-      "name": "boss nian",
+      "boss_id": "boss_nian_pve",
+      "name": {
+        "ru": "Нянь, Весенний Дракон",
+        "en": "Nian, the New Bloom Dragon",
+        "uk": "Нянь, Весняний Дракон"
+      },
       "image": "pages/patches/standard_hero.webp",
       "is_new": true,
       "abilities": [
@@ -2242,9 +2309,13 @@
       ]
     },
     {
-      "boss_id": "boss_nyx",
-      "name": "boss nyx",
-      "image": "images/heroes/heroesPreview/nyx_assassin.webp",
+      "boss_id": "boss_nyx_pve",
+      "name": {
+        "ru": "Кристальный Скарабей Никс",
+        "en": "Nyx the Crystal Scarab",
+        "uk": "Кристалічний Скарабей Нікс"
+      },
+      "image": "pages/patches/standard_hero.webp",
       "is_new": true,
       "abilities": [
         {
@@ -2360,9 +2431,13 @@
       ]
     },
     {
-      "boss_id": "boss_primal_beast",
-      "name": "boss primal beast",
-      "image": "images/heroes/heroesPreview/primal_beast.webp",
+      "boss_id": "boss_primal_beast_pve",
+      "name": {
+        "ru": "Первобытный Зверь",
+        "en": "Primal Beast",
+        "uk": "Первісний Звір"
+      },
+      "image": "pages/patches/standard_hero.webp",
       "is_new": true,
       "abilities": [
         {
@@ -2513,8 +2588,12 @@
       ]
     },
     {
-      "boss_id": "boss_radiant_tower",
-      "name": "boss radiant tower",
+      "boss_id": "boss_radiant_tower_pve",
+      "name": {
+        "ru": "Башня Сил Света",
+        "en": "Radiant Tower",
+        "uk": "Вежа Сил Світла"
+      },
       "image": "pages/patches/standard_hero.webp",
       "is_new": true,
       "abilities": [
@@ -2628,9 +2707,13 @@
       ]
     },
     {
-      "boss_id": "boss_rubick",
-      "name": "boss rubick",
-      "image": "images/heroes/heroesPreview/rubick.webp",
+      "boss_id": "boss_rubick_pve",
+      "name": {
+        "ru": "Рубик, Великий Шахматист",
+        "en": "Rubick, the Grand Chessmaster",
+        "uk": "Рубік, Великий Шахіст"
+      },
+      "image": "pages/patches/standard_hero.webp",
       "is_new": true,
       "abilities": [
         {
@@ -2752,8 +2835,12 @@
       ]
     },
     {
-      "boss_id": "boss_rune_chest",
-      "name": "boss rune chest",
+      "boss_id": "boss_rune_chest_pve",
+      "name": {
+        "ru": "Сундук с Рунами",
+        "en": "Rune Chest",
+        "uk": "Скриня з Рунами"
+      },
       "image": "pages/patches/standard_hero.webp",
       "is_new": true,
       "abilities": [
@@ -2833,9 +2920,13 @@
       ]
     },
     {
-      "boss_id": "boss_shadow_shaman",
-      "name": "boss shadow shaman",
-      "image": "images/heroes/heroesPreview/shadow_shaman.webp",
+      "boss_id": "boss_shadow_shaman_pve",
+      "name": {
+        "ru": "Раста, Теневой Шаман",
+        "en": "Rhasta the Shadow Shaman",
+        "uk": "Раста, Тіньовий Шаман"
+      },
+      "image": "pages/patches/standard_hero.webp",
       "is_new": true,
       "abilities": [
         {
@@ -2960,9 +3051,13 @@
       ]
     },
     {
-      "boss_id": "boss_skywrath",
-      "name": "boss skywrath",
-      "image": "images/heroes/heroesPreview/skywrath_mage.webp",
+      "boss_id": "boss_skywrath_pve",
+      "name": {
+        "ru": "Небесный Владыка",
+        "en": "Lord of the Sky",
+        "uk": "Небесний Володар"
+      },
+      "image": "pages/patches/standard_hero.webp",
       "is_new": true,
       "abilities": [
         {
@@ -3084,9 +3179,13 @@
       ]
     },
     {
-      "boss_id": "boss_snapfire",
-      "name": "boss snapfire",
-      "image": "images/heroes/heroesPreview/snapfire.webp",
+      "boss_id": "boss_snapfire_pve",
+      "name": {
+        "ru": "Бабуля Снепфаер",
+        "en": "Granny Snapfire",
+        "uk": "Бабуся Снепфаєр"
+      },
+      "image": "pages/patches/standard_hero.webp",
       "is_new": true,
       "abilities": [
         {
@@ -3170,9 +3269,13 @@
       ]
     },
     {
-      "boss_id": "boss_treant",
-      "name": "boss treant",
-      "image": "images/heroes/heroesPreview/treant_protector.webp",
+      "boss_id": "boss_treant_pve",
+      "name": {
+        "ru": "Руфтреллен, Зимний Страж",
+        "en": "Rooftrellen the Winter Warden",
+        "uk": "Руфтреллен, Зимовий Вартовий"
+      },
+      "image": "pages/patches/standard_hero.webp",
       "is_new": true,
       "abilities": [
         {
@@ -3280,8 +3383,12 @@
       ]
     },
     {
-      "boss_id": "boss_treant_stump",
-      "name": "boss treant stump",
+      "boss_id": "boss_treant_stump_pve",
+      "name": {
+        "ru": "Древний Корень",
+        "en": "Ancient Root",
+        "uk": "Древній Корінь"
+      },
       "image": "pages/patches/standard_hero.webp",
       "is_new": true,
       "abilities": [
@@ -3394,9 +3501,13 @@
       ]
     },
     {
-      "boss_id": "boss_undying",
-      "name": "boss undying",
-      "image": "images/heroes/heroesPreview/undying.webp",
+      "boss_id": "boss_undying_pve",
+      "name": {
+        "ru": "Андаинг, Владыка Мёртвых",
+        "en": "Undying, Lord of the Dead",
+        "uk": "Андаїнг, Володар Мертвих"
+      },
+      "image": "pages/patches/standard_hero.webp",
       "is_new": true,
       "abilities": [
         {
@@ -3549,9 +3660,13 @@
       ]
     },
     {
-      "boss_id": "boss_morphling_boss",
-      "name": "boss morphling boss",
-      "image": "images/heroes/heroesPreview/morphling.webp",
+      "boss_id": "boss_5_pve",
+      "name": {
+        "ru": "Глубинный Монстр",
+        "en": "Deep Monster",
+        "uk": "Глибинний Монстр"
+      },
+      "image": "pages/patches/standard_hero.webp",
       "abilities": [
         {
           "ability_id": "morphling_boss_waveform",
@@ -3581,9 +3696,13 @@
       ]
     },
     {
-      "boss_id": "boss_phoenix_boss",
-      "name": "boss phoenix boss",
-      "image": "images/heroes/heroesPreview/phoenix.webp",
+      "boss_id": "boss_7_pve",
+      "name": {
+        "ru": "Пепельный Феникс",
+        "en": "Ashen Phoenix",
+        "uk": "Попелястий Фенікс"
+      },
+      "image": "pages/patches/standard_hero.webp",
       "abilities": [
         {
           "ability_id": "phoenix_boss_wave",
@@ -3613,9 +3732,13 @@
       ]
     },
     {
-      "boss_id": "boss_sand_king",
-      "name": "boss sand king",
-      "image": "images/heroes/heroesPreview/sand_king.webp",
+      "boss_id": "boss_2_pve",
+      "name": {
+        "ru": "Криксалис, Дух Песка",
+        "en": "Crixalis, Soul of the Sand",
+        "uk": "Кріксаліс, Дух Піску"
+      },
+      "image": "pages/patches/standard_hero.webp",
       "abilities": [
         {
           "ability_id": "boss_sand_king_sandstorm",
@@ -3655,9 +3778,13 @@
       ]
     },
     {
-      "boss_id": "boss_shadow_fiend",
-      "name": "boss shadow fiend",
-      "image": "images/heroes/heroesPreview/shadow_fiend.webp",
+      "boss_id": "boss_9_pve",
+      "name": {
+        "ru": "Встретимся в Аду",
+        "en": "See you in Hell",
+        "uk": "Зустрінемось в Пекло"
+      },
+      "image": "pages/patches/standard_hero.webp",
       "abilities": [
         {
           "ability_id": "boss_shadow_fiend_passive_dark_cyclone",
@@ -3707,9 +3834,13 @@
       ]
     },
     {
-      "boss_id": "boss_tiny_boss",
-      "name": "boss tiny boss",
-      "image": "images/heroes/heroesPreview/tiny.webp",
+      "boss_id": "boss_3_pve",
+      "name": {
+        "ru": "Каменный Гигант",
+        "en": "Stone Giant",
+        "uk": "Кам'яний Гігант"
+      },
+      "image": "pages/patches/standard_hero.webp",
       "abilities": [
         {
           "ability_id": "tiny_boss_toss",

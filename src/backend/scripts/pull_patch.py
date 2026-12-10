@@ -117,6 +117,7 @@ def strip_comments(source):
 GRANT_FUNCTIONS = {"OnCreated", "OnRefresh"}
 
 FUNCTION = re.compile(r"function\s+[A-Za-z0-9_]+\s*[:.]\s*([A-Za-z0-9_]+)\s*\(")
+SELF_CALL = re.compile(r'self\s*[:.]\s*([A-Za-z0-9_]+)\s*\(')
 NAMED = re.compile(r'([A-Za-z0-9_]+)\s*=\s*[^\n]*?FindAbilityByName\(\s*"([^"]+)"\s*\)')
 ADD_ABILITY = re.compile(r'AddAbility\(\s*"([^"]+)"\s*\)')
 SWAP = re.compile(r':Swap\(\s*(?:"([^"]+)"|[A-Za-z0-9_]+)\s*,\s*"([^"]+)"\s*\)')
@@ -171,17 +172,36 @@ def flatten(source, targets):
     return copied
 
 
-def granting_body(source):
-    """Оставляет только те функции таланта, что выполняются при его выдаче."""
+def method_bodies(source):
+    """Тела всех методов файла, по именам."""
     marks = list(FUNCTION.finditer(source))
-    parts = []
+    bodies = {}
 
     for i, mark in enumerate(marks):
-        if mark.group(1) not in GRANT_FUNCTIONS:
+        end = marks[i + 1].start() if i + 1 < len(marks) else len(source)
+        bodies[mark.group(1)] = source[mark.start():end]
+
+    return bodies
+
+
+def granting_body(source):
+    """Функции таланта, что выполняются при его выдаче, вместе с их помощниками."""
+    bodies = method_bodies(source)
+    queue = [name for name in GRANT_FUNCTIONS if name in bodies]
+    seen = set()
+    parts = []
+
+    while queue:
+        name = queue.pop(0)
+        if name in seen:
             continue
 
-        end = marks[i + 1].start() if i + 1 < len(marks) else len(source)
-        parts.append(source[mark.start():end])
+        seen.add(name)
+        parts.append(bodies[name])
+
+        for call in SELF_CALL.finditer(bodies[name]):
+            if call.group(1) in bodies and call.group(1) not in seen:
+                queue.append(call.group(1))
 
     return "\n".join(parts)
 
@@ -394,6 +414,35 @@ def ability_value_keys(assets):
     return keys
 
 
+FIELD_KEY = re.compile(r'^\s*"([A-Za-z0-9_]+)"\s*"[^"]*"\s*$', re.M)
+
+
+def ability_field_keys(assets):
+    """Верхние поля блока способности: AbilityCooldown, AbilityDuration и прочие."""
+    source = assets / "npc_abilities_custom.txt"
+    if not source.exists():
+        return {}
+
+    text = source.read_text(encoding="utf-8", errors="replace")
+    blocks = list(ABILITY_BLOCK.finditer(text))
+    fields = {}
+
+    for i, start in enumerate(blocks):
+        end = blocks[i + 1].start() if i + 1 < len(blocks) else len(text)
+        block = text[start.end():end]
+        values = block.find('"AbilityValues"')
+        if values != -1:
+            block = block[:values]
+
+        name = start.group(1)
+        if name.endswith("_custom"):
+            name = name[:-len("_custom")]
+
+        fields[name] = {m.group(1).lower() for m in FIELD_KEY.finditer(block)}
+
+    return fields
+
+
 def keys_named_like(variable, ability_keys):
     """`self.hits` и ключ `healing_ward_hits_to_kill_tooltip` — одно и то же.
     Берём совпадение, только если оно единственное: иначе гадание."""
@@ -549,10 +598,140 @@ def loop_counts(chunk, keys_by_variable):
     }
 
 
+TALENT_FIELD = re.compile(r'\.modifier_([a-z_]+?)_(\d+)_([A-Za-z0-9_]+)\s*=')
+
+STANDARD_FIELDS = {
+    "cooldown": "abilitycooldown",
+    "cd": "abilitycooldown",
+    "manacost": "abilitymanacost",
+    "mana": "abilitymanacost",
+    "castrange": "abilitycastrange",
+    "range": "abilitycastrange",
+    "cast_range": "abilitycastrange",
+    "duration": "abilityduration",
+    "damage": "abilitydamage",
+    "dmg": "abilitydamage",
+    "channel": "abilitychanneltime",
+    "channel_time": "abilitychanneltime",
+}
+
+SURE_FIELDS = {"abilitycooldown", "abilitymanacost", "abilitycastrange"}
+
+
+def declared_links(source, hero, known, fields):
+    """Связи, объявленные самой способностью: <способность>.modifier_<герой>_<номер>_<ключ>."""
+    links = []
+
+    for mark in TALENT_FIELD.finditer(source):
+        if mark.group(1) != hero:
+            continue
+
+        talent = int(mark.group(2))
+        suffix = mark.group(3)
+
+        if suffix in known:
+            links.append((talent, suffix))
+            continue
+
+        near = keys_named_like(suffix, tuple(known))
+        if len(near) == 1:
+            links.append((talent, next(iter(near))))
+            continue
+
+        tail = [key for key in known if key.endswith("_" + suffix)]
+        if len(tail) == 1:
+            links.append((talent, tail[0]))
+            continue
+
+        standard = STANDARD_FIELDS.get(suffix)
+        if standard and (standard in SURE_FIELDS or standard in fields):
+            links.append((talent, standard))
+
+    return links
+
+
+TALENT_VALUE = re.compile(r'\.modifier_([a-z_]+?)_(\d+)_[A-Za-z0-9_]+')
+SPECIAL_VALUE = re.compile(r'GetSpecialValueFor\(\s*"([a-z0-9_]+)"')
+
+
+def statements(source):
+    """Строки, склеенные по незакрытым скобкам: одно выражение целиком."""
+    parts = []
+    buffer = ""
+    depth = 0
+
+    for line in source.split("\n"):
+        buffer = (buffer + " " + line).strip() if buffer else line.strip()
+        depth += line.count("(") - line.count(")")
+        if depth <= 0:
+            parts.append(buffer)
+            buffer = ""
+            depth = 0
+
+    if buffer:
+        parts.append(buffer)
+
+    return parts
+
+
+def getter_links(source, hero):
+    """Талант отдаётся геттером, а тот складывается с параметром в одном выражении."""
+    getters = {}
+
+    for name, body in method_bodies(source).items():
+        if "return" not in body:
+            continue
+
+        numbers = {int(m.group(2)) for m in TALENT_VALUE.finditer(body) if m.group(1) == hero}
+        if numbers:
+            getters[name] = numbers
+
+    links = []
+
+    for part in statements(source):
+        keys = SPECIAL_VALUE.findall(part)
+        if not keys:
+            continue
+
+        numbers = set()
+        for name, found in getters.items():
+            if re.search(r"[:.]\s*%s\s*\(" % re.escape(name), part):
+                numbers |= found
+
+        numbers |= {int(m.group(2)) for m in TALENT_VALUE.finditer(part) if m.group(1) == hero}
+
+        for key in keys:
+            for talent in numbers:
+                links.append((talent, key))
+
+    return links
+
+
+COOLDOWN_CALL = re.compile(
+    r'(?:StartCooldown|EndCooldown|GetCooldownTimeRemaining|SetCooldown|GetCooldown)\s*\('
+)
+
+
+def cooldown_links(source, hero):
+    """Значение таланта стоит прямо в выражении, что меняет перезарядку."""
+    links = []
+
+    for part in statements(source):
+        if not COOLDOWN_CALL.search(part):
+            continue
+
+        for mark in TALENT_VALUE.finditer(part):
+            if mark.group(1) == hero:
+                links.append((int(mark.group(2)), "abilitycooldown"))
+
+    return links
+
+
 def collect_affects(heroes_root, assets, output):
     """Собирает связь «талант → параметр способности, который он меняет»."""
     heroes = {}
     value_keys = ability_value_keys(assets)
+    field_keys = ability_field_keys(assets)
 
     for folder in sorted(p for p in heroes_root.iterdir() if p.is_dir()):
         name = folder.name
@@ -573,6 +752,24 @@ def collect_affects(heroes_root, assets, output):
             source = strip_comments(unwrap(file.read_text(encoding="utf-8", errors="replace")))
             shared_keys = key_map(source)
             shared_keys.update({m.group(1): "abilitydamage" for m in DAMAGE_FIELD.finditer(source)})
+
+            for talent, key in declared_links(source, hero, value_keys.get(ability, ()), field_keys.get(ability, ())):
+                talents = heroes.setdefault(hero, {}).setdefault(ability, {}).setdefault(key, [])
+                if talent not in talents:
+                    talents.append(talent)
+
+            for talent, key in getter_links(source, hero):
+                if key not in value_keys.get(ability, ()):
+                    continue
+
+                talents = heroes.setdefault(hero, {}).setdefault(ability, {}).setdefault(key, [])
+                if talent not in talents:
+                    talents.append(talent)
+
+            for talent, key in cooldown_links(source, hero):
+                talents = heroes.setdefault(hero, {}).setdefault(ability, {}).setdefault(key, [])
+                if talent not in talents:
+                    talents.append(talent)
 
             for body in lua_functions(source):
                 keys_by_variable = dict(shared_keys)

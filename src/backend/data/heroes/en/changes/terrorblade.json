@@ -2,6 +2,312 @@
   "hero": "terrorblade",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "terrorblade_reflection_custom",
+          "name": "Reflection",
+          "image": "terrorblade_reflection.webp",
+          "ability_notes": [
+            {
+              "parameter": "illusion_effectiveness",
+              "note": "The doppelgangers now have 25% item potency"
+            }
+          ]
+        },
+        {
+          "ability_id": "terrorblade_otherworldly_dimension_custom",
+          "name": "Otherworldly Dimension",
+          "image": "pages/patches/standard_ability.webp",
+          "description": [
+            "Grants the owner an ethereal form that makes them fully immune to physical damage, but unable to attack. Duration: 3. Cooldown: 24."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "New talent ability, Active."
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_terrorblade_18",
+            "text": "<b><font color='#ff0000'> Removes Reflection. </font></b>\n\nNew Active Ability: Otherworldly Dimension\n\nGrants the owner an ethereal form that makes them fully immune to physical damage, but unable to attack.\n\nDuration: 3 sec.\nCooldown: 24 sec."
+          }
+        },
+        {
+          "ability_id": "terrorblade_demon_zeal_custom",
+          "name": "Demon Zeal",
+          "image": "spellicons_terrorblade_demon_zeal.webp",
+          "ability_notes": [
+            {
+              "parameter": "berserk_bonus_movement_speed",
+              "note": "Now also grants 30 bonus movement speed while berserk"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown increased from 16s to 45s"
+            },
+            {
+              "parameter": "berserk_bonus_attack_speed",
+              "note": "Berserk bonus attack speed decreased from 50 to 45"
+            },
+            {
+              "parameter": "duration",
+              "note": "Duration increased from 11s to 25s"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_terrorblade_2",
+            "text": "New Active Ability: Demon Zeal\n\nThe hero sacrifices a portion of their current health to gain bonus speed and health regeneration.\n\nHealth Cost: 20%\nAttack Speed: 45\nMovement Speed: 30\nHealth Regeneration: 10\nCooldown: 45 sec.\nDuration: 25 sec."
+          }
+        },
+        {
+          "ability_id": "terrorblade_terror_wave_custom",
+          "name": "Terror Wave",
+          "image": "spellicons_terrorblade_terror_wave.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown increased from 75s to 85s"
+            },
+            {
+              "parameter": "damage",
+              "note": "Damage increased from 200 to 250"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_terrorblade_13",
+            "text": "New Active Ability: Terror Wave\n\nReleases a circular wave that causes affected enemy heroes to flee in fear. Deals magical damage and applies Metamorphosis or Demon Hunter for 15 seconds.\n\nRadius: 1600\nDamage: 250\nFear Duration: 2 sec.\nMana Cost: 75\nCooldown: 85 sec."
+          }
+        },
+        {
+          "ability_id": "terrorblade_demon_hunter",
+          "name": "Demon Hunter",
+          "image": "spellicons_terrorblade_16.webp",
+          "ability_notes": [
+            {
+              "parameter": "bonus_intellect",
+              "note": "Now grants 30 Intelligence"
+            },
+            {
+              "parameter": "int_steal",
+              "note": "Each attack on an enemy hero now steals 1 Intelligence for 10s"
+            },
+            {
+              "parameter": "talent_moved",
+              "note": "Stolen Intelligence persists after the transformation ends"
+            },
+            {
+              "parameter": "mana_cost_pct",
+              "note": "Now costs 80% of current mana"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown changed from 60s to 60/45/30s"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "No longer costs 100 mana"
+            },
+            {
+              "parameter": "manacost_reduce",
+              "note": "No longer reduces mana cost and mana loss by 30%"
+            },
+            {
+              "parameter": "bonus_damage",
+              "note": "No longer grants 30 damage"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_terrorblade_21",
+            "text": "<b><font color='#ff0000'> Removes Metamorphosis and Conjure Image.\n\nHealth reduced by 20 for every 1 Strength.\n\nAttack Speed reduced by 1 for every 1 Agility. </font></b>\n\nHealth increased by 20 for every 1 Intelligence.\n\nAttack Speed increased by 1 for every 1 Intelligence."
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_terrorblade_3",
+            "image": "terrorblade_3.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "«Health: 150/300» replaced with «Removes Conjure Image. Metamorphosis Cooldown Reduction: 45/90 seconds»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Removes Conjure Image.</font></b>\n\nMetamorphosis Cooldown Reduction: 45/90 seconds"
+          },
+          {
+            "talent_id": "modifier_terrorblade_2",
+            "image": "terrorblade_2.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Now requires upgrading «Talent 1»"
+              }
+            ],
+            "talent_text": "New Active Ability: Demon Zeal\n\nThe hero sacrifices a portion of their current health to gain bonus speed and health regeneration.\n\nHealth Cost: 20%\nAttack Speed: 45\nMovement Speed: 30\nHealth Regeneration: 10\nCooldown: 45 sec.\nDuration: 25 sec."
+          },
+          {
+            "talent_id": "modifier_terrorblade_1",
+            "image": "terrorblade_1.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "«Removes Conjure Image. Metamorphosis Cooldown Reduction: 30/60/90 seconds» replaced with «Health: 200/400»"
+              }
+            ],
+            "talent_text": "Health: 200/400"
+          },
+          {
+            "talent_id": "modifier_terrorblade_4",
+            "image": "terrorblade_4.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Demon Zeal attack speed increase decreased from 25/50 to 15/30/45"
+              },
+              {
+                "note": "Demon Zeal health regeneration increase changed from 5/10 to 5/10/15"
+              }
+            ],
+            "talent_text": "Increases Demon Zeal Attack Speed: 15/30/45\n\nIncreases Demon Zeal Health Regeneration: 5/10/15"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_terrorblade_10",
+            "image": "terrorblade_10.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned together with «Talent 4» from the Intelligence branch"
+              }
+            ],
+            "talent_text": "Reflection additionally affects 1 random creep in radius.\n\nIncreases Reflection Duration: 1/2/3 sec."
+          },
+          {
+            "talent_id": "modifier_terrorblade_11",
+            "image": "terrorblade_11.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned together with «Talent 4» from the Intelligence branch"
+              },
+              {
+                "note": "Reflection cooldown reduction decreased from 2/4/6s to 1/2/3s"
+              }
+            ],
+            "talent_text": "Reflection is applied instantly.\n\nReflection Cooldown Reduction: 1/2/3 seconds"
+          },
+          {
+            "talent_id": "modifier_terrorblade_12",
+            "image": "terrorblade_12.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "Conjure Image damage increase decreased from 7.5%/15% to 5%/10%"
+              }
+            ],
+            "talent_text": "Increase Conjure Image Illusion Damage: 5%/10%"
+          },
+          {
+            "talent_id": "modifier_terrorblade_14",
+            "image": "terrorblade_14.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned together with «Talent 4» from the Intelligence branch"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Reflection does not create Illusions of your opponents.</font></b>\n\nReflection creates Illusions of You."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_terrorblade_15",
+            "image": "terrorblade_15.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "Instead of 10/20/30 movement speed, now grants 4/8/12 Intelligence"
+              }
+            ],
+            "talent_text": "Attack Speed: 10/20/30\n\nIntelligence: 4/8/12"
+          },
+          {
+            "talent_id": "modifier_terrorblade_21",
+            "image": "terrorblade_21.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "«Removes Metamorphosis and Conjure Image. Strength does not grant Health. Agility does not grant Attack Speed. Health: 16 for 1 Intelligence. Attack Speed: 1 for 1 Intelligence» replaced with «Removes Metamorphosis and Conjure Image. Health reduced by 20 for every 1 Strength. Attack Speed reduced by 1 for every 1 Agility. Health increased by 20 for every 1 Intelligence. Attack Speed increased by 1 for every 1 Intelligence»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Removes Metamorphosis and Conjure Image.\n\nHealth reduced by 20 for every 1 Strength.\n\nAttack Speed reduced by 1 for every 1 Agility. </font></b>\n\nHealth increased by 20 for every 1 Intelligence.\n\nAttack Speed increased by 1 for every 1 Intelligence."
+          },
+          {
+            "talent_id": "modifier_terrorblade_18",
+            "image": "terrorblade_18.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Now requires upgrading «Talent 3»",
+                "tooltip": "Previously required upgrading «Talent 4»"
+              },
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned together with «Talent 3», «Talent 4» and «Talent 7» from the Agility branch"
+              },
+              {
+                "note": "«During Demon Hunter, Hero's Attacks drain 33%/66%/100% of Mana from Attack Damage and deal Magic Damage equal to Mana Spent to enemies» replaced with «Removes Reflection. New Active Ability: Otherworldly Dimension. Grants the owner an ethereal form that makes them fully immune to physical damage, but unable to attack. Duration: 3s Cooldown: 24s»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Removes Reflection. </font></b>\n\nNew Active Ability: Otherworldly Dimension\n\nGrants the owner an ethereal form that makes them fully immune to physical damage, but unable to attack.\n\nDuration: 3 sec.\nCooldown: 24 sec."
+          },
+          {
+            "talent_id": "modifier_terrorblade_17",
+            "image": "terrorblade_17.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Now requires upgrading «Talent 4»",
+                "tooltip": "Previously required upgrading «Talent 3»"
+              },
+              {
+                "note": "«Demon Hunter Cooldown Reduction: 10/20/30 seconds» replaced with «Demon Hunter allows the hero to attack while ethereal and to attack ethereal units. When either the hero or their target is ethereal, all of their attack damage is dealt as magical damage and their physical lifesteal is treated as spell lifesteal. Spell Damage: 0%/10%/20%»"
+              }
+            ],
+            "talent_text": "Demon Hunter allows the hero to attack while ethereal and to attack ethereal units. When either the hero or their target is ethereal, all of their attack damage is dealt as magical damage and their physical lifesteal is treated as spell lifesteal.\n\nSpell Damage: 0%/10%/20%"
+          },
+          {
+            "talent_id": "modifier_terrorblade_19",
+            "image": "terrorblade_19.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "«Sunder also swaps Mana. Increase Sunder Cast Range: 525» replaced with «Sunder teleports the hero and the target to a point between them. Increase Sunder Cast Range: 525»"
+              }
+            ],
+            "talent_text": "Sunder teleports the hero and the target to a point between them.\n\nIncrease Sunder Cast Range: 525"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01",
       "patch_number": "2.01",
       "patch_name": "2.01",

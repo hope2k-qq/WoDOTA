@@ -2,6 +2,176 @@
   "hero": "nyx_assassin",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "nyx_assassin_scarab_metabolism_custom",
+          "name": "Scarab Metabolism",
+          "image": "abilities/innate_icon.png",
+          "innate": true,
+          "description": [
+            "Если герой не получал урон в последние 3 сек., ему даётся бонус к скорости передвижения, и он каждую секунду восстанавливает часть от своих максимальных здоровья и маны. Восстановление от макс. здоровья: 0,35%. Восстановление от макс. маны: 0,35%. Доп. скорость передвижения: 5."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Новая врождённая способность, Пассивная."
+            }
+          ]
+        },
+        {
+          "ability_id": "nyx_assassin_impale_custom",
+          "name": "Impale",
+          "image": "nyx_assassin_impale.webp",
+          "ability_notes": [
+            {
+              "parameter": "duration",
+              "note": "Длительность оглушения увеличена с 1,1/1,4/1,7/2 до 1,25/1,5/1,75/2 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "nyx_assassin_jolt_custom",
+          "name": "Mind Flare",
+          "image": "nyx_assassin_jolt.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage_echo_duration",
+              "note": "Урон способности больше не зависит от урона, нанесённого ранее"
+            },
+            {
+              "parameter": "mana_burn_pct",
+              "note": "Доля сжигаемой маны увеличена с 4,5%/6%/7,5%/9% до 12,5%/15%/17,5%/20%"
+            }
+          ]
+        },
+        {
+          "ability_id": "nyx_assassin_burrow_custom",
+          "name": "Burrow",
+          "image": "spellicons_nyx_assassin_burrow.webp",
+          "ability_notes": [
+            {
+              "parameter": "scarab_metabolism_multiplier",
+              "note": "Теперь увеличивает бонусы от Scarab Metabolism в три раза"
+            },
+            {
+              "parameter": "movespeed",
+              "note": "Уменьшение скорости передвижения ослаблено с 300 до 200"
+            },
+            {
+              "parameter": "health_regen",
+              "note": "Больше не восстанавливает 0,5% здоровья и маны"
+            },
+            {
+              "parameter": "carrapase_radius",
+              "note": "Радиус действия Spiked Carapace уменьшен с 400 до 350"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_nyx_assassin_7",
+            "text": "Новая Активная Способность: Burrow\n\nГерой торопливо закапывается в землю. Там он получает уменьшенный урон и усиливает свои способности: Spiked Carapace действует на всех окружающих врагов в Радиусе 350, Mind Flare и Impale получают увеличенную дальность применения, Scarab Metabolism работает в 3 раза сильнее, а также уменьшается перезарядка.\n\nУменьшение Скорости Передвижения в Burrow: 200\nУменьшение Всего Получаемого Урона в Burrow: 3%\nУменьшение Времени Перезарядки в Burrow: 10%\nДополнительная Дальность Заклинаний: 100"
+          }
+        },
+        {
+          "ability_id": "nyx_assassin_revenge_custom",
+          "name": "Nyx Revenge",
+          "image": "spellicons_nyx_assassin_9.webp",
+          "ability_notes": [
+            {
+              "parameter": "illusion_effectiveness",
+              "note": "Действенность предметов у иллюзий составляет 25%"
+            },
+            {
+              "parameter": "illusion_damage",
+              "note": "Урон иллюзий уменьшен с 50% до 35%"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_nyx_assassin_9",
+            "text": "Новая Активная Способность: Nyx Revenge\n\nГерой мгновенно сжирает выбранного крипа и создаёт Иллюзию.\n\nУрон Иллюзии: 35%\nПолучаемый Урон Иллюзии: 200%\nДлительность: 11 сек.\nВремя Перезарядки: 20 сек."
+          }
+        },
+        {
+          "ability_id": "nyx_assassin_mana_burn_custom",
+          "name": "Mana Burn",
+          "image": "spellicons_nyx_assassin_neuro_sting.webp",
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Больше не является врождённой способностью, теперь выдаётся талантом"
+            },
+            {
+              "parameter": "mana_burn_pct",
+              "note": "Доля сжигаемой маны уменьшена с 10% до 5%/10%"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_nyx_assassin_13",
+            "text": "Новая Пассивная Способность: Mana Burn\n\nГерой сжигает ману врагов пропорционально урону, который им наносит.\n\nСжигаемая Мана: 5%/10%"
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_nyx_assassin_6",
+            "image": "nyx_assassin_6.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Теперь также уменьшает длительность Spiked Carapace на 1 секунду"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Spiked Carapace не блокирует урон и не оглушает противников. </font></b>\n\nSpiked Carapace возвращает урон неограниченное количество раз.\n\nУменьшение Длительности Spiked Carapace: 1 сек."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_nyx_assassin_10",
+            "image": "nyx_assassin_10.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Здоровье уменьшено с 500 до 350"
+              }
+            ],
+            "talent_text": "Nyx Revenge можно применить на область чтобы сожрать бедного Doom или Night Stalker.\n\nЗдоровье: 350"
+          },
+          {
+            "talent_id": "modifier_nyx_assassin_13",
+            "image": "nyx_assassin_13.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Уменьшение перезарядки Spiked Carapace: 1,5/3 сек» заменено на «Новая Пассивная Способность: Mana Burn. Герой сжигает ману врагов пропорционально урону, который им наносит. Сжигаемая Мана: 5%/10%»"
+              }
+            ],
+            "talent_text": "Новая Пассивная Способность: Mana Burn\n\nГерой сжигает ману врагов пропорционально урону, который им наносит.\n\nСжигаемая Мана: 5%/10%"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_nyx_assassin_19",
+            "image": "nyx_assassin_19.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Увеличение Сжигаемой Маны Mana Burn: 2%/4%» заменено на «Увеличение Восстановления от Максимального Здоровья и Маны Scarab Metabolism: 0,2%/0,4%»"
+              }
+            ],
+            "talent_text": "Увеличение Восстановления от Максимального Здоровья и Маны Scarab Metabolism: 0.2%/0.4%"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01",
       "patch_number": "2.01",
       "patch_name": "2.01",

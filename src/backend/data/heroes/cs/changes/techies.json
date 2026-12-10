@@ -2,6 +2,153 @@
   "hero": "techies",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "techies_mutually_assured_destruction_custom",
+          "name": "M.A.D",
+          "image": "techies_mutually_assured_destruction.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "The ability can now be disabled by Break"
+            }
+          ],
+          "innate": true
+        },
+        {
+          "ability_id": "techies_sticky_bomb_custom",
+          "name": "Sticky Bomb",
+          "image": "techies_sticky_bomb.webp",
+          "ability_notes": [
+            {
+              "parameter": "countdown",
+              "note": "Explosion delay decreased from 2s to 1.5s"
+            }
+          ]
+        },
+        {
+          "ability_id": "techies_land_mines_custom",
+          "name": "Proximity Mines",
+          "image": "techies_land_mines.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Now has a 0.25s cooldown"
+            },
+            {
+              "parameter": "tooltip_health_pips",
+              "note": "The mine now has 1 health pip"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana cost increased from 110/140/170 to 125/175/225"
+            },
+            {
+              "parameter": "AbilityChargeRestoreTime",
+              "note": "Charge restore time decreased from 15s to 14/13/12s"
+            },
+            {
+              "parameter": "mres_reduction",
+              "note": "Magic resistance reduction decreased from 7.5%/10%/12.5% to 6%/8%/10%"
+            }
+          ]
+        },
+        {
+          "ability_id": "techies_minefield_sign_custom",
+          "name": "Minefield",
+          "image": "techies_minefield_sign.webp",
+          "ability_notes": [
+            {
+              "parameter": "talent_moved",
+              "note": "Now instantly creates a 1000 radius minefield at the target point for 10s instead of a sign"
+            },
+            {
+              "parameter": "AbilityCastRange",
+              "note": "Cast range increased from 10 to 600"
+            },
+            {
+              "parameter": "scepter_move_damage",
+              "note": "Magical damage decreased from 400 to 250"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_techies_21",
+            "text": "New Active Ability: Minefield\n\nThe hero creates a minefield that makes Proximity Mines inside it invulnerable and increases their damage by 15%. Deals magical damage to moving enemy heroes.\n\nDamage: 250\nField Radius: 1000\nField Duration: 10 sec.\nCast Range: 600\nCooldown: 30 sec."
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_techies_5",
+            "image": "techies_5.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "«Increases Spell Damage by 1% for every 5%/3% Missing Health» replaced with «Burn Out increases Spell Damage: 10%/20%»"
+              }
+            ],
+            "talent_text": "Burn Out increases Spell Damage: 10%/20%"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_techies_17",
+            "image": "techies_17.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 1» from the Intelligence branch is already learned"
+              },
+              {
+                "note": "«Proximity Mines Activation Delay Reduction: 0.4/0.8s» replaced with «Proximity Mines Charges Reduction: 2. Proximity Mines makes an Attack against all targets hit. Proximity Mines Damage Increase: 300%/600% of Agility»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Proximity Mines Charges Reduction: 2 </font></b>\n\nProximity Mines makes an Attack against all targets hit.\n\nProximity Mines Damage Increase: 300%/600% of Agility"
+          },
+          {
+            "talent_id": "modifier_techies_19",
+            "image": "techies_19.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Now requires upgrading «Talent 5»"
+              },
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 1» from the Intelligence branch is already learned"
+              },
+              {
+                "note": "«Proximity Mines Damage Increase: 90%/180%/270% of Agility» replaced with «Proximity Mines Activation Delay Reduction: 0.2/0.4/0.6s Increased Proximity Mines Cast Range: 150/300/450»"
+              }
+            ],
+            "talent_text": "Proximity Mines Activation Delay Reduction: 0.2/0.4/0.6 sec.\n\nIncreased Proximity Mines Cast Range: 150/300/450"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_techies_14",
+            "image": "techies_14.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "M.A.D. damage from max mana increased from 10% to 15%"
+              }
+            ],
+            "talent_text": "M.A.D. can be controlled. The Boom Barrel gains 550 movement speed.\n\nM.A.D. Damage Increase from Max Mana: 15%"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01",
       "patch_number": "2.01",
       "patch_name": "2.01",

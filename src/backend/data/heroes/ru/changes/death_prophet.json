@@ -2,6 +2,179 @@
   "hero": "death_prophet",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "death_prophet_witchcraft_custom",
+          "name": "Witchcraft",
+          "image": "death_prophet_witchcraft.webp",
+          "ability_notes": [
+            {
+              "parameter": "spirits",
+              "note": "Теперь, совершив атаку, герой натравляет на жертву духа, который наносит ей 15% + 1% за уровень от урона атаки владельца, а затем возвращается к нему, чтобы излечить на 50% от нанесённого урона"
+            },
+            {
+              "parameter": "cooldown_reduction_pct",
+              "note": "Больше не даёт 0,25% уменьшения перезарядки способностей за каждый уровень героя"
+            }
+          ],
+          "innate": true
+        },
+        {
+          "ability_id": "death_prophet_carrion_swarm_custom",
+          "name": "Crypt Swarm",
+          "image": "death_prophet_carrion_swarm.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка увеличена с 9/8/7/6 до 10/9/8/7 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "death_prophet_silence_custom",
+          "name": "Silence",
+          "image": "death_prophet_silence.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка изменена с 15/14/13/12 на 17/15/13/11 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "death_prophet_spirit_siphon_custom",
+          "name": "Spirit Siphon",
+          "image": "death_prophet_spirit_siphon.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityChargeRestoreTime",
+              "note": "Базовое время восстановления заряда уменьшено с 40 до 35 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "death_prophet_exorcism_custom",
+          "name": "Exorcism",
+          "image": "death_prophet_exorcism.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка уменьшена со 150 до 145/135/125 секунд"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_death_prophet_1",
+            "image": "death_prophet_1.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Сила, ловкость и интеллект увеличены с 10 до 10/15/20"
+              },
+              {
+                "note": "Увеличение всего наносимого урона изменено с 3%/6%/9% на 10% за каждое активное проклятие"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Убирает все способности.</font></b>\n\nСила, Ловкость, Интеллект: 10/15/20\n\nУвеличение Всего Наносимого Урона: 10% за каждое Активное Проклятие"
+          },
+          {
+            "talent_id": "modifier_death_prophet_7",
+            "image": "death_prophet_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Сила, ловкость и интеллект при 5 активных проклятиях увеличены с 25 до 30"
+              }
+            ],
+            "talent_text": "Если на вас 3 Активных Проклятия, то:\nДарует Беспрепятственный Обзор, позволяет ходить Сквозь Деревья и Увеличивает Скорость Передвижения: 25%\n\nЕсли на вас 5 Активных Проклятий, то:\nСила, Ловкость, Интеллект: 30"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_death_prophet_11",
+            "image": "death_prophet_11.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Каждый раз, когда герой попадает способностями по врагу, к задетому противнику летит дух от способности Exorcism. Доп. Урон Духа: 50%/100%» заменено на «Увеличение Лечения от Духа Witchcraft: 15%/30%. Ловкость: 10/20»"
+              }
+            ],
+            "talent_text": "Увеличение Лечения от Духа Witchcraft: 15%/30%\n\nЛовкость: 10/20"
+          },
+          {
+            "talent_id": "modifier_death_prophet_13",
+            "image": "death_prophet_13.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 1» из ветки Силы"
+              },
+              {
+                "note": "«Каждый раз, когда герой атакует врага, к задетому противнику летит дух от способности Exorcism. Доп. Урон Духа: 50%/100%» заменено на «Увеличение Доли Урона от Атаки Witchcraft: 10%/20%»"
+              }
+            ],
+            "talent_text": "Увеличение Доли Урона от Атаки Witchcraft: 10%/20%"
+          },
+          {
+            "talent_id": "modifier_death_prophet_14",
+            "image": "death_prophet_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 1» из ветки Силы"
+              },
+              {
+                "note": "Больше не даёт 30 к ловкости"
+              }
+            ],
+            "talent_text": "Silence развеивает Положительные Эффекты с противников в момент применения."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_death_prophet_16",
+            "image": "death_prophet_16.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 1» из ветки Силы"
+              },
+              {
+                "note": "Уменьшение перезарядки Crypt Swarm усилено с 0,75/1,5 до 1/2 секунд"
+              }
+            ],
+            "talent_text": "Уменьшение Времени Перезарядки Crypt Swarm: 1/2 сек."
+          },
+          {
+            "talent_id": "modifier_death_prophet_21",
+            "image": "death_prophet_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 1» из ветки Силы"
+              },
+              {
+                "note": "«Exorcism наносит Магический Урон, а не Физический. Новая Пассивная Способность: Astral Mind. Astral Mind уменьшает Сопротивление Магии противников в радиусе 1200 вокруг Героя: 20%» заменено на «Exorcism наносит Магический Урон, а не Физический. Уменьшение перезарядки Exorcism: 15 сек»"
+              }
+            ],
+            "talent_text": "Exorcism наносит Магический Урон, а не Физический.\n\nУменьшение Времени Перезарядки Exorcism: 15 сек."
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01b",
       "patch_number": "2.01b",
       "patch_name": "2.01b",

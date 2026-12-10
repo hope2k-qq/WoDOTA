@@ -2,6 +2,209 @@
   "hero": "crystal_maiden",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "crystal_maiden_freezing_field_custom",
+          "name": "Freezing Field",
+          "image": "crystal_maiden_freezing_field.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown increased from 100/95/90s to 110/100/90s"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana cost increased from 200/400/600 to 250/425/600"
+            },
+            {
+              "parameter": "damage",
+              "note": "Explosion damage increased from 110/180/250 to 130/190/250"
+            }
+          ]
+        },
+        {
+          "ability_id": "crystal_maiden_easy_freezy",
+          "name": "Easy Freezy",
+          "image": "pages/patches/standard_ability.webp",
+          "description": [
+            "Creates 5 icy explosions in the target area that slow enemies and deal magical damage. Radius: 320. Movement slow: -40%. Attack slow: -80 / -120. Damage: 120/180. Duration: 5. Cooldown: 20. Cast range: 700. Mana cost: 120."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "New talent ability, Active."
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_crystal_maiden_17",
+            "text": "<b><font color='#ff0000'> Removes Freezing Field. </font></b>\n\nNew Active Ability: Easy Freezy\n\nCreates 5 icy explosions in the target area that slow enemies and deal magical damage.\n\nRadius: 320\nMovement Slow: 40%\nAttack Slow: 80/120\nDamage: 120/180\nDuration: 5 sec.\nMana Cost: 120\nCooldown: 20 sec."
+          }
+        },
+        {
+          "ability_id": "crystal_maiden_mass_frostbite",
+          "name": "Crystal Clone",
+          "image": "spellicons_crystal_maiden_14.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown decreased from 15s to 14s"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana cost decreased from 150 to 100"
+            },
+            {
+              "parameter": "radius",
+              "note": "Radius decreased from 450 to 425"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_crystal_maiden_14",
+            "text": "New Active Ability: Crystal Clone\n\nThe hero dashes in the chosen direction, disjointing incoming projectiles, and leaves behind a crystal clone. When the clone expires or is destroyed, Frostbite is applied to all enemies in a 425 radius. The owner's other abilities can also damage the clone.\n\nRange: 275\nCooldown: 14 sec.\nMana Cost: 100\nClone Duration: 5 sec.\nClone Health: 150"
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_crystal_maiden_6",
+            "image": "crystal_maiden_6.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "Health regeneration from casting Crystal Nova increased from 10/15/20 to 10/20/30"
+              },
+              {
+                "note": "Duration decreased from 5s to 4s"
+              }
+            ],
+            "talent_text": "Casting Crystal Nova increases Health Regeneration: 10/20/30\n\nDuration: 4 sec."
+          },
+          {
+            "talent_id": "modifier_crystal_maiden_5",
+            "image": "crystal_maiden_5.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "Duration decreased from 5s to 4s"
+              }
+            ],
+            "talent_text": "Crystal Nova reduces enemy Health Restoration: 10%/20%/30%\n\nDuration: 4 sec."
+          },
+          {
+            "talent_id": "modifier_crystal_maiden_7",
+            "image": "crystal_maiden_7.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 5» from the Agility branch is already learned"
+              },
+              {
+                "note": "Freezing Field channel health cost decreased from 12% to 11% of max health per second"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Removes Arcane Aura. </font></b>\n\nFreezing Field becomes a toggleable ability. It can no longer be interrupted. Does not cost Mana. Allows moving, attacking, and casting spells while active.\n\nMaintaining it consumes 11% of Maximum Health as Magical Damage each second."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_crystal_maiden_11",
+            "image": "crystal_maiden_11.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Frostbite damage per second bonus changed from 40%/60%/80% to 45%/90% of Agility"
+              }
+            ],
+            "talent_text": "Increases Frostbite Damage per Second: 45%/90% of Agility"
+          },
+          {
+            "talent_id": "modifier_crystal_maiden_13",
+            "image": "crystal_maiden_13.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "Now removes Freezing Field and Easy Freezy"
+              },
+              {
+                "note": "Attack speed increased from 50/100/150 to 90/135/180"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Removes Freezing Field and Easy Freezy. </font></b>\n\nAttack Speed: 90/135/180"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_crystal_maiden_16",
+            "image": "crystal_maiden_16.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "Health and mana regeneration increased from 3/6 to 4/8"
+              }
+            ],
+            "talent_text": "Health and Mana Regeneration: 4/8"
+          },
+          {
+            "talent_id": "modifier_crystal_maiden_17",
+            "image": "crystal_maiden_17.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 5» from the Agility branch is already learned"
+              },
+              {
+                "note": "«Arcane Aura Mana Regeneration Increase: 10%/20%. Health Regeneration: 15%/30% of Mana Regeneration» replaced with «Removes Freezing Field. New Active Ability: Easy Freezy. Creates 5 icy explosions in the target area that slow enemies and deal magical damage. Radius: 320. Movement Slow: 40%. Attack Slow: 80/120. Damage: 120/180. Duration: 5s Mana Cost: 120. Cooldown: 20s»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Removes Freezing Field. </font></b>\n\nNew Active Ability: Easy Freezy\n\nCreates 5 icy explosions in the target area that slow enemies and deal magical damage.\n\nRadius: 320\nMovement Slow: 40%\nAttack Slow: 80/120\nDamage: 120/180\nDuration: 5 sec.\nMana Cost: 120\nCooldown: 20 sec."
+          },
+          {
+            "talent_id": "modifier_crystal_maiden_19",
+            "image": "crystal_maiden_19.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Now also increases mana cost and mana loss by 10%/15%/20%"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Increase Mana Cost and Loss: 10%/15%/20% </font></b>\n\nGlacial Guard absorbs all damage.\n\nIncreases Glacial Guard Barrier based on Mana Spent: 5%/10%/15%"
+          },
+          {
+            "talent_id": "modifier_crystal_maiden_18",
+            "image": "crystal_maiden_18.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Now also affects enemies under the Easy Freezy effect"
+              }
+            ],
+            "talent_text": "Enemies affected by Freezing Field or Easy Freezy for 2 seconds gain Frostbite"
+          },
+          {
+            "talent_id": "modifier_crystal_maiden_12",
+            "image": "crystal_maiden_12.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "«Increases Frostbite Duration: 0.5s. Additional Cast Range: 100» replaced with «Ability Cast Delay Reduction: 15%/30%. Additional Cast Range: 50/100»"
+              }
+            ],
+            "talent_text": "Ability Cast Delay Reduction: 15%/30%\n\nAdditional Cast Range: 50/100"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01",
       "patch_number": "2.01",
       "patch_name": "2.01",

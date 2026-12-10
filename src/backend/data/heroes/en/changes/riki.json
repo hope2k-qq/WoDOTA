@@ -2,6 +2,223 @@
   "hero": "riki",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "riki_backstab_custom",
+          "name": "Backstab",
+          "image": "riki_backstab.webp",
+          "ability_notes": [
+            {
+              "parameter": "bonus_potency",
+              "note": "Now grants 10% + 10% every 15 levels Item Potency"
+            }
+          ],
+          "innate": true
+        },
+        {
+          "ability_id": "riki_smoke_screen_custom",
+          "name": "Smoke Screen",
+          "image": "riki_smoke_screen.webp",
+          "ability_notes": [
+            {
+              "parameter": "duration",
+              "note": "Duration increased from 4.5s to 4.5/5/5.5/6s"
+            },
+            {
+              "parameter": "radius",
+              "note": "Radius decreased from 425 to 400"
+            },
+            {
+              "parameter": "miss_rate",
+              "note": "Miss chance increased from 40%/50%/60%/70% to 55%/60%/65%/70%"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown changed from 17/15/13/11s to 16/15/14/13s"
+            }
+          ]
+        },
+        {
+          "ability_id": "riki_permanent_invisibility_custom",
+          "name": "Cloak and Dagger",
+          "image": "riki_permanent_invisibility.webp",
+          "ability_notes": [
+            {
+              "parameter": "bonus_xp_kill",
+              "note": "Bonus XP per kill increased from 65/130/195 to 100/200/300"
+            }
+          ]
+        },
+        {
+          "ability_id": "riki_frontstab_custom",
+          "name": "Frontstab",
+          "image": "spellicons_riki_frontstab_custom.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage_multiplier",
+              "note": "Damage per Strength increased from 0.7/1 to 1/1.3"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_riki_3",
+            "text": "<b><font color='#ff0000'> Removes Backstab. </font></b>\n\nNew Passive Ability: Frontstab\n\nAttacking from the front deals bonus physical damage based on Strength.\n\nDamage per Strength: 1/1.3"
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_riki_3",
+            "image": "riki_3.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "«Blink Strike deals damage to all enemies within a radius of 300 around the target. Blink Strike always performs an Attack» replaced with «Removes Backstab. New Passive Ability: Frontstab. Attacking from the front deals bonus physical damage based on Strength. Damage per Strength: 1/1.3»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Removes Backstab. </font></b>\n\nNew Passive Ability: Frontstab\n\nAttacking from the front deals bonus physical damage based on Strength.\n\nDamage per Strength: 1/1.3"
+          },
+          {
+            "talent_id": "modifier_riki_1",
+            "image": "riki_1.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "«Removes Tricks of the Trade. New Passive Ability: Frontstab. Attacking from the front deals bonus physical damage based on Strength. Damage per Strength: 0.7/1» replaced with «Blink Strike deals damage and performs an attack on all enemies within a radius of 300 around the target. Strength: 5/10»"
+              }
+            ],
+            "talent_text": "Blink Strike deals damage and performs an attack on all enemies within a radius of 300 around the target.\n\nStrength: 5/10"
+          },
+          {
+            "talent_id": "modifier_riki_4",
+            "image": "riki_4.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Now requires upgrading «Talent 1»"
+              },
+              {
+                "note": "Now removes Tricks of the Trade instead of Backstab"
+              },
+              {
+                "note": "Blink Strike cooldown reduction decreased from 2/3/4s to 1/2/3s"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Removes Tricks of the Trade. </font></b>\n\nBlink Strike teleports to the front of the target.\n\nBlink Strike Cooldown Reduction: 1/2/3 sec."
+          },
+          {
+            "talent_id": "modifier_riki_7",
+            "image": "riki_7.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Now requires upgrading «Talent 3»"
+              },
+              {
+                "note": "«Blink Strike Damage Increase: 150% of Strength. Blink Strike Damage Increase: 75% of Agility. Blink Strike Damage Increase: 75% of Intelligence» replaced with «Smoke Screen steals Strength from enemy heroes in the cloud: 4%/8%. Smoke Screen taunts enemies. Taunt Duration: 1/2s»"
+              }
+            ],
+            "talent_text": "Smoke Screen steals Strength from enemy heroes in the cloud: 4%/8%\n\nSmoke Screen taunts enemies.\n\nTaunt Duration: 1/2 sec."
+          },
+          {
+            "talent_id": "modifier_riki_5",
+            "image": "riki_5.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "No longer requires upgrading other talents"
+              }
+            ],
+            "talent_text": "Reduces ability cast delay: 30%/60%\n\nReduces Blink Strike Mana Cost: 30%/60%"
+          },
+          {
+            "talent_id": "modifier_riki_6",
+            "image": "riki_6.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Now requires upgrading «Talent 4»",
+                "tooltip": "Previously required upgrading «Talent 5»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Reduces Blink Strike Cast Range: 200 </font></b>\n\nBlink Strike can be cast on an area.\n\nIncreases Blink Strike Charges: 1/2"
+          },
+          {
+            "talent_id": "modifier_riki_2",
+            "image": "riki_2.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "«Revealing Cloak and Dagger temporarily grants unobstructed vision and Strength. Radius: 1200. Bonus Strength: 50. Duration: 5s Cooldown: 5s» replaced with «Blink Strike Damage Increase: 150% of Strength. Casting Blink Strike temporarily grants unobstructed vision. Radius: 1000. Duration: 5s»"
+              }
+            ],
+            "talent_text": "Blink Strike Damage Increase: 150% of Strength\n\nCasting Blink Strike temporarily grants unobstructed vision.\n\nRadius: 1000\nDuration: 5 sec."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_riki_13",
+            "image": "riki_13.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "Agility increased from 4/8/12 to 5/10/15"
+              }
+            ],
+            "talent_text": "Increases Backstab Damage per Agility: 0.1/0.2/0.3\n\nAgility: 5/10/15"
+          },
+          {
+            "talent_id": "modifier_riki_12",
+            "image": "riki_12.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Agility required per additional Tricks of the Trade attack decreased from 300/200 to 200/150"
+              }
+            ],
+            "talent_text": "Increased Number of Attacks from Tricks of the Trade: 1 + 1 per 200/150 Agility"
+          },
+          {
+            "talent_id": "modifier_riki_14",
+            "image": "riki_14.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Duration decreased from 25s to 15s"
+              },
+              {
+                "note": "Cooldown decreased from 25s to 15s"
+              }
+            ],
+            "talent_text": "Cloak and Dagger becomes an active ability.\n\nCreates an Illusion near the Hero. As long as this Illusion is alive, Cloak and Dagger does not end. The Illusion will disappear if it moves more than 666 units away from the hero.\n\nIllusion Health: 666\nIllusion Damage: 100%\nIllusion Incoming Damage: 100%\nDuration: 15s\nCooldown: 15s"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_riki_15",
+            "image": "riki_15.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "Smoke Screen magic damage per second increased from 40 to 50"
+              }
+            ],
+            "talent_text": "Smoke Screen deals Magic Damage per Second: 50\n\nSmoke Screen Mana Cost Reduction: 20%"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01",
       "patch_number": "2.01",
       "patch_name": "2.01",

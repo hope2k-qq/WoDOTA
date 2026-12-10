@@ -73,6 +73,8 @@ export interface PatchAbility {
     name?: Localized | null;
     image?: string | null;
     innate?: boolean;
+    from_talent?: boolean;
+    talent_source?: { talent_id: string; text: Localized } | null;
     description?: Localized | Localized[] | null;
     ability_values?: PatchEntityValue[];
     ability_notes: PatchNote[];

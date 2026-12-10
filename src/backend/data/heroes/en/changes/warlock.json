@@ -2,6 +2,163 @@
   "hero": "warlock",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "warlock_shadow_word_custom",
+          "name": "Shadow Word",
+          "image": "warlock_shadow_word.webp",
+          "ability_notes": [
+            {
+              "parameter": "spell_aoe",
+              "note": "Spell radius increased from 225 to 250"
+            }
+          ]
+        },
+        {
+          "ability_id": "warlock_totem_bonds_custom",
+          "name": "Totem Bonds",
+          "image": "pages/patches/standard_ability.webp",
+          "description": [
+            "Creates an invulnerable Chain Totem in the target area that automatically binds the nearest enemies to it with Fatal Bonds. The Chain Totem slows enemies' movement and can be targeted by Shadow Word. Movement slow: 10%/20%/30%. Totem duration: 9. Max targets: 6. Radius: 700. Cooldown: 18. Cast range: 600. Mana cost: 100."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "New talent ability, Active."
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_warlock_4",
+            "text": "<b><font color='#ff0000'> Removes Chaotic Offering. </font></b>\n\nNew Active Ability: Totem Bonds\n\nCreates an invulnerable Chain Totem in the target area that automatically binds the nearest enemies to it with Fatal Bonds. The Chain Totem slows enemies' movement and can be targeted by Shadow Word.\n\nMovement Slow: 10%/20%/30%\nTotem Duration: 9 sec.\nMax Targets: 6\nRadius: 700\nCast Range: 600\nMana Cost: 100\nCooldown: 18 sec."
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_warlock_4",
+            "image": "warlock_4.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Now requires upgrading «Talent 2»"
+              },
+              {
+                "note": "«Damage: 10%/20%/30%. Armor: 2/4/6» replaced with «Removes Chaotic Offering. New Active Ability: Totem Bonds. Creates an invulnerable Chain Totem in the target area that automatically binds the nearest enemies to it with Fatal Bonds. The Chain Totem slows enemies' movement and can be targeted by Shadow Word. Movement Slow: 10%/20%/30%. Totem Duration: 9s Max Targets: 6. Radius: 700. Cast Range: 600. Mana Cost: 100. Cooldown: 18s»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Removes Chaotic Offering. </font></b>\n\nNew Active Ability: Totem Bonds\n\nCreates an invulnerable Chain Totem in the target area that automatically binds the nearest enemies to it with Fatal Bonds. The Chain Totem slows enemies' movement and can be targeted by Shadow Word.\n\nMovement Slow: 10%/20%/30%\nTotem Duration: 9 sec.\nMax Targets: 6\nRadius: 700\nCast Range: 600\nMana Cost: 100\nCooldown: 18 sec."
+          },
+          {
+            "talent_id": "modifier_warlock_3",
+            "image": "warlock_3.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "Shadow Word radius increase decreased from 200/400 to 175/350"
+              }
+            ],
+            "talent_text": "Shadow Word Radius Increase: 175/350"
+          },
+          {
+            "talent_id": "modifier_warlock_7",
+            "image": "warlock_7.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Now requires upgrading «Talent 4»"
+              },
+              {
+                "note": "«Fatal Bonds Shared Damage Reduction: -50%. Fatal Bonds also bind the Hero and Allies, but only Enemies receive Shared Damage» replaced with «Damage Increase by 75 for each Fatal Bonds target»"
+              }
+            ],
+            "talent_text": "Damage Increase by 75 for each Fatal Bonds target."
+          },
+          {
+            "talent_id": "modifier_warlock_6",
+            "image": "warlock_6.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "«Damage Increase by 150 for each Fatal Bonds target» replaced with «Fatal Bonds reduces enemies' Armor: 10. The Hero gains Armor for each Fatal Bonds target: 5»"
+              }
+            ],
+            "talent_text": "Fatal Bonds reduces enemies' Armor: 10\n\nThe Hero gains Armor for each Fatal Bonds target: 5"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_warlock_19",
+            "image": "warlock_19.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 4» from the Strength branch is already learned"
+              }
+            ],
+            "talent_text": "Chaotic Offering summon stun duration increase: 1 sec."
+          },
+          {
+            "talent_id": "modifier_warlock_13",
+            "image": "warlock_13.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 4» from the Strength branch is already learned"
+              }
+            ],
+            "talent_text": "Chaotic Offering activates instantly.\n\nChaotic Offering Cooldown Reduction: 100/125/150 sec.\n\nChaotic Offering summons an additional Golem if the hero has more than 300 Agility."
+          },
+          {
+            "talent_id": "modifier_warlock_21",
+            "image": "warlock_21.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 4» from the Strength branch is already learned"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Chaotic Offering Golem Lifespan: 7 sec. </font></b>\n\nChaotic Offering Golems are always Invulnerable.\n\nSummoning a Chaotic Offering Golem deals Magic Damage: 250% of Agility\n\nIncreased Attack Speed ​​of Chaotic Offering Golems: 25% of Agility"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_warlock_18",
+            "image": "warlock_18.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "Upheaval damage bonus decreased from 100%/150%/200% to 80%/120%/160% of health and mana regeneration"
+              }
+            ],
+            "talent_text": "Upheaval Damage Increase: 80%/120%/160% of Health and Mana Regeneration"
+          },
+          {
+            "talent_id": "modifier_warlock_14",
+            "image": "warlock_14.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Eldritch Summoning imp explosion damage bonus decreased from 100% to 80% of mana regeneration"
+              }
+            ],
+            "talent_text": "Eldritch Summoning Imp Explosion Damage Increase: 80% of Mana Regen\n\nChaotic Offering Golem explodes on death, dealing Magical Damage: 500% of Mana Regen"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01c",
       "patch_number": "2.01c",
       "patch_name": "2.01c",

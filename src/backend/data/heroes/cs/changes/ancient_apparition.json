@@ -2,6 +2,210 @@
   "hero": "ancient_apparition",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "ancient_apparition_bone_chill",
+          "name": "Bone Chill",
+          "image": "ancient_apparition_bone_chill.webp",
+          "ability_notes": [
+            {
+              "parameter": "movement_slow_pct",
+              "note": "No longer applies a 2% movement slow"
+            }
+          ],
+          "innate": true
+        },
+        {
+          "ability_id": "ancient_apparition_cold_feet_custom",
+          "name": "Cold Feet",
+          "image": "ancient_apparition_cold_feet.webp",
+          "ability_notes": [
+            {
+              "parameter": "movement_slow",
+              "note": "Now also applies a 4%/6%/8%/10% movement slow"
+            }
+          ]
+        },
+        {
+          "ability_id": "ancient_apparition_ice_vortex_custom",
+          "name": "Ice Vortex",
+          "image": "ancient_apparition_ice_vortex.webp",
+          "ability_notes": [
+            {
+              "parameter": "movement_speed_pct",
+              "note": "Movement slow increased from 8% to 10%/15%/20%/25%"
+            },
+            {
+              "parameter": "spell_resist_pct",
+              "note": "Increased magic damage raised from 8%/9.5%/11%/12.5% to 14%/16%/18%/20%"
+            }
+          ]
+        },
+        {
+          "ability_id": "ancient_apparition_chilling_touch_custom",
+          "name": "Chilling Touch",
+          "image": "ancient_apparition_chilling_touch.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage",
+              "note": "Damage increased from 30/60/90/120 to 40/80/120/160"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana cost decreased from 35 to 30"
+            }
+          ]
+        },
+        {
+          "ability_id": "ancient_apparition_ice_blast_custom",
+          "name": "Ice Blast",
+          "image": "ancient_apparition_ice_blast.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityDamage",
+              "note": "Impact damage decreased from 250/325/400 to 200/300/400"
+            }
+          ]
+        },
+        {
+          "ability_id": "ancient_apparition_ice_blast_release_custom",
+          "name": "Release",
+          "image": "spellicons_ancient_apparition_ice_blast_release.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityBehavior",
+              "note": "Can now be cast even while silenced"
+            },
+            {
+              "parameter": "AbilityBehavior",
+              "note": "Now applies instantly and no longer interrupts channeled spells"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_ancient_apparition_3",
+            "image": "ancient_apparition_3.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Ice Vortex damage bonus increased from 60% to 70% of armor"
+              }
+            ],
+            "talent_text": "Increase Ice Vortex Damage: 70% of Armor"
+          },
+          {
+            "talent_id": "modifier_ancient_apparition_6",
+            "image": "ancient_apparition_6.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "Freeze effect damage per second increased from 5 to 8"
+              }
+            ],
+            "talent_text": "Enemies in the Ice Vortex area receive a freeze effect every second, dealing magic damage and slowing them down.\n\nSlow Movement Speed per Effect: 1%\nDamage per Second per Effect: 8\nMaximum Effects: 16\nEffect Duration: 3 sec."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_ancient_apparition_9",
+            "image": "ancient_apparition_9.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "Chilling Touch damage increase raised from 30/60/90 to 40/80/120"
+              }
+            ],
+            "talent_text": "Increase Chilling Touch Damage: 40/80/120"
+          },
+          {
+            "talent_id": "modifier_ancient_apparition_10",
+            "image": "ancient_apparition_10.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "The bonuses no longer require being inside Ice Vortex"
+              },
+              {
+                "note": "Attack speed decreased from 30/60 to 20/40"
+              },
+              {
+                "note": "Spell lifesteal increased from 8%/16% to 10%/20%"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Removes Cold Feet.</font></b>\n\nAttack Speed: 20/40\n\nSpell Lifesteal: 10%/20%"
+          },
+          {
+            "talent_id": "modifier_ancient_apparition_12",
+            "image": "ancient_apparition_12.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "Additional Attack Range increased from 60/120 to 75/150"
+              }
+            ],
+            "talent_text": "Additional Attack Range: 75/150"
+          },
+          {
+            "talent_id": "modifier_ancient_apparition_13",
+            "image": "ancient_apparition_13.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "Magic resistance no longer requires being inside Ice Vortex"
+              },
+              {
+                "note": "Magic resistance decreased from 10%/20%/30% to 8%/16%/24%"
+              }
+            ],
+            "talent_text": "Magic Resistance: 8%/16%/24%"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_ancient_apparition_15",
+            "image": "ancient_apparition_15.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "No longer grants 10/20 movement speed"
+              }
+            ],
+            "talent_text": "Increase Cold Feet Damage: 15/30\n\nCold Feet procs on all enemies in Radius: 200/400"
+          },
+          {
+            "talent_id": "modifier_ancient_apparition_19",
+            "image": "ancient_apparition_19.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Ice Blast frostbitten duration increase decreased from 2/4/6s to 2/3/4s"
+              }
+            ],
+            "talent_text": "Increase Ice Blast Frostbitten Duration: 2/3/4 seconds"
+          },
+          {
+            "talent_id": "modifier_ancient_apparition_21",
+            "image": "ancient_apparition_21.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Mana cost per charge increased from 10% to 11% of max mana"
+              }
+            ],
+            "talent_text": "Ice Blast does not fly to the cast point, instead the ability can be charged. The charge will consume mana every half second. The longer you charge Ice Blast, the higher the Frostbite Damage and Radius.\n\nIncrease Frostbitten Damage per Charge: 32\n\nMana Cost per Charge: 11% of Max Mana"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.00",
       "patch_number": "2.00",
       "patch_name": "2.00",

@@ -225,6 +225,7 @@
 			"duration"	"4"
             "AbilityDuration"   "4"
 			"damage"	"20 40 60 80"
+			"movement_slow"	"4 6 8 10"
 			"break_distance"	"725 750 775 800"
 			"stun_duration"	"1.5 1.9 2.3 2.7"
 		}
@@ -252,8 +253,8 @@
 				"affected_by_aoe_increase"	"1"
 			}
 			"drag_speed"	"40 50 60 70"
-			"movement_speed_pct"	"-8"
-			"spell_resist_pct"	"-8 -9.5 -11 -12.5"
+			"movement_speed_pct"	"-10 -15 -20 -25"
+			"spell_resist_pct"	"-14 -16 -18 -20"
 			"vision_aoe"
 			{
 				"value"	"200 220 240 260"
@@ -294,7 +295,7 @@
 			}
 			"movement_slow_pct"
 			{
-				"value"					"2"
+				"value"					"0"
 				"display_type"			"kDebuffPercentage"
 			}
 		}
@@ -312,11 +313,11 @@
 		"SpellDispellableType"	"SPELL_DISPELLABLE_YES"
 		"AbilityValues"
 		{
-			"damage"	"30 60 90 120"
+			"damage"	"40 80 120 160"
 			"slow"	"-100"
 			"duration"	"0.7 0.8 0.9 1"
 			"attack_range_bonus"	"60 90 120 150"
-			"AbilityManaCost"	"35"
+			"AbilityManaCost"	"30"
 			"AbilityCooldown"	"12 9 6 3"
 		}
 	}
@@ -337,7 +338,7 @@
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_4"
 		"AbilityCooldown"	"60.0 50.0 40.0"
 		"AbilityManaCost"	"175"
-		"AbilityDamage"   	"250 325 400"
+		"AbilityDamage"   	"200 300 400"
 		"AbilityValues"
 		{
 			"radius_min"
@@ -372,7 +373,7 @@
 		"BaseClass"	"ability_lua"
 		"ScriptFile"	"heroes/npc_dota_hero_ancient_apparition_custom/ancient_apparition_ice_blast_custom"
 		"AbilityTextureName"	"ancient_apparition_ice_blast_release"
-		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NO_TARGET"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_SILENCE | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
 		"AbilityType"	"ABILITY_TYPE_ULTIMATE"
 		"MaxLevel"	"1"
 		"AbilityCastPoint"	"0 0 0"
@@ -402,7 +403,7 @@
 			}
 			"AbilityCharges"
 			{
-				"value"							"2"
+				"value"							"3"
 			}
 			"AbilityChargeRestoreTime"
 			{
@@ -432,11 +433,11 @@
 		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
 		"SpellDispellableType"	"SPELL_DISPELLABLE_YES"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_1"
-		"AbilityCastRange"	"575 600 625 650"
+		"AbilityCastRange"	"650"
 		"AbilityCastPoint"	"0.3"
 		"AbilityDuration"	"4.0"
 		"AbilityDamage"	      "40 80 120 160"
-		"AbilityManaCost"	"110 120 130 140"
+		"AbilityManaCost"	"105 120 135 150"
 		"AbilityValues"
 		{
 			"AbilityCooldown"	"7.0"
@@ -524,7 +525,7 @@
 				"CalculateSpellDamageTooltip"	"0"
 				"DamageTypeTooltip"	"DAMAGE_TYPE_NONE"
 			}
-			"movement_slow"	"-10 -12.5 -15 -17.5"
+			"movement_slow"	"-10.5 -12 -13.5 -15"
 			"slow_duration"	"0.2"
 			"damage"	"18 32 46 60"
 			"interval"	"1"
@@ -608,10 +609,10 @@
 		"AbilityManaCost"	"180 300 420"
 		"AbilityValues"
 		{
-			"damage"	"250 400 550"
+			"damage"	"250 375 500"
 			"bonus_jump_damage"
 			{
-				"value"	"15 20 25"
+				"value"	"20"
 				"CalculateSpellDamageTooltip"	"1"
 			}
 			"jumps"	"10 10 10"
@@ -657,7 +658,7 @@
 			"stun_duration"	"1.3 1.6 1.9 2.2"
 			"bash_radius"
 			{
-				"value"	"300 300 300 300"
+				"value"	"275 275 275 275"
 				"affected_by_aoe_increase"	"1"
 			}
 			"vision_radius"
@@ -682,7 +683,7 @@
 		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
 		"SpellDispellableType"	"SPELL_DISPELLABLE_NO"
 		"AbilityCastRange"	"0"
-		"AbilityCooldown"	"24"
+		"AbilityCooldown"	"20"
 		"MaxLevel"	"1"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_1"
 		"AbilityValues"
@@ -716,7 +717,7 @@
 		{
 			"movement_speed"	"8 12 16 20"
 			"status_resistance"	"20 25 30 35"
-			"duration"	"8"
+			"duration"	"7"
 		}
 	}
 	"spirit_breaker_greater_bash_custom"
@@ -733,7 +734,7 @@
 		"AbilityValues"
 		{
 			"chance_pct"	"17 17 17 17"
-			"damage"	"25 30 35 40"
+			"damage"	"24 28 32 36"
 			"duration"	"0.6 0.8 1 1.2"
 			"knockback_duration"	"0.5"
 			"knockback_distance"	"143 152 158 162"
@@ -788,8 +789,8 @@
 		{
 			"amp_pct"				
 			{
-				"value"				"4.5"
-				"hero_levelup"		"+0.25"
+				"value"				"5"
+				"hero_levelup"		"+0.5"
 			}
 			"angle"			"110"
 		}
@@ -806,15 +807,15 @@
 		"SpellDispellableType"	"SPELL_DISPELLABLE_YES"
 		"AbilityCastPoint"	"0.3"
 		"AbilityCooldown"	"1.75"
-		"AbilityManaCost"	"12 16 20 24"
+		"AbilityManaCost"	"10 15 20 25"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_1"
 		"AbilityCastRange"	"650"
 		"AbilityValues"
 		{
 			"goo_speed"	"1000"
 			"goo_duration"	"5.0"
-			"base_armor"	"1.5 2 2.5 3"
-			"armor_per_stack"	"1 1.25 1.5 1.75"
+			"base_armor"	"1 2 3 4"
+			"armor_per_stack"	"0.5 1 1.5 2"
 			"base_move_slow"	"12"
 			"move_slow_per_stack"	"1.5 3 4.5 6"
 			"stack_limit"	"4"
@@ -964,7 +965,7 @@
 		"AbilityValues"
 		{
 			"damage"	"80 120 160 200"
-			"bonus_movespeed"	"10 14 18 22"
+			"bonus_movespeed"	"14 16 18 20"
 			"dagger_path_duration"	"12.0 12.0 12.0 12.0"
 			"hero_path_duration"	"7 7 7 7"
 			"buff_persistence"	"4.0 4.0 4.0 4.0"
@@ -1004,6 +1005,7 @@
 
 		"AbilityValues"
 		{
+			"illusion_effectiveness"	"25"
             "AbilityChargeRestoreTime"				"24 21 18 15"
             "AbilityCharges"                "1"
 			"AbilityCastRange"				
@@ -1096,6 +1098,7 @@
 		"AbilityManaCost"	"125 150 175"
 		"AbilityValues"
 		{
+			"illusion_effectiveness"	"40"
 			"duration"	"6"
 			"illusion_damage_outgoing"	"30 50 70"
 			"illusion_damage_incoming"	"100 100 100"
@@ -1203,7 +1206,7 @@
 		"AbilityCastRange"	"350"
 		"AbilityCastPoint"	"0.3 0.3 0.3 0.3"
 		"AbilityCooldown"	"60"
-		"AbilityManaCost"	"120"
+		"AbilityManaCost"	"110"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_2"
 		"AbilityValues"
 		{
@@ -1358,11 +1361,57 @@
 			"healing_ward_movespeed_tooltip"	"325"
 		}
 	}
-	"barrel_no_health_bar"
+	"juggernaut_healing_slash_custom"
 	{
 		"BaseClass"	"ability_lua"
-		"ScriptFile"	"modifiers/modifier_barrel"
+		"ScriptFile"	"heroes/npc_dota_hero_juggernaut_custom/juggernaut_healing_slash_custom"
+		"AbilityTextureName"	"juggernaut_healing_slash_custom"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_DIRECTIONAL | DOTA_ABILITY_BEHAVIOR_ROOT_DISABLES | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_HIDDEN"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_NO"
+		"MaxLevel"	"1"
+		"AbilityCastRange"	"400"
+		"AbilityCastPoint"	"0"
+		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_1"
+		"AbilityCooldown"	"12"
+		"AbilityManaCost"	"200"
+		"AbilityValues"
+		{
+			"heal_pct"	"5"
+			"damage_pct"	"5"
+			"radius"
+			{
+				"value"	"260"
+				"affected_by_aoe_increase"	"1"
+			}
+			"dash_speed"	"1200"
+		}
+	}
+	"barrel_no_health_bar"
+	{
+		"BaseClass"	"ability_datadriven"
 		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN"
+		"MaxLevel"	"1"
+		"Modifiers"
+		{
+			"modifier_barrel"
+			{
+				"Passive"	"1"
+				"IsHidden"	"1"
+				"IsPurgable"	"0"
+				"States"
+				{
+					"MODIFIER_STATE_ROOTED"	"MODIFIER_STATE_VALUE_ENABLED"
+					"MODIFIER_STATE_SPECIALLY_DENIABLE"	"MODIFIER_STATE_VALUE_ENABLED"
+					"MODIFIER_STATE_NO_HEALTH_BAR"	"MODIFIER_STATE_VALUE_ENABLED"
+					"MODIFIER_STATE_CANNOT_TARGET_ENEMIES"	"MODIFIER_STATE_VALUE_ENABLED"
+					"MODIFIER_STATE_UNTARGETABLE_ENEMY"	"MODIFIER_STATE_VALUE_ENABLED"
+					"MODIFIER_STATE_NOT_ON_MINIMAP"	"MODIFIER_STATE_VALUE_ENABLED"
+					"MODIFIER_STATE_INVULNERABLE"	"MODIFIER_STATE_VALUE_DISABLED"
+				}
+			}
+		}
 	}
 	"precache_ability_crystal_maiden"
 	{
@@ -1784,7 +1833,7 @@
 		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
 		"SpellDispellableType"	"SPELL_DISPELLABLE_NO"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_3"
-		"AbilityCastRange"	"550 700 850 1000"
+		"AbilityCastRange"	"675 750 875 1000"
 		"AbilityCastPoint"	"0.2"
 		"AbilityCooldown"	"24 20 16 12"
 		"AbilityManaCost"	"50"
@@ -1840,7 +1889,7 @@
 			"stun_duration"	"1.2 1.2 1.2"
 			"ghostship_speed"	"650"
 			"ghostship_absorb"	"30"
-			"damage"	"350 475 600"
+			"damage"	"350 450 550"
             "rum_factor"    "2"
 		}
 	}
@@ -1916,8 +1965,8 @@
 		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_SHOW_IN_GUIDES"
 		"AbilityUnitTargetTeam"	"DOTA_UNIT_TARGET_TEAM_ENEMY"
 		"AbilityUnitTargetType"	"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
-		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
-		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_PHYSICAL"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_YES"
 		"SpellDispellableType"	"SPELL_DISPELLABLE_YES"
 		"MaxLevel"	"1"
 		"AbilityCooldown"	"12"
@@ -1925,7 +1974,7 @@
 		"AbilityValues"
 		{
 			"delay"	"2"
-			"width"	"450"
+			"width"	"900"
 		}
 	}
 	"kunkka_rum"
@@ -2157,6 +2206,34 @@
 			"damage_intellect"	"70"
 		}
 	}
+	"slark_fish_drop_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_slark_custom/slark_fish_drop_custom"
+		"AbilityTextureName"	"slark_fish_drop_custom"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+		"AbilityUnitTargetTeam"	"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"	"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
+		"MaxLevel"	"2"
+		"AbilityCastRange"	"600"
+		"AbilityCastPoint"	"0.2"
+		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_4"
+		"AbilityCooldown"	"12"
+		"AbilityManaCost"	"75"
+		"AbilityValues"
+		{
+			"damage"	"100"
+			"damage_intellect"	"100 200"
+			"radius"
+			{
+				"value"	"250"
+				"affected_by_aoe_increase"	"1"
+			}
+			"fall_time"	"0.4"
+		}
+	}
     "morphling_ebb_and_flow"
 	{
 		// General
@@ -2200,10 +2277,10 @@
 				"value"					"25"
 			}		
 
-			"attack_range_per_agi"			"20"
+			"attack_range_per_agi"			"25"
 			"move_speed_per_agi"			"15"
-			"cast_range_per_str"			"20"
-			"slow_resist_per_str"			"10"
+			"cast_range_per_str"			"25"
+			"slow_resist_per_str"			"12.5"
 			"model_scale_min"				"-20"
 			"model_scale_max"				"40"
 		}
@@ -2782,7 +2859,7 @@
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_2"
 		"AbilityCastRange"	"700"
 		"AbilityCastPoint"	"0.3"
-		"AbilityCooldown"	"34 28 22 16"
+		"AbilityCooldown"	"28 24 20 16"
 		"AbilityManaCost"	"70"
 		"AbilityValues"
 		{
@@ -2835,7 +2912,7 @@
 			}
 			"duration"	"10"
 			"heal_amp"	"15"
-			"base"	      "30"
+			"base"	      "40"
 			"percent"	"80"
 		}
 	}
@@ -2854,7 +2931,7 @@
 		"AbilityCastRange"	"850"
 		"AbilityCastPoint"	"0.15"
 		"AbilityCooldown"	"2.5"
-		"AbilityManaCost"	"75"
+		"AbilityManaCost"	"60 65 70 75"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_3"
 		"AbilityValues"
 		{
@@ -2879,7 +2956,7 @@
 		"AbilityCastRange"	"700 850 1000"
 		"AbilityCastPoint"	"0.3"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_6"
-		"AbilityManaCost"	"100 150 200"
+		"AbilityManaCost"	"125 175 225"
 		"AbilityCooldown"	"110 85 60"
 		"AbilityValues"
 		{
@@ -2907,7 +2984,7 @@
 			"damage_window"				"3.0"
 			"spell_amp"
 			{
-				"value"							"20"
+				"value"							"15"
 				"special_bonus_unique_lion_11"	"+15"
 			}
 			"debuff_amp"
@@ -2941,7 +3018,7 @@
 				"value"	"140"
 				"affected_by_aoe_increase"	"1"
 			}
-			"duration"	"1 1.3 1.6 1.9"
+			"duration"	"1.3 1.6 1.9 2.2"
 			"length_buffer"	"275"
 			"speed"	"2800"
 		}
@@ -3039,10 +3116,10 @@
 		"AbilityManaCost"	"200 400 600"
 		"AbilityValues"
 		{
-			"damage"	"600 725 850"
+			"damage"	"570 685 800"
 			"damage_per_kill"
 			{
-				"value"	"30"
+				"value"	"20"
 				"CalculateSpellDamageTooltip"	"0"
 			}
 			"grace_period"	"3"
@@ -3057,7 +3134,8 @@
 				"special_bonus_scepter"		"+10"
 			}
             "punch_bonus_movespeed"			"7.5"
-            "punch_attack_range"			"250"
+            "punch_attack_range"			"0"
+            "punch_range"				"250"
             "punch_kill_damage_pct"			"10"
             "punch_bonus_damage_base"
 			{
@@ -3314,7 +3392,7 @@
 		{
 			"double_shot_chance"
 			{
-				"value"					"9 13.5 18 22.5"
+				"value"					"10 15 20 25"
 				
 				"special_bonus_unique_muerta_gunslinger_double_shot_chance"	"+20"
 			}
@@ -3340,18 +3418,20 @@
 		"SpellDispellableType"			"SPELL_DISPELLABLE_YES"
 		"MaxLevel"						"1"
 		"IsGrantedByShard"				"0"
-		"AbilityCastRange"				"500"
+		"AbilityCastRange"				"575"
 		"AbilityCastPoint"				"0.2"
 		"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_5"
-		"AbilityCooldown"				"30"
 		"AbilityManaCost"				"75"
 		"AbilityValues"
 		{
+			"AbilityCharges"			"2"
+			"AbilityCooldown"			"0"
+			"AbilityChargeRestoreTime"	"15"
 			"projectile_speed"			"2500"
-			"damage"					"225"
+			"damage"					"125"
 			"knockback_distance"		"250"
 			"knockback_duration"		"0.2"
-			"duration"					"3.0"
+			"duration"					"2.25"
 			"slow_pct"					"-30"
 			"bonus_spell_damage_pct"	
 			{
@@ -3468,11 +3548,10 @@
 		"AbilityCastGestureSlot"	"DEFAULT"
 		"AbilityCastRange"	"500"
 		"AbilityCastPoint"	"0.6"
-		"AbilityChargeRestoreTime"	"80"
+		"AbilityCooldown"	"80"
 		"AbilityManaCost"	"125 150 175 200"
 		"AbilityValues"
 		{
-			"AbilityCharges"	"1"
 			"tombstone_health"	"10 12 14 16"
 			"hits_to_destroy_tooltip"	"5 6 7 8"
 			"duration"	"30.0"
@@ -3549,6 +3628,38 @@
 			"interval"	"3"
 			"movespeed"	"20"
 			"radius"	"600"
+		}
+	}
+	"undying_zombie_bite_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_undying_custom/undying_zombie_bite_custom"
+		"AbilityTextureName"	"undying_zombie_bite_custom"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+		"AbilityUnitTargetTeam"	"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"	"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"AbilityUnitTargetFlags"	"DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_PHYSICAL"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_YES"
+		"FightRecapLevel"	"1"
+		"MaxLevel"	"1"
+		"AbilityCastPoint"	"0"
+		"AbilityCastRange"	"400"
+		"AbilityCooldown"	"20"
+		"AbilityManaCost"	"70"
+		"AbilityValues"
+		{
+			"bonus_attack_range"	"250"
+			"miss_distance"	"150"
+			"lunge_distance"	"250"
+			"lunge_duration"	"0.2"
+			"damage"	"250"
+			"zombie_duration"	"3"
+			"zombie_damage_reduction"	"40"
+			"zombie_slow"	"25"
+			"creep_zombie_duration"	"15"
+			"zombie_health"	"3"
 		}
 	}
 	"invoker_quas_custom"
@@ -3927,7 +4038,7 @@
 			"burn_duration"	"3.0"
 			"burn_dps"
 			{
-				"value"	"10 15 20 25 30 35 40 45"
+				"value"	"12 16 20 24 28 32 36 40"
 				"levelkey"	"exortlevel"
 				"CalculateSpellDamageTooltip"	"1"
 				"DamageTypeTooltip"	"DAMAGE_TYPE_MAGICAL"
@@ -3961,7 +4072,7 @@
 			}
 			"damage"
 			{
-				"value"	"175 225 275 325 375 425 475 525"
+				"value"	"175 215 255 295 335 375 415 455"
 				"levelkey"	"exortlevel"
 			}
 			"vision_distance"
@@ -4111,7 +4222,7 @@
 		"AbilityTextureName"	"invoker_deafening_blast"
 		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING | DOTA_ABILITY_BEHAVIOR_SHOW_IN_GUIDES"
 		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
-		"SpellDispellableType"	"SPELL_DISPELLABLE_NO"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_YES"
 		"MaxLevel"	"1"
 		"HotKeyOverride"	"B"
 		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
@@ -4173,13 +4284,23 @@
 		"IsBreakable"					"1"
 		"AbilityValues"
 		{
+			"spirits"				"1"
+			"spirit_speed"			"650"
+			"max_distance"			"2000"
+			"attack_damage_pct"
+			{
+				"value"				"15"
+				"hero_levelup"		"+1"
+			}
+			"current_damage_tooltip"
+			{
+				"dynamic_value"		"true"
+			}
+			"spirit_duration"		"20"
+			"heal_percent"			"50"
 			"movement_speed_pct"
 			{
 				"value"				"0.5"
-				"hero_levelup"		"+0.25"
-			}
-			"cooldown_reduction_pct"
-			{				
 				"hero_levelup"		"+0.25"
 			}
 		}
@@ -4197,7 +4318,7 @@
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_1"
 		"AbilityCastRange"	"900"
 		"AbilityCastPoint"	"0.2"
-		"AbilityCooldown"	"9 8 7 6"
+		"AbilityCooldown"	"10 9 8 7"
 		"AbilityManaCost"	"80 90 100 110"
 		"AbilityValues"
 		{
@@ -4226,7 +4347,7 @@
 		"SpellDispellableType"	"SPELL_DISPELLABLE_YES"
 		"AbilityCastRange"	"900"
 		"AbilityCastPoint"	"0.2"
-		"AbilityCooldown"	"15 14 13 12"
+		"AbilityCooldown"	"17 15 13 11"
 		"AbilityDuration"	"2.625 3 3.375 3.75"
 		"AbilityManaCost"	"80 90 100 110"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_2"
@@ -4259,7 +4380,7 @@
 		"AbilityCooldown"	"0"
 		"AbilityCharges"	"1 2 3 4"
 		"AbilityManaCost"	"60"
-		"AbilityChargeRestoreTime"	"40"
+		"AbilityChargeRestoreTime"	"35"
 		"AbilityValues"
 		{
 			"damage"	"25 50 75 100"
@@ -4281,7 +4402,7 @@
 		"SpellDispellableType"	"SPELL_DISPELLABLE_NO"
 		"AbilityCastPoint"	"0.5 0.5 0.5"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_4"
-		"AbilityCooldown"	"150"
+		"AbilityCooldown"	"145 135 125"
 		"AbilityManaCost"	"200 300 400"
 		"AbilityValues"
 		{
@@ -4331,7 +4452,7 @@
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_1"
 		"AbilityCastPoint"	"0.3 0.3 0.3 0.3"
 		"AbilityCastRange"	"300 300 300 300"
-		"AbilityManaCost"	"40 50 60 70"
+		"AbilityManaCost"	"66"
         "AbilityChargeRestoreTime"	"66"
 		"AbilityValues"
 		{
@@ -4353,7 +4474,7 @@
 		"SpellDispellableType"	"SPELL_DISPELLABLE_NO"
 		"AbilityCastPoint"	"0.0 0.0 0.0 0.0"
 		"AbilityCastRange"	"600 600 600 600"
-		"AbilityCooldown"	"41 39 37 35"
+		"AbilityCooldown"	"45 42 39 36"
 		"AbilityManaCost"	"60 70 80 90"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_2"
 		"AbilityValues"
@@ -4508,15 +4629,15 @@
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_5"
 		"AbilityCastPoint"	"0"
 		"AbilityCastGestureSlot"	"DEFAULT"
-		"AbilityCooldown"	"16"
+		"AbilityCooldown"	"45"
 		"AbilityManaCost"	"0"
 		"AbilityValues"
 		{
-			"berserk_bonus_attack_speed"	"50"
-			"berserk_bonus_movement_speed"	"0"
+			"berserk_bonus_attack_speed"	"45"
+			"berserk_bonus_movement_speed"	"30"
             "heal_regen"            "10"
 			"melee_bonus"	"0"
-			"duration"	"11"
+			"duration"	"25"
 			"health_cost_pct"
 			{
 				"value"	"20"
@@ -4541,6 +4662,7 @@
 		"AbilityCooldown"	"23 20 17 14"
 		"AbilityValues"
 		{
+			"illusion_effectiveness"	"25"
 			"illusion_duration"	"5"
 			"illusion_outgoing_damage"	"30 45 60 75"
 			"move_slow"	"-15 -20 -25 -30"
@@ -4606,7 +4728,7 @@
 		"SpellDispellableType"			"SPELL_DISPELLABLE_YES"
 		"MaxLevel"						"1"
 		"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_3"
-		"AbilityCooldown"				"75"
+		"AbilityCooldown"				"85"
 		"AbilityManaCost"				"75"
 		"AbilityValues"
 		{
@@ -4617,7 +4739,7 @@
                 "affected_by_aoe_increase"	"1"		
             }
             "scepter_speed"				"1000"
-            "damage"			"200"
+            "damage"			"250"
             "scepter_spawn_delay"		"0.6"
             "scepter_meta_duration"		"15"
 		}
@@ -4627,18 +4749,19 @@
 		"BaseClass"	"ability_lua"
 		"ScriptFile"	"heroes/npc_dota_hero_terrorblade_custom/terrorblade_demon_hunter"
 		"AbilityTextureName"	"terrorblade_16"
-		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_HIDDEN"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
 		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
 		"SpellDispellableType"	"SPELL_DISPELLABLE_NO"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_3"
-		"AbilityCooldown"	"60"
-		"AbilityManaCost"	"100"
-		"MaxLevel"	"1"
+		"AbilityCooldown"	"60 45 30"
+		"MaxLevel"	"3"
 		"AbilityValues"
 		{
 			"duration"	"20"
-			"manacost_reduce"	"30"
-			"bonus_damage"	"30"
+			"bonus_intellect"	"30"
+			"int_steal"	"1"
+			"steal_duration"	"10"
+			"mana_cost_pct"	"80"
 		}
 	}
 	"terrorblade_sunder_custom"
@@ -4660,6 +4783,21 @@
 		"AbilityValues"
 		{
 			"hit_point_minimum_pct"	"35 30 25"
+		}
+	}
+	"terrorblade_otherworldly_dimension_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_terrorblade_custom/terrorblade_otherworldly_dimension_custom"
+		"AbilityTextureName"	"terrorblade_otherworldly_dimension_custom"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_YES"
+		"MaxLevel"	"1"
+		"AbilityCooldown"	"24"
+		"AbilityManaCost"	"0"
+		"AbilityValues"
+		{
+			"duration"	"3"
 		}
 	}
     "vengefulspirit_retribution"
@@ -4711,7 +4849,7 @@
 		"AbilityCooldown"	"16 14 12 10"
 		"AbilityDuration"	"8"
 		"AbilityDamage"	   "60 80 100 120"
-		"AbilityManaCost"	"40"
+		"AbilityManaCost"	"50"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_2"
 		"AbilityValues"
 		{
@@ -4827,8 +4965,8 @@
 			"dagger_speed"	"1200"
 			"duration"	"2.1 2.4 2.7 3"
 			"base_damage"	"65 70 75 80"
-			"attack_factor"	"-70 -55 -40 -25"
-			"attack_factor_tooltip"	"30 45 60 75"
+			"attack_factor"	"-75 -60 -45 -30"
+			"attack_factor_tooltip"	"25 40 55 70"
 		}
 	}
 	"phantom_assassin_phantom_strike_custom"
@@ -4849,7 +4987,7 @@
 		"AbilityManaCost"	"35 40 45 50"
 		"AbilityValues"
 		{
-			"bonus_attack_speed"	"40 60 80 100"
+			"bonus_attack_speed"	"75 100 125 150"
 			"duration"	"3"
 		}
 	}
@@ -4865,7 +5003,7 @@
 		"AbilityCooldown"	"45"
 		"AbilityCastRange"				"500"
 		"AbilityCastPoint"	"0.3"
-		"AbilityManaCost"	"50"
+		"AbilityManaCost"	"40"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_3"
 		"Innate"	"1"
         "MaxLevel"      "1"
@@ -4873,10 +5011,10 @@
 		{
 			"bonus_movement_speed"
 			{
-				"value"								"9.5"
-				"hero_levelup"						"+0.5"
+				"value"								"12"
+				"hero_levelup"						"+0.4"
 			}
-			"duration"				"30"
+			"duration"				"20"
 			"radius"				"500"
 			"fade_duration"			"0.8"
 		}
@@ -4890,7 +5028,7 @@
 		{
 			"evasion"
 			{
-				"value"	"12.5 17.5 22.5 27.5"
+				"value"	"15 20 25 30"
 				"special_bonus_unique_phantom_assassin_3"	"+15"
 			}
 		}
@@ -4990,34 +5128,23 @@
 		"BaseClass"	"ability_lua"
 		"ScriptFile"	"heroes/npc_dota_hero_furion_custom/furion_curse_of_the_forest_custom"
 		"AbilityTextureName"	"furion_curse_of_the_forest"
-		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_HIDDEN"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN"
 		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
 		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
 		"SpellDispellableType"	"SPELL_DISPELLABLE_YES"
 		"FightRecapLevel"	"1"
 		"AbilitySound"	"Hero_Furion.WrathOfNature_Cast"
 		"MaxLevel"	"1"
+		"IsBreakable"	"1"
 		"AbilityUnitTargetTeam"	"DOTA_UNIT_TARGET_TEAM_ENEMY"
 		"AbilityUnitTargetType"	"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
-		"AbilityCastPoint"	"0.2"
-		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_4"
-		"AbilityCooldown"	"18"
-		"AbilityManaCost"	"80"
 		"AbilityValues"
 		{
-			"duration"	"7"
-			"damage_per_tree"	"11"
-			"slow_per_tree"	"-5"
-			"radius"
-			{
-				"value"	"250"
-				"affected_by_aoe_increase"	"1"
-			}
-			"range"
-			{
-				"value"	"600"
-				"affected_by_aoe_increase"	"1"
-			}
+			"duration"	"5"
+			"damage_per_second"	"24"
+			"slow"	"10"
+			"treant_damage_per_second"	"12"
+			"treant_slow"	"5"
 		}
 	}
 	"furion_sprout_custom"
@@ -5045,7 +5172,7 @@
 			}
 			"duration"	"2.5 3 3.5 4"
 			"radius"	"150"
-			"sprout_damage"	"70 130 190 250"
+			"sprout_damage"	"70 140 210 280"
 			"sprout_damage_radius"
 			{
 				"value"	"275"
@@ -5062,14 +5189,9 @@
 		"SpellDispellableType"	"SPELL_DISPELLABLE_NO"
 		"AbilityCastRange"	"0"
 		"AbilityCastPoint"	"3 3 3 3"
-		"AbilityCooldown"	"65 50 35 20"
+		"AbilityCooldown"	"80 60 40 20"
 		"AbilityManaCost"	"50 60 70 80"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_2"
-		"AbilityValues"
-		{
-			"buff_duration"	"15"
-			"barrier"	"70 130 190 250"
-		}
 	}
 	"furion_force_of_nature_custom"
 	{
@@ -5091,13 +5213,14 @@
 			}
             "treant_bonus_hero_damage"
 			{
-				"value"					                "6 10 14 18"
+				"value"					                "5 10 15 20"
 				"special_bonus_unique_furion"			"x3"
 			}
 			"max_treants"	                "1 2 3 4"
 			"duration"	                    "50"
-			"treant_health_tooltip"	        "450"
-			"treant_dmg_tooltip"	        "16 25 34 43"
+			"treant_health_tooltip"	        "425 450 475 500"
+			"treant_dmg_tooltip"	        "15 25 35 45"
+			"treant_armor"	        "1 2 3 4"
 			"treant_damage_bonus"	        "27 39 51 63"
             "treant_vision_day"             "500"
             "treant_vision_night"             "500"
@@ -5154,7 +5277,7 @@
 		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
 		"AbilityCastRange"	"375 425 475 525"
 		"AbilityCastPoint"	"0.3 0.3 0.3 0.3"
-		"AbilityCooldown"	"7.5"
+		"AbilityCooldown"	"5"
 		"AbilityManaCost"	"75 85 95 105"
 		"HasScepterUpgrade"	"1"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_1"
@@ -5208,8 +5331,8 @@
 			"duration"	      "20 25 30 35"
 			"fade_time"	      "1.0 0.75 0.5 0.25"
 			"incoming_damage"	"-8 -12 -16 -20"
-			"stun_duration"	      "1 1.2 1.4 1.6"
-            "bonus_move_speed_pct"	"11 14 17 20"
+			"stun_duration"	      "0.9 1.1 1.3 1.5"
+            "bonus_move_speed_pct"	"9 12 15 18"
 		}
 	}
     "bounty_hunter_wind_walk_custom_immune"
@@ -5247,7 +5370,7 @@
             "bonus_gold_hero"    "65 112 160"
 			"duration"	"25"
 			"bonus_move_speed_pct"	"0 0 0"
-			"target_damage_amp"	"8 12 16"
+			"target_damage_amp"	"6 10 14"
 		}
 	}
 	"pudge_meat_hook_custom"
@@ -5395,7 +5518,7 @@
 			"dismember_damage"	"40 50 60"
 			"creep_duration"	"6"
 			"duration"	"2.75"
-			"strength_damage"	"0.3 0.6 0.9"
+			"strength_damage"	"0.3 0.5 0.7"
 			"ticks"	"6"
 			"pull_units_per_second"	"75"
 			"pull_distance_limit"	"125"
@@ -5414,14 +5537,14 @@
 		"AbilityValues"
 		{
 			"stack_duration"			"25"
-			"bonus_intelligence"		"0"
+			"bonus_intelligence"		"1"
 			"damage_barrier"
 			{
 				"value"					"13.5"
 				"hero_levelup"			"+0.5"
 				"DamageTypeTooltip"		"DAMAGE_TYPE_MAGICAL"
 			}
-			"barrier_duration"			"12"
+			"barrier_duration"			"10"
 		}
 	}
 	"skywrath_mage_arcane_bolt_custom"
@@ -5445,7 +5568,7 @@
 			"bolt_speed"	"500"
 			"bolt_vision"	"325"
 			"bolt_damage"	"60 90 120 150"
-			"int_multiplier"	"1.125"
+			"int_multiplier"	"1.25"
 			"vision_duration"	"3.34"
 			"lifesteal_duration"	"0"
 			"lifesteal_amt"	"0"
@@ -5509,7 +5632,7 @@
 		"AbilityManaCost"	"80 90 100 110"
 		"AbilityValues"
 		{
-			"resist_debuff"	"-20 -25 -30 -35"
+			"resist_debuff"	"-16 -20 -24 -28"
 			"seal_duration"	"2.25 3 3.75 4.5"
 		}
 	}
@@ -5538,7 +5661,7 @@
 				"affected_by_aoe_increase"	"1"
 			}
 			"duration"	"2"
-			"damage"	"800 1200 1600"
+			"damage"	"800 1125 1450"
 			"damage_interval"	"0.1"
 		}
 	}
@@ -6116,9 +6239,9 @@
 		{
 			"AbilityChannelTime"	"10"
 			"AbilityCastPoint"	"0"
-			"AbilityCooldown"	"100 95 90"
+			"AbilityCooldown"	"110 100 90"
 			"AbilityDuration"	"10.0"
-			"AbilityManaCost"	"200 400 600"
+			"AbilityManaCost"	"250 425 600"
 			"radius"
 			{
 				"value"	"810"
@@ -6140,7 +6263,7 @@
 				"value"	"785"
 				"affected_by_aoe_increase"	"1"
 			}
-			"damage"	"110 180 250"
+			"damage"	"130 190 250"
 		}
 	}
 	"crystal_maiden_mass_frostbite"
@@ -6155,11 +6278,11 @@
 		"MaxLevel"	"1"
 		"AbilityValues"
 		{
-			"AbilityCooldown"	"15"
-			"AbilityManaCost"	"150"
+			"AbilityCooldown"	"14"
+			"AbilityManaCost"	"100"
 			"radius"
             {
-                "value"                     "450"
+                "value"                     "425"
                 "affected_by_aoe_increase"	"1"
             }
 			"duration"	"1"
@@ -6189,6 +6312,36 @@
 			"AbilityCooldown"	"20"
 			"manacost"	"30"
 			"manacostdamage"	"100"
+		}
+	}
+	"crystal_maiden_easy_freezy"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_crystal_maiden_custom/crystal_maiden_easy_freezy"
+		"AbilityTextureName"	"crystal_maiden_easy_freezy"
+		"AbilityType"	"ABILITY_TYPE_ULTIMATE"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
+		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_1"
+		"MaxLevel"	"2"
+		"AbilityCastRange"	"700"
+		"AbilityCastPoint"	"0.3"
+		"AbilityCooldown"	"20"
+		"AbilityManaCost"	"120"
+		"AbilityValues"
+		{
+			"radius"
+			{
+				"value"	"320"
+				"affected_by_aoe_increase"	"1"
+			}
+			"movespeed_slow"	"-40"
+			"attack_slow"	"-80 -120"
+			"damage"	"120 180"
+			"duration"	"5"
+			"explosion_interval"	"1"
+			"slow_duration"	"1.0"
 		}
 	}
 	"dragon_knight_breathe_fire_custom"
@@ -6223,7 +6376,7 @@
 			"speed"	"1050"
 			"damage"	"80 160 240 320"
 			"reduction"	"-20 -24 -28 -32"
-			"duration"	"11"
+			"duration"	"8 9 10 11"
 		}
 	}
 	"dragon_knight_dragon_tail_custom"
@@ -6806,10 +6959,11 @@
 			}
 			"focusfire_damage_reduction"
 			{
-				"value"	"-25"
+				"value"	"-18"
 				"special_bonus_unique_windranger_8"	"+12"
 			}
 			"focusfire_fire_on_the_move"	"1"
+			"focusfire_attack_effectiveness"	"75"
 			"process_procs"
 			{
 				"value"	"1"
@@ -6907,8 +7061,9 @@
 		"AbilityManaCost"	"150"
 		"AbilityValues"
 		{
-			"duration"	"3"
-			"wind_strength"	"120"
+			"duration"	"10"
+			"wind_strength"	"150"
+			"armor_reduction"	"10"
 			"radius"
 			{
 				"value"	"900"
@@ -6957,7 +7112,7 @@
 		{
             "bonus_movement_speed_druid"		
             {
-                "value"			"10 20 30 40"
+                "value"			"15 30 45 60"
             }
             "bonus_movement_speed_bear"
             {
@@ -7257,7 +7412,7 @@
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_2"
 		"AbilityCastRange"	"800"
 		"AbilityCastPoint"	"0.25"
-		"AbilityCooldown"	"19 17 15 13"
+		"AbilityCooldown"	"18 16 14 12"
 		"AbilityManaCost"	"55"
 		"AbilityValues"
 		{
@@ -7476,7 +7631,7 @@
 		"AbilityChannelAnimation"	"ACT_DOTA_CHANNEL_ABILITY_4"
 		"AbilityCooldown"	"100 90 80"
 		"AbilityChannelTime"	"8.0"
-		"AbilityManaCost"	"200"
+		"AbilityManaCost"	"200 250 300"
 		"AbilityValues"
 		{
 			"damage"	"60 90 120"
@@ -7507,7 +7662,7 @@
 		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
 		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_YES"
 		"MaxLevel"	"1"
-		"AbilityCooldown"	"40"
+		"AbilityCooldown"	"20"
 		"AbilityManaCost"	"150"
 		"AbilityValues"
 		{
@@ -7613,7 +7768,7 @@
 			"duration"	"14"
 			"totem_damage_percentage"
 			{
-				"value"	"100 150 200 250"
+				"value"	"100 180 260 340"
 				"CalculateSpellDamageTooltip"	"0"
 			}
 			"distance_scepter"	"950"
@@ -7689,7 +7844,7 @@
 		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
 		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_4"
-		"AbilityCooldown"	"110 100 90"
+		"AbilityCooldown"	"125 115 105"
 		"AbilityManaCost"	"150 200 250"
 		"AbilityValues"
 		{
@@ -7708,7 +7863,7 @@
 				"value"	"700"
 				"affected_by_aoe_increase"	"1"
 			}
-			"echo_slam_echo_damage"	"70 90 110"
+			"echo_slam_echo_damage"	"60 80 100"
 			"echo_slam_initial_damage"	"100 140 180"
 		}
 	}
@@ -7737,7 +7892,7 @@
 			}
 			"shadowraze_range"	"250"
 			"shadowraze_cooldown"	"3"
-			"stack_bonus_damage"	"35 50 65 80"
+			"stack_bonus_damage"	"20 40 60 80"
 			"duration"	"7"
 			"movement_speed_pct"	"0"
 			"turn_rate_pct"	"0"
@@ -7769,7 +7924,7 @@
 			}
 			"shadowraze_range"	"450"
 			"shadowraze_cooldown"	"3"
-			"stack_bonus_damage"	"35 50 65 80"
+			"stack_bonus_damage"	"20 40 60 80"
 			"duration"	"7"
 			"movement_speed_pct"	"0"
 			"turn_rate_pct"	"0"
@@ -7802,7 +7957,7 @@
 			}
 			"shadowraze_range"	"700"
 			"shadowraze_cooldown"	"3"
-			"stack_bonus_damage"	"35 50 65 80"
+			"stack_bonus_damage"	"20 40 60 80"
 			"duration"	"7"
 			"movement_speed_pct"	"0"
 			"turn_rate_pct"	"0"
@@ -7851,6 +8006,7 @@
 		"AbilityValues"
 		{
 			"presence_armor_reduction"	"-2.5 -4 -5.5 -7"
+			"presence_magic_resistance_reduction"	"-4 -6 -8 -10"
 			"presence_radius"
 			{
 				"value"	"1200"
@@ -7871,7 +8027,7 @@
 		"MaxLevel"	"1"
 		"AbilityValues"
 		{
-			"base_damage_self"	"60"
+			"base_damage_self"	"30"
 			"base_damage_enemy"	"30"
 			"damage_self"	"3"
 			"damage_enemy_health"	"3"
@@ -7903,9 +8059,9 @@
 				"affected_by_aoe_increase"	"1"
 			}
 			"requiem_reduction_ms"	"-20 -25 -30"
-			"requiem_reduction_mres"	"-5 -10 -15"
-			"requiem_slow_duration"	"0.6"
-			"requiem_slow_duration_max"	"2.15"
+			"requiem_fear_duration"	"1.2 1.5 1.8"
+			"requiem_slow_duration"	"1.2 1.5 1.8"
+			"requiem_duration_per_soul"	"0.1"
 			"requiem_reduction_radius"	"700 700 700"
 			"requiem_soul_conversion"	"1"
 			"requiem_line_width_start"
@@ -8083,13 +8239,14 @@
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_2"
 		"AbilityCooldown"	"0"
 		"AbilityCharges"	"1 2 3"
-		"AbilityChargeRestoreTime"	"25"
+		"AbilityChargeRestoreTime"	"26"
 		"AbilityManaCost"	"45"
 		"AbilityValues"
 		{
+			"illusion_effectiveness"	"25"
 			"outgoing_damage"	"25"
 			"incoming_damage"	"250"
-			"duration"	"9"
+			"duration"	"8"
 		}
 	}
 	"tidehunter_gush_custom"
@@ -8106,7 +8263,7 @@
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_1"
 		"AbilityCastRange"	"700"
 		"AbilityCastPoint"	"0.3 0.3 0.3 0.3"
-		"AbilityDuration"	"4.5"
+		"AbilityDuration"	"4"
 		"AbilityManaCost"	"100"
         "AbilityChargeRestoreTime"	"12"
 		"AbilityValues"
@@ -8193,7 +8350,7 @@
 		"AbilityCastPoint"	"0.3 0.3 0.3"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_4"
 		"AbilityCooldown"	"90"
-		"AbilityDamage"	"275 375 475"
+		"AbilityDamage"	"275 365 455"
 		"AbilityManaCost"	"125 225 325"
 		"AbilityValues"
 		{
@@ -8433,6 +8590,24 @@
 		{
 			"radius"	"600"
 			"movement_speed"	"15"
+		}
+	}
+	"roshan_bash"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"neutrals/roshan_bash"
+		"AbilityTextureName"	"roshan_bash"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_YES_STRONG"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_YES"
+		"IsBreakable"	"1"
+		"AbilityValues"
+		{
+			"bash_chance"	"15"
+			"bonus_damage"	"50"
+			"stun_duration"	"1.65"
+			"victim_lockout"	"2"
 		}
 	}
 	"woda_neutral_break"
@@ -8916,7 +9091,7 @@
 		"ScriptFile"	"neutrals/woda_neutral_war_drums_aura"
 		"AbilityTextureName"	"big_thunder_lizard_wardrums_aura"
 		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE"
-		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_YES"
 		"SpellDispellableType"	"SPELL_DISPELLABLE_YES"
 		"AbilityUnitTargetType"	"DOTA_UNIT_TARGET_BASIC | DOTA_UNIT_TARGET_HERO"
 		"AbilityUnitTargetTeam"	"DOTA_UNIT_TARGET_TEAM_ENEMY"
@@ -8981,7 +9156,8 @@
 		"AbilityValues"
 		{
 			"stun_duration"	"3"
-			"radius"	"120"
+			"radius"	"200"
+			"ai_cast_radius"	"350"
 		}
 	}
 	"woda_neutral_smash_hop"
@@ -9108,7 +9284,7 @@
 		"BaseClass"	"ability_lua"
 		"MaxLevel"	"1"
 		"ScriptFile"	"neutrals/woda_neutral_ogre_seal"
-		"AbilityTextureName"	"ogresealjump"
+		"AbilityTextureName"	"ogre_seal_flop"
 		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_POINT"
 		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
 		"SpellDispellableType"	"SPELL_DISPELLABLE_YES"
@@ -9379,6 +9555,7 @@
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN"
 		"MaxLevel"						"1"
 		"Innate"						"1"
+		"IsBreakable"					"1"
 		"HasShardUpgrade"				"1"
 
 		// Special	
@@ -9387,8 +9564,8 @@
 		{
 			"armor_change"			
 			{
-				"value"									"1"
-				"special_bonus_unique_dazzle_4"			"+1"
+				"value"									"1.0"
+				"hero_levelup"							"+0.1"
 			}
 			"duration"
 			{
@@ -9501,14 +9678,14 @@
 		"AbilityCastRange"	"450"
 		"AbilityValues"
 		{
-			"min_duration"	"5"
+			"min_duration"	"1"
 			"max_duration"
 			{
 				"value"	"12"
 				"special_bonus_unique_dazzle_nothl_projection_duration"	"+5"
 			}
-			"initial_travel_speed"	"1200"
-			"soul_return_time"	"0.75"
+			"initial_travel_speed"	"1700"
+			"soul_return_time"	"0.5"
 			"soul_return_min_speed"	"500"
 			"leash_start"	"1600"
 			"base_leash_pull"	"50"
@@ -9533,6 +9710,14 @@
 		"MaxLevel"					"3"
 		"DependentOnAbility"		"dazzle_nothl_projection"
 	}
+	"dazzle_through_the_realm"
+	{
+		"AbilityBehavior"			"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_HIDDEN"
+		"IsGrantedByShard"			"0"
+		"MaxLevel"					"3"
+		"DependentOnAbility"		"dazzle_nothl_projection"
+		"AbilityCastPoint"			"0"
+	}
 	"skeleton_king_hellfire_blast_custom"
 	{
 		"BaseClass"	"ability_lua"
@@ -9553,7 +9738,7 @@
 		"AbilityValues"
 		{
 			"blast_speed"	"1200"
-			"blast_stun_duration"	"1.0 1.2 1.4 1.6"
+			"blast_stun_duration"	"1.2 1.4 1.6 1.8"
 			"blast_dot_duration"	"2.0"
 			"blast_slow"	"-20"
 			"blast_dot_damage"	"20 40 60 80"
@@ -9607,8 +9792,8 @@
 		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_YES"
 		"IsBreakable"					"1"
 		"AbilityCastPoint"				"0.1"
-        "AbilityManaCost"	            "70 80 90 100"
-		"AbilityCooldown"	            "42"
+        "AbilityManaCost"	            "70 85 100 115"
+		"AbilityCooldown"	            "45"
 		"AbilityValues"
 		{
 			"skeleton_duration"			
@@ -9630,7 +9815,7 @@
 				"value"							"34 39 43 49"
 				"CalculateSpellDamageTooltip"	"0"
 			}
-			"skeleton_bonus_hero_damage"				"25"
+			"skeleton_bonus_hero_damage"				"24 28 32 36"
 			"skeleton_charges_per_hero_multiplier"					"4"			
 		}
 		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_2"
@@ -9802,6 +9987,7 @@
 			"delay"	"0.25"
 			"tooltip_attack"	"1"
 			"bonus_damage"	"20 35 50 65"
+			"bonus_potency"	"15"
 		}
 	}
 	"weaver_time_lapse_custom"
@@ -9895,14 +10081,12 @@
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_1"
 		"AbilityValues"
 		{
-			"self_damage"
-			{
-				"value"	"40"
-				"DamageTypeTooltip"	"DAMAGE_TYPE_PURE"
-			}
+			"self_damage_pct"	"40"
 			"missile_speed"	"1300"
 			"target_damage"	"95 170 245 320"
 			"heal_amount"	"95 170 245 320"
+			"duration"	"0.7 0.8 0.9 1.0"
+			"movement_speed_pct"	"60"
 		}
 	}
 	"abaddon_aphotic_shield_custom"
@@ -9919,7 +10103,7 @@
 		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
 		"AbilityCastRange"	"550"
 		"AbilityCastPoint"	"0.3"
-		"AbilityCooldown"	"12 10 8 6"
+		"AbilityCooldown"	"13 11 9 7"
 		"AbilityManaCost"	"110 120 130 140"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_2"
 		"AbilityValues"
@@ -9952,10 +10136,12 @@
 			"slow_duration"	"2"
 			"movement_speed"	"-10 -15 -20 -25"
 			"hit_count"	"1"
-			"curse_duration"	"2"
+			"curse_duration"	"3"
 			"curse_slow"	"-10 -15 -20 -25"
-			"curse_attack_speed"	"10 20 30 40"
-			"curse_dps"	"15 25 35 45"
+			"curse_attack_speed"	"15 20 25 30"
+			"curse_self_attack_speed"	"22.5 30 37.5 45"
+			"curse_self_attack_speed_multiplier_tooltip_only"	"1.5"
+			"curse_dps"	"12 20 28 36"
 			"tower_dps_pct"	"100"
 			"curse_interval"	"0.495"
 		}
@@ -9982,7 +10168,7 @@
 		"AbilityTextureName"	"abaddon_rain_of_coil"
 		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_HIDDEN"
 		"AbilityCastPoint"	"0.25"
-		"AbilityCooldown"	"25"
+		"AbilityCooldown"	"65"
 		"MaxLevel"	"1"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_2"
 		"AbilityValues"
@@ -10017,17 +10203,26 @@
             }
 			"max_distance"	"1400"
 			"damage_from_speed"	"100"
-			"chargeup_time"	"0.6"
+			"acceleration_time"	"0.5"
+			"disable_end_delay"	"1"
 			"turn_rate"	"70"
 		}
 	}
-	"abaddon_jousting_cancel"
+	"abaddon_portal_time"
 	{
 		"BaseClass"	"ability_lua"
-		"ScriptFile"	"heroes/npc_dota_hero_abaddon_custom/abaddon_jousting"
-		"AbilityTextureName"	"abaddon_jousting"
-		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_HIDDEN"
+		"ScriptFile"	"heroes/npc_dota_hero_abaddon_custom/abaddon_portal_time"
+		"AbilityTextureName"	"abaddon_portal_time"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_VECTOR_TARGETING | DOTA_ABILITY_BEHAVIOR_OVERSHOOT | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING | DOTA_ABILITY_BEHAVIOR_HIDDEN"
+		"AbilityCastRange"	"900"
+		"AbilityCastPoint"	"0"
+		"AbilityCooldown"	"12"
 		"MaxLevel"	"1"
+		"AbilityValues"
+		{
+			"teleport_delay"	"0.5"
+			"bonus_distance"	"600"
+		}
 	}
 	"night_stalker_void_custom"
 	{
@@ -10139,7 +10334,7 @@
 				"value"				"12 16 20 24"
 				"special_bonus_unique_night_stalker_2"	"+100"
 			}
-			"hp_restore"			"10 15 20 25"
+			"hp_restore"			"12 16 20 24"
 			"mp_restore"			"10 12 14 16"
 		}
 	}
@@ -10175,8 +10370,8 @@
         "Innate"    "1"
 		"AbilityValues"
 		{
-			"movement_speed"	"40 80 120"
-			"cleave_damage"	"30 40 50"
+			"movement_speed"	"10 15 20"
+			"attack_speed"	"20 30 40"
 		}
 	}
 	"night_stalker_revelation"
@@ -10191,10 +10386,10 @@
 		"AbilityManaCost"	"55"
 		"AbilityValues"
 		{
-			"heal"	"400"
-			"duration_night"	"2"
-			"duration_day"	"3"
-			"movement_speed"	"20"
+			"heal"	"320"
+			"duration_night"	"1 1.5"
+			"duration_day"	"2 3"
+			"movement_speed"	"25"
 			"attack_speed"	"50"
 		}
 	}
@@ -10249,8 +10444,8 @@
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_1"
 		"AbilityValues"
 		{
-			"damage_modifier_custom"	"-62.5 -55 -47.5 -40"
-			"damage_modifier_tooltip"	"37.5 45 52.5 60"
+			"damage_modifier_custom"	"-60 -50 -40 -30"
+			"damage_modifier_tooltip"	"40 50 60 70"
             "arrow_count_custom"        "4"
 
             "damage_modifier"	        "0"
@@ -10271,7 +10466,7 @@
 		"AbilityCastRange"	"750"
 		"AbilityCastPoint"	"0.2"
 		"AbilityCooldown"	"15 14 13 12"
-		"AbilityManaCost"	"80 100 120 140"
+		"AbilityManaCost"	"80 95 110 125"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_2"
 		"AbilityValues"
 		{
@@ -10300,6 +10495,51 @@
 
             "initial_speed"						"800"
 			"return_speed"						"800"
+		}
+	}
+	"medusa_gorgon_grasp_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_medusa_custom/medusa_gorgon_grasp_custom"
+		"AbilityTextureName"	"medusa_gorgon_grasp"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_POINT"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_YES"
+		"FightRecapLevel"	"1"
+		"AbilitySound"	"Ability.Torrent"
+		"AbilityCastRange"	"625"
+		"AbilityCastPoint"	"0.2"
+		"AnimationPlaybackRate"	"2.0"
+		"AbilityManaCost"	"65 85 105 125"
+		"AbilityCooldown"	"30 25 20 15"
+		"AbilityModifierSupportValue"	"0.5"
+		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_3"
+		"AbilityValues"
+		{
+			"radius"
+			{
+				"value"	"150"
+				"special_bonus_unique_medusa_gorgons_grasp_radius"	"+20%"
+				"affected_by_aoe_increase"	"1"
+			}
+			"radius_grow"
+			{
+				"value"	"50"
+				"special_bonus_unique_medusa_gorgons_grasp_radius"	"+20%"
+			}
+			"delay"	"0.8"
+			"volley_interval"	"0.25"
+			"volley_spread_pct"	"170"
+			"volley_count"
+			{
+				"value"	"3"
+				"special_bonus_unique_medusa_gorgons_grasp_volleys"	"1"
+			}
+			"duration"	"0.8 1.2 1.6 2.0"
+			"damage"	"60 120 180 240"
+			"damage_pers"	"12 24 36 48"
+			"damage_interval"	"0.2"
 		}
 	}
 	"medusa_mana_shield_custom"
@@ -10408,7 +10648,7 @@
 				"value"	"1200"
 				"affected_by_aoe_increase"	"1"
 			}
-			"duration"	"5 5.5 6"
+			"duration"	"4.5 5 5.5"
 			"slow"	"35"
 			"stone_duration"	"2 2.2 2.4"
 			"face_duration"	"2.0"
@@ -10427,11 +10667,35 @@
 		"ScriptFile"	"heroes/npc_dota_hero_medusa_custom/medusa_stone_ability"
 		"AbilityTextureName"	"medusa_stone_ability"
 		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_PSEUDO_QUEUE | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_HIDDEN"
-		"AbilityCooldown"	"20"
+		"AbilityCooldown"	"25"
 		"MaxLevel"	"1"
 		"AbilityValues"
 		{
 			"duration"	"2"
+			"snake_count"	"2"
+			"snake_range_pct"	"100"
+		}
+	}
+	"medusa_snake_shots_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_medusa_custom/medusa_snake_shots_custom"
+		"AbilityTextureName"	"medusa_snake_shots_custom"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+		"AbilityUnitTargetTeam"	"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"	"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_PHYSICAL"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_YES"
+		"MaxLevel"	"2"
+		"AbilityCastPoint"	"0"
+		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_1"
+		"AbilityCooldown"	"15"
+		"AbilityManaCost"	"50"
+		"AbilityValues"
+		{
+			"range_pct"	"100 130"
+			"cone_angle"	"15"
+			"arrow_width"	"40"
 		}
 	}
 	"tiny_avalanche_custom"
@@ -10459,7 +10723,7 @@
 			"total_duration"	"1.5"
 			"tick_count"	"5"
 			"stun_duration"	"0.3"
-			"projectile_speed"	"1200"
+			"projectile_speed"	"1500"
 			"avalanche_damage"	"90 180 270 360"
 			"toss_multiplier"	"1.5"
 		}
@@ -10509,7 +10773,7 @@
 		"SpellDispellableType"	"SPELL_DISPELLABLE_NO"
 		"AbilitySound"	"Hero_Tiny.CraggyExterior.Stun"
 		"LinkedAbility"	"tiny_toss_tree_custom"
-		"AbilityCastRange"	"165"
+		"AbilityCastRange"	"275"
 		"AbilityCastPoint"	"0.2"
 		"AbilityCooldown"	"18 15 12 9"
 		"AbilityManaCost"	"40 35 30 25"
@@ -10769,7 +11033,7 @@
 		"AbilityValues"
 		{
 			"hits"	"6"
-			"armor_reduction"	"-2 -4 -6 -8"
+			"armor_reduction"	"-3.5 -5 -6.5 -8"
 			"damage"	"30 40 50 60"
 			"radius"
 			{
@@ -10822,7 +11086,7 @@
 		"BaseClass"	"ability_lua"
 		"ScriptFile"	"heroes/npc_dota_hero_naga_siren_custom/naga_siren_ensnare_custom"
 		"AbilityTextureName"	"naga_siren_reel_in"
-		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_CHANNELLED | DOTA_ABILITY_BEHAVIOR_HIDDEN"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_CHANNELLED | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
 		"AbilityUnitTargetFlags"	"DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
 		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_YES"
 		"SpellDispellableType"	"SPELL_DISPELLABLE_NO"
@@ -10838,12 +11102,11 @@
 		{
 			"radius"
 			{
-				"value"	"1400"
+				"value"	"1600"
 				"affected_by_aoe_increase"	"1"
 			}
 			"pull_strength"	"200"
 			"min_pull_distance"	"100"
-			"damage_ensnare_multiple"	"4"
 		}
 	}
 	"naga_siren_harpoon"
@@ -10965,7 +11228,7 @@
 		"AbilityCastRange"	"750"
 		"AbilityCastPoint"	"0.2"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_5"
-		"AbilityCooldown"	"19"
+		"AbilityCooldown"	"20"
 		"AbilityManaCost"	"160"
 		"AbilityValues"
 		{
@@ -10988,7 +11251,7 @@
 		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
 		"AbilityCastPoint"	"0.45"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_4"
-		"AbilityCooldown"	"100"
+		"AbilityCooldown"	"95"
 		"AbilityManaCost"	"250 375 500"
 		"AbilityCastRange"	"600"
 		"AbilityValues"
@@ -11016,7 +11279,7 @@
 		{
 			"health_cost"	"90"
 			"mana_cost"	"90"
-			"shield"	"40"
+			"shield"	"45"
 			"duration"	"20"
 		}
 	}
@@ -11028,12 +11291,36 @@
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN"
 		"SpellDispellableType"			"SPELL_DISPELLABLE_NO"
 		"IsBreakable"					"1"
+		"MaxLevel"						"2"
+
+		"AbilityValues"
+		{
+			"mana_burn_pct"				"5 10"
+		}
+	}
+	"nyx_assassin_scarab_metabolism_custom"
+	{
+		"BaseClass"						"ability_lua"
+		"ScriptFile"					"heroes/npc_dota_hero_nyx_assassin_custom/nyx_assassin_scarab_metabolism_custom"
+		"AbilityTextureName"			"nyx_assassin_scarab_metabolism"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN"
+		"SpellDispellableType"			"SPELL_DISPELLABLE_NO"
+		"IsBreakable"					"1"
 		"Innate"						"1"
 		"MaxLevel"						"1"
 
 		"AbilityValues"
 		{
-			"mana_burn_pct"				"10"
+			"out_of_combat_time"		"3.0"
+			"health_regen_pct"			"0.35"
+			"mana_regen_pct"			"0.35"
+			"bonus_movement_speed"
+			{
+				"value"					"5"
+				"hero_levelup"			"+1"
+			}
+			"breaks_on_damage"			"1"
+			"multiplier"				"1"
 		}
 	}
 	"nyx_assassin_impale_custom"
@@ -11059,7 +11346,7 @@
 				"value"	"140"
 				"affected_by_aoe_increase"	"1"
 			}
-			"duration"	"1.1 1.4 1.7 2.0"
+			"duration"	"1.25 1.5 1.75 2.0"
 			"length"	"750"
 			"speed"	"1600"
 			"impale_damage"	"100 160 220 280"
@@ -11084,11 +11371,9 @@
 		"AbilityValues"
 		{
 			"max_mana_as_damage_pct"	"12.5 15 17.5 20"
-			"damage_echo_duration"	"15"
-			"damage_echo_pct"	"15"
-            "mana_burn_pct"
-			{				
-				"value" 				"4.5 6 7.5 9"
+			"mana_burn_pct"
+			{
+				"value"				"12.5 15 17.5 20"
 			}
 		}
 	}
@@ -11172,15 +11457,14 @@
 		"AbilityCastPoint"	"1.5"
 		"AbilityValues"
 		{
-			"movespeed"	"-300"
+			"movespeed"	"-200"
 			"incoming_damage"	"-3"
-			"health_regen"	"0.5"
-			"mana_regen"	"0.5"
+			"scarab_metabolism_multiplier"	"3"
 			"cooldown_reduction"	"10"
 			"bonus_cast_range"	"100"
-            "carrapase_radius"
+			"carrapase_radius"
 			{
-				"value"	"400"
+				"value"	"350"
 				"affected_by_aoe_increase"	"1"
 			}
 		}
@@ -11202,7 +11486,8 @@
 		"AbilityCastRange"	"600"
 		"AbilityValues"
 		{
-			"illusion_damage"	"50"
+			"illusion_effectiveness"	"25"
+			"illusion_damage"	"35"
 			"incoming_damage"	"200"
 			"duration"	"11"
 		}
@@ -11391,7 +11676,7 @@
 		"MaxLevel"	"3"
 		"AbilityValues"
 		{
-			"cooldown_reduction"	"4 8 12"
+			"cooldown_reduction"	"5 10 15"
 			"radius"	"1200"
 		}
 	}
@@ -11461,7 +11746,7 @@
 		"MaxLevel"	"1"
 		"AbilityValues"
 		{
-			"damage_intellect"	"110"
+			"damage_intellect"	"125"
 			"duration"	"2"
 		}
 	}
@@ -11477,7 +11762,7 @@
 		"MaxLevel"	"3"
 		"AbilityValues"
 		{
-			"percent_damage_per_burn"	"50"
+			"percent_damage_per_burn"	"60"
 			"mana_per_hit"	"20 40 60"
 			"illusion_percentage"	"30 30 30"
 		}
@@ -11491,7 +11776,7 @@
 		"AbilityCastAnimation"	"ACT_DOTA_RELAX_START"
 		"AbilityCastPoint"	"0.4 0.4 0.4 0.4"
 		"AbilityManaCost"	"50"
-		"AbilityCooldown"	"15 10"
+		"AbilityCooldown"	"12 8"
 		"AbilityCastRange"	"1200"
 		"MaxLevel"	"2"
 		"AbilityValues"
@@ -11506,14 +11791,14 @@
 		"AbilityTextureName"	"chen_creep_counterspell"
 		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
 		"SpellDispellableType"	"SPELL_DISPELLABLE_YES"
-		"AbilityCooldown"	"14"
+		"AbilityCooldown"	"12"
 		"AbilityManaCost"	"50"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_3"
 		"AbilityCastGestureSlot"	"DEFAULT"
 		"MaxLevel"	"3"
 		"AbilityValues"
 		{
-			"magic_resistance"	"15 20 25"
+			"magic_resistance"	"10 20 30"
 			"duration"	"2"
 		}
 	}
@@ -11531,6 +11816,7 @@
 		"MaxLevel"	"1"
 		"AbilityValues"
 		{
+			"illusion_effectiveness"	"35"
 			"illusion_count"	"2"
 			"illusion_damage"	"40"
 			"illusion_incoming_damage"	"200"
@@ -11559,7 +11845,7 @@
 		"MaxLevel"	"1"
 		"AbilityValues"
 		{
-			"cleave"	"25"
+			"cleave"	"30"
 		}
 	}
 	"chen_creep_visual_ranged"
@@ -11594,7 +11880,7 @@
 		"AbilityValues"
 		{
 			"duration"	"1.2"
-			"countdown"	"2"
+			"countdown"	"1.5"
 			"radius"
 			{
 				"value"	"300"
@@ -11702,6 +11988,7 @@
         "BaseClass"	                    "ability_lua"
 		"ScriptFile"	                "heroes/npc_dota_hero_techies_custom/techies_mutually_assured_destruction_custom"
 		"AbilityTextureName"	        "techies_mutually_assured_destruction"
+		"IsBreakable"					"1"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_SHOW_IN_GUIDES | DOTA_ABILITY_BEHAVIOR_FORCE_KEYBIND"
 		"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
 		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_NO"
@@ -11758,7 +12045,7 @@
 		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
 		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
 		"MaxLevel"	"1"
-		"AbilityCastRange"	"10"
+		"AbilityCastRange"	"600"
 		"AbilityCastPoint"	"0.0"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_5"
 		"AbilityManaCost"	"0"
@@ -11770,14 +12057,8 @@
 				"value"	"1000"
 				"affected_by_aoe_increase"	"1"
 			}
-			"lifetime"	"30"
 			"minefield_duration"	"10"
-			"trigger_radius"
-			{
-				"value"	"200"
-				"affected_by_aoe_increase"	"1"
-			}
-            "scepter_move_damage"		"400"
+            "scepter_move_damage"		"250"
 			"scepter_move_amt"			"200"
 			"bonus_mine_damage_pct"		"15"
 		}
@@ -11795,9 +12076,8 @@
 		"AbilityDraftPreAbility"	"techies_minefield_sign"
 		"AbilityCastRange"	"400"
 		"AbilityCastPoint"	"0.0"
-		"AbilityCooldown"	"0"
-		"AbilityCharges"	"3"
-		"AbilityManaCost"	"110 140 170"
+		"AbilityCooldown"	"0.25"
+		"AbilityManaCost"	"125 175 225"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_1"
 		"AbilityValues"
 		{
@@ -11806,7 +12086,8 @@
 				"value"	"500"
 				"affected_by_aoe_increase"	"1"
 			}
-			"AbilityChargeRestoreTime"	"15"
+			"AbilityCharges"	"3"
+			"AbilityChargeRestoreTime"	"14 13 12"
 			"proximity_threshold"	"1.0"
 			"damage"	"400 550 700"
 			"activation_delay"	"1"
@@ -11814,9 +12095,10 @@
 			"duration"	"120"
 			"outer_damage"	"50"
 			"min_distance"	"150"
-			"mres_reduction"	"-7.5 -10 -12.5"
+			"mres_reduction"	"-6 -8 -10"
 			"burn_duration"	"5"
             "building_damage_pct"   "30"
+			"tooltip_health_pips"	"1"
 		}
 	}
 	"techies_burn_out_custom"
@@ -11990,7 +12272,7 @@
 			}
             "burn_damage_max_pct"					
             {
-                "value"												"0.25"
+                "value"												"0.5"
                 "DamageTypeTooltip"									"DAMAGE_TYPE_MAGICAL"
             }
 			"burn_damage"	"5 10 15 20"
@@ -12052,7 +12334,7 @@
 		"AbilitySound"	"Hero_Huskar.Life_Break"
 		"AbilityCastPoint"	"0.3 0.3 0.3"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_4"
-		"AbilityCooldown"	"16 14 12"
+		"AbilityCooldown"	"15 13 11"
 		"AbilityManaCost"	"0 0 0"
 		"AbilityCastRange"	"550"
 		"AbilityValues"
@@ -12061,7 +12343,7 @@
 			"health_damage"	"0.16 0.19 0.22"
 			"charge_speed"	"1200"
 			"tooltip_health_damage"	"16 19 22"
-            "immunity_resist"   "60"
+            "immunity_resist"   "80"
 			"tooltip_health_cost_percent"
 			{
 				"value"	"16 19 22"
@@ -12165,7 +12447,7 @@
 		{
 			"AbilityCooldown"
 			{
-				"value"					"245.0"
+				"value"					"200.0"
 				"hero_levelup"			"-5"
 			}
             "duration_tooltip"          "15"
@@ -12190,7 +12472,7 @@
 		"AbilityCastPoint"	"0.0"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_3"
 		"AbilityCastGestureSlot"	"DEFAULT"
-		"AbilityCooldown"	"20"
+		"AbilityCooldown"	"21 20 19 18"
 		"AbilityManaCost"	"45 40 35 30"
 		"AbilityValues"
 		{
@@ -12208,7 +12490,7 @@
 			"counter_cooldown"									"0.45"
             "shared_barrier"
 			{
-				"value"											"90 160 230 300"
+				"value"											"120 180 240 300"
 			}
             "shared_barrier_replenish_amount"					"30"
 		}
@@ -12308,6 +12590,7 @@
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_4"
 		"AbilityValues"
 		{
+			"illusion_effectiveness"	"100"
 			"duration"	"20"
 			"illusion_count"	"1"
 			"damage_out"	"50 75 100"
@@ -12470,7 +12753,7 @@
 		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
 		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
 		"SpellDispellableType"	"SPELL_DISPELLABLE_YES"
-		"AbilityCooldown"	"12"
+		"AbilityCooldown"	"12 9"
 		"MaxLevel"	"2"
 		"AbilityCastRange"	"700"
 		"AbilityValues"
@@ -12482,7 +12765,7 @@
 			}
 			"max_atacks"	"1 2"
 			"damage_percent"	"50"
-			"interval"	"12"
+			"interval"	"12 9"
 		}
 	}
 	"rubick_flash_bolt_custom"
@@ -12515,8 +12798,8 @@
 		"IsBreakable"	"1"
 		"AbilityValues"
 		{
-			"cast_range"	"60 120 180 240"
-			"spell_amp"	"11 16 21 26"
+			"cast_range"	"50 100 150 200"
+			"spell_amp"	"9 13 17 21"
 		}
 	}
 	"rubick_spell_steal_custom"
@@ -12595,6 +12878,29 @@
 			"acknowledged_cooldown"
 			{
 				"value"	"1"
+			}
+		}
+	}
+	"woda_graffiti"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/woda_graffiti"
+		"AbilityTextureName"	"consumables/high_five"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL | DOTA_ABILITY_BEHAVIOR_HIDDEN"
+		"AbilityCooldown"	"60"
+		"AbilityValues"
+		{
+			"duration"
+			{
+				"value"	"60"
+			}
+			"radius"
+			{
+				"value"	"106"
+			}
+			"roll"
+			{
+				"value"	"90"
 			}
 		}
 	}
@@ -12731,13 +13037,13 @@
 				"value"	"385"
 				"affected_by_aoe_increase"	"1"
 			}
-			"duration"	"4"
-            "abilityduration"  "4"
-			"movement_slow"	"-22 -28 -34 -40"
+			"duration"	"3.5"
+            "abilityduration"  "3.5"
+			"movement_slow"	"-16 -24 -32 -40"
 			"hop_distance"	"250"
 			"hop_duration"	"0.25"
 			"hop_height"	"83"
-			"damage"	"75 125 175 225"
+			"damage"	"80 140 200 260"
 		}
 	}
 	"ursa_overpower_custom"
@@ -12878,6 +13184,7 @@
 		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_AOE"
 		"AbilityUnitTargetTeam"	"DOTA_UNIT_TARGET_TEAM_BOTH"
 		"AbilityUnitTargetType"	"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"AbilityUnitTargetFlags"	"DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
 		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
 		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
 		"SpellDispellableType"	"SPELL_DISPELLABLE_YES"
@@ -12893,7 +13200,7 @@
 			"tick_interval"	"0.5"
 			"spell_aoe"
 			{
-				"value"	"225"
+				"value"	"250"
 				"affected_by_aoe_increase"	"1"
 			}
 		}
@@ -13059,6 +13366,33 @@
 			}
 		}
 	}
+	"warlock_totem_bonds_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_warlock_custom/warlock_totem_bonds_custom"
+		"AbilityTextureName"	"warlock_totem_bonds_custom"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_HIDDEN"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_NO"
+		"AbilityCastAnimation"	"ACT_DOTA_FATAL_BONDS"
+		"AbilityCastGestureSlot"	"DEFAULT"
+		"AbilityCastPoint"	"0.2"
+		"AbilityCastRange"	"600"
+		"AbilityCooldown"	"18"
+		"AbilityManaCost"	"100"
+		"MaxLevel"	"3"
+		"AbilityValues"
+		{
+			"slow"	"10 20 30"
+			"duration"	"9"
+			"max_targets"	"6"
+			"radius"
+			{
+				"value"	"700"
+				"affected_by_aoe_increase"	"1"
+			}
+		}
+	}
 	"jakiro_dual_breath_custom"
 	{
 		"BaseClass"	"ability_lua"
@@ -13211,7 +13545,7 @@
 				"affected_by_aoe_increase"	"1"
 			}
 			"speed"	"1500"
-			"damage_base"	"100"
+			"damage_base"	"150"
 			"damage_strength"	"100 200"
 			"range"	"1200"
 			"magic_debuff"	"15"
@@ -13274,7 +13608,7 @@
 		"AbilityCastRange"	"1400"
 		"AbilityValues"
 		{
-			"damage"	"100 150 200"
+			"damage"	"100 140 180"
 			"path_width"
 			{
 				"value"	"500"
@@ -13305,7 +13639,7 @@
 		"AbilityCastRange"	"1400"
 		"AbilityValues"
 		{
-			"damage"	"100 150 200"
+			"damage"	"100 140 180"
 			"path_width"
 			{
 				"value"	"500"
@@ -13559,8 +13893,7 @@
 				"value"	"450"
 				"affected_by_aoe_increase"	"1"
 			}
-			"hits_to_kill_tooltip"	"6"
-			"creep_hits_to_kill_tooltip"	"12"
+			"tooltip_fragile_pips"	"6"
 			"cloud_bounty_tooltip"	"125"
 		}
 	}
@@ -13607,7 +13940,7 @@
 			"range"	"850"
 			"damage"
 			{
-				"value"	"35 65 95 125"
+				"value"	"25 50 75 100"
 				"CalculateSpellDamageTooltip"	"0"
 			}
 			"dash_speed"	"2000"
@@ -13622,7 +13955,8 @@
 				"value"	"155"
 				"affected_by_aoe_increase"	"1"
 			}
-			"strikes"	"3"
+			"strikes"	"4"
+			"potency"	"60"
 			"procs_onhit_effects"	"1"
             "slow_duration"		"0.6"
 			"slow_percent"		"-100"
@@ -13873,12 +14207,14 @@
 			"katana_echo_damage"
 			{
 				"DamageTypeTooltip"	"DAMAGE_TYPE_PHYSICAL"
-				"value"	"70 80 90 100"
+				"value"	"30 45 60 75"
+				"CalculateSpellDamageTooltip"	"0"
 			}
-			"echo_hero_damage"
+			"echo_base_damage"
 			{
-				"value"	"20 40 60 80"
+				"value"	"40 70 100 130"
 				"DamageTypeTooltip"	"DAMAGE_TYPE_PHYSICAL"
+				"CalculateSpellDamageTooltip"	"0"
 			}
 			"katana_strikes"
 			{
@@ -13987,7 +14323,7 @@
 		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
 		"AbilityUnitTargetType"	"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
 		"AbilityUnitTargetTeam"	"DOTA_UNIT_TARGET_TEAM_ENEMY"
-		"AbilityUnitDamageType"	"DAMAGE_TYPE_PURE"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_PHYSICAL"
 		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_YES"
 		"FightRecapLevel"	"1"
 		"AbilityType"	"ABILITY_TYPE_ULTIMATE"
@@ -14003,21 +14339,23 @@
 			"strikes"	"4"
 			"radius"
 			{
-				"value"	"450"
+				"value"	"425"
 				"affected_by_aoe_increase"	"1"
 				"special_bonus_unique_kez_raptor_dance_radius"	"+50"
 			}
 			"base_damage"
 			{
-				"value"	"40 70 100"
-				"DamageTypeTooltip"	"DAMAGE_TYPE_PURE"
+				"value"	"50 100 150"
+				"DamageTypeTooltip"	"DAMAGE_TYPE_PHYSICAL"
 			}
 			"max_health_damage_pct"
 			{
-				"value"	"2.5"
-				"DamageTypeTooltip"	"DAMAGE_TYPE_PURE"
+				"value"	"2.75 3.25 3.75"
+				"DamageTypeTooltip"	"DAMAGE_TYPE_PHYSICAL"
 			}
 			"lifesteal_pct"	"100"
+			"illusion_lifesteal_pct"	"20"
+			"lifesteal_from_creeps"	"0"
 			"magic_resist"	"100"
 			"hard_dispel"	"1"
 			"invuln_period"	"0.2"
@@ -14055,7 +14393,6 @@
 				"special_bonus_unique_kez_falcon_rush_duration"			"+2.0"
 			}	
 			"break_range"			"825"
-			"echo_proc_chance_reduction"			"50"
 		}
 	}
 	"kez_talon_toss_custom"
@@ -14085,7 +14422,7 @@
 			}
 			"damage"
 			{
-				"value"	"60 120 180 240"
+				"value"	"80 140 200 260"
 				"DamageTypeTooltip"	"DAMAGE_TYPE_PHYSICAL"
 			}
 			"speed"	"2000"
@@ -14115,10 +14452,10 @@
 			"speed_penalty"	"-25"
 			"forward_angle"	"180"
 			"stun_duration"	"0.5 0.6 0.7 0.8"
-			"sai_proc_vuln_chance"	"20"
+			"sai_proc_vuln_chance"	"24"
 			"vuln_slow"	"0"
 			"vuln_duration"	"8.0"
-			"base_crit_pct"	"118.75 137.5 156.25 175"
+			"base_crit_pct"	"125 150 175 200"
 			"parry_bonus_crit"	"0"
 			"parry_stun_duration"									"0.4"
 		}
@@ -14308,11 +14645,7 @@
 			"rotating_glaives_duration"	"5 6 7 8"
 			"rotating_glaives"	"4"
 			"rotating_glaives_movement_radius"	"225"
-			"rotating_glaives_hit_radius"
-			{
-				"value"	"200"
-				"affected_by_aoe_increase"	"1"
-			}
+			"rotating_glaives_hit_radius"	"200"
 			"rotating_glaives_collision_damage"	"21 25 27 30"
 			"rotating_glaives_speed"	"160"
             "rotating_glaives_damage_reduction"
@@ -14360,6 +14693,7 @@
 			}
 			"bounces"	"3 4 5 6"
 			"damage_reduction_percent"	"62.5 56.25 50 43.75"
+			"effectiveness_reduction_percent"	"40"
 		}
 	}
 	"luna_eclipse_custom"
@@ -14456,7 +14790,7 @@
 		"HasScepterUpgrade"	"1"
 		"AbilityCastPoint"	"0.0"
 		"AbilityCooldown"	"26 24 22 20 18"
-		"AbilityManaCost"	"100"
+		"AbilityManaCost"	"100 105 110 115 120"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_1"
 		"AbilityValues"
 		{
@@ -14535,7 +14869,7 @@
 		"AbilityValues"
 		{
 			"duration"	"4.0"
-			"heal_additive"	"40 45 50 55 60"
+			"heal_additive"	"32 40 48 56 64"
 			"heal_percentage"	"2.25 3 3.75 4.5 5.25"
 			"tick_interval"	"0.25"
 		}
@@ -14685,7 +15019,7 @@
 		"AbilityValues"
 		{
 			"duration"	"12.0"
-			"slow"	"-18 -22 -26 -30"
+			"slow"	"-16 -19 -22 -25"
 			"damage_per_second"
 			{
 				"value"	"12 18 24 30"
@@ -14740,7 +15074,7 @@
 		"AbilityValues"
 		{
 			"damage"	"275 375 475"
-			"speed_bonus"	"20 25 30"
+			"speed_bonus"	"25"
 			"armor_bonus"	"10 15 20"
 			"speed_duration"	"6"
 			"speed_aoe"
@@ -14849,10 +15183,10 @@
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_3"
 		"AbilityValues"
 		{
-			"fiery_soul_attack_speed_bonus"	"4 8 12 16"
+			"fiery_soul_attack_speed_bonus"	"5 10 15 20"
 			"fiery_soul_move_speed_bonus"	"1 1.5 2 2.5"
 			"fiery_soul_max_stacks"	"7"
-			"fiery_soul_stack_duration"	"18"
+			"fiery_soul_stack_duration"	"16"
 		}
 	}
 	"lina_laguna_blade_custom"
@@ -14872,7 +15206,7 @@
 		"AbilityManaCost"	"150 300 450"
 		"AbilityValues"
 		{
-			"damage"	"400 580 760"
+			"damage"	"360 525 690"
 			"damage_delay"	"0.25"
 			"AbilityCooldown"	"70 60 50"
 		}
@@ -14892,9 +15226,9 @@
 		"AbilityCastGestureSlot"	"DEFAULT"
 		"AbilityValues"
 		{
-			"flame_cloak_duration"	"7"
-			"magic_resistance"	"35"
-			"spell_amp"	"35"
+			"flame_cloak_duration"	"8"
+			"magic_resistance"	"40"
+			"spell_amp"	"30"
 			"visualzdelta"	"100"
 			"zchangespeed"	"350"
 		}
@@ -15038,7 +15372,7 @@
 		"AbilityCastPoint"	"0.3"
 		"AbilityCooldown"	"20 17 14 11"
 		"AbilityDamage"   	"105 185 265 345"
-		"AbilityManaCost"	"120"
+		"AbilityManaCost"	"110"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_3"
 		"AbilityValues"
 		{
@@ -15151,7 +15485,7 @@
 			}
 			"base_absorb_amount"
 			{
-				"value"	"25 50 75 100"
+				"value"	"40 60 80 100"
 			}
 			"absorb_per_hero_hit"
 			{
@@ -15182,7 +15516,6 @@
 			"AbilityCharges"
 			{
 				"value"	"1"
-				"special_bonus_scepter"	"=2"
 			}
 			"AbilityChargeRestoreTime"
 			{
@@ -15242,6 +15575,10 @@
 			{
 				"value"	"0"
 			}
+			"bonus_potency"
+			{
+				"value"	"25"
+			}
 		}
 	}
 	"razor_plasma_field_custom"
@@ -15292,7 +15629,7 @@
 		"HasShardUpgrade"	"1"
 		"AbilityCastPoint"	"0.3 0.3 0.3 0.3"
 		"AbilityCooldown"	"44 36 28 20"
-		"AbilityManaCost"	"65"
+		"AbilityManaCost"	"45 50 55 60"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_2"
 		"AbilityValues"
 		{
@@ -15319,7 +15656,7 @@
 		{
 			"strike_pct_chance"	"20"
 			"strike_target_count"	"3"
-			"strike_damage"	"50 90 130 170"
+			"strike_damage"	"65 100 135 170"
 			"strike_move_slow_pct"	"-25 -30 -35 -40"
 			"strike_slow_duration"	"1.0"
 			"strike_search_radius"
@@ -15378,14 +15715,14 @@
 		"AbilitySound"	"Ability.static.start"
 		"HasShardUpgrade"	"1"
 		"AbilityCastPoint"	"0.3 0.3 0.3 0.3"
-		"AbilityCooldown"	"40 30 20"
+		"AbilityCooldown"	"20"
 		"AbilityManaCost"	"65"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_2"
 		"MaxLevel"	"3"
 		"AbilityValues"
 		{
 			"drain_length"	"10"
-			"drain_duration"	"10"
+			"drain_duration"	"3 6 9"
 			"drain_rate"	"1 1.5 2"
 			"drain_range_buffer"	"250"
 			"radius"	"200"
@@ -15408,14 +15745,14 @@
 		"AbilitySound"	"Ability.static.start"
 		"HasShardUpgrade"	"1"
 		"AbilityCastPoint"	"0.3 0.3 0.3 0.3"
-		"AbilityCooldown"	"40 30 20"
+		"AbilityCooldown"	"20"
 		"AbilityManaCost"	"65"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_2"
 		"MaxLevel"	"3"
 		"AbilityValues"
 		{
 			"drain_length"	"10"
-			"drain_duration"	"10"
+			"drain_duration"	"3 6 9"
 			"drain_rate"	"1 1.5 2"
 			"drain_range_buffer"	"250"
 			"radius"	"200"
@@ -15438,20 +15775,34 @@
 		"AbilitySound"	"Ability.static.start"
 		"HasShardUpgrade"	"1"
 		"AbilityCastPoint"	"0.3 0.3 0.3 0.3"
-		"AbilityCooldown"	"40 30 20"
+		"AbilityCooldown"	"20"
 		"AbilityManaCost"	"65"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_2"
 		"MaxLevel"	"3"
 		"AbilityValues"
 		{
 			"drain_length"	"10"
-			"drain_duration"	"10"
+			"drain_duration"	"3 6 9"
 			"drain_rate"	"0.5 0.75 1"
 			"drain_range_buffer"	"250"
 			"radius"	"200"
 			"speed"	"900"
 			"vision_duration"	"3.34"
 			"AbilityCastRange"	"550"
+		}
+	}
+	"razor_unstable_current"
+	{
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_INNATE_UI"
+		"MaxLevel"	"1"
+		"Innate"	"1"
+		"IsBreakable"	"1"
+		"AbilityValues"
+		{
+			"movespeed_pct"
+			{
+				"hero_levelup"	"+0.8"
+			}
 		}
 	}
 	"razor_striders_custom"
@@ -15617,7 +15968,7 @@
 		"AbilityValues"
 		{
 			"hp_regen"	"0.5 0.6 0.7 0.8"
-			"duration"	"8"
+			"duration"	"7"
             "bonus_attack_speed"		
             {
                 "value"							"35 60 85 110"
@@ -15822,12 +16173,12 @@
 		"AbilityCastPoint"	"0.15"
 		"AbilityCooldown"	"30"
 		"AbilityDuration"	"6.0"
-		"AbilityManaCost"	"100 110 120 130"
+		"AbilityManaCost"	"90 105 120 135"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_3"
 		"AbilityValues"
 		{
 			"hp_cost_perc_per_second"	"5"
-			"base_damage"	"15 20 25 30"
+			"base_damage"	"20 25 30 35"
 			"hp_perc_damage"	"1.5 3 4.5 6"
 			"base_heal"	"7 10 13 16"
 			"hp_perc_heal"	"0.4 0.8 1.2 1.6"
@@ -15889,7 +16240,7 @@
 			}
 			"damage_per_sec"	"50 80 110"
 			"tick_interval"	"0.2"
-			"stun_duration"	"1.6 2 2.4"
+			"stun_duration"	"1.8 2.1 2.4"
 			"max_hero_attacks"	"6 8 10"
 			"egg_duration"	"6"
 		}
@@ -15910,7 +16261,7 @@
 		"AbilityCastRange"	"1200"
 		"AbilityCastPoint"	"0.01"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_5"
-		"AbilityCooldown"	"90"
+		"AbilityCooldown"	"100"
 		"MaxLevel"	"1"
 		"AbilityValues"
 		{
@@ -15967,7 +16318,7 @@
 		"AbilityValues"
 		{
 			"birds_counter"	"1 2"
-			"heal"	"60"
+			"heal"	"40"
 			"cooldown"	"3"
 		}
 	}
@@ -15988,6 +16339,7 @@
 		"AbilityManaCost"	"180"
 		"AbilityValues"
 		{
+			"base_damage"	"60"
 			"damage"	"8 12 16"
 			"slow"	"-50"
 			"slow_duration"	"2"
@@ -16075,7 +16427,7 @@
 		"AbilityValues"
 		{
 			"AbilityChargeRestoreTime"	"35"
-			"slow_movement_speed"	"-12 -18 -24 -30"
+			"slow_movement_speed"	"-10 -15 -20 -25"
 			"radius"
 			{
 				"value"	"400 425 450 475"
@@ -16120,7 +16472,7 @@
 		"FightRecapLevel"	"1"
 		"AbilityCastRange"	"0"
 		"AbilityCastPoint"	"0 0 0 0"
-		"AbilityCooldown"	"20 18 16 14"
+		"AbilityCooldown"	"22 20 18 16"
 		"AbilityManaCost"	"50"
 		"AbilityValues"
 		{
@@ -16161,6 +16513,7 @@
 			"damage"	"300 400 500"
 			"distance"	"3000"
 			"projectile_speed"	"2500 2500 2500"
+			"bonus_potency"	"20 35 50"
 			"cooldown_reduction_on_kill"	"0 5 10"
 			"bonus_range"	"0"
 		}
@@ -16186,7 +16539,7 @@
 		{
 			"damage"
 			{
-				"value"	"50"
+				"value"	"100"
 				"CalculateSpellDamageTooltip"	"1"
 			}
 			"attack_damage"	"50 100 150"
@@ -16282,7 +16635,7 @@
 		"AbilityCastRange"	"600"
 		"AbilityValues"
 		{
-			"stun_duration"	"1.5"
+			"stun_duration"	"2"
 			"vision_debuff"	"-75"
 			"radius"
 			{
@@ -16311,14 +16664,14 @@
 		"AbilityManaCost"	"85 90 95 100"
 		"AbilityValues"
 		{
-			"stun_duration"	"0.7 0.9 1.1 1.3"
+			"stun_duration"	"0.75 1.0 1.25 1.5"
 			"strike_crit_mult"
 			{
-				"value"	"120 140 160 180"
+				"value"	"120 130 140 150"
 				"DamageTypeTooltip"	"DAMAGE_TYPE_PHYSICAL"
 			}
-			"strike_flat_damage"	"20 40 60 80"
-			"AbilityCooldown"	"24 21 18 15"
+			"strike_flat_damage"	"25 50 75 100"
+			"AbilityCooldown"	"24 20 16 12"
 			"strike_radius"
 			{
 				"value"	"150"
@@ -16442,7 +16795,7 @@
 			"charges"	"4"
 			"bonus_damage"
 			{
-				"value"	"15 40 65 90"
+				"value"	"30 60 90 120"
 				"CalculateSpellDamageTooltip"	"0"
 			}
 			"lifesteal"	"10 20 30 40"
@@ -16552,7 +16905,7 @@
 		{
 			"required_hits"	"4"
 			"duration"	"4"
-			"spell_amplify"	"5 10 15"
+			"spell_amplify"	"10 20 30"
 			"spell_lifesteal"	"10 15 20"
 		}
 	}
@@ -16591,15 +16944,15 @@
 		"AbilityManaCost"	"75"
 		"AbilityValues"
 		{
-			"duration"	"4.5"
+			"duration"	"4.5 5 5.5 6"
 			"radius"
 			{
-				"value"	"425"
+				"value"	"400"
 				"special_bonus_unique_riki_7"	"+50"
 				"affected_by_aoe_increase"	"1"
 			}
-			"miss_rate"	"40 50 60 70"
-			"AbilityCooldown"	"17 15 13 11"
+			"miss_rate"	"55 60 65 70"
+			"AbilityCooldown"	"16 15 14 13"
 		}
 	}
 	"riki_blink_strike_custom"
@@ -16685,7 +17038,7 @@
 		{
 			"fade_delay"	"4 3 2"
 			"radius"	"1000"
-            "bonus_xp_kill"									"65 130 195"
+            "bonus_xp_kill"									"100 200 300"
 			"bonus_xp_assist"								"50"
 		}
 	}
@@ -16732,7 +17085,7 @@
 		{
 			"damage_multiplier"
 			{
-				"value"	"0.7 1"
+				"value"	"1 1.3"
 				"CalculateSpellDamageTooltip"	"0"
 				"DamageTypeTooltip"	"DAMAGE_TYPE_NONE"
 			}
@@ -16752,13 +17105,19 @@
 			"damage_multiplier"				
 			{
 				"value"		"0.55"
-				"hero_levelup" "+0.01"
+				"hero_levelup" "+0.03"
 				"special_bonus_unique_riki_1"		"+0.3"
 				"CalculateSpellDamageTooltip"	"0"
 				"DamageTypeTooltip"			"DAMAGE_TYPE_NONE"
 			}
 			"backstab_angle"	"105 105 105 105"
             "ally_multiplier"   "25"
+			"bonus_potency"
+			{
+				"value"				"10"
+				"hero_levelup"		"10"
+				"levelup_interval"	"15"
+			}
 		}
 	}
     "faceless_void_distortion_field"
@@ -16868,7 +17227,7 @@
 		"AbilitySound"	"Hero_FacelessVoid.TimeDilation.Cast"
 		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
 		"AbilityCastPoint"	"0.1"
-		"AbilityCooldown"	"28 24 20 16"
+		"AbilityCooldown"	"24 21 18 15"
 		"AbilityManaCost"	"90"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_2"
 		"AbilityValues"
@@ -16878,13 +17237,13 @@
 				"value"	"775"
 				"affected_by_aoe_increase"	"1"
 			}
-			"duration"	"7 8 9 10"
+			"duration"	"6 7 8 9"
 			"slow"	"-4 -5 -6 -7"
 			"cooldown_percentage"	"30 40 50 60"
 			"base_damage"	"0"
 			"damage_per_stack"
 			{
-				"value"	"4 6 8 10"
+				"value"	"9 10 11 12"
 				"special_bonus_unique_faceless_void_6"	"+9"
 			}
 		}
@@ -16999,7 +17358,7 @@
 		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
 		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
 		"AbilityCastPoint"	"0.1"
-		"AbilityCooldown"	"17"
+		"AbilityCooldown"	"15"
 		"AbilityManaCost"	"100"
 		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_2"
 		"MaxLevel"	"3"
@@ -17314,7 +17673,8 @@
             "bonus_distance"			"100"
             "max_distance"				"2000"
             "range_reduction"		    "40"
-            "debuff_duration"		    "2"
+            "debuff_duration"		    "3"
+            "movement_slow_pct"	    "100"
 		}
 	}
     "tinker_heat_seeking_missile_custom"
@@ -17497,7 +17857,7 @@
 		{
 			"duration"                  "40.0 45.0 50.0"
 			"movement_speed"            "50"
-			"cast_range"			    "100 175 250" 
+			"cast_range"			    "100 150 200" 
 			"illuminate_heal"		    "70"
 		}
 	}
@@ -17515,7 +17875,7 @@
 		"AbilitySound"					"Hero_KeeperOfTheLight.ManaLeak.Cast"
 		"MaxLevel"						"1"
 		"AbilityCastPoint"				"0.1"
-		"AbilityCooldown"				"60"
+		"AbilityCooldown"				"55"
 		"AbilityManaCost"				"150"		
 		"AbilityCastRange"				"800"
         "AbilityCastAnimation"		    "ACT_DOTA_CAST_ABILITY_2"
@@ -17527,7 +17887,7 @@
                 "value"					"725"
                 "affected_by_aoe_increase"	"1"
             }
-            "hit_count"					"7"
+            "hit_count"					"8"
             "wisp_damage"				"85"
             "off_duration"				"1.85"
             "on_duration"				"1.0"
@@ -17555,7 +17915,7 @@
 		{
             "duration"					"6"
             "slow"						"10"
-            "magic_resistance"			"10 15 20 25"
+            "magic_resistance"			"16 24 32 40"
             "stun_duration"			
             {
                 "value"			        "0"
@@ -17588,8 +17948,8 @@
 		"SpellDispellableType"			"SPELL_DISPELLABLE_NO"
 		"AbilityValues"
 		{
-			"radius"                    "900"
-            "slow"                      "-10 -15 -20"
+			"radius"                    "1200"
+            "slow"                      "-10 -20 -30"
             "cast_range"                "-100 -200 -300"
 		}
 	}
@@ -17694,13 +18054,14 @@
 		"ScriptFile"	                "heroes/npc_dota_hero_keeper_of_the_light_custom/keeper_of_the_light_light_illusion"
 		"AbilityTextureName"	        "keeper_of_the_light_light_illusion"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
-		"MaxLevel"						"1"
+		"MaxLevel"						"2"
  		"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_3"
-		"AbilityCooldown"				"12"
+		"AbilityCooldown"				"15 10"
         "AbilityManaCost"               "50"
         "AbilityValues"
 		{
             "duration"                  "10"
+            "health_regen"                  "10 15"
         }
 	}
 
@@ -17710,13 +18071,13 @@
 		"ScriptFile"	                "heroes/npc_dota_hero_keeper_of_the_light_custom/keeper_of_the_light_light_illusion_point"
 		"AbilityTextureName"	        "keeper_of_the_light_light_illusion_point"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
-		"MaxLevel"						"3"
+		"MaxLevel"						"2"
         "AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
  		"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_3"
         "AbilityCastRange"              "1200"
         "AbilityValues"
 		{
-            "damage"                    "150 250 350"
+            "damage"                    "175 350"
             "radius"                    "300"
         }
 	}
@@ -17852,6 +18213,7 @@
 		"AbilityManaCost"				"100 200 300"
 		"AbilityValues"
 		{
+			"illusion_effectiveness"	"100"
 			"images_count"				"3"
 			"illusion_duration"
 			{
@@ -17925,6 +18287,60 @@
 		}
     }
 
+    "chaos_knight_armageddon_custom"
+	{
+        "BaseClass"	                    "ability_lua"
+		"ScriptFile"	                "heroes/npc_dota_hero_chaos_knight_custom/chaos_knight_armageddon_custom"
+		"AbilityTextureName"	        "chaos_knight_armageddons_flank"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_DIRECTIONAL | DOTA_ABILITY_BEHAVIOR_ROOT_DISABLES"
+		"MaxLevel"						"1"
+		"Innate"						"1"
+		"IsBreakable"					"1"
+		"AbilityUnitDamageType"			"DAMAGE_TYPE_PHYSICAL"
+		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_YES"
+		"FightRecapLevel"				"1"
+		"AbilityCastRange"				"0"
+		"AbilityCastPoint"				"0.4"
+		"AbilityCastAnimation"			"ACT_DOTA_OVERRIDE_ABILITY_4"
+		"AbilityCooldown"				"30"
+		"AbilityManaCost"				"50"
+		"AbilityValues"
+		{
+			"speed_per_second"			"5"
+			"drain_rate_multiplier"		"4"
+			"think_interval"			"0.1"
+			"max_bonus_speed"
+			{
+				"value"					"20"
+				"hero_levelup"			"+2"
+			}
+			"charge_speed_multiplier"		"2"
+			"current_max_charge_speed"
+			{
+				"value"					"0"
+				"dynamic_value"			"true"
+			}
+			"charge_accel_time"				"0.5"
+			"charge_decel_time"				"0.5"
+			"illusion_radius"				"1300"
+			"turn_rate"						"25"
+			"hit_radius"
+			{
+				"value"			"150"
+				"affected_by_aoe_increase"	"1"
+			}
+			"formation_spacing"				"130"
+			"formation_jitter"				"60"
+			"formation_width"				"100"
+			"run_animation_rate"				"1.8"
+			"max_charge_time"				"1.0"
+			"windup_turn_rate"				"120"
+			"attack_while_charging"				"1"
+			"jump_distance"				"500"
+			"jump_height"				"160"
+		}
+	}
+
     "chaos_knight_chaos_king_bar"
 	{
         "BaseClass"	                    "ability_lua"
@@ -17936,7 +18352,7 @@
 		"AbilityUnitTargetFlags"	    "DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES | DOTA_UNIT_TARGET_FLAG_INVULNERABLE"
 		"AbilityCastPoint"				"0.2"
 		"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_3"
-		"AbilityCooldown"				"60"
+		"AbilityCooldown"				"50"
         "AbilityValues"
 		{
             "health_regen"              "200"
@@ -17976,6 +18392,7 @@
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_SHOW_IN_GUIDES | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
 		"MaxLevel"						"1"
 		"Innate"						"1"
+		"IsBreakable"						"1"
 		"HasScepterUpgrade"				"1"
 
 		"AbilityValues"
@@ -18019,7 +18436,7 @@
 			}
 			"swipe_damage"
 			{
-				"value"											"25 40 55 70"
+				"value"											"20 35 50 65"
 
 			}
 			"smash_radius"				
@@ -18029,7 +18446,7 @@
 			}
 			"smash_damage"
 			{
-				"value"											"25 40 55 70"
+				"value"											"20 35 50 65"
 			}
 			"movement_speed"				"215"
 			"total_attacks"				    "3"
@@ -18410,12 +18827,12 @@
 		"AbilityCastAnimation"		    "ACT_DOTA_CAST_ABILITY_1"
 		"AbilityCastRange"				"525"
 		"AbilityCastPoint"				"0.45"
-		"AbilityManaCost"				"70 85 100 115"
+		"AbilityManaCost"				"85 95 105 115"
 		"AbilityValues"
 		{
 			"AbilityCooldown"
 			{
-				"value"										"11 10 9 8"
+				"value"										"14 12 10 8"
 				"special_bonus_scepter"							"-1"
 			}			
 			"stun_duration"		"1.2"
@@ -18423,7 +18840,7 @@
 			
 			"fireblast_damage"
 			{
-				"value"		"70 130 190 250"
+				"value"		"100 150 200 250"
 				"special_bonus_unique_ogre_magi_2"	"+175"
 			}
 
@@ -18459,10 +18876,10 @@
 		"AbilityManaCost"				"80 90 100 110"
 		"AbilityValues"
 		{
-			"duration"			"5 6 7 8"
+			"duration"			"7"
 			"burn_damage"		
 			{
-				"value"				"20 30 40 50"
+				"value"				"10 25 40 55"
 				"special_bonus_unique_ogre_magi_4" "+10"
 			}		
 			"slow_movement_speed_pct"		"-25"
@@ -18568,7 +18985,7 @@
 		"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_4"
 		"AbilityValues"
 		{
-			"AbilityCooldown"           "16"
+			"AbilityCooldown"           "14"
 			"stun_duration"		        "1.2"
 			"multicast_delay"	        "0.6"
 			"scepter_mana"		        "35"
@@ -18591,7 +19008,7 @@
 		"AbilityCastRange"				"600"
 		"AbilityCastPoint"				"0.2"
 		"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_5"
-		"AbilityCooldown"				"15"
+		"AbilityCooldown"				"12"
 		"AbilityManaCost"				"50"
 		"AbilityValues"
 		{
@@ -18656,7 +19073,7 @@
 			"AbilityCooldown"				"17 15 13 11"
 			"chill_duration"                "5"
 			"movespeed_bonus"				"12 18 24 30"
-			"attackspeed_bonus"				"35 45 55 65"
+			"attackspeed_bonus"				"40 50 60 70"
 			"radius"
 			{
 				"value"			            "900"
@@ -18792,8 +19209,8 @@
 		{
 			"AbilityCooldown"				
 			{
-				"value"						"45.75"
-				"hero_levelup"				"-0.75"
+				"value"						"45.5"
+				"hero_levelup"				"-0.5"
 			}
 			"flight_duration"			
 			{
@@ -20623,6 +21040,1051 @@
 			"heal_reduction"		"10"
 			"max_stacks"			"10"
 			"duration"				"2"
+		}
+	}
+	"mirana_starfall_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_mirana_custom/mirana_starfall_custom"
+		"AbilityTextureName"	"mirana_starfall"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
+		"FightRecapLevel"	"1"
+		"AbilitySound"	"Ability.Starfall"
+		"AbilityCastPoint"	"0.4"
+		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_1"
+		"AbilityCastGestureSlot"	"DEFAULT"
+		"AbilityCooldown"	"12"
+		"AbilityManaCost"	"80 90 100 110"
+		"AbilityDuration"	"10"
+		"AbilityValues"
+		{
+			"damage"	"75 150 225 300"
+			"secondary_starfall_damage_percent"
+			{
+				"value"	"80"
+				"CalculateSpellDamageTooltip"	"0"
+			}
+			"starfall_radius"
+			{
+				"value"	"675"
+				"affected_by_aoe_increase"	"1"
+			}
+			"starfall_secondary_radius"
+			{
+				"value"	"675"
+				"affected_by_aoe_increase"	"1"
+			}
+			"secondary_targets"	"1"
+		}
+	}
+	"mirana_arrow_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_mirana_custom/mirana_arrow_custom"
+		"AbilityTextureName"	"mirana_arrow"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_DIRECTIONAL | DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_YES_STRONG"
+		"FightRecapLevel"	"1"
+		"AbilitySound"	"Hero_Mirana.ArrowCast"
+		"AbilityCastRange"	"2000"
+		"AbilityCastPoint"	"0.5"
+		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_2"
+		"AbilityDuration"	"3.11"
+		"AbilityDamage"	"60 160 260 360"
+		"AbilityCooldown"	"19 18 17 16"
+		"AbilityManaCost"	"90"
+		"AbilityValues"
+		{
+			"arrow_speed"	"900"
+			"arrow_width"	"115"
+			"arrow_range"	"2000"
+			"arrow_max_stunrange"	"1500"
+			"arrow_min_stun"	"0.01"
+			"arrow_max_stun"	"2.3 3.2 4.1 5.0"
+			"arrow_bonus_damage"	"180"
+			"arrow_vision"
+			{
+				"value"	"400"
+				"affected_by_aoe_increase"	"1"
+			}
+		}
+	}
+	"mirana_leap_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_mirana_custom/mirana_leap_custom"
+		"AbilityTextureName"	"mirana_leap"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING | DOTA_ABILITY_BEHAVIOR_ROOT_DISABLES"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_YES"
+		"AbilitySound"	"Ability.Leap"
+		"AbilityCastPoint"	"0"
+		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_3"
+		"AbilityCooldown"	"0"
+		"AbilityCharges"	"2"
+		"AbilityChargeRestoreTime"	"45 35 25 15"
+		"AbilityManaCost"	"50"
+		"AbilityValues"
+		{
+			"leap_distance"	"650"
+			"leap_speed"	"1300"
+			"leap_acceleration"	"6000"
+			"leap_speedbonus"	"6 12 18 24"
+			"leap_speedbonus_as"	"25 50 75 100"
+			"leap_bonus_duration"	"5"
+		}
+	}
+	"mirana_celestial_quiver_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_mirana_custom/mirana_celestial_quiver_custom"
+		"AbilityTextureName"	"mirana_celestial_quiver"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_AUTOCAST | DOTA_ABILITY_BEHAVIOR_ATTACK | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI"
+		"AbilityUnitTargetTeam"	"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"	"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
+		"MaxLevel"	"1"
+		"Innate"	"1"
+		"IsBreakable"	"1"
+		"AbilityCastRange"	"630"
+		"AbilityChargeRestoreTime"	"7.0"
+		"EnableChargeDisplayOverride"	"1"
+		"AbilityValues"
+		{
+			"AbilityCharges"
+			{
+				"value"	"2"
+				"hero_levelup"	"+1"
+				"levelup_interval"	"6"
+			}
+			"bonus_damage"
+			{
+				"value"	"5"
+				"hero_levelup"	"+3"
+			}
+			"bonus_potency"	"20"
+		}
+	}
+	"mirana_celestial_quiver_passive_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_mirana_custom/mirana_celestial_quiver_custom"
+		"AbilityTextureName"	"mirana_14"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+		"AbilityUnitTargetTeam"	"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"	"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
+		"MaxLevel"	"1"
+		"IsBreakable"	"1"
+		"AbilityValues"
+		{
+			"bonus_damage"
+			{
+				"value"	"5"
+				"hero_levelup"	"+3"
+			}
+			"bonus_potency"	"20"
+		}
+	}
+	"mirana_full_moon_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_mirana_custom/mirana_full_moon_custom"
+		"AbilityTextureName"	"mirana_3"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_AOE"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
+		"MaxLevel"	"2"
+		"AbilityCooldown"	"12 9"
+		"AbilityValues"
+		{
+			"radius"	"450"
+		}
+	}
+	"mirana_invis_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_mirana_custom/mirana_invis_custom"
+		"AbilityTextureName"	"mirana_invis"
+		"AbilityType"	"ABILITY_TYPE_ULTIMATE"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_NO"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ALLIES_YES"
+		"FightRecapLevel"	"2"
+		"AbilitySound"	"Ability.MoonlightShadow"
+		"AbilityCastPoint"	"0.5"
+		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_4"
+		"AbilityCooldown"	"120 110 100"
+		"AbilityManaCost"	"125"
+		"AbilityValues"
+		{
+			"fade_delay"	"2.5 2.0 1.5"
+			"duration"	"18"
+			"bonus_movement_speed"	"9 12 15"
+			"bonus_outgoing_damage_pct"	"9 12 15"
+		}
+	}
+	"sven_storm_bolt_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_sven_custom/sven_storm_bolt_custom"
+		"AbilityTextureName"	"sven_storm_bolt"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
+		"AbilityUnitTargetTeam"	"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"	"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_YES_STRONG"
+		"FightRecapLevel"	"1"
+		"AbilitySound"	"Hero_Sven.StormBoltImpact"
+		"AbilityCastRange"	"600"
+		"AbilityCastPoint"	"0.2"
+		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_1"
+		"AbilityCooldown"	"21 18 15 12"
+		"AbilityManaCost"	"110"
+		"AbilityDamage"	"80 160 240 320"
+		"AbilityValues"
+		{
+			"bolt_speed"	"1000"
+			"bolt_stun_duration"	"1.0 1.25 1.5 1.75"
+			"bolt_aoe"
+			{
+				"value"	"250 270 290 310"
+				"affected_by_aoe_increase"	"1"
+			}
+			"vision_radius"
+			{
+				"value"	"225"
+				"affected_by_aoe_increase"	"1"
+			}
+		}
+	}
+	"sven_great_cleave_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_sven_custom/sven_great_cleave_custom"
+		"AbilityTextureName"	"sven_great_cleave"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_YES"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_PHYSICAL"
+		"AbilityCastAnimation"	"ACT_INVALID"
+		"AbilityCastPoint"	"0"
+		"MaxLevel"	"4"
+		"IsBreakable"	"1"
+		"AbilityValues"
+		{
+			"cleave_starting_width"	"150"
+			"cleave_ending_width"
+			{
+				"value"	"270 300 330 360"
+				"affected_by_aoe_increase"	"1"
+			}
+			"cleave_distance"
+			{
+				"value"	"400 500 600 700"
+				"affected_by_aoe_increase"	"1"
+			}
+			"great_cleave_damage"
+			{
+				"value"	"60 70 80 90"
+				"CalculateSpellDamageTooltip"	"0"
+				"DamageTypeTooltip"	"DAMAGE_TYPE_NONE"
+			}
+			"strength_bonus"	"0"
+		}
+	}
+	"sven_warcry_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_sven_custom/sven_warcry_custom"
+		"AbilityTextureName"	"sven_warcry"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_YES"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ALLIES_YES"
+		"AbilitySound"	"Hero_Sven.WarCry"
+		"AbilityCastAnimation"	"ACT_DOTA_OVERRIDE_ABILITY_3"
+		"AbilityCastGestureSlot"	"DEFAULT"
+		"AbilityCastPoint"	"0"
+		"AbilityCooldown"	"36 32 28 24"
+		"AbilityManaCost"	"45"
+		"AbilityValues"
+		{
+			"movespeed"	"6 9 12 15"
+			"bonus_armor"	"5 8 11 14"
+			"radius"
+			{
+				"value"	"700"
+				"affected_by_aoe_increase"	"1"
+			}
+			"duration"	"8"
+		}
+	}
+	"sven_great_hammer_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_sven_custom/sven_great_hammer_custom"
+		"AbilityTextureName"	"sven_17"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_AOE | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+		"AbilityUnitTargetTeam"	"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"	"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_PHYSICAL"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_YES_STRONG"
+		"FightRecapLevel"	"1"
+		"MaxLevel"	"1"
+		"AbilityCastRange"	"600"
+		"AbilityCastPoint"	"0.2"
+		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_1"
+		"AbilityCooldown"	"12"
+		"AbilityManaCost"	"110"
+		"AbilityValues"
+		{
+			"damage"	"320"
+			"radius"
+			{
+				"value"	"310"
+				"affected_by_aoe_increase"	"1"
+			}
+			"knockback_distance"	"375"
+			"hammer_speed"	"1000"
+			"vision_radius"	"225"
+		}
+	}
+	"sven_gods_strength_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_sven_custom/sven_gods_strength_custom"
+		"AbilityTextureName"	"sven_gods_strength"
+		"AbilityType"	"ABILITY_TYPE_ULTIMATE"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_NO"
+		"FightRecapLevel"	"1"
+		"AbilitySound"	"Hero_Sven.GodsStrength"
+		"AbilityCastAnimation"	"ACT_DOTA_OVERRIDE_ABILITY_4"
+		"AbilityCastGestureSlot"	"DEFAULT"
+		"AbilityCastPoint"	"0.3"
+		"AbilityDuration"	"30"
+		"AbilityCooldown"	"110 105 100"
+		"AbilityManaCost"	"100 125 150"
+		"AbilityValues"
+		{
+			"gods_strength_damage"
+			{
+				"value"	"110 150 190"
+				"CalculateSpellDamageTooltip"	"0"
+				"DamageTypeTooltip"	"DAMAGE_TYPE_NONE"
+			}
+			"bonus_slow_resistance"	"30"
+		}
+	}
+	"sven_gods_agility_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_sven_custom/sven_gods_strength_custom"
+		"AbilityTextureName"	"sven_14"
+		"AbilityType"	"ABILITY_TYPE_ULTIMATE"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_NO"
+		"FightRecapLevel"	"1"
+		"MaxLevel"	"1"
+		"AbilityCastAnimation"	"ACT_DOTA_OVERRIDE_ABILITY_4"
+		"AbilityCastGestureSlot"	"DEFAULT"
+		"AbilityCastPoint"	"0.3"
+		"AbilityDuration"	"30"
+		"AbilityCooldown"	"100"
+		"AbilityManaCost"	"150"
+		"AbilityValues"
+		{
+			"slow_resistance"	"40"
+		}
+	}
+	"sven_gods_intelligence_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_sven_custom/sven_gods_strength_custom"
+		"AbilityTextureName"	"sven_21"
+		"AbilityType"	"ABILITY_TYPE_ULTIMATE"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_NO"
+		"FightRecapLevel"	"1"
+		"MaxLevel"	"1"
+		"AbilityCastAnimation"	"ACT_DOTA_OVERRIDE_ABILITY_4"
+		"AbilityCastGestureSlot"	"DEFAULT"
+		"AbilityCastPoint"	"0.3"
+		"AbilityDuration"	"30"
+		"AbilityCooldown"	"100"
+		"AbilityManaCost"	"150"
+		"AbilityValues"
+		{
+			"spell_amplify"	"40"
+			"slow_resistance"	"40"
+		}
+	}
+	"sven_wrath_of_god_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_sven_custom/sven_wrath_of_god_custom"
+		"AbilityTextureName"	"sven_wrath_of_god"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN"
+		"MaxLevel"	"1"
+		"Innate"	"1"
+		"IsBreakable"	"1"
+		"AbilityValues"
+		{
+			"bonus_damage_per_str"
+			{
+				"value"	"0.15"
+				"hero_levelup"	"0.01"
+			}
+			"current_bonus_damage_tooltip"
+			{
+				"dynamic_value"	"true"
+			}
+		}
+	}
+	"templar_assassin_refraction_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_templar_assassin_custom/templar_assassin_refraction_custom"
+		"AbilityTextureName"	"templar_assassin_refraction"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_PHYSICAL"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_YES"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_NO"
+		"AbilitySound"	"Hero_TemplarAssassin.Refraction"
+		"AbilityCastPoint"	"0"
+		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_1"
+		"AbilityCooldown"	"14"
+		"AbilityManaCost"	"95"
+		"AbilityValues"
+		{
+			"instances"
+			{
+				"value"	"3 4 5 6"
+				"CalculateSpellDamageTooltip"	"0"
+				"DamageTypeTooltip"	"DAMAGE_TYPE_NONE"
+			}
+			"shield_per_instance"	"30"
+			"bonus_damage"	"15 30 45 60"
+			"duration"	"17"
+		}
+	}
+	"templar_assassin_meld_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_templar_assassin_custom/templar_assassin_meld_custom"
+		"AbilityTextureName"	"templar_assassin_meld"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_MOVEMENT | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_PHYSICAL"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_YES"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_NO"
+		"AbilitySound"	"Hero_TemplarAssassin.Meld"
+		"AbilityCastPoint"	"0"
+		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_2"
+		"AbilityCooldown"	"11 9 7 5"
+		"AbilityManaCost"	"35 40 45 50"
+		"AbilityValues"
+		{
+			"bonus_damage"	"50 100 150 200"
+			"bonus_armor"	"-2 -4 -6 -8"
+			"debuff_duration"	"6"
+			"bash_duration"	"0"
+			"attack_range_bonus"	"0"
+		}
+	}
+	"templar_assassin_psi_blades_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_templar_assassin_custom/templar_assassin_psi_blades_custom"
+		"AbilityTextureName"	"templar_assassin_psi_blades"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_PURE"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_YES"
+		"IsBreakable"	"1"
+		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_3"
+		"AbilityValues"
+		{
+			"bonus_attack_range"	"50 100 150 200"
+			"attack_spill_range"	"400 500 600 700"
+			"attack_spill_width"
+			{
+				"value"	"90"
+				"affected_by_aoe_increase"	"1"
+			}
+			"attack_spill_pct"	"70 80 90 100"
+			"meld_strike_spills"	"1"
+			"spill_slow_duration"	"0"
+		}
+	}
+	"templar_assassin_trap_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_templar_assassin_custom/templar_assassin_psionic_trap_custom"
+		"AbilityTextureName"	"templar_assassin_trap"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_ALT_CASTABLE"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_YES"
+		"MaxLevel"	"3"
+		"AbilityCastPoint"	"0"
+		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_4"
+		"AbilityCooldown"	"0.5"
+		"AbilityManaCost"	"0"
+		"AbilityModifierSupportBonus"	"100"
+	}
+	"templar_assassin_trap_teleport_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_templar_assassin_custom/templar_assassin_psionic_trap_custom"
+		"AbilityTextureName"	"templar_assassin_trap_teleport"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_CHANNELLED | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+		"MaxLevel"	"3"
+		"FightRecapLevel"	"1"
+		"AbilityCastPoint"	"0.2"
+		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_2"
+		"AbilityChannelTime"	"2"
+		"AbilityCooldown"	"45"
+		"AbilityManaCost"	"50"
+		"AbilityValues"
+		{
+			"extra_damage"	"400"
+		}
+	}
+	"templar_assassin_psionic_trap_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_templar_assassin_custom/templar_assassin_psionic_trap_custom"
+		"AbilityTextureName"	"templar_assassin_psionic_trap"
+		"AbilityType"	"ABILITY_TYPE_ULTIMATE"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_IGNORE_BACKSWING"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_YES"
+		"AbilitySound"	"Hero_TemplarAssassin.Trap"
+		"AbilityCastRange"	"1600 1800 2000"
+		"AbilityCastPoint"	"0.3"
+		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_5"
+		"AbilityCooldown"	"11 8 5"
+		"AbilityManaCost"	"15"
+		"AbilityValues"
+		{
+			"trap_radius"
+			{
+				"value"	"400"
+				"affected_by_aoe_increase"	"1"
+			}
+			"trap_duration"	"5"
+			"max_traps"	"5 8 11"
+			"trap_fade_time"	"2"
+			"movement_speed_min"	"20"
+			"movement_speed_max"	"50"
+			"trap_bonus_damage"	"200 300 400"
+			"instant_trap_damage"	"0"
+			"extra_damage"	"400"
+			"damage_tick_rate"	"0.5"
+			"trap_max_charge_duration"	"3.5"
+			"trap_health"	"2"
+		}
+	}
+	"templar_assassin_self_trap_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_templar_assassin_custom/templar_assassin_psionic_trap_custom"
+		"AbilityTextureName"	"templar_assassin_self_trap"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_YES"
+		"MaxLevel"	"3"
+		"AbilityCastPoint"	"0.3"
+		"AbilityCooldown"	"0.5"
+		"AbilityManaCost"	"0"
+		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_1"
+	}
+	"templar_assassin_inner_peace_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_templar_assassin_custom/templar_assassin_inner_peace_custom"
+		"AbilityTextureName"	"templar_assassin_inner_peace"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_INNATE_UI"
+		"Innate"	"1"
+		"MaxLevel"	"1"
+		"AbilityManaCost"	"0"
+		"AbilityModifierSupportValue"	"0.25"
+		"AbilityValues"
+		{
+			"max_attack_range"	"0"
+			"max_hp_regen"
+			{
+				"value"	"2.7"
+				"hero_levelup"	"+0.3"
+			}
+			"max_mana_regen"
+			{
+				"value"	"2.2"
+				"hero_levelup"	"+0.2"
+			}
+			"time_until_meditation"	"0.2"
+			"time_until_max_bonus"
+			{
+				"value"	"1.85"
+				"hero_levelup"	"-0.05"
+			}
+		}
+		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_3"
+	}
+	"templar_assassin_psi_destroyer_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_templar_assassin_custom/templar_assassin_psi_destroyer_custom"
+		"AbilityTextureName"	"templar_assassin_8"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_PHYSICAL"
+		"MaxLevel"	"2"
+		"AbilityCastPoint"	"0"
+		"AbilityCastAnimation"	"ACT_DOTA_ATTACK"
+	}
+	"life_stealer_rage_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_life_stealer_custom/life_stealer_rage_custom"
+		"AbilityTextureName"	"life_stealer_rage"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+		"SpellDispellableType"			"SPELL_DISPELLABLE_NO"
+		"AbilitySound"					"Hero_LifeStealer.Rage"
+		"AbilityCastPoint"				"0"
+		"AbilityCastRange"				"0"
+		"AbilityCooldown"				"21 20 19 18"
+		"AbilityManaCost"				"80 100 120 140"
+		"AbilityValues"
+		{
+			"duration"
+			{
+				"value"				"3.0 4.0 5.0 6.0"
+			}
+			"magic_resist"
+			{
+				"value"			"80"
+			}
+			"status_resist"
+			{
+				"value"			"0"
+			}
+			"debuff_immunity"
+			{
+				"value"			"1"
+			}
+			"movespeed_bonus"
+			{
+				"value"			"6 9 12 15"
+			}
+			"bonus_armor"
+			{
+				"value"					"0"
+			}
+		}
+		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_1"
+	}
+	"life_stealer_open_wounds_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_life_stealer_custom/life_stealer_open_wounds_custom"
+		"AbilityTextureName"	"life_stealer_open_wounds"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"			"SPELL_DISPELLABLE_YES"
+		"FightRecapLevel"				"1"
+		"AbilitySound"					"Hero_LifeStealer.OpenWounds.Cast"
+		"MaxLevel"						"4"
+		"AbilityCastPoint"				"0.2"
+		"AbilityCastRange"				"300 400 500 600"
+		"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_3"
+		"AbilityCooldown"				"30 25 20 15"
+		"AbilityManaCost"				"90"
+		"AbilityValues"
+		{
+			"duration"				"7"
+			"slow_steps"
+			{
+				"value"		"-50 -50 -40 -30 -20 -10 -10 -10"
+			}
+			"heal_percent"
+			{
+				"value"			"20 30 40 50"
+			}
+			"max_health_as_damage_pct"	"0"
+			"spread_radius"
+			{
+				"value"		"700"
+				"affected_by_aoe_increase"	"1"
+			}
+			"slow_step_pct_of_max"			"100"
+			"slow_tooltip"
+			{
+				"value"		"50"
+			}
+			"reset_cooldown_on_kill"
+			{
+				"value"											"0"
+			}
+			"attack_speed_on_target"
+			{
+				"value"											"0"
+			}
+		}
+	}
+	"life_stealer_feast_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_life_stealer_custom/life_stealer_feast_custom"
+		"AbilityTextureName"	"life_stealer_feast"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_YES"
+		"SpellDispellableType"			"SPELL_DISPELLABLE_NO"
+		"AbilityUnitDamageType"			"DAMAGE_TYPE_PHYSICAL"
+		"IsBreakable"					"1"
+		"AbilityValues"
+		{
+			"hp_leech_percent"
+			{
+				"value"		"0.5 0.7 0.9 1.1"
+			}
+			"hp_damage_percent"
+			{
+				"value"		"0.5 0.7 0.9 1.1"
+				"CalculateSpellDamageTooltip"	"0"
+			}
+			"creep_deny_percent"		"50"
+			"bonus_hp_per_hero"				"10"
+			"bonus_hp_per_creep"			"1"
+			"bonus_hp_per_creep_num_required"	"1"
+			"bonus_hp_total"
+			{
+				"dynamic_value"			"true"
+			}
+		}
+		"AbilityCastAnimation"		"ACT_DOTA_CAST_ABILITY_2"
+	}
+	"life_stealer_ghoul_frenzy_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_life_stealer_custom/life_stealer_ghoul_frenzy_custom"
+		"AbilityTextureName"	"life_stealer_ghoul_frenzy"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
+		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"			"SPELL_DISPELLABLE_YES"
+		"FightRecapLevel"				"1"
+		"IsBreakable"					"1"
+		"Innate"						"1"
+		"MaxLevel"						"1"
+		"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_3"
+		"AbilityValues"
+		{
+			"movement_speed_bonus"
+			{
+				"value"						"0"
+				"hero_levelup"				"+0.3"
+			}
+			"attack_speed_bonus"
+			{
+				"hero_levelup"				"+4"
+			}
+		}
+	}
+	"life_stealer_infest_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_life_stealer_custom/life_stealer_infest_custom"
+		"AbilityTextureName"	"life_stealer_infest"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK"
+		"AbilityUnitTargetTeam"			"DOTA_UNIT_TARGET_TEAM_CUSTOM"
+		"AbilityUnitTargetType"			"DOTA_UNIT_TARGET_CUSTOM"
+		"AbilityUnitTargetFlags"		"DOTA_UNIT_TARGET_FLAG_MAGIC_IMMUNE_ENEMIES"
+		"AbilityType"					"ABILITY_TYPE_ULTIMATE"
+		"SpellImmunityType"				"SPELL_IMMUNITY_ALLIES_YES"
+		"SpellDispellableType"			"SPELL_DISPELLABLE_NO"
+		"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"
+		"FightRecapLevel"				"1"
+		"AbilitySound"					"Hero_LifeStealer.Infest"
+		"AbilityCastPoint"				"0.2"
+		"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_6"
+		"AbilityManaCost"				"100 125 150"
+		"AbilityValues"
+		{
+			"radius"
+			{
+				"value"		"600"
+				"affected_by_aoe_increase"	"1"
+			}
+			"damage"
+			{
+				"value"					"150 275 400"
+			}
+			"bonus_movement_speed"
+			{
+				"value"				 "15 20 25"
+			}
+			"bonus_health"
+			{
+				"value"								"400 800 1200"
+			}
+			"self_regen"
+			{
+				"value"							"2 3 4"
+			}
+			"infest_duration_enemy"
+			{
+				"value"				"0"
+			}
+			"AbilityCastRange"
+			{
+				"value"				"150"
+			}
+			"attack_rate_enemy"
+			{
+				"value"				"0"
+			}
+			"AbilityCooldown"
+			{
+				"value"				"80 65 50"
+			}
+			"creep_max_hp_drain_pct_per_second"
+			{
+				"value"							"15 10 5"
+				"CalculateSpellDamageTooltip"	"0"
+				"DamageTypeTooltip"				"DAMAGE_TYPE_PURE"
+			}
+			"can_target_ancients"
+			{
+				"value"					"1"
+			}
+			"dot_damage_as_pct_of_damage_dealt"
+			{
+				"value"					"0"
+				"DamageTypeTooltip"		"DAMAGE_TYPE_MAGICAL"
+			}
+			"dot_duration"
+			{
+				"value"					"0"
+			}
+			"dot_tick_interval"
+			{
+				"value"					"0"
+			}
+		}
+	}
+	"life_stealer_consume_custom"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"heroes/npc_dota_hero_life_stealer_custom/life_stealer_infest_custom"
+		"AbilityTextureName"	"life_stealer_consume"
+		"AbilityType"					"ABILITY_TYPE_ULTIMATE"
+		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_UNRESTRICTED | DOTA_ABILITY_BEHAVIOR_IMMEDIATE"
+		"FightRecapLevel"				"1"
+		"AbilitySound"					"Hero_LifeStealer.Consume"
+		"AbilityCastPoint"				"0.0"
+		"AbilityCastAnimation"			"ACT_INVALID"
+	}
+	"woda_neutral_bubble_cannon"
+	{
+		"BaseClass"	"ability_lua"
+		"MaxLevel"	"1"
+		"ScriptFile"	"neutrals/woda_neutral_bubble_cannon"
+		"AbilityTextureName"	"frogmen_water_bubble_large"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_AOE"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_YES"
+		"AbilityUnitTargetType"	"DOTA_UNIT_TARGET_BASIC | DOTA_UNIT_TARGET_HERO"
+		"AbilityUnitTargetTeam"	"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
+		"AbilityCastRange"	"700"
+		"AbilityCastPoint"	"1"
+		"AbilityCooldown"	"30"
+		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_1"
+		"AbilityValues"
+		{
+			"projectile_count"	"9"
+			"rotation_angle"	"30"
+			"channel_time"	"1.5"
+			"speed"	"400"
+			"radius"	"110"
+			"distance"	"900"
+			"damage_pct"	"2"
+			"slow"	"100"
+			"slow_duration"	"0.2"
+		}
+	}
+	"woda_neutral_miners_aura"
+	{
+		"BaseClass"	"ability_lua"
+		"MaxLevel"	"1"
+		"ScriptFile"	"neutrals/woda_neutral_miners_aura"
+		"AbilityTextureName"	"eimermole_miners_aura"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_AURA"
+		"AbilityUnitTargetType"	"DOTA_UNIT_TARGET_BASIC | DOTA_UNIT_TARGET_HERO"
+		"AbilityUnitTargetTeam"	"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityCastRange"	"%radius"
+		"IsBreakable"	"1"
+		"AbilityValues"
+		{
+			"restoration_reduction"	"20"
+			"radius"	"1000"
+		}
+	}
+	"woda_neutral_miners_slam"
+	{
+		"BaseClass"	"ability_lua"
+		"MaxLevel"	"1"
+		"ScriptFile"	"neutrals/woda_neutral_miners_slam"
+		"AbilityTextureName"	"eimermole_miners_slam"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_MOVEMENT"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_YES_STRONG"
+		"AbilityUnitTargetType"	"DOTA_UNIT_TARGET_BASIC | DOTA_UNIT_TARGET_HERO"
+		"AbilityUnitTargetTeam"	"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
+		"AbilityCastRange"	"300"
+		"AbilityCastPoint"	"1"
+		"AbilityCooldown"	"12"
+		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_3"
+		"AbilityValues"
+		{
+			"radius"	"300"
+			"damage_pct"	"5"
+			"slow_pct"	"100"
+			"slow_duration"	"0.2"
+			"pulse_count"	"3"
+			"pulse_interval"	"0.3"
+		}
+	}
+	"woda_neutral_seal_disapproval_aura"
+	{
+		"BaseClass"	"ability_lua"
+		"MaxLevel"	"1"
+		"ScriptFile"	"neutrals/woda_neutral_seal_disapproval_aura"
+		"AbilityTextureName"	"ogre_seal_pup_disapproval_aura"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_AURA"
+		"AbilityUnitTargetType"	"DOTA_UNIT_TARGET_BASIC | DOTA_UNIT_TARGET_HERO"
+		"AbilityUnitTargetTeam"	"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityCastRange"	"%radius"
+		"IsBreakable"	"1"
+		"AbilityValues"
+		{
+			"movespeed_slow"	"15"
+			"radius"	"1200"
+		}
+	}
+	"woda_neutral_eggstremism"
+	{
+		"BaseClass"	"ability_lua"
+		"MaxLevel"	"1"
+		"ScriptFile"	"neutrals/woda_neutral_eggstremism"
+		"AbilityTextureName"	"radigull_eggstremism"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_POINT"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_YES"
+		"AbilityUnitTargetType"	"DOTA_UNIT_TARGET_BASIC | DOTA_UNIT_TARGET_HERO"
+		"AbilityUnitTargetTeam"	"DOTA_UNIT_TARGET_TEAM_ENEMY"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
+		"AbilityCastRange"	"400"
+		"AbilityCastPoint"	"0.4"
+		"AbilityCooldown"	"15"
+		"AbilityCastAnimation"	"ACT_DOTA_CAST_ABILITY_1"
+		"AbilityValues"
+		{
+			"egg_count"	"1"
+			"egg_distance"	"250"
+			"egg_spread_angle"	"40"
+			"fuse_duration"	"2.5"
+			"damage_pct"	"5"
+			"radius"	"150"
+			"slow_duration"	"2"
+			"egg_hits"	"1"
+		}
+	}
+	"woda_neutral_acid_burst"
+	{
+		"BaseClass"	"ability_lua"
+		"MaxLevel"	"1"
+		"ScriptFile"	"neutrals/woda_neutral_acid_burst"
+		"AbilityTextureName"	"alchemist_acid_spray"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_MAGICAL"
+		"IsBreakable"	"1"
+		"AbilityValues"
+		{
+			"explosion_damage_pct"	"5"
+			"explosion_slow_percent"	"-25"
+			"explosion_slow_duration"	"3"
+			"radius"	"330"
+			"pool_damage_pct"	"1"
+			"pool_tick_rate"	"0.5"
+			"pool_duration"	"5"
+		}
+	}
+	"woda_greevil_appearance"
+	{
+		"BaseClass"	"ability_lua"
+		"MaxLevel"	"1"
+		"ScriptFile"	"neutrals/woda_greevil_appearance"
+		"AbilityTextureName"	"greevil_purification"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_HIDDEN | DOTA_ABILITY_BEHAVIOR_NOT_LEARNABLE"
+	}
+	"boss_seagull_eggs"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"neutrals/arena_bosses/boss_seagull"
+		"AbilityTextureName"	"boss_seagull_eggs"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"AbilityUnitDamageType"	"DAMAGE_TYPE_PURE"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_YES"
+		"MaxLevel"	"1"
+		"AbilityCooldown"	"10"
+		"AbilityValues"
+		{
+			"egg_count"	"5"
+			"egg_hits"	"5"
+			"fuse"	"10"
+			"flight_time"	"0.6"
+			"flight_height"	"350"
+			"radius"	"400"
+			"damage_pct"	"50"
+			"egg_scale"	"1.6"
+		}
+	}
+	"boss_seagull_poop"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"neutrals/arena_bosses/boss_seagull"
+		"AbilityTextureName"	"boss_seagull_poop"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"SpellImmunityType"	"SPELL_IMMUNITY_ENEMIES_NO"
+		"SpellDispellableType"	"SPELL_DISPELLABLE_YES"
+		"MaxLevel"	"1"
+		"AbilityCooldown"	"15"
+		"AbilityValues"
+		{
+			"duration"	"3"
+			"delay"	"1"
+			"projectile_speed"	"1200"
+		}
+	}
+	"boss_seagull_back_reflect"
+	{
+		"BaseClass"	"ability_lua"
+		"ScriptFile"	"neutrals/arena_bosses/boss_seagull"
+		"AbilityTextureName"	"boss_seagull_back_reflect"
+		"AbilityBehavior"	"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+		"MaxLevel"	"1"
+		"IsBreakable"	"1"
+		"AbilityValues"
+		{
+			"reflect_pct"	"10"
+			"back_angle"	"70"
 		}
 	}
 }

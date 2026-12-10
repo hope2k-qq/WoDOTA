@@ -2,10 +2,140 @@
   "hero": "night_stalker",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "night_stalker_midnight_feast_custom",
+          "name": "Midnight Feast",
+          "image": "night_stalker_midnight_feast.webp",
+          "ability_notes": [
+            {
+              "parameter": "hp_restore",
+              "note": "Відновлення від максимального здоров'я змінено з 10%/15%/20%/25% на 12%/16%/20%/24%"
+            }
+          ]
+        },
+        {
+          "ability_id": "night_stalker_revelation",
+          "name": "Revelation",
+          "image": "spellicons_night_stalker_revelation.webp",
+          "ability_notes": [
+            {
+              "parameter": "heal",
+              "note": "Зцілення зменшено з 400 до 320"
+            },
+            {
+              "parameter": "duration_night",
+              "note": "Тривалість уночі зменшено з 2 до 1/1,5 секунди"
+            },
+            {
+              "parameter": "duration_day",
+              "note": "Тривалість удень зменшено з 3 до 2/3 секунд"
+            },
+            {
+              "parameter": "movement_speed",
+              "note": "Швидкість пересування збільшено з 20% до 25%"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_night_stalker_9",
+            "text": "<b><font color='#ff0000'>Прибирає Void.</font></b>\n\nНова активна здібність: Revelation\n\nСтворює сяюче світло, яке лікує героя та збільшує швидкість пересування. Удень також знімає всі ефекти уповільнення, а здібність триває довше.\n\nЛікування: 320\nТривалість уночі: 1/1.5 с\nТривалість удень: 2/3 с\nШвидкість пересування: 25%\nШвидкість атаки: 50\nЧас перезарядки: 12/8 с\nВитрати мани: 55"
+          }
+        },
+        {
+          "ability_id": "night_stalker_hunter_in_the_day",
+          "name": "Hunter In The Day",
+          "image": "spellicons_night_stalker_hunter_in_the_day.webp",
+          "ability_notes": [
+            {
+              "parameter": "attack_speed",
+              "note": "Тепер також дає 20/30/40 до швидкості атаки"
+            },
+            {
+              "parameter": "movement_speed",
+              "note": "Бонус до швидкості пересування змінено з 40/80/120 одиниць на 10%/15%/20%"
+            },
+            {
+              "parameter": "cleave_damage",
+              "note": "Більше не дає 30%/40%/50% периферійної шкоди"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_night_stalker_8",
+            "text": "<b><font color='#ff0000'>Прибирає Hunter In The Night.</font></b>\n\nНова Пасивна Здатність: Hunter In The Day\n\nВдень герой виявляється в своєї стихії: він атакує і пересувається зі збільшеною швидкістю.\n\nШвидкість Пересування: 10%/15%/20%\nШвидкість Атаки: 20/30/40"
+          }
+        }
+      ],
+      "talents": {
+        "agility": [
+          {
+            "talent_id": "modifier_night_stalker_10",
+            "image": "night_stalker_10.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Тепер зона Revelation щосекунди завдає супротивникам магічної шкоди та зцілює союзників на 10%/20%/30% від спритності"
+              },
+              {
+                "note": "Зона Revelation більше не зменшує шкоду від заклинань супротивників на 10%/20%/30% і не дає вампіризм"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Видаляє Midnight Feast. </font></b>\n\nRevelation створює навколо героя зону світла, у якій усі здібності власника діють як удень, союзники зцілюються, а вороги отримують магічну шкоду щосекунди.\n\nШкода Ворогам в області Revelation: 10%/20%/30% від Спритності\nЗцілення Союзникам в області Revelation: 10%/20%/30% від Спритності\nРадіус: 450\nТривалість: 5 сек."
+          },
+          {
+            "talent_id": "modifier_night_stalker_14",
+            "image": "night_stalker_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": "talent",
+                "note": "Бонус до спритності змінено з 20 на 10 за кожну денну здібність"
+              },
+              {
+                "parameter": "talent",
+                "note": "Більше не посилює лікувальні заклинання на 50%"
+              }
+            ],
+            "talent_text": "Герой завжди отримує бонуси від Дня.\n\nЗбільшення Спритності на 10 за кожну 1 Денну Здібність."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_night_stalker_15",
+            "image": "night_stalker_15.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Збільшення шкоди Crippling Fear і Crippling Smile змінено з 15/30/45 на 20/30/40"
+              }
+            ],
+            "talent_text": "Збільшення втрати Crippling Fear і Crippling Smile: 20/30/40\n\nЗменшення Часу Перезарядки Crippling Fear: 2/4/6 сек."
+          },
+          {
+            "talent_id": "modifier_night_stalker_17",
+            "image": "night_stalker_17.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Максимальна Міцність Щита зменшено з 600 до 500"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Dark Ascension не збільшує втрати.\nDay Walker не спалює Ману. </font></b>\n\nDark Ascension і Day Walker накладає на героя щит, що поглинає будь-яку шкоду.\n\nШвидкість Відновлення Щита в Секунду: 50\nМаксимальна Міцність Щита: 500"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.02",
       "patch_number": "2.02",
       "patch_name": "2.02",
-      "patch_timestamp": 1791672602,
+      "patch_timestamp": 1796161468,
       "hero_notes": [],
       "abilities": [],
       "talents": {

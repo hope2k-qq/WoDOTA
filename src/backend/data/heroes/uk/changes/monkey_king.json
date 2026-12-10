@@ -2,10 +2,143 @@
   "hero": "monkey_king",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "monkey_king_boundless_strike_custom",
+          "name": "Boundless Strike",
+          "image": "monkey_king_boundless_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "stun_duration",
+              "note": "Тривалість оглушення збільшено з 0,7/0,9/1,1/1,3 до 0,75/1/1,25/1,5 секунди"
+            },
+            {
+              "parameter": "strike_crit_mult",
+              "note": "Критичну шкоду зменшено зі 120%/140%/160%/180% до 120%/130%/140%/150%"
+            },
+            {
+              "parameter": "strike_flat_damage",
+              "note": "Базову шкоду збільшено з 20/40/60/80 до 25/50/75/100"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку зменшено з 24/21/18/15 до 24/20/16/12 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "monkey_king_jingu_mastery_custom",
+          "name": "Jingu Mastery",
+          "image": "monkey_king_jingu_mastery.webp",
+          "ability_notes": [
+            {
+              "parameter": "bonus_damage",
+              "note": "Бонусна шкода збільшено з 15/40/65/90 до 30/60/90/120"
+            }
+          ]
+        },
+        {
+          "ability_id": "monkey_king_jingu_magic_custom",
+          "name": "Jingu Magic",
+          "image": "spellicons_monkey_king_jingu_magic_custom.webp",
+          "ability_notes": [
+            {
+              "parameter": "spell_amplify",
+              "note": "Додаткову шкоду від заклинань збільшено з 5%/10%/15% до 10%/20%/30%"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_monkey_king_18",
+            "text": "<b><font color='#ff0000'> Видаляє Jingu Mastery. </font></b>\n\nНова Пасивна Здібність: Jingu Magic\n\nВикористання предметів або здібностей пробуджує міць Цзіньгубана. Кожна 4 активація предмета або здібності надає посилення урону від заклять та вампіризм закляттями.\n\nТривалість Посилення: 4 сек.\nУрон від Заклять: 10%/20%/30%\nВампіризм Закляттями: 10%/15%/20%"
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_monkey_king_2",
+            "image": "monkey_king_2.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Збільшення вампіризму Jingu Mastery посилено з 5%/10% до 10%/20%"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Прибирає Tree Dance, Primal Spring. </font></b>\n\nЗбільшення Вампіризму Jingu Mastery: 10%/20%\n\nЗбільшення Урону Jingu Mastery: 40/80\n\nЗбільшення Вампіризму від Заклять Jingu Magic: 5%/10%\n\nЗбільшення Урону від Заклять Jingu Magic: 5%/10%"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_monkey_king_8",
+            "image": "monkey_king_8.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Відновлення здоров'я та мани збільшено з 3/6 до 4/8"
+              }
+            ],
+            "talent_text": "Відновлення здоров'я та мани: 4/8"
+          },
+          {
+            "talent_id": "modifier_monkey_king_11",
+            "image": "monkey_king_11.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Boundless Strike стає перемикальною здібністю. Коли ця здібність активована, герой стрибає до кінця свого посоха, щойно той вдарить землю» замінено на «Додає альтернативне застосування Boundless Strike, під час якого після удару посохом герой стрибне у вказану точку»"
+              }
+            ],
+            "talent_text": "Додає альтернативне застосування Boundless Strike, під час якого після удару посохом герой стрибне у вказану точку."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_monkey_king_19",
+            "image": "monkey_king_19.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "«Зменшення перезарядки Primal Spring: 1/2 сек. Інтелект: 5/10» замінено на «Primal Spring одразу діє з максимальною силою. Зменшує тривалість оглушення Tree Dance при падінні з дерева: 1/2 сек»"
+              }
+            ],
+            "talent_text": "Primal Spring одразу діє з максимальною силою.\n\nЗменшує тривалість оглушення Tree Dance при падінні з дерева: 1/2 сек."
+          },
+          {
+            "talent_id": "modifier_monkey_king_17",
+            "image": "monkey_king_17.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "«Primal Spring одразу діє з максимальною силою. Зменшує тривалість оглушення Tree Dance при падінні з дерева: 1/2 сек» замінено на «Primal Spring можна застосовувати з Mischief. Використання Mischief дарує Бар’єр, що поглинає Будь-яку Шкоду: 200/400. Тривалість Ефекту: 24 сек»"
+              }
+            ],
+            "talent_text": "Primal Spring можна застосовувати з Mischief.\n\nВикористання Mischief дарує Бар’єр, що поглинає Будь-яку Шкоду: 200/400\n\nТривалість Ефекту: 24 сек."
+          },
+          {
+            "talent_id": "modifier_monkey_king_16",
+            "image": "monkey_king_16.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Primal Spring можна застосовувати з Mischief. Використання Mischief дарує Бар’єр, що поглинає Будь-яку Шкоду: 200/400. Тривалість Ефекту: 24 сек» замінено на «Зменшення перезарядки Primal Spring: 1/2 сек. Інтелект: 5/10»"
+              }
+            ],
+            "talent_text": "Зменшення Часу Перезарядки Primal Spring: 1/2 сек.\n\nІнтелект: 5/10"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.02",
       "patch_number": "2.02",
       "patch_name": "2.02",
-      "patch_timestamp": 1791672602,
+      "patch_timestamp": 1796161468,
       "hero_notes": [],
       "abilities": [],
       "talents": {

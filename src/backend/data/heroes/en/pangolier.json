@@ -771,7 +771,7 @@
   "abilities": {
     "pangolier_swashbuckle": {
       "name": "Swashbuckle",
-      "description": "Pangolier dashes along the target line, then slashes and briefly slows all enemies in the drawn direction with several quick swipes.\\n\\nLucky Shot has a chance to activate from this damage.",
+      "description": "Pangolier dashes along the target line, then slashes and briefly slows all enemies in the drawn direction with several quick swipes. Attacks have decreased Item Potency.\\n\\nLucky Shot has a chance to activate from this damage.",
       "lore": "The Pangolier's blade is even nimbler than his tongue.",
       "note0": "Casting Swashbuckle during Rolling Thunder ends Rolling Thunder.",
       "dash_range": "DASH RANGE:",
@@ -782,15 +782,17 @@
       "slow_percent": "%SLOW:",
       "slow_duration": "SLOW DURATION:",
       "note1": "Casting Swashbuckle during Rolling Thunder ends Rolling Thunder.",
+      "potency": "%ITEM POTENCY:",
       "values": {
         "dash_range": "575 650 725 800",
         "range": "850",
-        "damage": "35 65 95 125",
+        "damage": "25 50 75 100",
         "dash_speed": "2000",
         "attack_interval": "0.1",
         "start_radius": "155",
         "end_radius": "155",
-        "strikes": "3",
+        "strikes": "4",
+        "potency": "60",
         "procs_onhit_effects": "1",
         "slow_duration": "0.6",
         "slow_percent": "-100",
@@ -808,15 +810,17 @@
           "damage": "DAMAGE PER STRIKE:",
           "start_radius": "SLASH WIDTH:",
           "strikes": "STRIKES:",
+          "potency": "%ITEM POTENCY:",
           "slow_duration": "SLOW DURATION:",
           "slow_percent": "%SLOW:"
         },
         "values": {
           "dash_range": "575 / 650 / 725 / 800",
           "range": "850",
-          "damage": "35 / 65 / 95 / 125",
+          "damage": "25 / 50 / 75 / 100",
           "start_radius": "155",
-          "strikes": "3",
+          "strikes": "4",
+          "potency": "60",
           "slow_duration": "0.6",
           "slow_percent": "100"
         }
@@ -1042,6 +1046,9 @@
       ],
       "attack_slow": [
         6
+      ],
+      "abilitycooldown": [
+        2
       ]
     },
     "pangolier_shield_crash": {

@@ -1,4 +1,4 @@
-import type { Localized, PatchDescriptionSection, PatchEntityValue, PatchItem, PatchNeutralItem, StatNote } from '../../../../types/patchlog';
+import type { Localized, PatchDescriptionSection, PatchEntityValue, PatchItem, PatchNeutralItem, PatchNote, StatNote } from '../../../../types/patchlog';
 import { noteText, patchImageUrl } from '../../patches.utils';
 import { Notes } from '../notes/Notes';
 import { ItemDescription, ItemValues, ItemRecipe } from '../itemParts/ItemParts';
@@ -13,13 +13,13 @@ type ItemCardProps = {
     name?: string;
     image?: string | null;
     caption?: string | null;
-    headNotes?: Localized[];
+    headNotes?: (PatchNote | Localized)[];
     statNotes?: StatNote[];
     description?: Localized | null;
     sections?: PatchDescriptionSection[];
     values?: PatchEntityValue[];
     recipe?: Localized;
-    notes: Localized[];
+    notes: (PatchNote | Localized)[];
     divider?: boolean;
     version?: string;
 };
@@ -80,7 +80,7 @@ export const RegularItems = ({ title, list, version }: RegularItemsProps) => (
                 name={it.name}
                 image={it.image}
                 caption={it.caption ? noteText(it.caption) : null}
-                headNotes={it.item_notes.map((n) => n.note)}
+                headNotes={it.item_notes}
                 notes={[]}
                 divider={i !== 0}
                 version={version}
@@ -100,7 +100,7 @@ const NeutralItemCard = ({ it, first, version }: { it: PatchNeutralItem; first?:
         statNotes={it.stat_notes}
         values={it.item_values}
         recipe={it.recipe}
-        notes={it.neutral_item_notes.map((n) => n.note)}
+        notes={it.neutral_item_notes}
         divider={!first}
         version={version}
     />

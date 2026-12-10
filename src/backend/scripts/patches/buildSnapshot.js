@@ -249,6 +249,9 @@ function buildNeutrals(patchDir, items, version) {
             }
         };
         collectItems(block.items);
+        for (const pool of Object.values(block.item_pools || {})) {
+            if (pool && typeof pool === 'object') collectItems(pool.items);
+        }
         for (const [category, group] of Object.entries(block.enhancements || {})) collectEnhancements(group, category);
     }
     for (const entry of Object.values(map)) {
@@ -263,8 +266,13 @@ function buildUnits(patchDir) {
     const units = {};
     const creepAbilityMap = {};
     for (const [unitId, kv] of Object.entries(all)) {
-        if (!/^npc_woda_creep\d+$/.test(unitId) || !kv || typeof kv !== 'object' || Array.isArray(kv)) continue;
+        if (!kv || typeof kv !== 'object' || Array.isArray(kv)) continue;
+        const isCreep = /^npc_woda_creep\d+$/.test(unitId);
+        // юниты боссов нужны, чтобы связать способность с боссом и взять его имя
+        const isBoss = /^boss_/.test(unitId) || /_pve$/.test(unitId);
+        if (!isCreep && !isBoss) continue;
         units[unitId] = kv;
+        if (!isCreep) continue;
         for (const [key, ability] of Object.entries(kv)) {
             if (!/^Ability\d+$/.test(key)) continue;
             if (typeof ability === 'string' && ability && ability !== 'generic_hidden') {

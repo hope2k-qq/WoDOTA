@@ -2,6 +2,150 @@
   "hero": "kunkka",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "kunkka_x_marks_the_spot_custom",
+          "name": "X Marks the Spot",
+          "image": "kunkka_x_marks_the_spot.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCastRange",
+              "note": "Дальность применения увеличена с 550/700/850/1000 до 675/750/875/1000"
+            }
+          ]
+        },
+        {
+          "ability_id": "kunkka_ghostship_custom",
+          "name": "Ghostship",
+          "image": "kunkka_ghostship.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage",
+              "note": "Урон уменьшен с 350/475/600 до 350/450/550"
+            }
+          ]
+        },
+        {
+          "ability_id": "kunkka_attacker",
+          "name": "Attacker",
+          "image": "spellicons_kunkka_10.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityUnitDamageType",
+              "note": "Тип урона изменён с магического на физический"
+            },
+            {
+              "parameter": "SpellImmunityType",
+              "note": "Теперь проходит сквозь невосприимчивость к эффектам"
+            },
+            {
+              "parameter": "width",
+              "note": "Ширина увеличена с 450 до 900"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_kunkka_10",
+            "text": "<b><font color='#ff0000'>Убирает X Marks the Spot.</font></b>\n\nНовая Активная Способность: Attacker\n\nУстанавливает мишень в выбранной точке. Герой выстрелит дважды по мишени с помощью Tidebringer спустя 2 секунды. Выстрел поражает всех противников на своём пути.\n\nШирина Удара: 900\nДальность Применения: 1100\nВремя Перезарядки: 12 сек."
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_kunkka_3",
+            "image": "kunkka_3.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Теперь также даёт 4/8 к восстановлению здоровья"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Убирает X Marks the Spot. </font></b>\n\nУменьшение Задержки Torrent: 0.7/1.4 сек.\n\nВосстановление Здоровья: 4/8"
+          },
+          {
+            "talent_id": "modifier_kunkka_4",
+            "image": "kunkka_4.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Увеличение урона Tidebringer усилено с 120%/180%/240% до 150%/225%/300% от восстановления здоровья"
+              }
+            ],
+            "talent_text": "Увеличение Урона Tidebringer: 150%/225%/300% от Восстановления Здоровья"
+          },
+          {
+            "talent_id": "modifier_kunkka_2",
+            "image": "kunkka_2.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Увеличение урона Torrent усилено с 80%/120%/160% до 100%/150%/200% от восстановления здоровья"
+              }
+            ],
+            "talent_text": "Увеличение Урона Torrent: 100%/150%/200% от Восстановления Здоровья"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_kunkka_11",
+            "image": "kunkka_11.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Теперь требует прокачки «Талант 3»"
+              },
+              {
+                "note": "«Tidebringer при попадании по противнику Увеличивает Весь Наносимый Урон за каждую задетую цель: 3%. Длительность Эффекта: 10/15 сек» заменено на «Attacker простреливает мишень насквозь, нанося урон всем противникам позади. Дальность Прострела: 30%/60% от Дальности Прорубания Tidebringer. Если выстрел Attacker попадает по вражескому герою, то перезарядка Attacker сразу уменьшается в 2 раза»"
+              }
+            ],
+            "talent_text": "Attacker простреливает мишень насквозь, нанося урон всем противникам позади.\n\nДальность Прострела: 30%/60% от Дальности Прорубания Tidebringer\n\nЕсли выстрел Attacker попадает по вражескому герою, то время перезарядки Attacker сразу уменьшается в 2 раза."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_kunkka_15",
+            "image": "kunkka_15.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Теперь X Marks the Spot не возвращает цель обратно"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> X Marks the Spot не возвращает цель. </font></b>\n\nX Marks the Spot применяется моментально.\n\nX Marks the Spot каждую секунду Исцеляет союзников или наносит Магический Урон противникам: 30%/45%/60% от Преодолённого Расстояния."
+          },
+          {
+            "talent_id": "modifier_kunkka_20",
+            "image": "kunkka_20.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Теперь дополнительно стреляют 2 пушки спереди"
+              }
+            ],
+            "talent_text": "Ghostship даёт 3 залпа из пушек с каждого борта и 2 спереди, нанося 80% урона от способности врагам, сквозь которых пролетели ядра."
+          },
+          {
+            "talent_id": "modifier_kunkka_21",
+            "image": "kunkka_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Теперь также уменьшает перезарядку Ghostship на 10 секунд"
+              }
+            ],
+            "talent_text": "Admiral's Rum увеличивает Урон от Заклинаний: 30%\n\nУменьшение Времени Перезарядки Ghostship: 10 сек."
+          }
+        ]
+      }
+    },
+    {
       "version": "2.00",
       "patch_number": "2.00",
       "patch_name": "2.00",

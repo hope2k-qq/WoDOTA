@@ -2,6 +2,266 @@
   "hero": "spirit_breaker",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "spirit_breaker_charge_of_darkness_custom",
+          "name": "Charge of Darkness",
+          "image": "spirit_breaker_charge_of_darkness.webp",
+          "ability_notes": [
+            {
+              "parameter": "bash_radius",
+              "note": "Bash radius decreased from 300 to 275"
+            }
+          ]
+        },
+        {
+          "ability_id": "spirit_breaker_bulldoze_custom",
+          "name": "Bulldoze",
+          "image": "spirit_breaker_bulldoze.webp",
+          "ability_notes": [
+            {
+              "parameter": "duration",
+              "note": "Duration decreased from 8s to 7s"
+            }
+          ]
+        },
+        {
+          "ability_id": "spirit_breaker_greater_bash_custom",
+          "name": "Greater Bash",
+          "image": "spirit_breaker_greater_bash.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage",
+              "note": "Movement speed as damage decreased from 25%/30%/35%/40% to 24%/28%/32%/36%"
+            }
+          ]
+        },
+        {
+          "ability_id": "spirit_breaker_astral_charge",
+          "name": "Astral Charge",
+          "image": "spellicons_spirit_breaker_10.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown decreased from 24s to 20s"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_spirit_breaker_10",
+            "text": "New Active Ability: Astral Charge\n\nSends an astral copy at the enemy, ignoring obstacles in its path. Greater Bash will trigger on the target and any enemies it hits along the way. If the target dies before the copy reaches it, the nearest enemy will become the new target.\n\nBonus Speed during Charge: 400\nStun Duration: 1.8 sec.\nCooldown: 20 sec."
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_spirit_breaker_2",
+            "image": "spirit_breaker_2.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned together with «Talent 1», «Talent 6» and «Talent 7» from the Agility branch"
+              },
+              {
+                "note": "Now removes Charge of Darkness"
+              },
+              {
+                "note": "Magical damage per second increased from 20 to 25"
+              },
+              {
+                "note": "Radius increased from 300 to 320"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Removes Charge of Darkness. </font></b>\n\nBulldoze deals Magic Damage per second to enemies near you: 25 + 100%/150% of Health Regeneration\n\nRadius: 320"
+          },
+          {
+            "talent_id": "modifier_spirit_breaker_5",
+            "image": "spirit_breaker_5.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Now requires upgrading «Talent 2»"
+              },
+              {
+                "note": "«Using Bulldoze places a shield on the hero that absorbs any damage: 150/300/450» replaced with «Increase Bulldoze Movement Speed: 6%/12%. Increase Bulldoze Status Resistance: 6%/12%»"
+              }
+            ],
+            "talent_text": "Increase Bulldoze Movement Speed: 6%/12%\n\nIncrease Bulldoze Status Resistance: 6%/12%"
+          },
+          {
+            "talent_id": "modifier_spirit_breaker_4",
+            "image": "spirit_breaker_4.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Now requires upgrading «Talent 3»"
+              },
+              {
+                "note": "«Removes Charge of Darkness. Increase Bulldoze Movement Speed: 7%/14%. Increase Bulldoze Status Resistance: 7%/14%» replaced with «Bulldoze reduces enemies' Magic Resistance: 5%/10%/15%»"
+              }
+            ],
+            "talent_text": "Bulldoze reduces enemies' Magic Resistance: 5%/10%/15%"
+          },
+          {
+            "talent_id": "modifier_spirit_breaker_3",
+            "image": "spirit_breaker_3.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned together with «Talent 1» from the Agility branch"
+              }
+            ],
+            "talent_text": "Bulldoze Cooldown Reduction: 3/6/9 seconds"
+          },
+          {
+            "talent_id": "modifier_spirit_breaker_7",
+            "image": "spirit_breaker_7.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "«Bulldoze cannot be dispelled» replaced with «Health and Mana Regeneration: 25»"
+              }
+            ],
+            "talent_text": "Health and Mana Regeneration: 25"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_spirit_breaker_8",
+            "image": "spirit_breaker_8.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned together with «Talent 2» and «Talent 5» from the Strength branch"
+              },
+              {
+                "note": "Now removes Bulldoze"
+              },
+              {
+                "note": "Greater Bash hits required to warp space changed from 30/15 to 20",
+                "parameter": "talent"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Removes Bulldoze. </font></b>\n\nEvery 20th hit of Greater Bash warps space and reveals the enemy hero closest to you for 5 seconds.\n\nGreater Bash additionally triggers around a target in Radius: 300"
+          },
+          {
+            "talent_id": "modifier_spirit_breaker_13",
+            "image": "spirit_breaker_13.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Now requires upgrading «Talent 1»"
+              },
+              {
+                "note": "«Base Attack Time: 1.8/1.75/1.7. Greater Bash Stun Duration Increase: 0.1/0.2/0.3s» replaced with «Greater Bash can be activated. Creates a Time Beacon that the hero can attack with +350 Attack Speed. Each attack on the beacon restores 3% of Max Health and increases Attack Speed by 4/6. Bonus Attack Speed Duration: 10s Beacon Duration: 20s Cooldown: 20s»"
+              }
+            ],
+            "talent_text": "Greater Bash can be activated.\n\nCreates a Time Beacon that the hero can attack with +350 Attack Speed. Each attack on the beacon restores 3% of Max Health and increases Attack Speed by 4/6.\n\nBonus Attack Speed Duration: 10 sec.\nBeacon Duration: 20 sec.\nCooldown: 20 sec."
+          },
+          {
+            "talent_id": "modifier_spirit_breaker_12",
+            "image": "spirit_breaker_12.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Now requires upgrading «Talent 2»"
+              },
+              {
+                "note": "Now grants 10%/15%/20% movement speed and 10%/15%/20% status resistance"
+              },
+              {
+                "note": "No longer builds up movement speed charges while standing still"
+              }
+            ],
+            "talent_text": "Movement Speed: 10%/15%/20%\n\nStatus Resistance: 10%/15%/20%"
+          },
+          {
+            "talent_id": "modifier_spirit_breaker_9",
+            "image": "spirit_breaker_9.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "«Removes Nether Strike. Greater Bash can be activated. Creates a Time Beacon that the hero can attack with +350 Attack Speed. Each attack on the beacon restores 3% of Max Health and increases Attack Speed by 4/6. Bonus Attack Speed Duration: 10s Beacon Duration: 20s Cooldown: 20s» replaced with «Base Attack Time: 1.8/1.7/1.6. Greater Bash Stun Duration Increase: 0.1/0.2/0.3s»"
+              }
+            ],
+            "talent_text": "Base Attack Time: 1.8/1.7/1.6\n\nGreater Bash Stun Duration Increase: 0.1/0.2/0.3 sec."
+          },
+          {
+            "talent_id": "modifier_spirit_breaker_20",
+            "image": "spirit_breaker_20.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned together with «Talent 2» from the Strength branch"
+              }
+            ],
+            "talent_text": "Protects the owner from negative effects while charging with Charge of Darkness.\n\nHealth: 300"
+          },
+          {
+            "talent_id": "modifier_spirit_breaker_11",
+            "image": "spirit_breaker_11.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned together with «Talent 2» from the Strength branch"
+              }
+            ],
+            "talent_text": "The boost from Charge of Darkness lasts for 3 seconds after the end of the run."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_spirit_breaker_15",
+            "image": "spirit_breaker_15.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "Charge of Darkness and Astral Charge magical damage increased from 50 + 8%/12%/16% to 50 + 10%/15%/20% of current mana"
+              }
+            ],
+            "talent_text": "Charge of Darkness and Astral Charge deal Magical Damage to all enemies in their path: 50 + 10%/15%/20% of Current Mana"
+          },
+          {
+            "talent_id": "modifier_spirit_breaker_19",
+            "image": "spirit_breaker_19.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "«Evasion: 7%/14%. Mana: 200/400» replaced with «Cast Point Reduction: 10%/20%/30%. Nether Strike Cooldown Reduction: 4/6/8 seconds»"
+              }
+            ],
+            "talent_text": "Cast Point Reduction: 10%/20%/30%\n\nNether Strike Cooldown Reduction: 4/6/8 seconds"
+          },
+          {
+            "talent_id": "modifier_spirit_breaker_16",
+            "image": "spirit_breaker_16.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "«Cast Point Reduction: 10%/20%/30%. Nether Strike Cooldown Reduction: 4/6/8 seconds» replaced with «Evasion: 5%/10%. Mana: 250/500»"
+              }
+            ],
+            "talent_text": "Evasion: 5%/10%\n\nMana: 250/500"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01",
       "patch_number": "2.01",
       "patch_name": "2.01",

@@ -2,6 +2,241 @@
   "hero": "windranger",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "windranger_focusfire",
+          "name": "Focus Fire",
+          "image": "windranger_focusfire.webp",
+          "ability_notes": [
+            {
+              "parameter": "focusfire_attack_effectiveness",
+              "note": "Тепер дієвість предметів під час дії становить 75%"
+            },
+            {
+              "parameter": "focusfire_damage_reduction",
+              "note": "Зниження шкоди зменшено з 25% до 18%"
+            }
+          ]
+        },
+        {
+          "ability_id": "windranger_gale_force_custom",
+          "name": "Gale Force",
+          "image": "spellicons_windrunner_gale_force.webp",
+          "ability_notes": [
+            {
+              "parameter": "armor_reduction",
+              "note": "Тепер знижує броню на 10"
+            },
+            {
+              "parameter": "duration",
+              "note": "Тривалість збільшено з 3 до 10 секунд"
+            },
+            {
+              "parameter": "wind_strength",
+              "note": "Сила вітру збільшено з 120 до 150"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_windranger_3",
+            "text": "<b><font color='#ff0000'> Прибирає Powershot. </font></b>\n\nНова Активна Здатність: Gale Force\n\nЗакликає могутній порив вітру, який штовхає у вибраному напрямку всіх ворогів в області дії та знижує їхню броню. Векторне застосування.\n\nШвидкість Вітру: 150\nЗниження Броні: 10\nТривалість: 10 сек.\nЧас Перезаряджання: 20 сек."
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_windranger_1",
+            "image": "windranger_1.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "«Сила: 5/10/15» замінено на «Прибирає Windrun. Атаки героя завдають шкоди по області. Розсічення: 30%. Радіус: 250»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Прибирає Windrun. </font></b>\n\nАтаки героя завдають шкоди по області.\n\nРозсічення: 30%\nРадіус: 250"
+          },
+          {
+            "talent_id": "modifier_windranger_2",
+            "image": "windranger_2.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Тепер потребує прокачування «Талант 1»"
+              },
+              {
+                "note": "Тепер також дає 5/10 до сили"
+              }
+            ],
+            "talent_text": "Зменшення часу перезарядки Focus Fire та Whirlwind: 5/10 сек.\n\nСила: 5/10"
+          },
+          {
+            "talent_id": "modifier_windranger_5",
+            "image": "windranger_5.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Тепер потребує прокачування «Талант 2»"
+              },
+              {
+                "note": "«Нова Активна Здатність: Gale Force. Закликає могутній порив вітру, який штовхає у вибраному напрямку всіх ворогів в області дії.Векторне застосування. Швидкість Вітру: 120. Тривалість: 3 сек» замінено на «Додаткова дальність атаки: 100/200/300»"
+              }
+            ],
+            "talent_text": "Додаткова дальність атаки: 100/200/300"
+          },
+          {
+            "talent_id": "modifier_windranger_8",
+            "image": "windranger_8.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Тепер потребує прокачування «Талант 3»"
+              },
+              {
+                "note": "«Gale Force завдає Магічної шкоди в Секунду: 50%/100% від Сили» замінено на «Зменшення штрафу до шкоди Focus Fire та Whirlwind: 5%/10%/15%»"
+              }
+            ],
+            "talent_text": "Зменшення штрафу до шкоди Focus Fire та Whirlwind: 5%/10%/15%"
+          },
+          {
+            "talent_id": "modifier_windranger_6",
+            "image": "windranger_6.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Збільшення Тривалості Gale Force: 3/6/9 сек» замінено на «Додаткова Дальність Заклинань: 100/200. Зменшує витрати мани Focus Fire: 50%/100%»"
+              }
+            ],
+            "talent_text": "Додаткова Дальність Заклинань: 100/200\n\nЗменшує витрати мани Focus Fire: 50%/100%"
+          },
+          {
+            "talent_id": "modifier_windranger_4",
+            "image": "windranger_4.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Більше не потребує прокачування інших талантів"
+              },
+              {
+                "note": "«Зменшення штрафу до шкоди Focus Fire та Whirlwind: 5%/10%» замінено на «Блокує спрямоване заклинання. перезарядка: 40/20 сек»"
+              }
+            ],
+            "talent_text": "Блокує спрямоване заклинання.\n\nЧас Перезаряджання: 40/20 сек."
+          },
+          {
+            "talent_id": "modifier_windranger_3",
+            "image": "windranger_3.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "«Дальність Атаки: 300» замінено на «Прибирає Powershot. Нова Активна Здатність: Gale Force. Закликає могутній порив вітру, який штовхає у вибраному напрямку всіх ворогів в області дії та знижує їхню броню. Векторне застосування. Швидкість Вітру: 150. Зниження Броні: 10. Тривалість: 10 сек. перезарядка: 20 сек»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Прибирає Powershot. </font></b>\n\nНова Активна Здатність: Gale Force\n\nЗакликає могутній порив вітру, який штовхає у вибраному напрямку всіх ворогів в області дії та знижує їхню броню. Векторне застосування.\n\nШвидкість Вітру: 150\nЗниження Броні: 10\nТривалість: 10 сек.\nЧас Перезаряджання: 20 сек."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_windranger_9",
+            "image": "windranger_9.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер не можна вивчити, якщо вже вивчено «Талант 1» з гілки Сили"
+              },
+              {
+                "note": "Шкоду Tornado зменшено з 75 до 60"
+              }
+            ],
+            "talent_text": "На початку дії Windrun створюється Tornado.\n\nTornado завдає противникам фізичну шкоду кожну секунду.\n\nШкода: 60\nРадіус: 400\nТривалість: 4 сек."
+          },
+          {
+            "talent_id": "modifier_windranger_10",
+            "image": "windranger_10.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер не можна вивчити, якщо вже вивчено «Талант 1» з гілки Сили"
+              }
+            ],
+            "talent_text": "Aumento del daño causado por tornados: 60%/90%/120% від Спритності"
+          },
+          {
+            "talent_id": "modifier_windranger_11",
+            "image": "windranger_11.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер не можна вивчити, якщо вже вивчено «Талант 1» з гілки Сили"
+              }
+            ],
+            "talent_text": "Tornado зменшує Броню Противників кожну Секунду: 1\n\nМаксимум Ефектів: 20\n\nТривалість Одного Ефекту: 3/6/9 сек."
+          },
+          {
+            "talent_id": "modifier_windranger_14",
+            "image": "windranger_14.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер не можна вивчити, якщо вже вивчено «Талант 1» з гілки Сили"
+              },
+              {
+                "note": "«Шанс ухилитися від будь-якої шкоди під час Tailwind: 4%/8%/12%» замінено на «Зменшення перезарядки Windrun: 2/4 сек»"
+              }
+            ],
+            "talent_text": "Зменшення Часу Перезарядки Windrun: 2/4 сек."
+          },
+          {
+            "talent_id": "modifier_windranger_15",
+            "image": "windranger_15.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Тепер потребує прокачування «Талант 3»"
+              },
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер не можна вивчити, якщо вже вивчено «Талант 1» з гілки Сили"
+              },
+              {
+                "note": "«Зменшення перезарядки Windrun: 2/4 сек» замінено на «Windrun залишає Tornado кожні 1000/750/500 подоланих одиниць»"
+              }
+            ],
+            "talent_text": "Windrun залишає Tornado кожні 1000/750/500 подоланих одиниць."
+          },
+          {
+            "talent_id": "modifier_windranger_12",
+            "image": "windranger_12.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер не можна вивчити, якщо вже вивчено «Талант 1» з гілки Сили"
+              },
+              {
+                "note": "«Windrun залишає Tornado кожні 600 подоланих одиниць» замінено на «Шанс ухилитися від будь-якої шкоди під час Windrun: 10%»"
+              }
+            ],
+            "talent_text": "Шанс ухилитися від будь-якої шкоди під час Windrun: 10%"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01b",
       "patch_number": "2.01b",
       "patch_name": "2.01b",

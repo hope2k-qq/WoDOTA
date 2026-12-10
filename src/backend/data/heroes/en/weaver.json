@@ -722,13 +722,13 @@
     "modifier_weaver_15_0": "Increase Shukuchi Damage: 30 + 3%/6% of Maximum Mana",
     "modifier_weaver_15_1": "Increase Shukuchi Damage: <b><font color='#eabe10'>30</font></b> + <b><font color='#eabe10'>3%</font></b>/6% of Maximum Mana",
     "modifier_weaver_15_2": "Increase Shukuchi Damage: <b><font color='#eabe10'>30</font></b> + 3%/<b><font color='#eabe10'>6%</font></b> of Maximum Mana",
-    "modifier_weaver_16_0": "Using Shukuchi places a shield on the hero that absorbs any damage: 100/200/300 \n\n Duration: 5 seconds",
-    "modifier_weaver_16_1": "Using Shukuchi places a shield on the hero that absorbs any damage: <b><font color='#eabe10'>100</font></b>/200/300 \n\n Duration: 5 seconds",
-    "modifier_weaver_16_2": "Using Shukuchi places a shield on the hero that absorbs any damage: 100/<b><font color='#eabe10'>200</font></b>/300 \n\n Duration: 5 seconds",
-    "modifier_weaver_16_3": "Using Shukuchi places a shield on the hero that absorbs any damage: 100/200/<b><font color='#eabe10'>300</font></b> \n\n Duration: 5 seconds",
-    "modifier_weaver_17_0": "Strength, Agility, Intellect: 6/12",
-    "modifier_weaver_17_1": "Strength, Agility, Intellect: <b><font color='#eabe10'>6</font></b>/12",
-    "modifier_weaver_17_2": "Strength, Agility, Intellect: 6/<b><font color='#eabe10'>12</font></b>",
+    "modifier_weaver_16_0": "Using Shukuchi places a shield on the hero that absorbs any damage: 100/150/200 \n\n Duration: 5 seconds",
+    "modifier_weaver_16_1": "Using Shukuchi places a shield on the hero that absorbs any damage: <b><font color='#eabe10'>100</font></b>/150/200 \n\n Duration: 5 seconds",
+    "modifier_weaver_16_2": "Using Shukuchi places a shield on the hero that absorbs any damage: 100/<b><font color='#eabe10'>150</font></b>/200 \n\n Duration: 5 seconds",
+    "modifier_weaver_16_3": "Using Shukuchi places a shield on the hero that absorbs any damage: 100/150/<b><font color='#eabe10'>200</font></b> \n\n Duration: 5 seconds",
+    "modifier_weaver_17_0": "Strength, Agility, Intellect: 4/8",
+    "modifier_weaver_17_1": "Strength, Agility, Intellect: <b><font color='#eabe10'>4</font></b>/8",
+    "modifier_weaver_17_2": "Strength, Agility, Intellect: 4/<b><font color='#eabe10'>8</font></b>",
     "modifier_weaver_18_0": "Shukuchi imposes an effect on enemies that increases any damage to the target: 5% \n\n Maximum Effects: 4/9 \n Duration: 7 seconds",
     "modifier_weaver_18_1": "Shukuchi imposes an effect on enemies that increases any damage to the target: <b><font color='#eabe10'>5%</font></b> \n\n Maximum Effects: <b><font color='#eabe10'>4</font></b>/9 \n Duration: 7 seconds",
     "modifier_weaver_18_2": "Shukuchi imposes an effect on enemies that increases any damage to the target: <b><font color='#eabe10'>5%</font></b> \n\n Maximum Effects: 4/<b><font color='#eabe10'>9</font></b> \n Duration: 7 seconds",
@@ -738,8 +738,8 @@
     "modifier_weaver_20_1": "Reduced Damage Received During Shukuchi: <b><font color='#eabe10'>6%</font></b>/12%/18%",
     "modifier_weaver_20_2": "Reduced Damage Received During Shukuchi: 6%/<b><font color='#eabe10'>12%</font></b>/18%",
     "modifier_weaver_20_3": "Reduced Damage Received During Shukuchi: 6%/12%/<b><font color='#eabe10'>18%</font></b>",
-    "modifier_weaver_21_0": "Increased Health Regeneration during Shukuchi: 100% of Mana Regeneration \n\n Shukuchi Cooldown Reduction: 2 sec.",
-    "modifier_weaver_21_1": "Increased Health Regeneration during Shukuchi: <b><font color='#eabe10'>100%</font></b> of Mana Regeneration \n\n Shukuchi Cooldown Reduction: <b><font color='#eabe10'>2</font></b> sec."
+    "modifier_weaver_21_0": "Increased Health Regeneration during Shukuchi: 2.5% of Maximum Mana",
+    "modifier_weaver_21_1": "Increased Health Regeneration during Shukuchi: <b><font color='#eabe10'>2.5%</font></b> of Maximum Mana"
   },
   "innate": {
     "weaver_threads_of_fate": {
@@ -880,17 +880,19 @@
     },
     "weaver_geminate_attack": {
       "name": "Geminate Attack",
-      "description": "Allows Weaver to dispatch two attacks at once.",
+      "description": "Allows Weaver to dispatch additional attacks. Additional attacks have bonus damage and item potency.",
       "lore": "Skitskurr's relationship with time is somewhat variable, causing his actions to be witnessed - and felt - more than once.",
       "note0": "Additional attacks leave Weaver %delay% seconds after the previous one, and have no range limit.",
       "note1": "Bonus damage only applies to the geminated attack and not the original attack.",
       "tooltip_attack": "GEMINATE ATTACK COUNT:",
       "bonus_damage": "GEMINATE ATTACK DAMAGE:",
       "shard_description": "Geminate Attack will also hit units within %shard_beetle_search_range% range of the original target that have The Swarm beetles attached to them.",
+      "bonus_potency": "%BONUS ITEM POTENCY:",
       "values": {
         "delay": "0.25",
         "tooltip_attack": "1",
         "bonus_damage": "20 35 50 65",
+        "bonus_potency": "15",
         "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_autocast dota_ability_behavior_attack",
         "spellimmunitytype": "spell_immunity_enemies_yes",
         "abilityunitdamagetype": "damage_type_physical",
@@ -902,11 +904,13 @@
       "valuesInfo": {
         "descriptions": {
           "tooltip_attack": "GEMINATE ATTACK COUNT:",
-          "bonus_damage": "GEMINATE ATTACK DAMAGE:"
+          "bonus_damage": "GEMINATE ATTACK DAMAGE:",
+          "bonus_potency": "%BONUS ITEM POTENCY:"
         },
         "values": {
           "tooltip_attack": "1",
-          "bonus_damage": "20 / 35 / 50 / 65"
+          "bonus_damage": "20 / 35 / 50 / 65",
+          "bonus_potency": "15"
         }
       }
     },
@@ -985,6 +989,10 @@
       ]
     },
     "weaver_shukuchi": {
+      "duration": [
+        16,
+        18
+      ],
       "damage": [
         15
       ]

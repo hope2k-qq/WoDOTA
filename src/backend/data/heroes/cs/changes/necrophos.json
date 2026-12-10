@@ -2,6 +2,171 @@
   "hero": "necrophos",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "necrophos_reapers_scythe_custom",
+          "name": "Reaper's Scythe",
+          "image": "necrophos_reapers_scythe.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown decreased from 100s to 95s"
+            }
+          ]
+        },
+        {
+          "ability_id": "necrophos_death_seeker_custom",
+          "name": "Death Seeker",
+          "image": "spellicons_necrolyte_death_seeker.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown increased from 19s to 20s"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_necrophos_10",
+            "text": "New Active Ability: Death Seeker\n\nThe hero turns into a large projectile flying towards the location of the specified creature. Upon reaching the target, the projectile will apply Death Pulse to enemies and allies around it.\n\nCooldown: 20 sec."
+          }
+        },
+        {
+          "ability_id": "necrophos_death_custom",
+          "name": "Death",
+          "image": "spellicons_necrolyte_death_custom.webp",
+          "ability_notes": [
+            {
+              "parameter": "shield",
+              "note": "Shield strength increased from 40% to 45%"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_necrophos_21",
+            "text": "New Active Ability: Death\n\nDeath takes away the hero's current health and mana, but in return gives a shield that absorbs any damage.\n\nHealth Loss: 90%\nMana Loss: 90%\nShield Strength: 45% of Health and Mana Lost\nDuration: 20 sec.\nCooldown: 30 sec."
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_necrophos_1",
+            "image": "necrophos_1.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "Heartstopper Aura damage to creeps increased from 10% to 15% of Strength"
+              },
+              {
+                "note": "Strength threshold for affecting heroes decreased from 300 to 250"
+              }
+            ],
+            "talent_text": "Heartstopper Aura deals damage to Creeps: 15% of Strength\n\nAlso works on Heroes if Necrophos has more than 250 Strength."
+          },
+          {
+            "talent_id": "modifier_necrophos_7",
+            "image": "necrophos_7.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Now also removes Death Pulse"
+              },
+              {
+                "note": "Heartstopper Aura now affects bosses at 50% effectiveness"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Removes Reaper's Scythe and Death Pulse. </font></b>\n\nHeartstopper Aura deals Pure Damage rather than Magic Damage.\n\nHeartstopper Aura works on Bosses with 50% effectiveness."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_necrophos_8",
+            "image": "necrophos_8.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 7» from the Strength branch is already learned"
+              }
+            ],
+            "talent_text": "Death Pulse deals Physical Damage, not Magical Damage.\n\nDeath Pulse Cooldown Reduction: 0.5/1 sec."
+          },
+          {
+            "talent_id": "modifier_necrophos_9",
+            "image": "necrophos_9.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 7» from the Strength branch is already learned"
+              }
+            ],
+            "talent_text": "Increase Damage Death Pulse: 30%/60%/90% of Agility\n\nDecrease Mana Cost Death Pulse: 30%/60%/90%"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_necrophos_15",
+            "image": "necrophos_15.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 7» from the Strength branch is already learned"
+              }
+            ],
+            "talent_text": "Death Pulse Radius Increase: 100/200\n\nDeath Pulse Heal Increase: 20/40"
+          },
+          {
+            "talent_id": "modifier_necrophos_20",
+            "image": "necrophos_20.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Can no longer be learned if «Talent 7» from the Strength branch is already learned"
+              }
+            ],
+            "talent_text": "Death Pulse Damage Increase: 150% of Mana Regeneration"
+          },
+          {
+            "talent_id": "modifier_necrophos_17",
+            "image": "necrophos_17.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "No longer requires upgrading other talents"
+              },
+              {
+                "note": "«Reaper's Scythe does not affect heroes. Reaper's Scythe Health and Mana Restore Increase per Kill: 1» replaced with «Ghost Shroud deals Magic Damage per second: 80%/120% of Mana Regeneration»"
+              }
+            ],
+            "talent_text": "Ghost Shroud deals Magic Damage per second: 80%/120% of Mana Regeneration"
+          },
+          {
+            "talent_id": "modifier_necrophos_19",
+            "image": "necrophos_19.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "Health changed from 3%/6%/9% to 3%/6%"
+              },
+              {
+                "note": "Mana changed from 3%/6%/9% to 3%/6%"
+              }
+            ],
+            "talent_text": "Health: 3%/6%\n\nMana: 3%/6%"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01c",
       "patch_number": "2.01c",
       "patch_name": "2.01c",

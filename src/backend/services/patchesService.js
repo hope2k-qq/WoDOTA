@@ -4,6 +4,7 @@ const { buildSnapshot } = require('../scripts/patches/buildSnapshot');
 const { diffSnapshots } = require('../scripts/patches/diffSnapshots');
 const { buildChangelogData, talentTooltipText } = require('../scripts/patches/renderChangelog');
 const assetIndex = require('../scripts/patches/assetIndex');
+const replacementsHeroes = require('../config/replacements_heroes');
 const {
     sourceDir,
     draftFile,
@@ -264,6 +265,7 @@ function collectPatchImages(node, out = new Set()) {
                     && !v.startsWith('/')              // не фронтовая public-иконка (/str.png, /health_regen.png)
                     && !v.startsWith('pages/patches/') // не стандартная картинка
                     && !v.includes('heroesPreview')    // не превью героя
+                    && !v.startsWith('images/bosses/') // не картинка босса (общая для всех патчей)
                     && !v.includes('innate_icon')      // не общий innate-иконка
                 ) {
                     out.add(v);
@@ -335,16 +337,165 @@ function attachTalentTexts(data, localization) {
     return data;
 }
 
+function readGrantsFile(file) {
+    if (!fs.existsSync(file)) return {};
+    try {
+        return JSON.parse(fs.readFileSync(file, 'utf8')).heroes || {};
+    } catch {
+        return {};
+    }
+}
+
+function readTalentGrants(version) {
+    const merged = {};
+    const files = [
+        path.join(__dirname, '../assets/talent_grants.json'),
+        path.join(sourceDir(version), 'talent_grants.json'),
+    ];
+    for (const file of files) {
+        for (const [hero, abilities] of Object.entries(readGrantsFile(file))) {
+            merged[hero] = { ...(merged[hero] || {}), ...(abilities || {}) };
+        }
+    }
+    return Object.keys(merged).length ? merged : null;
+}
+
+function markTalentAbilities(data, version, snapshot) {
+    const grants = readTalentGrants(version) || {};
+    const localization = (snapshot && snapshot.localization) || null;
+    const plain = (name) => String(name || '').replace(/_custom$/, '').replace(/[^A-Za-z0-9_]/g, '');
+    const granted = new Map();
+    const remember = (hero, key, talentId) => {
+        if (!granted.has(hero)) granted.set(hero, new Map());
+        const map = granted.get(hero);
+        if (!map.has(key) || !map.get(key)) map.set(key, talentId || null);
+    };
+    const namesIn = (text, stop) => [...String(text || '').matchAll(stop)].map((match) => `name:${match[1].trim().toLowerCase()}`);
+    const inText = /Способность: ([^.«»\r\n<]+)/g;
+    for (const [internal, abilities] of Object.entries(grants)) {
+        const friendly = replacementsHeroes[internal] || internal;
+        for (const [ability, grant] of Object.entries(abilities || {})) {
+            const base = plain(ability);
+            const talentId = grant && grant.talent ? `modifier_${friendly}_${grant.talent}` : null;
+            remember(friendly, base, talentId);
+            if (base.startsWith(`${internal}_`)) remember(friendly, friendly + base.slice(internal.length), talentId);
+        }
+    }
+    for (const hero of data.heroes || []) {
+        if (localization) {
+            for (let n = 1; n <= 30; n += 1) {
+                const talentId = `modifier_${hero.hero_id}_${n}`;
+                const text = talentTooltipText(localization, talentId);
+                for (const key of namesIn(text && text.ru, inText)) remember(hero.hero_id, key, talentId);
+            }
+        }
+        for (const talent of Object.values(hero.talents || {}).flat()) {
+            for (const note of (talent && talent.talent_notes) || []) {
+                const text = String((note && note.note && note.note.ru) || '');
+                if (text.startsWith('Удалён')) continue;
+                const after = text.includes('заменено на') ? text.slice(text.indexOf('заменено на')) : text;
+                for (const key of namesIn(after, /Способность: ([^.«»]+)\./g)) remember(hero.hero_id, key, talent.talent_id);
+            }
+            for (const key of namesIn(talent && talent.talent_text && talent.talent_text.ru, inText)) remember(hero.hero_id, key, talent.talent_id);
+        }
+    }
+    const baseFile = readGrantsFile(path.join(__dirname, '../data/heroesAbilities.json'));
+    const sourceInnates = readSourceInnates(snapshot);
+    for (const hero of data.heroes || []) {
+        const names = granted.get(hero.hero_id);
+        const own = baseFile[hero.hero_id] || {};
+        const innates = sourceInnates.get(hero.hero_id) ? [...sourceInnates.get(hero.hero_id)] : [own.innate];
+        const base = new Set([...innates, ...Object.values(own.abilities || {})].filter(Boolean).map(plain));
+        for (const ability of hero.abilities || []) {
+            const id = plain(ability.ability_id);
+            const icon = plain(path.basename(String(ability.image || ''), '.webp'));
+            const title = typeof ability.name === 'string' ? ability.name : (ability.name && (ability.name.en || ability.name.ru)) || '';
+            const key = names && !base.has(id) ? [id, icon, `name:${title.toLowerCase()}`].find((k) => names.has(k)) : null;
+            delete ability.talent_source;
+            if (!key) {
+                delete ability.from_talent;
+                continue;
+            }
+            ability.from_talent = true;
+            const talentId = names.get(key) || [id, icon, `name:${title.toLowerCase()}`].map((k) => names.get(k)).find(Boolean);
+            const text = talentId && localization ? talentTooltipText(localization, talentId) : null;
+            if (talentId && text) ability.talent_source = { talent_id: talentId, text };
+        }
+        const parents = (hero.abilities || []).filter((ability) => ability.from_talent);
+        for (const ability of hero.abilities || []) {
+            if (ability.from_talent || ability.innate) continue;
+            const id = plain(ability.ability_id);
+            const parent = parents.find((other) => id.startsWith(`${plain(other.ability_id)}_`));
+            if (!parent || base.has(id)) continue;
+            ability.from_talent = true;
+            if (parent.talent_source) ability.talent_source = parent.talent_source;
+        }
+    }
+    return data;
+}
+
+function readHeroesAbilities(version) {
+    const own = path.join(sourceDir(version), 'heroesAbilities.json');
+    const file = fs.existsSync(own) ? own : path.join(__dirname, '../data/heroesAbilities.json');
+    return readGrantsFile(file);
+}
+
+function readSourceInnates(snapshot) {
+    const result = new Map();
+    const abilities = (snapshot && snapshot.abilities) || {};
+    for (const [npc, kv] of Object.entries((snapshot && snapshot.heroes) || {})) {
+        if (!kv || typeof kv !== 'object') continue;
+        const internal = npc.replace(/^npc_dota_hero_/, '');
+        const friendly = replacementsHeroes[internal] || internal;
+        const innates = new Set();
+        for (const [key, id] of Object.entries(kv)) {
+            if (!/^Ability\d+$/.test(key) || typeof id !== 'string' || !id) continue;
+            const ability = abilities[id];
+            if (ability && String(ability.Innate) === '1') innates.add(id.replace(/_custom$/, ''));
+        }
+        if (innates.size) result.set(friendly, innates);
+    }
+    return result;
+}
+
+function markInnateAbilities(data, version, snapshot) {
+    const heroes = readHeroesAbilities(version);
+    const fromSource = readSourceInnates(snapshot);
+    const plain = (name) => String(name || '').replace(/_custom$/, '');
+    for (const hero of data.heroes || []) {
+        const abilities = hero.abilities || [];
+        if (!abilities.length) continue;
+        const own = fromSource.get(hero.hero_id);
+        const fallback = heroes[hero.hero_id] && heroes[hero.hero_id].innate;
+        const isInnate = (ability) => (own ? own.has(plain(ability.ability_id)) : Boolean(fallback) && plain(ability.ability_id) === plain(fallback));
+        for (const ability of abilities) {
+            if (!isInnate(ability)) {
+                if (own) delete ability.innate;
+                continue;
+            }
+            ability.innate = true;
+            if (!ability.image || /standard_ability/.test(ability.image)) ability.image = 'abilities/innate_icon.png';
+        }
+        const rank = (a) => (a.innate ? 0 : a.from_talent ? 2 : 1);
+        hero.abilities = abilities.map((a, i) => [a, i]).sort((x, y) => rank(x[0]) - rank(y[0]) || x[1] - y[1]).map(([a]) => a);
+    }
+    return data;
+}
+
 async function publishPatch(version, name) {
     const changelog = readPatch(version);
     if (!changelog) return null;
 
     const data = stripRawValues(JSON.parse(JSON.stringify(changelog)));
+    let snapshot = null;
     try {
-        attachTalentTexts(data, getSnapshot(version).localization);
+        snapshot = getSnapshot(version);
+        attachTalentTexts(data, snapshot.localization);
     } finally {
         clearSnapshotCache();
     }
+    markTalentAbilities(data, version, snapshot);
+    markInnateAbilities(data, version, snapshot);
     stripCs(data); // на всякий случай: в публичной копии чешского быть не должно
     hoistNoteIcons(data); // icon из старых данных поднимаем на уровень заметки
     if (name) {

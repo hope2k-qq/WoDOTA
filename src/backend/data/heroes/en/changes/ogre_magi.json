@@ -2,6 +2,157 @@
   "hero": "ogre_magi",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "ogre_magi_fireblast_custom",
+          "name": "Fireblast",
+          "image": "ogre_magi_fireblast.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana cost increased from 70/85/100/115 to 85/95/105/115"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown increased from 11/10/9/8s to 14/12/10/8s"
+            },
+            {
+              "parameter": "fireblast_damage",
+              "note": "Damage increased from 70/130/190/250 to 100/150/200/250"
+            }
+          ]
+        },
+        {
+          "ability_id": "ogre_magi_ignite_custom",
+          "name": "Ignite",
+          "image": "ogre_magi_ignite.webp",
+          "ability_notes": [
+            {
+              "parameter": "duration",
+              "note": "Duration rescaled from 5/6/7/8s to 7s"
+            },
+            {
+              "parameter": "burn_damage",
+              "note": "Burn damage rescaled from 20/30/40/50 to 10/25/40/55"
+            }
+          ]
+        },
+        {
+          "ability_id": "ogre_magi_unrefined_fireblast_custom",
+          "name": "Unrefined Fireblast",
+          "image": "spellicons_ogre_magi_unrefined_fireblast.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown decreased from 16s to 14s"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_ogre_magi_21",
+            "text": "New Active Ability: Unrefined Fireblast\n\nBlasts an enemy with a wave of fire, stunning the target and dealing magical damage. Casting this ability consumes a percentage of the caster's current mana.\n\nDamage: 250 + 40% of Intelligence\nMana Cost: 35%\nCast Range: 525\nCooldown: 14 sec."
+          }
+        },
+        {
+          "ability_id": "ogre_magi_smash_custom",
+          "name": "Fire Shield",
+          "image": "spellicons_ogre_magi_smash.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown decreased from 15s to 12s"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_ogre_magi_2",
+            "text": "New Active Ability: Fire Shield\n\nCreates a shield around an allied unit or building that absorbs part of the damage from the next 3 hero attacks. Fireballs are launched at the attacker, dealing magical damage.\n\nFireball Damage: 70 + 100% of Strength\nShield Duration: 25 sec.\nDamage Absorption: 45%\nMana Cost: 50\nCast Range: 600\nCooldown: 12 sec."
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_ogre_magi_3",
+            "image": "ogre_magi_3.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Cooldown Reduction increased from 13% to 16%"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Great Mind. </font></b>\n\n<b><font color='#ff0000'> Removes Fireblast. </font></b>\n\nCooldown Reduction: 16%\n\nIf you learn 3 Great Minds:\n\nA third Ogre Head floats around the hero! Multicast triggers with a 0.3 second delay, works with non-targeted items, and can repeatedly select the primary target."
+          },
+          {
+            "talent_id": "modifier_ogre_magi_7",
+            "image": "ogre_magi_7.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Ignite damage growth increased from 7 to 9 per second of duration"
+              }
+            ],
+            "talent_text": "Increase Ignite Damage by 9 for every 1 second it remains active on an enemy.\n\n<b><font color='#ff0000'> Maximum bonus is reached after 150 seconds. </font></b>"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_ogre_magi_14",
+            "image": "ogre_magi_14.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Now also reduces Fireblast stun duration by 75%"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Fireblast Stun Duration Reduction: -75% </font></b>\n\nChance to cast Fireblast on Attack: 10%"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_ogre_magi_19",
+            "image": "ogre_magi_19.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "«Bonus Cast Range: 50/100/150. Movement Speed: 10/20/30» replaced with «New Active Ability: Lightning Shield. Creates a shield of lightning around an allied unit, dealing damage to nearby enemies. Damage from multiple shields stacks. Damage per Second: 50/100. Radius: 200. Duration: 40s Mana Cost: 120. Cast Range: 600. Cooldown: 40s»"
+              }
+            ],
+            "talent_text": "New Active Ability: Lightning Shield\n\nCreates a shield of lightning around an allied unit, dealing damage to nearby enemies. Damage from multiple shields stacks.\n\nDamage per Second: 50/100\nRadius: 200\nDuration: 40 sec.\nMana Cost: 120\nCast Range: 600\nCooldown: 40 sec."
+          },
+          {
+            "talent_id": "modifier_ogre_magi_18",
+            "image": "ogre_magi_18.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "«New Active Ability: Lightning Shield. Creates a shield of lightning around an allied unit, dealing damage to nearby enemies. Damage from multiple shields stacks. Damage per Second: 50/100. Radius: 200. Duration: 40s Mana Cost: 120. Cast Range: 600. Cooldown: 40s» replaced with «Bonus Cast Range: 50/100/150. Movement Speed: 10/20/30»"
+              }
+            ],
+            "talent_text": "Bonus Cast Range: 50/100/150\n\nMovement Speed: 10/20/30"
+          },
+          {
+            "talent_id": "modifier_ogre_magi_20",
+            "image": "ogre_magi_20.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Now requires upgrading «Talent 4»",
+                "tooltip": "Previously required upgrading «Talent 5»"
+              }
+            ],
+            "talent_text": "While under the effects of Lightning Shield, part of the mana spent on abilities is converted into Spell Damage: 2% for every 100 Mana\n\nEffect Duration: 4/6 sec."
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01a",
       "patch_number": "2.01a",
       "patch_name": "2.01a",

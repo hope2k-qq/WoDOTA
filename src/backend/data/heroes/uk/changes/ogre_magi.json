@@ -2,6 +2,157 @@
   "hero": "ogre_magi",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "ogre_magi_fireblast_custom",
+          "name": "Fireblast",
+          "image": "ogre_magi_fireblast.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Витрати мани збільшено з 70/85/100/115 до 85/95/105/115"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку збільшено з 11/10/9/8 до 14/12/10/8 секунд"
+            },
+            {
+              "parameter": "fireblast_damage",
+              "note": "Шкоду збільшено з 70/130/190/250 до 100/150/200/250"
+            }
+          ]
+        },
+        {
+          "ability_id": "ogre_magi_ignite_custom",
+          "name": "Ignite",
+          "image": "ogre_magi_ignite.webp",
+          "ability_notes": [
+            {
+              "parameter": "duration",
+              "note": "Тривалість змінено з 5/6/7/8 на 7 секунд"
+            },
+            {
+              "parameter": "burn_damage",
+              "note": "Періодичну шкоду змінено з 20/30/40/50 на 10/25/40/55"
+            }
+          ]
+        },
+        {
+          "ability_id": "ogre_magi_unrefined_fireblast_custom",
+          "name": "Unrefined Fireblast",
+          "image": "spellicons_ogre_magi_unrefined_fireblast.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку зменшено з 16 до 14 секунд"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_ogre_magi_21",
+            "text": "Нова Активна Здібність: Unrefined Fireblast\n\nВражає ворога вогняною хвилею, оглушуючи ціль і завдаючи їй магічної шкоди. На застосування цієї здібності витрачається частина поточного запасу мани.\n\nШкода: 250 + 40% від Інтелекту\nВитрати Мани: 35%\nДальність Застосування: 525\nЧас Перезарядки: 14 сек."
+          }
+        },
+        {
+          "ability_id": "ogre_magi_smash_custom",
+          "name": "Fire Shield",
+          "image": "spellicons_ogre_magi_smash.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку зменшено з 15 до 12 секунд"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_ogre_magi_2",
+            "text": "Нова Активна Здібність: Fire Shield\n\nСтворює навколо союзної істоти або споруди щит, що поглинає частину шкоди від наступних 3 атак героїв. У нападника летять вогняні кулі, які завдають йому магічної шкоди.\n\nШкода від Вогняної Кулі: 70 + 100% від Сили\nТривалість Щита: 25 сек.\nПоглинена Шкода: 45%\nВитрати Мани: 50\nДальність Застосування: 600\nЧас Перезарядки: 12 сек."
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_ogre_magi_3",
+            "image": "ogre_magi_3.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Зменшення перезарядки посилено з 13% до 16%"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Великий Розум. </font></b>\n\n<b><font color='#ff0000'> Прибирає Fireblast. </font></b>\n\nЗменшення Часу Перезарядки: 16%\n\nЯкщо вивчити 3 Великих Розуми, тоді:\n\nНавколо героя літає третя Голова Огра! Multicast застосовується із затримкою 0.3 секунди, працює на предмети без вибору цілі та може багаторазово обирати основну ціль."
+          },
+          {
+            "talent_id": "modifier_ogre_magi_7",
+            "image": "ogre_magi_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Приріст шкоди Ignite збільшено з 7 до 9 за кожну секунду дії"
+              }
+            ],
+            "talent_text": "Збільшення Шкоди Ignite на 9 за кожну 1 секунду дії на ворогові.\n\n<b><font color='#ff0000'> Максимальний бонус досягається за тривалості 150 секунд. </font></b>"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_ogre_magi_14",
+            "image": "ogre_magi_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Тепер також зменшує тривалість оглушення Fireblast на 75%"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Зменшення Тривалості Оглушення Fireblast: -75% </font></b>\n\nШанс застосувати Fireblast під час Атаки: 10%"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_ogre_magi_19",
+            "image": "ogre_magi_19.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "«Додаткова Дальність Заклинань: 50/100/150. Швидкість Пересування: 10/20/30» замінено на «Нова активна здібність: Lightning Shield. Створює навколо союзної істоти щит із блискавок, що завдає шкоди ворогам поруч. Шкода від кількох щитів підсумовується. Шкода за секунду: 50/100. Радіус: 200. Тривалість: 40 с. Витрати мани: 120. Дальність застосування: 600. перезарядка: 40 с»"
+              }
+            ],
+            "talent_text": "Нова активна здібність: Lightning Shield\n\nСтворює навколо союзної істоти щит із блискавок, що завдає шкоди ворогам поруч. Шкода від кількох щитів підсумовується.\n\nШкода за секунду: 50/100\nРадіус: 200\nТривалість: 40 с\nВитрати мани: 120\nДальність застосування: 600\nЧас перезарядки: 40 с"
+          },
+          {
+            "talent_id": "modifier_ogre_magi_18",
+            "image": "ogre_magi_18.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Нова активна здібність: Lightning Shield. Створює навколо союзної істоти щит із блискавок, що завдає шкоди ворогам поруч. Шкода від кількох щитів підсумовується. Шкода за секунду: 50/100. Радіус: 200. Тривалість: 40 с. Витрати мани: 120. Дальність застосування: 600. перезарядка: 40 с» замінено на «Додаткова Дальність Заклинань: 50/100/150. Швидкість Пересування: 10/20/30»"
+              }
+            ],
+            "talent_text": "Додаткова Дальність Заклинань: 50/100/150\n\nШвидкість Пересування: 10/20/30"
+          },
+          {
+            "talent_id": "modifier_ogre_magi_20",
+            "image": "ogre_magi_20.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Тепер потребує прокачування «Талант 4»",
+                "tooltip": "Раніше потребував прокачування «Талант 5»"
+              }
+            ],
+            "talent_text": "Під дією Lightning Shield частина мани, яку герой витрачає на здібності, перетворюється на Шкоду від Заклинань: 2% за кожні 100 Мани\n\nТривалість Ефекту: 4/6 сек."
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01a",
       "patch_number": "2.01a",
       "patch_name": "2.01a",

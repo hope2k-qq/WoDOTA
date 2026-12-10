@@ -194,7 +194,8 @@ Supernatural, Sadist. Боссы (`ScriptFile`
 в папку `pages/patches/<version>/`:
 
 - собираются все `image`-поля, **кроме**: стандартных (`pages/patches/…`), превью героев
-  (`…/heroesPreview/…`), общей innate-иконки (`…/innate_icon…`), базовых/фронтовых иконок
+  (`…/heroesPreview/…`), картинок боссов (`images/bosses/…`, общие для всех патчей),
+  общей innate-иконки (`…/innate_icon…`), базовых/фронтовых иконок
   (пути с ведущим `/`, напр. `/str.png`, `/health_regen.png`) и уже обрезанных (без «/»);
   поля `icon` (public фронта) не трогаются. Реальные картинки способностей (в т.ч. врождённых,
   напр. `abilities/dazzle_innate_weave.webp`) — это контент, они копируются;

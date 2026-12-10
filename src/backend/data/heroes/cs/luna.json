@@ -214,7 +214,12 @@
           "talentInfo": "#modifier_luna_14",
           "level": "1",
           "imagePath": "luna/14",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_luna_3",
+            "modifier_luna_4",
+            "modifier_luna_7"
+          ]
         },
         {
           "id": "empty_20"
@@ -306,7 +311,10 @@
           "talentInfo": "#modifier_luna_3",
           "level": "2",
           "imagePath": "luna/3",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_luna_14"
+          ]
         },
         {
           "id": "modifier_woda_talent_mask1",
@@ -332,7 +340,10 @@
           "talentInfo": "#modifier_luna_4",
           "level": "3",
           "imagePath": "luna/4",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_luna_14"
+          ]
         },
         {
           "id": "modifier_woda_talent_speed2",
@@ -438,7 +449,10 @@
           "talentInfo": "#modifier_luna_7",
           "level": "1",
           "imagePath": "luna/7",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_luna_14"
+          ]
         },
         {
           "id": "empty_20"
@@ -704,18 +718,18 @@
     "modifier_luna_10_0": "New Active Ability: Lunar Field \n\n Creates a Lunar Orbit at the target location. \n\n Duration: 8 sec. \n Cast Range: 800 \n Mana Cost: 50 \n Cooldown: 24/18 sec.",
     "modifier_luna_10_1": "New Active Ability: <b><font color='#eabe10'>Lunar Field</font></b> \n\n Creates a Lunar Orbit at the target location. \n\n Duration: 8 sec. \n Cast Range: 800 \n Mana Cost: 50 \n Cooldown: <b><font color='#eabe10'>24</font></b>/18 sec.",
     "modifier_luna_10_2": "New Active Ability: <b><font color='#eabe10'>Lunar Field</font></b> \n\n Creates a Lunar Orbit at the target location. \n\n Duration: 8 sec. \n Cast Range: 800 \n Mana Cost: 50 \n Cooldown: 24/<b><font color='#eabe10'>18</font></b> sec.",
-    "modifier_luna_11_0": "Strength, Agility: 4/8/12",
-    "modifier_luna_11_1": "Strength, Agility: <b><font color='#eabe10'>4</font></b>/8/12",
-    "modifier_luna_11_2": "Strength, Agility: 4/<b><font color='#eabe10'>8</font></b>/12",
-    "modifier_luna_11_3": "Strength, Agility: 4/8/<b><font color='#eabe10'>12</font></b>",
+    "modifier_luna_11_0": "Strength, Intelligence: 4/8/12",
+    "modifier_luna_11_1": "Strength, Intelligence: <b><font color='#eabe10'>4</font></b>/8/12",
+    "modifier_luna_11_2": "Strength, Intelligence: 4/<b><font color='#eabe10'>8</font></b>/12",
+    "modifier_luna_11_3": "Strength, Intelligence: 4/8/<b><font color='#eabe10'>12</font></b>",
     "modifier_luna_12_0": "Lunar Orbit gains 1 additional Glaive for every 150 Strength.",
     "modifier_luna_12_1": "Lunar Orbit gains <b><font color='#eabe10'>1</font></b> additional Glaive for every <b><font color='#eabe10'>150 Strength</font></b>.",
     "modifier_luna_13_0": "Lunar Orbit applies a stacking effect to enemies, increasing the damage of the next hit by: 1% \n\n Maximum Stacks: 7/14/21 \n Duration: 2 sec.",
     "modifier_luna_13_1": "Lunar Orbit applies a stacking effect to enemies, increasing the damage of the next hit by: <b><font color='#eabe10'>1%</font></b> \n\n Maximum Stacks: <b><font color='#eabe10'>7</font></b>/14/21 \n Duration: 2 sec.",
     "modifier_luna_13_2": "Lunar Orbit applies a stacking effect to enemies, increasing the damage of the next hit by: <b><font color='#eabe10'>1%</font></b> \n\n Maximum Stacks: 7/<b><font color='#eabe10'>14</font></b>/21 \n Duration: 2 sec.",
     "modifier_luna_13_3": "Lunar Orbit applies a stacking effect to enemies, increasing the damage of the next hit by: <b><font color='#eabe10'>1%</font></b> \n\n Maximum Stacks: 7/14/<b><font color='#eabe10'>21</font></b> \n Duration: 2 sec.",
-    "modifier_luna_14_0": "Lunar Orbit becomes a Passive Ability. Disabled by break.",
-    "modifier_luna_14_1": "Lunar Orbit becomes a <b><font color='#eabe10'>Passive Ability</font></b>. Disabled by break.",
+    "modifier_luna_14_0": "<b><font color='#ff0000'> Removes Moon Glaives. </font></b> \n\n Lunar Orbit becomes a Passive Ability. Disabled by break.",
+    "modifier_luna_14_1": "<b><font color='#ff0000'> Removes Moon Glaives. </font></b> \n\n Lunar Orbit becomes a <b><font color='#eabe10'>Passive Ability</font></b>. Disabled by break.",
     "modifier_luna_15_0": "Lucent Beam triggers on random enemies around the target: 1 + 1 for every 150 Intellect \n\n Radius: 500",
     "modifier_luna_15_1": "Lucent Beam triggers on random enemies around the target: <b><font color='#eabe10'>1</font></b> + <b><font color='#eabe10'>1</font></b> for every <b><font color='#eabe10'>150 Intellect</font></b> \n\n Radius: 500",
     "modifier_luna_16_0": "During Lunar Orbit, the hero gains bonuses from Night. \n\n Increased Health Regeneration at Night: 1%/2% of Max Mana",
@@ -849,17 +863,19 @@
     },
     "luna_moon_glaive": {
       "name": "Moon Glaives",
-      "description": "Empowers Luna's glaives, causing her attacks to bounce between enemy units. Deals less damage with each bounce.",
+      "description": "Empowers Luna's glaives, causing her attacks to bounce between enemy units. Damage and Item Potency decrease with each bounce.",
       "lore": "Carefully sharpened, Luna's boomerang-like weapon cuts a wide swath through enemy numbers.",
       "range": "BOUNCE RADIUS:",
       "bounces": "BOUNCES:",
       "damage_reduction_percent": "%DAMAGE REDUCTION PER BOUNCE:",
-      "note0": "Moon Glaives do not proc any attack modifier except Critical Strikes.",
+      "note0": "Additional bounces do not benefit from lifesteal or critical strike.",
       "abilitydraft_note": "Moon Glaives work on all melee heroes.",
+      "effectiveness_reduction_percent": "%ITEM POTENCY REDUCTION PER BOUNCE:",
       "values": {
         "range": "500",
         "bounces": "3 4 5 6",
         "damage_reduction_percent": "62.5 56.25 50 43.75",
+        "effectiveness_reduction_percent": "40",
         "abilitybehavior": "dota_ability_behavior_passive",
         "spellimmunitytype": "spell_immunity_enemies_yes",
         "isbreakable": "1"
@@ -868,12 +884,14 @@
         "descriptions": {
           "range": "BOUNCE RADIUS:",
           "bounces": "BOUNCES:",
-          "damage_reduction_percent": "%DAMAGE REDUCTION PER BOUNCE:"
+          "damage_reduction_percent": "%DAMAGE REDUCTION PER BOUNCE:",
+          "effectiveness_reduction_percent": "%ITEM POTENCY REDUCTION PER BOUNCE:"
         },
         "values": {
           "range": "500",
           "bounces": "3 / 4 / 5 / 6",
-          "damage_reduction_percent": "62.5 / 56.25 / 50 / 43.75"
+          "damage_reduction_percent": "62.5 / 56.25 / 50 / 43.75",
+          "effectiveness_reduction_percent": "40"
         }
       }
     },
@@ -971,7 +989,11 @@
     },
     "luna_lucent_beam": {
       "stun_duration": [
+        2,
         6
+      ],
+      "abilitymanacost": [
+        2
       ],
       "beam_damage": [
         17
@@ -986,6 +1008,12 @@
       ]
     },
     "luna_lunar_orbit": {
+      "abilitycooldown": [
+        8
+      ],
+      "rotating_glaives_duration": [
+        13
+      ],
       "rotating_glaives": [
         12,
         14

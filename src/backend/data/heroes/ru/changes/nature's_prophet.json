@@ -2,6 +2,258 @@
   "hero": "nature's_prophet",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "nature's_prophet_sprout_custom",
+          "name": "Sprout",
+          "image": "nature's_prophet_sprout.webp",
+          "ability_notes": [
+            {
+              "parameter": "sprout_damage",
+              "note": "Урон увеличен с 70/130/190/250 до 70/140/210/280"
+            }
+          ]
+        },
+        {
+          "ability_id": "nature's_prophet_teleportation_custom",
+          "name": "Teleportation",
+          "image": "nature's_prophet_teleportation.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка увеличена с 65/50/35/20 до 80/60/40/20 секунд"
+            },
+            {
+              "parameter": "barrier",
+              "note": "Больше не даёт барьер на 70/130/190/250 здоровья на 15 секунд по прибытии"
+            }
+          ]
+        },
+        {
+          "ability_id": "nature's_prophet_force_of_nature_custom",
+          "name": "Nature's Call",
+          "image": "nature's_prophet_force_of_nature.webp",
+          "ability_notes": [
+            {
+              "parameter": "treant_armor",
+              "note": "Теперь энты получают 1/2/3/4 к броне"
+            },
+            {
+              "parameter": "treant_bonus_hero_damage",
+              "note": "Дополнительный урон энтов по героям изменён с 6/10/14/18 на 5/10/15/20"
+            },
+            {
+              "parameter": "treant_health_tooltip",
+              "note": "Здоровье энтов изменено с 450 на 425/450/475/500"
+            },
+            {
+              "parameter": "treant_dmg_tooltip",
+              "note": "Урон энтов изменён с 16/25/34/43 на 15/25/35/45"
+            }
+          ]
+        },
+        {
+          "ability_id": "nature's_prophet_curse_of_the_forest_custom",
+          "name": "Curse of the Oldgrowth",
+          "image": "spellicons_furion_curse_of_the_forest.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь пассивно накладывается атаками героя и его энтов, а не применяется на всех вражеских героев в радиусе 600"
+            },
+            {
+              "parameter": "damage_per_second",
+              "note": "Сглаз от атак героя наносит 24 урона в секунду и замедляет передвижение на 10%"
+            },
+            {
+              "parameter": "treant_damage_per_second",
+              "note": "Сглаз от атак энтов наносит 12 урона в секунду и замедляет передвижение на 5%"
+            },
+            {
+              "parameter": "damage_per_tree",
+              "note": "Урон и замедление больше не зависят от числа деревьев рядом"
+            },
+            {
+              "parameter": "talent_moved",
+              "note": "Эффекты сглаза от разных существ складываются, повторные атаки того же существа только обновляют длительность"
+            },
+            {
+              "parameter": "duration",
+              "note": "Длительность уменьшена с 7 до 5 секунд"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_nature's_prophet_15",
+            "text": "Новая Пассивная Способность: Curse of the Oldgrowth\n\nАтаки героя и его энтов накладывают сглаз, который замедляет жертв и каждую секунду наносит им урон. Эффект сглаза от нескольких существ складывается, однако повторные атаки от них же только обновляют длительность сглаза.\n\nУрон в Секунду: 24\nУрон в Секунду (Энты): 12\nЗамедление Передвижения: 10%\nЗамедление Передвижения (Энты): 5%\nДлительность: 5 сек."
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_nature's_prophet_1",
+            "image": "nature's_prophet_1.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 3» из ветки Интеллекта"
+              }
+            ],
+            "talent_text": "Энты Nature's Call при создании получают Барьер поглощающий Любой Урон: 10%/20% от Максимального Здоровья Энта"
+          },
+          {
+            "talent_id": "modifier_nature's_prophet_3",
+            "image": "nature's_prophet_3.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 3» из ветки Интеллекта"
+              }
+            ],
+            "talent_text": "Энты Nature's Call наносят Магический Урон вокруг себя в Секунду: 1%/1.5%/2% от Максимального Здоровья Энта\n\nРадиус: 300\nЭффекты складываются."
+          },
+          {
+            "talent_id": "modifier_nature's_prophet_2",
+            "image": "nature's_prophet_2.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 3» из ветки Интеллекта"
+              }
+            ],
+            "talent_text": "Увеличение Здоровья Энтов Nature's Call: 11%/22%/33% от Максимального Здоровья Героя"
+          },
+          {
+            "talent_id": "modifier_nature's_prophet_4",
+            "image": "nature's_prophet_4.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 3» из ветки Интеллекта"
+              }
+            ],
+            "talent_text": "Энты Nature's Call взрываются при Смерти нанося Магический Урон: 30%/50% от Максимального Здоровья Энта\n\nРадиус: 300"
+          },
+          {
+            "talent_id": "modifier_nature's_prophet_6",
+            "image": "nature's_prophet_6.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 3» из ветки Интеллекта"
+              }
+            ],
+            "talent_text": "Здоровье Героя не может упасть ниже 1, пока вокруг него есть хотя бы один Энт Nature's Call в радиусе 600 единиц."
+          },
+          {
+            "talent_id": "modifier_nature's_prophet_5",
+            "image": "nature's_prophet_5.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 3» из ветки Интеллекта"
+              }
+            ],
+            "talent_text": "Увеличение Скорости Передвижения Энтов Nature's Call: 70/140"
+          },
+          {
+            "talent_id": "modifier_nature's_prophet_7",
+            "image": "nature's_prophet_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 3» из ветки Интеллекта"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Уменьшение Времени Жизни Энтов Nature's Call до 7 сек. </font></b>\n\nУменьшение Времени Перезарядки Nature's Call до 7 сек."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_nature's_prophet_8",
+            "image": "nature's_prophet_8.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Вместо увеличения прочности барьера на 60%/100% Teleportation теперь даёт барьер от любого урона прочностью 80%/120% от скорости атаки"
+              },
+              {
+                "note": "Барьер действует 6 секунд"
+              }
+            ],
+            "talent_text": "Применение Teleportation дарует барьер поглощающий Любой Урон: 80%/120% от Скорости Атаки\n\nДлительность барьера: 6 сек."
+          },
+          {
+            "talent_id": "modifier_nature's_prophet_11",
+            "image": "nature's_prophet_11.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Бонус теперь увеличивает базовый урон за каждое дерево вместо урона от атак"
+              }
+            ],
+            "talent_text": "Увеличение Радиуса Поиска Деревьев Spirit of the Forest: 100\n\nУвеличение Базового Урона за Дерево Spirit of the Forest: 1%"
+          },
+          {
+            "talent_id": "modifier_nature's_prophet_14",
+            "image": "nature's_prophet_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 3» из ветки Интеллекта"
+              },
+              {
+                "note": "Wrath of Nature теперь совершает 1 атаку вместо 2"
+              }
+            ],
+            "talent_text": "Увеличение Радиуса Поиска Целей Wrath of Nature: 900\n\nWrath of Nature совершает 1 Атаку по задетым целям.\n\nПрименение Wrath of Nature дарует Беспрепятственный Обзор радиусом 2700 на 6 секунд."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_nature's_prophet_16",
+            "image": "nature's_prophet_16.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Теперь требует прокачки «Талант 2»"
+              },
+              {
+                "note": "«Здоровье: 100/200/300. Увеличение Восстановления Здоровья и Маны у союзников внутри Sprout: 15/30/45» заменено на «Убирает Nature's Call и Wrath of Nature. Увеличение Урона в Секунду Curse of the Oldgrowth: 10%/20%/30% от Интеллекта. Увеличение Замедления Передвижения Curse of the Oldgrowth: 5%/10%/15%»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Убирает Nature's Call и Wrath of Nature. </font></b>\n\nУвеличение Урона в Секунду Curse of the Oldgrowth: 10%/20%/30% от Интеллекта\n\nУвеличение Замедления Передвижения Curse of the Oldgrowth: 5%/10%/15%"
+          },
+          {
+            "talent_id": "modifier_nature's_prophet_18",
+            "image": "nature's_prophet_18.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Теперь также даёт 100/200/300 к здоровью"
+              }
+            ],
+            "talent_text": "Применение Sprout дарует иммунитет к отрицательным эффектам: 1/2/3 сек.\n\nЗдоровье: 100/200/300"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01",
       "patch_number": "2.01",
       "patch_name": "2.01",

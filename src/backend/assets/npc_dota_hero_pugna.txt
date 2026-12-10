@@ -50,9 +50,9 @@
 		}
 
 		"Ability10"		"special_bonus_unique_pugna_4"
-		"Ability11"		"special_bonus_unique_pugna_6"
+		"Ability11"		"special_bonus_hp_200"
 		"Ability12"		"special_bonus_unique_pugna_decrepify_ally_movespeed"
-		"Ability13"		"special_bonus_hp_250"
+		"Ability13"		"special_bonus_unique_pugna_6"
 		"Ability14"		"special_bonus_unique_pugna_1"
 		"Ability15"		"special_bonus_unique_pugna_5"
 		"Ability16"		"special_bonus_unique_pugna_2"
@@ -84,19 +84,30 @@
 		"AttackRate"		"1.700000"
 		"AttackAnimationPoint"		"0.500000"
 		"AttackAcquisitionRange"		"800"
-		"AttackRange"		"630"
+		"AttackRange"		"600"
 		"ProjectileModel"		"particles/units/heroes/hero_pugna/pugna_base_attack.vpcf"
 		"ProjectileSpeed"		"900"
 		"AttributePrimary"		"DOTA_ATTRIBUTE_INTELLECT"
 		"AttributeBaseStrength"		"19"
 		"AttributeStrengthGain"		"2.00000"
-		"AttributeBaseAgility"		"21"
-		"AttributeAgilityGain"		"1.300000"
-		"AttributeBaseIntelligence"		"27"
-		"AttributeIntelligenceGain"		"5.20000"
+		"AttributeBaseAgility"		"16"
+		"AttributeAgilityGain"		"1.500000"
+		"AttributeBaseIntelligence"		"29"
+		"AttributeIntelligenceGain"		"4.50000"
 		"StatusManaRegen"	"0.75"
 		"MovementSpeed"		"325"
 		"BoundsHullName"		"DOTA_HULL_SIZE_HERO"
+		"Persona" 
+		{
+				"1"
+				{
+					"name"					"npc_dota_hero_pugna_carnival"
+					"token"					"#npc_dota_hero_pugna_carnival"
+					"token_english"			"#npc_dota_hero_pugna_carnival_en"
+					"cosmetic_group_name"	"#npc_dota_hero_pugna_carnival_cosmetic_group_name"
+					"Model"					"models/items/pugna/pugna_carnival/pugna_carnival_base.vmdl"	// For tools only
+				} 
+		}
 		"ItemSlots"
 		{
 			"0"
@@ -206,6 +217,158 @@
 				"SlotIndex"		"11"
 				"SlotName"		"hero_effigy"
 				"SlotText"		"#LoadoutSlot_HeroEffigy"
+			}
+			"11"
+			{
+				"SlotIndex"		"11"	 // matches base weapon slot
+				"SlotName"		"weapon_persona_1"
+				"SlotText"		"#LoadoutSlot_Weapon"
+				"CanEquipFromSlotType"
+				{
+					"0" 
+					{
+						"SlotTypeName"	"weapon"
+						"ItemDefExclusions"	"0000"
+					}
+				}
+				"DisplayInLoadout"		"1"
+			}
+			"12"
+			{
+				"SlotIndex"		"12"	 // matches base back (cape) slot
+				"SlotName"		"back_persona_1"
+				"SlotText"		"#LoadoutSlot_Back"
+				"CanEquipFromSlotType"
+				{
+					"1" 
+					{
+						"SlotTypeName"	"back"
+						"ItemDefInclusions"	"0000"
+					}
+				}
+				"DisplayInLoadout"		"0"
+			}
+			"13"
+			{
+				"SlotIndex"		"13"	 // matches base head slot
+				"SlotName"		"head_persona_1"
+				"SlotText"		"#LoadoutSlot_Head_Accessory"
+				"CanEquipFromSlotType"
+				{
+					"2" 
+					{
+						"SlotTypeName"	"head"
+						"ItemDefExclusions"	"0000"
+					}
+				}
+				"DisplayInLoadout"		"1"
+			}
+			"14"
+			{
+				"SlotIndex"		"14"
+				"SlotName"		"belt_persona_1"
+				"SlotText"		"#LoadoutSlot_Belt"
+				"TextureWidth"		"256"
+				"TextureHeight"		"256"
+				"MaxPolygonsLOD0"		"2500"
+				"MaxPolygonsLOD1"		"1000"
+				"CanEquipFromSlotType"
+				{
+					"3" 
+					{
+						"SlotTypeName"	"belt"
+						"ItemDefInclusions"	"0000"
+					}
+				}
+				"DisplayInLoadout"		"0"
+			}
+			"15"
+			{
+				"SlotIndex"		"15"
+				"SlotName"		"arms_persona_1"
+				"SlotText"		"#LoadoutSlot_Arms"
+				"TextureWidth"		"256"
+				"TextureHeight"		"256"
+				"MaxPolygonsLOD0"		"1500"
+				"MaxPolygonsLOD1"		"600"
+				"CanEquipFromSlotType"
+				{
+					"3" 
+					{
+						"SlotTypeName"	"arms"
+						"ItemDefInclusions"	"0000"
+					}
+				}
+				"DisplayInLoadout"		"0"
+			}
+			"16"
+			{
+				"SlotIndex"		"16"
+				"SlotName"		"shoulder_persona_1"
+				"SlotText"		"#LoadoutSlot_Shoulder"
+				"TextureWidth"		"512"
+				"TextureHeight"		"512"
+				"MaxPolygonsLOD0"		"4000"
+				"MaxPolygonsLOD1"		"1600"
+				"CanEquipFromSlotType"
+				{
+					"5" 
+					{
+						"SlotTypeName"	"shoulder"
+						"ItemDefInclusions"	"0000"
+					}
+				}
+				"DisplayInLoadout"		"0"
+			}
+			"17"
+			{
+				"SlotIndex"		"17"	 // matches base netherward sot
+				"SlotName"		"ability3_persona_1"
+				"SlotText"		"#LoadoutSlot_Pugna_NetherWard"
+				"CanEquipFromSlotType"
+				{
+					"6" 
+					{
+						"SlotTypeName"	"ability3"
+						"ItemDefExclusions"	"0000"
+					}
+				}
+				"DisplayInLoadout"		"1"
+			}
+			"18"
+			{
+				"SlotIndex"		"18"
+				"SlotName"		"misc_persona_1"
+				"SlotText"		"#LoadoutSlot_Misc_Persona_1"
+				"DisplayInLoadout"		"0"
+			}
+			"19"
+			{
+				"SlotIndex"		"19"
+				"SlotName"		"taunt_persona_1"
+				"SlotText"		"#LoadoutSlot_Taunt"
+				"CanEquipFromSlotType"
+				{
+					"7" 
+					{
+						"SlotTypeName"	"taunt"
+						"ItemDefExclusions"	"0000"
+					}
+				}
+				"DisplayInLoadout"		"1"
+			}
+			"20"
+			{
+				"SlotIndex"		"20"
+				"SlotName"		"hero_effigy_persona_1"
+				"SlotText"		"#LoadoutSlot_HeroEffigy"
+			}
+			// NOTE: PERSONAL SELECTOR MUST BE LAST!
+			"21"
+			{
+				"SlotIndex"		"21"
+				"SlotName"		"persona_selector"
+				"SlotText"		"#LoadoutSlot_Persona_Selector"
 			}
 		}
 		"particle_folder"		"particles/units/heroes/hero_pugna"
@@ -328,7 +491,7 @@
 
 				// Cost
 				//-------------------------------------------------------------------------------------------------------------
-				"AbilityManaCost"				"80"
+				"AbilityManaCost"				"50 60 70 80"
 
 				// Special
 				//-------------------------------------------------------------------------------------------------------------
@@ -342,7 +505,7 @@
 					}
 					"bonus_spell_damage_pct"	
 					{
-						"value"		"-20 -30 -40 -50"
+						"value"		"-16 -24 -32 -40"
 						"DamageTypeTooltip"			"DAMAGE_TYPE_MAGICAL"
 					}
 					"bonus_movement_speed"		"-45 -50 -55 -60"
@@ -379,7 +542,7 @@
 
 				// Cost
 				//-------------------------------------------------------------------------------------------------------------
-				"AbilityManaCost"				"80"		
+				"AbilityManaCost"				"75 100 125 150"		
 
 				// Special
 				//-------------------------------------------------------------------------------------------------------------
@@ -411,8 +574,8 @@
 
 					"attacks_to_destroy"
 					{
-						"value"				"4 4 4 4"
-						"special_bonus_unique_pugna_6"		"+2"
+						"value"				"3 4 5 6"
+						
 					}
 					"spell_damage_reduction"
 					{
@@ -451,23 +614,21 @@
 				"AbilityUnitDamageType"			"DAMAGE_TYPE_MAGICAL"	
 				"FightRecapLevel"				"1"
 				"HasShardUpgrade"			"1"
-				"HasScepterUpgrade"			"1"
 
 				// Casting
 				//-------------------------------------------------------------------------------------------------------------
 				"AbilityCastRange"				"700"
 				"AbilityCastPoint"				"0.2 0.2 0.2"
-				"AbilityChannelTime"			"10.0"
 				"AbilityCastAnimation"			"ACT_DOTA_CAST_ABILITY_4"
-				"AbilityChannelAnimation"		"ACT_DOTA_CHANNEL_ABILITY_4"
 		
 				// Time		
 				//-------------------------------------------------------------------------------------------------------------
+				"AbilityDuration"				"10.0"
 		
 
 				// Cost
 				//-------------------------------------------------------------------------------------------------------------
-				"AbilityManaCost"				"115 160 205"
+				"AbilityManaCost"				"100 150 200"
 		
 				// Stats
 				//-------------------------------------------------------------------------------------------------------------
@@ -477,21 +638,17 @@
 				//-------------------------------------------------------------------------------------------------------------
 				"AbilityValues"
 				{
-					"health_drain"
+					"life_drain"
 					{
 						"value"					"150 250 350"
 						"CalculateSpellDamageTooltip"	"1"
 						"DamageTypeTooltip"		"DAMAGE_TYPE_MAGICAL"
+						"special_bonus_unique_pugna_1"	"+50"
 					}
 
 					"health_drain_death_boost"
 					{
 						"value"					"0"
-					}
-
-					"ally_healing"
-					{
-						"value"					"150 250 350"
 					}
 					"health_to_mana_rate"		"0"
 					"tick_rate"					"0.25 0.25 0.25"
@@ -500,46 +657,28 @@
 					{
 						"special_bonus_shard"			"75"
 					}
-					"bonus_heal_pct"
+					"spell_amp_drain_rate"		"0"
+					"spell_amp_drain_max"		"0"
+					"spell_amp_drain_rate_ward"	"0"
+					"spell_amp_drain_duration"	"0"
+					"max_spell_amp_drain_pct"	"0"
+					"AbilityCooldown"			
 					{
-						"special_bonus_unique_pugna_1"			"+15"
-					}
-					"spell_amp_drain_rate"
-					{
-						"special_bonus_scepter"		"+8"
-					}
-					"spell_amp_drain_max"
-					{
-						"special_bonus_scepter"		"+75"
-					}
-					"spell_amp_drain_rate_ward"
-					{
-						"special_bonus_scepter"		"+4"
-					}
-					"spell_amp_drain_duration"
-					{
-						"special_bonus_scepter"		"+8"
-					}			
-					"max_spell_amp_drain_pct"
-					{
-						"special_bonus_scepter"		"+100"
-					}	
-					"AbilityCooldown"				
-					{
-						"value"						"7"
-						"special_bonus_scepter"		"-50%"
+						"value"								"7"
+						"special_bonus_unique_pugna_6"		"-3"
 					}
 				}
 			}
 
 			//=================================================================================================================
-			// Ability: Cast While Channeling
+			// Ability: Oblivion Savant
 			//=================================================================================================================
 			"pugna_oblivion_savant"
 			{
-				"AbilityBehavior"		"DOTA_ABILITY_BEHAVIOR_PASSIVE"
+				"AbilityBehavior"		"DOTA_ABILITY_BEHAVIOR_PASSIVE | DOTA_ABILITY_BEHAVIOR_SKIP_FOR_KEYBINDS | DOTA_ABILITY_BEHAVIOR_FORCE_NO_INNATE_UI | DOTA_ABILITY_BEHAVIOR_HIDDEN"
 				"Innate"				"1"
 				"MaxLevel"				"1"
+				"HasScepterUpgrade"		"1"
 
 				"AbilityValues"
 				{
@@ -547,6 +686,21 @@
 					"spell_amp_tooltip"
 					{
 						"dynamic_value"						"true"
+					}
+
+					"AbilityCharges"
+					{
+						"special_bonus_scepter"				"2"
+					}
+
+					"AbilityChargeRestoreTime"
+					{
+						"special_bonus_scepter"		"20"
+					}
+
+					"recast_min_cooldown"
+					{
+						"special_bonus_scepter"			"0.25"
 					}
 				}
 			}

@@ -2,6 +2,153 @@
   "hero": "techies",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "techies_mutually_assured_destruction_custom",
+          "name": "M.A.D",
+          "image": "techies_mutually_assured_destruction.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь способность можно отключить истощением"
+            }
+          ],
+          "innate": true
+        },
+        {
+          "ability_id": "techies_sticky_bomb_custom",
+          "name": "Sticky Bomb",
+          "image": "techies_sticky_bomb.webp",
+          "ability_notes": [
+            {
+              "parameter": "countdown",
+              "note": "Задержка до взрыва уменьшена с 2 до 1,5 секунды"
+            }
+          ]
+        },
+        {
+          "ability_id": "techies_land_mines_custom",
+          "name": "Proximity Mines",
+          "image": "techies_land_mines.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Теперь имеет перезарядку 0,25 секунды"
+            },
+            {
+              "parameter": "tooltip_health_pips",
+              "note": "Теперь мина имеет 1 сегмент здоровья"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Расход маны увеличен с 110/140/170 до 125/175/225"
+            },
+            {
+              "parameter": "AbilityChargeRestoreTime",
+              "note": "Время восстановления заряда уменьшено с 15 до 14/13/12 секунд"
+            },
+            {
+              "parameter": "mres_reduction",
+              "note": "Снижение сопротивления магии уменьшено с 7,5%/10%/12,5% до 6%/8%/10%"
+            }
+          ]
+        },
+        {
+          "ability_id": "techies_minefield_sign_custom",
+          "name": "Minefield",
+          "image": "techies_minefield_sign.webp",
+          "ability_notes": [
+            {
+              "parameter": "talent_moved",
+              "note": "Теперь сразу создаёт в указанном месте минное поле радиусом 1000 на 10 секунд вместо таблички"
+            },
+            {
+              "parameter": "AbilityCastRange",
+              "note": "Дальность применения увеличена с 10 до 600"
+            },
+            {
+              "parameter": "scepter_move_damage",
+              "note": "Магический урон уменьшен с 400 до 250"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_techies_21",
+            "text": "Новая Активная Способность: Minefield\n\nГерой создаёт минное поле, которое делает мины от Proximity Mines внутри неуязвимыми и увеличивает их урон на 15%. Наносит магический урон движущимся вражеским героям.\n\nУрон: 250\nРадиус Поля: 1000\nДлительность Поля: 10 сек.\nДальность Применения: 600\nВремя Перезарядки: 30 сек."
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_techies_5",
+            "image": "techies_5.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Увеличение Урона от Заклинаний на 1% за каждые 5%/3% Недостающего Здоровья» заменено на «Burn Out увеличивает Урон от Заклинаний: 10%/20%»"
+              }
+            ],
+            "talent_text": "Burn Out увеличивает Урон от Заклинаний: 10%/20%"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_techies_17",
+            "image": "techies_17.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 1» из ветки Интеллекта"
+              },
+              {
+                "note": "«Уменьшение Времени до Активации Proximity Mines: 0,4/0,8 сек» заменено на «Уменьшение Количества Зарядов Proximity Mines: 2. Proximity Mines совершает Атаку по всем задетым целям. Увеличение Урона Proximity Mines: 300%/600% от Ловкости»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Уменьшение Количества Зарядов Proximity Mines: 2 </font></b>\n\nProximity Mines совершает Атаку по всем задетым целям.\n\nУвеличение Урона Proximity Mines: 300%/600% от Ловкости"
+          },
+          {
+            "talent_id": "modifier_techies_19",
+            "image": "techies_19.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Теперь требует прокачки «Талант 5»"
+              },
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить, если уже изучен «Талант 1» из ветки Интеллекта"
+              },
+              {
+                "note": "«Увеличение Урона Proximity Mines: 90%/180%/270% от Ловкости» заменено на «Уменьшение Времени до Активации Proximity Mines: 0,2/0,4/0,6 сек. Увеличение Дальности Применения Proximity Mines: 150/300/450»"
+              }
+            ],
+            "talent_text": "Уменьшение Времени до Активации Proximity Mines: 0.2/0.4/0.6 сек.\n\nУвеличение Дальности Применения Proximity Mines: 150/300/450"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_techies_14",
+            "image": "techies_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Увеличение урона M.A.D. от максимума маны усилено с 10% до 15%"
+              }
+            ],
+            "talent_text": "M.A.D. можно управлять. Бочка-бесячка получает 550 скорости передвижения.\n\nУвеличение Урона от Максимальной Маны M.A.D.: 15%"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01",
       "patch_number": "2.01",
       "patch_name": "2.01",

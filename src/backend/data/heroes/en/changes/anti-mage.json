@@ -2,6 +2,159 @@
   "hero": "anti-mage",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "anti-mage_mana_overload_custom",
+          "name": "Blink Fragment",
+          "image": "spellicons_antimage_mana_overload.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityChargeRestoreTime",
+              "note": "Charge restore time increased from 25s to 26s"
+            },
+            {
+              "parameter": "illusion_effectiveness",
+              "note": "The illusion has 25% item potency"
+            },
+            {
+              "parameter": "duration",
+              "note": "Illusion duration decreased from 9s to 8s"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_anti-mage_12",
+            "text": "New Active Ability: Blink Fragment\n\nMoves an illusion to the selected enemy or to the selected point, which briefly attacks enemies. This illusion casts a Counterspell at the same time as the main character.\n\nIllusion Damage: 25%\nIllusion Damage Taken: 250%\nDuration: 8 seconds\nCooldown: 26 seconds"
+          }
+        }
+      ],
+      "talents": {
+        "agility": [
+          {
+            "talent_id": "modifier_anti-mage_8",
+            "image": "anti-mage_8.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "Duration changed from 3/6/9s to 4/6/8s"
+              }
+            ],
+            "talent_text": "Using Counterspell creates an Illusion.\n\nIllusion Damage: 25%\nIllusion Damage Taken: 250%\nDuration: 4/6/8 seconds"
+          },
+          {
+            "talent_id": "modifier_anti-mage_11",
+            "image": "anti-mage_11.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "«If the Counterspell reflected the spell, then it creates an Illusion near the opponent. Illusion Damage: 25%. Illusion Damage Taken: 250%. Duration: 3/6/9 seconds» replaced with «Increased Item Potency on the Hero's Illusions: 5%/10%/15%»"
+              }
+            ],
+            "talent_text": "Increased Item Potency on the Hero's Illusions: 5%/10%/15%"
+          },
+          {
+            "talent_id": "modifier_anti-mage_10",
+            "image": "anti-mage_10.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "Enemy spell damage reduction decreased from 10%/20% to 8%/16%"
+              }
+            ],
+            "talent_text": "Counterspell passively reduces Spell Damage from opponents: 8%/16%\nRadius: 300"
+          },
+          {
+            "talent_id": "modifier_anti-mage_14",
+            "image": "anti-mage_14.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Outgoing damage of all illusions increase decreased from 15% to 12%"
+              }
+            ],
+            "talent_text": "Increasing Outgoing Damage of all Illusions: 12%"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_anti-mage_18",
+            "image": "anti-mage_18.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "Attack speed increased from 10/20/30 to 15/30/45"
+              },
+              {
+                "note": "No longer reduces incoming attack damage by 5%/10%/15% at full mana"
+              }
+            ],
+            "talent_text": "Attack Speed: 15/30/45"
+          },
+          {
+            "talent_id": "modifier_anti-mage_16",
+            "image": "anti-mage_16.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "Damage increased from 2% to 3% of current mana"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Removes Mana Break. </font></b>\n\nDamage: 3% of Current Mana\n\nEach attack increases Current and Maximum Mana: 30/45/60\n\nDuration: 10/15/20 sec."
+          },
+          {
+            "talent_id": "modifier_anti-mage_17",
+            "image": "anti-mage_17.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Now, while current mana is above 90%, incoming attack damage is reduced by 5%/10%"
+              },
+              {
+                "note": "Mana cost and mana loss reduction decreased from 18%/36% to 15%/30%"
+              },
+              {
+                "note": "No longer grants 125/250 health and mana"
+              }
+            ],
+            "talent_text": "Mana Cost and Mana Loss Reduction: 15%/30%\n\nIf Current Mana is above 90%:\nIncoming Attack Damage Reduction: 5%/10%"
+          },
+          {
+            "talent_id": "modifier_anti-mage_20",
+            "image": "anti-mage_20.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "Now also reduces Blink cooldown by 1s"
+              },
+              {
+                "note": "Basic Dispel and Magic Immunity duration after Blink increased from 0.3s to 0.5s"
+              }
+            ],
+            "talent_text": "Using Blink grants Basic Dispel and Magic Immunity: 0.5 sec.\n\nBlink Cooldown Reduction: 1 sec."
+          },
+          {
+            "talent_id": "modifier_anti-mage_21",
+            "image": "anti-mage_21.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Damage increased from 10% to 12% of current mana"
+              },
+              {
+                "note": "Mana steal increased from 10% to 12% of current mana"
+              }
+            ],
+            "talent_text": "At the point of application of Blink, an explosion occurs that steals the mana of enemies and deals magic damage depending on your Mana.\n\nDamage: 12% of Current Mana\nMana Steal: 12% of Current Mana\nRadius: 500"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.00",
       "patch_number": "2.00",
       "patch_name": "2.00",

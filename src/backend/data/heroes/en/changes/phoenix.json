@@ -2,6 +2,175 @@
   "hero": "phoenix",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "phoenix_sun_ray_custom",
+          "name": "Sun Ray",
+          "image": "phoenix_sun_ray.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Mana cost rescaled from 100/110/120/130 to 90/105/120/135"
+            },
+            {
+              "parameter": "base_damage",
+              "note": "Base damage per second increased from 15/20/25/30 to 20/25/30/35"
+            }
+          ]
+        },
+        {
+          "ability_id": "phoenix_supernova_custom",
+          "name": "Supernova",
+          "image": "phoenix_supernova.webp",
+          "ability_notes": [
+            {
+              "parameter": "stun_duration",
+              "note": "Stun duration increased from 1.6/2/2.4s to 1.8/2.1/2.4s"
+            }
+          ]
+        },
+        {
+          "ability_id": "phoenix_super_supernova_custom",
+          "name": "Super Supernova",
+          "image": "spellicons_phoenix_super_supernova_custom.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown increased from 90s to 100s"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_phoenix_14",
+            "text": "<b><font color='#ff0000'>Removes Supernova.</font></b>\n\nNew Active Ability: Super Supernova\n\nThe hero receives a Strong Dispel, 1 second of Invulnerability, and restores 25% of Max Health and Mana. Stuns all nearby enemies. Triggers automatically upon receiving lethal damage. Disabled by exhaustion.\n\nRadius: 1200\nStun Duration: 2.4 sec.\nCooldown: 100 sec."
+          }
+        },
+        {
+          "ability_id": "phoenix_live_spirits",
+          "name": "Live Spirits",
+          "image": "pages/patches/standard_ability.webp",
+          "ability_notes": [
+            {
+              "parameter": "heal",
+              "note": "Heal decreased from 60 to 40"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_phoenix_19",
+            "text": "New Passive Ability: Live Spirits\n\n1/2 nature-infused birds fly around the hero, healing a random nearby ally. They target the farthest ally within range. Healing range is equal to your attack range.\n\nHealing: 40\nCooldown: 3 sec."
+          }
+        },
+        {
+          "ability_id": "phoenix_icicle_shard",
+          "name": "Icicle Shard",
+          "image": "spellicons_phoenix_icicle_shard.webp",
+          "ability_notes": [
+            {
+              "parameter": "base_damage",
+              "note": "Now deals 60 base damage"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_phoenix_15",
+            "text": "<b><font color='#ff0000'> This talent does not work if you have already learned Super Supernova.\n\nRemoves all basic abilities. </font></b>\n\nMana: 1000\n\nNew Active Ability: Icicle Shard\n\nSummons icicles from the sky that deal magical damage to all enemies in the area and significantly slow them.\n\nDamage: 60 + 8%/12%/16% of Max Mana\nMovement Slow: 50%\nSlow Duration: 2 sec.\nRadius: 300\nMana Cost: 180\nCooldown: 9 sec."
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_phoenix_5",
+            "image": "phoenix_5.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "Max health required per additional attack decreased from 2500 to 2000"
+              }
+            ],
+            "talent_text": "Increased Attacks to Destroy Supernova: 1/2/3 + 1 for every 2000 Max Health"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_phoenix_8",
+            "image": "phoenix_8.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "Icarus Dive cooldown reduction decreased from 8/13s to 6/12s"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Removes Sun Ray. </font></b>\n\nIcarus Dive does not consume Health.\n\nIcarus Dive Cooldown Reduction: 6/12 sec.\n\nReduces Icarus Dive Cooldown by 5 sec if the hero has more than 300 Agility."
+          },
+          {
+            "talent_id": "modifier_phoenix_13",
+            "image": "phoenix_13.webp",
+            "title": "Talent 6",
+            "talent_notes": [
+              {
+                "note": "Icarus Dive and Fire Spirits damage bonus decreased from 40%/60% to 25%/50% of Agility"
+              }
+            ],
+            "talent_text": "Increases damage of Icarus Dive and Fire Spirits: 25%/50% of Agility"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_phoenix_19",
+            "image": "phoenix_19.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "parameter": "talent",
+                "note": "Moved from row 5 to row 3, swapping places with the Freezing Storm talent"
+              },
+              {
+                "parameter": "talent_requires",
+                "note": "Now requires upgrading «Talent 2»",
+                "tooltip": "Previously required upgrading «Talent 4»"
+              }
+            ],
+            "talent_text": "New Passive Ability: Live Spirits\n\n1/2 nature-infused birds fly around the hero, healing a random nearby ally. They target the farthest ally within range. Healing range is equal to your attack range.\n\nHealing: 40\nCooldown: 3 sec."
+          },
+          {
+            "talent_id": "modifier_phoenix_17",
+            "image": "phoenix_17.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "parameter": "talent",
+                "note": "Moved from row 3 to row 5, swapping places with the Live Spirits talent"
+              },
+              {
+                "parameter": "talent_requires",
+                "note": "Now requires upgrading «Talent 4»",
+                "tooltip": "Previously required upgrading «Talent 2»"
+              }
+            ],
+            "talent_text": "New Active Ability: Freezing Storm\n\nFreezing burst grants the hero Status Immunity and increases movement speed. Pushes away nearby enemies.\n\nDuration: 2/3 sec.\nMovement Speed: 20%/30%\nPush Radius: 500\nPush Distance: 250\nMana Cost: 50\nCooldown: 30 sec."
+          },
+          {
+            "talent_id": "modifier_phoenix_21",
+            "image": "phoenix_21.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Total damage increase against stunned targets increased from 60% to 75%"
+              }
+            ],
+            "talent_text": "Increased Total Damage to Targets with Stun Effect: 75%"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.00",
       "patch_number": "2.00",
       "patch_name": "2.00",

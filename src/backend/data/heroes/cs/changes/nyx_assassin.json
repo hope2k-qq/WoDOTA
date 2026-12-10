@@ -2,6 +2,176 @@
   "hero": "nyx_assassin",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "nyx_assassin_scarab_metabolism_custom",
+          "name": "Scarab Metabolism",
+          "image": "abilities/innate_icon.png",
+          "innate": true,
+          "description": [
+            "After 3s without taking damage, Nyx Assassin gains bonus movement speed and regenerates a portion of his max health and max mana per second. Max HP regen: 0.35%. Max mana regen: 0.35%. Bonus movement speed: 5."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "New innate ability, Passive."
+            }
+          ]
+        },
+        {
+          "ability_id": "nyx_assassin_impale_custom",
+          "name": "Impale",
+          "image": "nyx_assassin_impale.webp",
+          "ability_notes": [
+            {
+              "parameter": "duration",
+              "note": "Stun duration increased from 1.1/1.4/1.7/2s to 1.25/1.5/1.75/2s"
+            }
+          ]
+        },
+        {
+          "ability_id": "nyx_assassin_jolt_custom",
+          "name": "Mind Flare",
+          "image": "nyx_assassin_jolt.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage_echo_duration",
+              "note": "The ability's damage no longer depends on previously dealt damage"
+            },
+            {
+              "parameter": "mana_burn_pct",
+              "note": "Mana burn percentage increased from 4.5%/6%/7.5%/9% to 12.5%/15%/17.5%/20%"
+            }
+          ]
+        },
+        {
+          "ability_id": "nyx_assassin_burrow_custom",
+          "name": "Burrow",
+          "image": "spellicons_nyx_assassin_burrow.webp",
+          "ability_notes": [
+            {
+              "parameter": "scarab_metabolism_multiplier",
+              "note": "Now provides 3x Scarab Metabolism bonuses"
+            },
+            {
+              "parameter": "movespeed",
+              "note": "Movement speed reduction decreased from 300 to 200"
+            },
+            {
+              "parameter": "health_regen",
+              "note": "No longer restores 0.5% health and mana"
+            },
+            {
+              "parameter": "carrapase_radius",
+              "note": "Spiked Carapace radius decreased from 400 to 350"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_nyx_assassin_7",
+            "text": "New Active Ability: Burrow\n\nThe hero quickly burrows into the ground. There, he receives reduced damage and increases his abilities: Spiked Carapace affects all surrounding enemies in a 350 radius, Mind Flare and Impale receive increased cast range, Scarab Metabolism is 3 times stronger, and cooldowns are also reduced.\n\nReduce Movement Speed in Burrow: 200\nReduce Total Damage Received in Burrow: 3%\nCooldown Reduction in Burrow: 10%\nAdditional Spell Range: 100"
+          }
+        },
+        {
+          "ability_id": "nyx_assassin_revenge_custom",
+          "name": "Nyx Revenge",
+          "image": "spellicons_nyx_assassin_9.webp",
+          "ability_notes": [
+            {
+              "parameter": "illusion_effectiveness",
+              "note": "Illusions have 25% item potency"
+            },
+            {
+              "parameter": "illusion_damage",
+              "note": "Illusion damage decreased from 50% to 35%"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_nyx_assassin_9",
+            "text": "New Active Ability: Nyx Revenge\n\nThe hero instantly devours the selected creep and creates an Illusion.\n\nIllusion Damage: 35%\nIllusion Damage Received: 200%\nDuration: 11 sec.\nCooldown: 20 sec."
+          }
+        },
+        {
+          "ability_id": "nyx_assassin_mana_burn_custom",
+          "name": "Mana Burn",
+          "image": "spellicons_nyx_assassin_neuro_sting.webp",
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "No longer an innate ability, now granted by a talent"
+            },
+            {
+              "parameter": "mana_burn_pct",
+              "note": "Burned mana percentage decreased from 10% to 5%/10%"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_nyx_assassin_13",
+            "text": "New Passive Ability: Mana Burn\n\nThe hero burns enemy mana proportional to the damage dealt to them.\n\nMana Burned: 5%/10%"
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_nyx_assassin_6",
+            "image": "nyx_assassin_6.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "note": "Now also reduces Spiked Carapace duration by 1s"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Spiked Carapace no longer blocks damage or stuns enemies. </font></b>\n\nSpiked Carapace reflects damage an unlimited number of times.\n\nSpiked Carapace Duration Reduction: 1 sec."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_nyx_assassin_10",
+            "image": "nyx_assassin_10.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Health decreased from 500 to 350"
+              }
+            ],
+            "talent_text": "Nyx Revenge can be cast on an area to devour poor Doom or Night Stalker.\n\nHealth: 350"
+          },
+          {
+            "talent_id": "modifier_nyx_assassin_13",
+            "image": "nyx_assassin_13.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "«Spiked Carapace Cooldown Reduction: 1.5/3s» replaced with «New Passive Ability: Mana Burn. The hero burns enemy mana proportional to the damage dealt to them. Mana Burned: 5%/10%»"
+              }
+            ],
+            "talent_text": "New Passive Ability: Mana Burn\n\nThe hero burns enemy mana proportional to the damage dealt to them.\n\nMana Burned: 5%/10%"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_nyx_assassin_19",
+            "image": "nyx_assassin_19.webp",
+            "title": "Talent 5",
+            "talent_notes": [
+              {
+                "note": "«Mana Burn Burned Mana Increase: 2%/4%» replaced with «Scarab Metabolism Max. Health and Mana Regeneration Increase: 0.2%/0.4%»"
+              }
+            ],
+            "talent_text": "Scarab Metabolism Max Health and Mana Regeneration Increase: 0.2%/0.4%"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01",
       "patch_number": "2.01",
       "patch_name": "2.01",

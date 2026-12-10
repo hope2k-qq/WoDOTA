@@ -1,13 +1,3 @@
-// Список ключей объектного хранилища (bunny.net Storage, S3-совместимое).
-// Нужен, чтобы при сборке патча заранее знать, есть ли картинка, и если нет —
-// подставить стандартную. Листинг делается один раз и кэшируется.
-//
-// Конфиг из env бэка:
-//   S3_URL        — эндпоинт (напр. https://de-s3.storage.bunnycdn.com)
-//   S3_REGION     — регион (по умолчанию de)
-//   S3_BUCKET     — имя бакета, у bunny.net это имя зоны хранения
-//   S3_ACCESS_KEY, S3_SECRET_KEY — доступы
-
 function s3Config() {
     const { S3_URL, S3_REGION, S3_BUCKET, S3_ACCESS_KEY, S3_SECRET_KEY } = process.env;
     if (!S3_URL || !S3_BUCKET || !S3_ACCESS_KEY || !S3_SECRET_KEY) return null;
@@ -60,16 +50,10 @@ async function fetchAssetKeys() {
     return keys;
 }
 
-// Загружает список ключей бакета заново (без кэша). Вызывается только при
-// генерации патча; результат живёт локально в вызывающем коде и после — освобождается.
 async function loadAssetKeys() {
     return fetchAssetKeys();
 }
 
-// Копирует картинки патча из их исходного места в бакете в папку
-// pages/patches/<version>/<имя>. Принимает Map<исходный_ключ, имя_файла_назначения>
-// (имя уже устойчиво к коллизиям — см. buildPatchImageNames). Возвращает Set исходных
-// ключей, которые удалось скопировать (по ним потом обрезается путь в published.json).
 async function copyPatchImages(version, destMap) {
     const done = new Set();
     if (!version || !destMap || !destMap.size) return done;
@@ -92,8 +76,6 @@ async function copyPatchImages(version, destMap) {
         credentials: { accessKeyId: cfg.accessKeyId, secretAccessKey: cfg.secretAccessKey },
     });
 
-    // Пересоздание папки: при повторной публикации сначала удаляем всё, что лежит
-    // в pages/patches/<version>/, чтобы не оставалось устаревших/переименованных картинок.
     const prefix = `pages/patches/${version}/`;
     try {
         const toDelete = [];

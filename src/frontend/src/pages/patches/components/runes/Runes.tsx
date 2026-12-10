@@ -14,7 +14,7 @@ export const RuneList = ({ title, list, version }: RuneListProps) => (
             </div>
         )}
         {list.map((rune, i) => {
-            const notes = (rune.rune_notes || []).map((n) => n.note).filter(Boolean);
+            const notes = (rune.rune_notes || []).filter((n) => noteText(n.note));
             if (!notes.length) return null;
             const divider = i !== 0;
             return (

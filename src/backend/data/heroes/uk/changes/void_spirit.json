@@ -2,6 +2,227 @@
   "hero": "void_spirit",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "void_spirit_dissimilate_custom",
+          "name": "Dissimilate",
+          "image": "void_spirit_dissimilate.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Витрати мани зменшено з 120 до 110"
+            }
+          ]
+        },
+        {
+          "ability_id": "void_spirit_resonant_pulse_custom",
+          "name": "Resonant Pulse",
+          "image": "void_spirit_resonant_pulse.webp",
+          "ability_notes": [
+            {
+              "parameter": "base_absorb_amount",
+              "note": "Базове здоров'я бар'єра збільшено з 25/50/75/100 до 40/60/80/100"
+            }
+          ]
+        },
+        {
+          "ability_id": "void_spirit_astral_step_custom",
+          "name": "Astral Step",
+          "image": "void_spirit_astral_step.webp",
+          "ability_notes": [
+            {
+              "parameter": "bonus_potency",
+              "note": "Тепер дає 25% до дієвості предметів"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_void_spirit_1",
+            "image": "void_spirit_1.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Aether Remnant більше не перемикна здібність — копії створюються завжди"
+              },
+              {
+                "note": "Шкоду за секунду від погляду збільшено з 30% до 40%"
+              },
+              {
+                "note": "Удвічі менший час існування копії прибрано"
+              }
+            ],
+            "talent_text": "Aether Remnant створює копії, які не притягують, а завдають своїм поглядом 40% шкоди за секунду."
+          },
+          {
+            "talent_id": "modifier_void_spirit_2",
+            "image": "void_spirit_2.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Тепер потребує прокачування «Талант 1»"
+              }
+            ],
+            "talent_text": "Збільшення Шкоди Aether Remnant: 50%/100%/150% від Сили"
+          },
+          {
+            "talent_id": "modifier_void_spirit_5",
+            "image": "void_spirit_5.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Тепер потребує прокачування «Талант 2»"
+              },
+              {
+                "note": "«Прибирає Resonant Pulse. Збільшення Зарядів Aether Remnant: 1» замінено на «Прибирає Resonant Pulse. Aether Remnant створює додаткову лінію огляду, яка обертається навколо копії. Aether Remnant зменшує Швидкість Пересування ворогів крізь імунітет до ефектів: 10%/20%/30%»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Прибирає Resonant Pulse. </font></b>\n\nAether Remnant створює додаткову лінію огляду, яка обертається навколо копії.\n\nAether Remnant зменшує Швидкість Пересування ворогів крізь імунітет до ефектів: 10%/20%/30%"
+          },
+          {
+            "talent_id": "modifier_void_spirit_4",
+            "image": "void_spirit_4.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Тепер потребує прокачування «Талант 4»"
+              },
+              {
+                "note": "«Aether Remnant створює додаткову лінію огляду, яка обертається навколо копії. Сила: 0/10/20» замінено на «Збільшення Зарядів Aether Remnant: 1»"
+              }
+            ],
+            "talent_text": "Збільшення Зарядів Aether Remnant: 1"
+          },
+          {
+            "talent_id": "modifier_void_spirit_6",
+            "image": "void_spirit_6.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Тепер потребує прокачування «Талант 5»"
+              },
+              {
+                "note": "Тривалість збільшено з 4 до 6 секунд"
+              }
+            ],
+            "talent_text": "Коли герой виходить із будь-якого порталу Dissimilate, окрім центрального, у 1/3 найдальших від нього порталів створюються його копії від Aether Remnant.\n\nТривалість: 6 с."
+          },
+          {
+            "talent_id": "modifier_void_spirit_7",
+            "image": "void_spirit_7.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Тривалість збільшено з 4 до 6 секунд"
+              }
+            ],
+            "talent_text": "Astral Step створює Aether Remnant у напрямку застосування.\n\nТривалість: 6 с."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_void_spirit_8",
+            "image": "void_spirit_8.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер не можна вивчити, якщо вже вивчено «Талант 4» з гілки Сили"
+              },
+              {
+                "note": "Збільшення бар'єра Resonant Pulse ослаблено з 75%/150% до 60%/120% від спритності"
+              }
+            ],
+            "talent_text": "Бар'єр Resonant Pulse не можна розвіяти і він поглинає будь-яку шкоду.\n\nЗбільшення Бар'єру Resonant Pulse: 60%/120% від Спритності"
+          },
+          {
+            "talent_id": "modifier_void_spirit_11",
+            "image": "void_spirit_11.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер не можна вивчити, якщо вже вивчено «Талант 4» з гілки Сили"
+              }
+            ],
+            "talent_text": "Resonant Pulse накладає на противників Безмовність: 1/1.5 сек."
+          },
+          {
+            "talent_id": "modifier_void_spirit_19",
+            "image": "void_spirit_19.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Тепер не можна вивчити, якщо вже вивчено «Талант 4» з гілки Сили"
+              },
+              {
+                "note": "«Astral Step залишає Розлом, який наносить Магічну Шкоду за секунду: 25%/50%/75% від Ловкості. Ширина Розлому: 250. Тривалість Розлому: 3 сек» замінено на «Збільшення Зарядів Resonant Pulse: 1. Збільшує перезарядка Resonant Pulse: 4/0/-4 сек»"
+              }
+            ],
+            "talent_text": "Збільшення Зарядів Resonant Pulse: 1\n\n<b><font color='#ff0000'> Збільшує час перезарядки Resonant Pulse: 4/0/-4 сек. </font></b>"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_void_spirit_17",
+            "image": "void_spirit_17.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Зцілення від Dissimilate збільшено з 100 до 200"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Земля. </font></b>\n\nDissimilate застосовує Звичайне Розсіювання і відновлює Здоров’я: 200"
+          },
+          {
+            "talent_id": "modifier_void_spirit_18",
+            "image": "void_spirit_18.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Збільшення шкоди Dissimilate змінено з 4%/6%/8% від поточної мани на 30%/45%/60% від інтелекту"
+              }
+            ],
+            "talent_text": "Збільшення шкоди Dissimilate: 30%/45%/60% від Інтелекту"
+          },
+          {
+            "talent_id": "modifier_void_spirit_20",
+            "image": "void_spirit_20.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Оціпеніння від Dissimilate змінено з 0/0,5/1 на 0,5/1 секунди"
+              }
+            ],
+            "talent_text": "Dissimilate створює додаткове зовнішнє коло.\n\nDissimilate накладає укорінення на ворогів: 0.5/1 сек."
+          },
+          {
+            "talent_id": "modifier_void_spirit_12",
+            "image": "void_spirit_12.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "«Збільшення Зарядів Resonant Pulse: 1» замінено на «Astral Step залишає Розлом, який наносить Магічну Шкоду за секунду: 25%/50% від Інтелекту. Ширина Розлому: 250. Тривалість Розлому: 3 сек»"
+              }
+            ],
+            "talent_text": "Astral Step залишає Розлом, який наносить Магічну Шкоду за секунду: 25%/50% від Інтелекту\n\nШирина Розлому: 250\nТривалість Розлому: 3 сек."
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01b",
       "patch_number": "2.01b",
       "patch_name": "2.01b",

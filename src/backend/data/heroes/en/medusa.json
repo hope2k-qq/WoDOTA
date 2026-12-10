@@ -50,7 +50,10 @@
           "talentInfo": "#modifier_medusa_4",
           "level": "3",
           "imagePath": "medusa/4",
-          "relatedTalent": {}
+          "relatedTalent": {
+            "relatedTalentName": "modifier_medusa_3",
+            "requiredTalentLevel": "1"
+          }
         },
         {
           "id": "modifier_woda_talent_cloak",
@@ -82,14 +85,14 @@
           "relatedTalent": {}
         },
         {
+          "id": "empty_7"
+        },
+        {
           "id": "modifier_medusa_6",
           "talentInfo": "#modifier_medusa_6",
           "level": "3",
           "imagePath": "medusa/6",
           "relatedTalent": {}
-        },
-        {
-          "id": "empty_7"
         },
         {
           "id": "modifier_woda_talent_sasha",
@@ -121,7 +124,13 @@
           "talentInfo": "#modifier_medusa_1",
           "level": "2",
           "imagePath": "medusa/1",
-          "relatedTalent": {}
+          "relatedTalent": {
+            "relatedTalentName": "modifier_medusa_4",
+            "requiredTalentLevel": "3"
+          },
+          "conflict": [
+            "modifier_medusa_16"
+          ]
         },
         {
           "id": "modifier_woda_talent_octar",
@@ -380,10 +389,10 @@
           "id": "empty_12"
         },
         {
-          "id": "modifier_medusa_12",
-          "talentInfo": "#modifier_medusa_12",
-          "level": "1",
-          "imagePath": "medusa/12",
+          "id": "modifier_medusa_13",
+          "talentInfo": "#modifier_medusa_13",
+          "level": "3",
+          "imagePath": "medusa/13",
           "relatedTalent": {}
         },
         {
@@ -419,10 +428,10 @@
           "id": "empty_15"
         },
         {
-          "id": "modifier_medusa_13",
-          "talentInfo": "#modifier_medusa_13",
-          "level": "3",
-          "imagePath": "medusa/13",
+          "id": "modifier_medusa_12",
+          "talentInfo": "#modifier_medusa_12",
+          "level": "1",
+          "imagePath": "medusa/12",
           "relatedTalent": {}
         }
       ],
@@ -498,7 +507,10 @@
           "talentInfo": "#modifier_medusa_16",
           "level": "1",
           "imagePath": "medusa/16",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_medusa_1"
+          ]
         },
         {
           "id": "modifier_woda_talent_blood",
@@ -674,33 +686,33 @@
     }
   },
   "talents_description": {
-    "modifier_medusa_1_0": "Increase Split Shot Damage: 5%/10%",
-    "modifier_medusa_1_1": "Increase Split Shot Damage: <b><font color='#eabe10'>5%</font></b>/10%",
-    "modifier_medusa_1_2": "Increase Split Shot Damage: 5%/<b><font color='#eabe10'>10%</font></b>",
-    "modifier_medusa_2_0": "<b><font color='#ff0000'>Agility Gain Reduction per Level: 1/2/3 </font></b> \n\n Strength Gain per Level: 1/2/3 \n\n Attack Speed: 4%/8%/12%",
-    "modifier_medusa_2_1": "<b><font color='#ff0000'>Agility Gain Reduction per Level: <b><font color='#eabe10'>1</font></b>/2/3 </font></b> \n\n Strength Gain per Level: <b><font color='#eabe10'>1</font></b>/2/3 \n\n Attack Speed: <b><font color='#eabe10'>4%</font></b>/8%/12%",
-    "modifier_medusa_2_2": "<b><font color='#ff0000'>Agility Gain Reduction per Level: 1/<b><font color='#eabe10'>2</font></b>/3 </font></b> \n\n Strength Gain per Level: 1/<b><font color='#eabe10'>2</font></b>/3 \n\n Attack Speed: 4%/<b><font color='#eabe10'>8%</font></b>/12%",
-    "modifier_medusa_2_3": "<b><font color='#ff0000'>Agility Gain Reduction per Level: 1/2/<b><font color='#eabe10'>3</font></b> </font></b> \n\n Strength Gain per Level: 1/2/<b><font color='#eabe10'>3</font></b> \n\n Attack Speed: 4%/8%/<b><font color='#eabe10'>12%</font></b>",
-    "modifier_medusa_3_0": "<b><font color='#ff0000'>Intelligence Growth per Level Decrease: 2 </font></b> \n\n Strength Growth per Level: 2 \n\n Health: 150",
-    "modifier_medusa_3_1": "<b><font color='#ff0000'>Intelligence Growth per Level Decrease: <b><font color='#eabe10'>2</font></b> </font></b> \n\n Strength Growth per Level: <b><font color='#eabe10'>2</font></b> \n\n Health: <b><font color='#eabe10'>150</font></b>",
-    "modifier_medusa_4_0": "<b><font color='#ff0000'>Remove Mana Shield. </font></b> \n\n Additional Split Shots will fire on the primary target with a chance of: 10%/15%/20% \n\n Base Damage: 10/20/30",
-    "modifier_medusa_4_1": "<b><font color='#ff0000'>Remove Mana Shield. </font></b> \n\n Additional Split Shots will fire on the primary target with a chance of: <b><font color='#eabe10'>10%</font></b>/15%/20% \n\n Base Damage: <b><font color='#eabe10'>10</font></b>/20/30",
-    "modifier_medusa_4_2": "<b><font color='#ff0000'>Remove Mana Shield. </font></b> \n\n Additional Split Shots will fire on the primary target with a chance of: 10%/<b><font color='#eabe10'>15%</font></b>/20% \n\n Base Damage: 10/<b><font color='#eabe10'>20</font></b>/30",
-    "modifier_medusa_4_3": "<b><font color='#ff0000'>Remove Mana Shield. </font></b> \n\n Additional Split Shots will fire on the primary target with a chance of: 10%/15%/<b><font color='#eabe10'>20%</font></b> \n\n Base Damage: 10/20/<b><font color='#eabe10'>30</font></b>",
+    "modifier_medusa_1_0": "New Active Ability: Snake Shots \n\n Instantly fires all extra Split Shot arrows in the target direction, each arrow can hit only the first enemy in its path. \n\n Cast Range: 100%/130% of Attack Range \n Mana Cost: 50 \n Cooldown: 15 sec.",
+    "modifier_medusa_1_1": "New Active Ability: <b><font color='#eabe10'>Snake Shots</font></b> \n\n Instantly fires all extra Split Shot arrows in the target direction, each arrow can hit only the first enemy in its path. \n\n Cast Range: <b><font color='#eabe10'>100%</font></b>/130% of Attack Range \n Mana Cost: 50 \n Cooldown: 15 sec.",
+    "modifier_medusa_1_2": "New Active Ability: <b><font color='#eabe10'>Snake Shots</font></b> \n\n Instantly fires all extra Split Shot arrows in the target direction, each arrow can hit only the first enemy in its path. \n\n Cast Range: 100%/<b><font color='#eabe10'>130%</font></b> of Attack Range \n Mana Cost: 50 \n Cooldown: 15 sec.",
+    "modifier_medusa_2_0": "<b><font color='#ff0000'>Agility Gain Reduction per Level: 1/2/3 </font></b> \n\n Strength Gain per Level: 1/2/3 \n\n Strength: 3%/6%/9%",
+    "modifier_medusa_2_1": "<b><font color='#ff0000'>Agility Gain Reduction per Level: <b><font color='#eabe10'>1</font></b>/2/3 </font></b> \n\n Strength Gain per Level: <b><font color='#eabe10'>1</font></b>/2/3 \n\n Strength: <b><font color='#eabe10'>3%</font></b>/6%/9%",
+    "modifier_medusa_2_2": "<b><font color='#ff0000'>Agility Gain Reduction per Level: 1/<b><font color='#eabe10'>2</font></b>/3 </font></b> \n\n Strength Gain per Level: 1/<b><font color='#eabe10'>2</font></b>/3 \n\n Strength: 3%/<b><font color='#eabe10'>6%</font></b>/9%",
+    "modifier_medusa_2_3": "<b><font color='#ff0000'>Agility Gain Reduction per Level: 1/2/<b><font color='#eabe10'>3</font></b> </font></b> \n\n Strength Gain per Level: 1/2/<b><font color='#eabe10'>3</font></b> \n\n Strength: 3%/6%/<b><font color='#eabe10'>9%</font></b>",
+    "modifier_medusa_3_0": "<b><font color='#ff0000'>Remove Mana Shield. \n\n Intelligence Growth per Level Decrease: 2 </font></b> \n\n Strength Growth per Level: 2 \n\n Health: 500",
+    "modifier_medusa_3_1": "<b><font color='#ff0000'>Remove Mana Shield. \n\n Intelligence Growth per Level Decrease: <b><font color='#eabe10'>2</font></b> </font></b> \n\n Strength Growth per Level: <b><font color='#eabe10'>2</font></b> \n\n Health: <b><font color='#eabe10'>500</font></b>",
+    "modifier_medusa_4_0": "Additional Split Shots will fire on the primary target with a chance of: 10%/15%/20% \n\n Increase Split Shot Damage: 10%",
+    "modifier_medusa_4_1": "Additional Split Shots will fire on the primary target with a chance of: <b><font color='#eabe10'>10%</font></b>/15%/20% \n\n Increase Split Shot Damage: <b><font color='#eabe10'>10%</font></b>",
+    "modifier_medusa_4_2": "Additional Split Shots will fire on the primary target with a chance of: 10%/<b><font color='#eabe10'>15%</font></b>/20% \n\n Increase Split Shot Damage: <b><font color='#eabe10'>10%</font></b>",
+    "modifier_medusa_4_3": "Additional Split Shots will fire on the primary target with a chance of: 10%/15%/<b><font color='#eabe10'>20%</font></b> \n\n Increase Split Shot Damage: <b><font color='#eabe10'>10%</font></b>",
     "modifier_medusa_5_0": "Attack effects affect all Split Shot targets.",
     "modifier_medusa_5_1": "Attack effects <b><font color='#eabe10'>affect all</font></b> Split Shot targets.",
     "modifier_medusa_6_0": "Attack Speed: 20/40/60",
     "modifier_medusa_6_1": "Attack Speed: <b><font color='#eabe10'>20</font></b>/40/60",
     "modifier_medusa_6_2": "Attack Speed: 20/<b><font color='#eabe10'>40</font></b>/60",
     "modifier_medusa_6_3": "Attack Speed: 20/40/<b><font color='#eabe10'>60</font></b>",
-    "modifier_medusa_7_0": "Each Attack deals additional Pure Damage: 0.7% of Max Health",
-    "modifier_medusa_7_1": "Each Attack deals additional Pure Damage: <b><font color='#eabe10'>0.7%</font></b> of Max Health",
+    "modifier_medusa_7_0": "Attacks deal additional Pure Damage: 0.8% of Max Health",
+    "modifier_medusa_7_1": "Attacks deal additional Pure Damage: <b><font color='#eabe10'>0.8%</font></b> of Max Health",
     "modifier_medusa_8_0": "Mystic Snake requires no mana.",
     "modifier_medusa_8_1": "Mystic Snake <b><font color='#eabe10'>requires no</font></b> mana.",
-    "modifier_medusa_9_0": "Mystic Snake Damage Increase: 50% of Opponent's Strength \n\n Mystic Snake Damage Increase: 50% of Opponent's Agility \n\n Mystic Snake Damage Increase: 50% of Opponent's Intellect \n\n On creeps works based on your characteristics. \n\n Health: 100/200/300",
-    "modifier_medusa_9_1": "Increase Mystic Snake Damage: <b><font color='#eabe10'>50%</font></b> of Opponent's Strength \n\n Increase Mystic Snake Damage: 50% of Opponent's Agility \n\n Increase Mystic Snake Damage: 50% of Opponent's Intellect \n\n On creeps works based on your characteristics. \n\n Health: <b><font color='#eabe10'>100</font></b>/200/300",
-    "modifier_medusa_9_2": "Increase Mystic Snake Damage: <b><font color='#eabe10'>50%</font></b> of Opponent's Strength \n\n Increase Mystic Snake Damage: <b><font color='#eabe10'>50%</font></b> of Opponent's Agility \n\n Increase Mystic Snake Damage: 50% of Opponent's Intellect \n\n On creeps works based on your characteristics. \n\n Health: 100/<b><font color='#eabe10'>200</font></b>/300",
-    "modifier_medusa_9_3": "Increase Mystic Snake Damage: <b><font color='#eabe10'>50%</font></b> of Opponent's Strength \n\n Increase Mystic Snake Damage: <b><font color='#eabe10'>50%</font></b> of Opponent's Agility \n\n Increase Mystic Snake Damage: <b><font color='#eabe10'>50%</font></b> of Opponent's Intellect \n\n On creeps works based on your characteristics. \n\n Health: 100/200/<b><font color='#eabe10'>300</font></b>",
+    "modifier_medusa_9_0": "Increase Mystic Snake Damage: 20%/40%/60% of Opponent's Total Attributes \n\n On creeps works based on your characteristics. \n\n Strength, Agility, Intellect: 2/4/6",
+    "modifier_medusa_9_1": "Increase Mystic Snake Damage: <b><font color='#eabe10'>20%</font></b>/40%/60% of Opponent's Total Attributes \n\n On creeps works based on your characteristics. \n\n Strength, Agility, Intellect: <b><font color='#eabe10'>2</font></b>/4/6",
+    "modifier_medusa_9_2": "Increase Mystic Snake Damage: 20%/<b><font color='#eabe10'>40%</font></b>/60% of Opponent's Total Attributes \n\n On creeps works based on your characteristics. \n\n Strength, Agility, Intellect: 2/<b><font color='#eabe10'>4</font></b>/6",
+    "modifier_medusa_9_3": "Increase Mystic Snake Damage: 20%/40%/<b><font color='#eabe10'>60%</font></b> of Opponent's Total Attributes \n\n On creeps works based on your characteristics. \n\n Strength, Agility, Intellect: 2/4/<b><font color='#eabe10'>6</font></b>",
     "modifier_medusa_10_0": "Mystic Snake Restores Health: 50%/100% of Mana Restored \n\n Mana Regeneration: 5/10",
     "modifier_medusa_10_1": "Mystic Snake Restores Health: <b><font color='#eabe10'>50%</font></b>/100% of Mana Restored \n\n Mana Regeneration: <b><font color='#eabe10'>5</font></b>/10",
     "modifier_medusa_10_2": "Mystic Snake Restores Health: 50%/<b><font color='#eabe10'>100%</font></b> of Mana Restored \n\n Mana Regeneration: 5/<b><font color='#eabe10'>10</font></b>",
@@ -708,14 +720,14 @@
     "modifier_medusa_11_1": "New Passive Ability: <b><font color='#eabe10'>Cold Blooded</font></b> \n\n Each time the hero is targeted by a spell, she releases a Mystic Snake at the attacker that only affects the aggressor. \n\n Cooldown: <b><font color='#eabe10'>24</font></b>/18/12 sec.",
     "modifier_medusa_11_2": "New Passive Ability: <b><font color='#eabe10'>Cold Blooded</font></b> \n\n Each time the hero is targeted by a spell, she releases a Mystic Snake at the attacker that only affects the aggressor. \n\n Cooldown: 24/<b><font color='#eabe10'>18</font></b>/12 sec.",
     "modifier_medusa_11_3": "New Passive Ability: <b><font color='#eabe10'>Cold Blooded</font></b> \n\n Each time the hero is targeted by a spell, she releases a Mystic Snake at the attacker that only affects the aggressor. \n\n Cooldown: 24/18/<b><font color='#eabe10'>12</font></b> sec.",
-    "modifier_medusa_12_0": "New Active Ability: Stone \n\n Instantly turns the hero into stone, completely blocking any damage received. Can be used while stunned. \n\n Duration: 2 sec. \n Cooldown: 20 sec.",
-    "modifier_medusa_12_1": "New Active Ability: <b><font color='#eabe10'>Stone</font></b> \n\n Instantly turns the hero into stone, completely blocking any damage received. Can be used while stunned. \n\n Duration: <b><font color='#eabe10'>2</font></b> sec. \n Cooldown: 20 sec.",
-    "modifier_medusa_13_0": "Stone Gaze does not require mana. \n\n Stone Gaze Cooldown Reduction: 20/35/50 sec.",
-    "modifier_medusa_13_1": "Stone Gaze <b><font color='#eabe10'>does not require</font></b> mana. \n\n Stone Gaze Cooldown Reduction: <b><font color='#eabe10'>20</font></b>/35/50 sec.",
-    "modifier_medusa_13_2": "Stone Gaze <b><font color='#eabe10'>does not require</font></b> mana. \n\n Stone Gaze Cooldown Reduction: 20/<b><font color='#eabe10'>35</font></b>/50 sec.",
-    "modifier_medusa_13_3": "Stone Gaze <b><font color='#eabe10'>does not require</font></b> mana. \n\n Stone Gaze Cooldown Reduction: 20/35/<b><font color='#eabe10'>50</font></b> sec.",
-    "modifier_medusa_14_0": "Mystic Snake turns enemies to stone with its Stone Gaze ability. \n\n Duration: 1.5 sec.",
-    "modifier_medusa_14_1": "Mystic Snake turns enemies to <b><font color='#eabe10'>stone</font></b> with its Stone Gaze ability. \n\n Duration: <b><font color='#eabe10'>1.5</font></b> sec.",
+    "modifier_medusa_12_0": "New Active Ability: Stone \n\n Instantly turns the hero into stone, completely blocking any damage received. Can be used while stunned. Launches Mystic Snake at the 2 nearest enemies. \n\n Duration: 2 sec. \n Mystic Snake Target Search Radius: 100% of Mystic Snake Cast Range \n Cooldown: 25 sec.",
+    "modifier_medusa_12_1": "New Active Ability: <b><font color='#eabe10'>Stone</font></b> \n\n Instantly turns the hero into stone, completely blocking any damage received. Can be used while stunned. Launches Mystic Snake at the <b><font color='#eabe10'>2</font></b> nearest enemies. \n\n Duration: <b><font color='#eabe10'>2</font></b> sec. \n Mystic Snake Target Search Radius: <b><font color='#eabe10'>100%</font></b> of Mystic Snake Cast Range \n Cooldown: 25 sec.",
+    "modifier_medusa_13_0": "Stone Gaze does not require mana. \n\n Stone Gaze Cooldown Reduction: 20/30/40 sec.",
+    "modifier_medusa_13_1": "Stone Gaze <b><font color='#eabe10'>does not require</font></b> mana. \n\n Stone Gaze Cooldown Reduction: <b><font color='#eabe10'>20</font></b>/30/40 sec.",
+    "modifier_medusa_13_2": "Stone Gaze <b><font color='#eabe10'>does not require</font></b> mana. \n\n Stone Gaze Cooldown Reduction: 20/<b><font color='#eabe10'>30</font></b>/40 sec.",
+    "modifier_medusa_13_3": "Stone Gaze <b><font color='#eabe10'>does not require</font></b> mana. \n\n Stone Gaze Cooldown Reduction: 20/30/<b><font color='#eabe10'>40</font></b> sec.",
+    "modifier_medusa_14_0": "Mystic Snake is cast without turning and instantly. \n\n Mystic Snake turns enemies to stone with its Stone Gaze ability. \n\n Duration: 1.5 sec.",
+    "modifier_medusa_14_1": "Mystic Snake is cast <b><font color='#eabe10'>without turning</font></b> and <b><font color='#eabe10'>instantly</font></b>. \n\n Mystic Snake turns enemies to <b><font color='#eabe10'>stone</font></b> with its Stone Gaze ability. \n\n Duration: <b><font color='#eabe10'>1.5</font></b> sec.",
     "modifier_medusa_15_0": "Each Attack restores Mana: 8/16",
     "modifier_medusa_15_1": "Each Attack restores Mana: <b><font color='#eabe10'>8</font></b>/16",
     "modifier_medusa_15_2": "Each Attack restores Mana: 8/<b><font color='#eabe10'>16</font></b>",
@@ -735,8 +747,8 @@
     "modifier_medusa_19_3": "The hero gains an aura that reduces the Health Regeneration and Mana Regeneration of nearby enemies: 5%/10%/<b><font color='#eabe10'>15%</font></b> \n\n Radius: 1200",
     "modifier_medusa_20_0": "Increase Gorgon's Grasp Damage: 80",
     "modifier_medusa_20_1": "Increase Gorgon's Grasp Damage: <b><font color='#eabe10'>80</font></b>",
-    "modifier_medusa_21_0": "Mana: 10%",
-    "modifier_medusa_21_1": "Mana: <b><font color='#eabe10'>10%</font></b>"
+    "modifier_medusa_21_0": "Mana: 12%",
+    "modifier_medusa_21_1": "Mana: <b><font color='#eabe10'>12%</font></b>"
   },
   "innate": {
     "medusa_mana_shield": {
@@ -790,8 +802,8 @@
       "arrow_count": "EXTRA TARGETS:",
       "arrow_count_custom": "EXTRA TARGETS:",
       "values": {
-        "damage_modifier_custom": "-62.5 -55 -47.5 -40",
-        "damage_modifier_tooltip": "37.5 45 52.5 60",
+        "damage_modifier_custom": "-60 -50 -40 -30",
+        "damage_modifier_tooltip": "40 50 60 70",
         "arrow_count_custom": "4",
         "damage_modifier": "0",
         "arrow_count": "0",
@@ -807,7 +819,7 @@
           "arrow_count": "EXTRA TARGETS:"
         },
         "values": {
-          "damage_modifier_tooltip": "37.5 / 45 / 52.5 / 60",
+          "damage_modifier_tooltip": "40 / 50 / 60 / 70",
           "arrow_count_custom": "4",
           "arrow_count": "0"
         }
@@ -847,7 +859,7 @@
         "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitycastrange": "750",
         "abilitycooldown": "15 14 13 12",
-        "abilitymanacost": "80 100 120 140"
+        "abilitymanacost": "80 95 110 125"
       },
       "valuesInfo": {
         "descriptions": {
@@ -879,21 +891,21 @@
       "values": {
         "radius": "150",
         "radius_grow": "50",
-        "delay": "1",
+        "delay": "0.8",
         "volley_interval": "0.25",
         "volley_spread_pct": "170",
         "volley_count": "3",
         "duration": "0.8 1.2 1.6 2",
-        "damage": "30 70 110 150",
-        "damage_pers": "100",
+        "damage": "60 120 180 240",
+        "damage_pers": "12 24 36 48",
         "damage_interval": "0.2",
-        "abilitybehavior": "dota_ability_behavior_aoe | dota_ability_behavior_point",
-        "abilityunitdamagetype": "damage_type_physical",
+        "abilitybehavior": "dota_ability_behavior_point",
+        "abilityunitdamagetype": "damage_type_magical",
         "spellimmunitytype": "spell_immunity_enemies_no",
         "spelldispellabletype": "spell_dispellable_yes",
         "abilitycastrange": "625",
         "abilitymanacost": "65 85 105 125",
-        "abilitycooldown": "30 26 22 18"
+        "abilitycooldown": "30 25 20 15"
       },
       "valuesInfo": {
         "descriptions": {
@@ -907,10 +919,10 @@
         "values": {
           "radius": "150",
           "radius_grow": "50",
-          "delay": "1",
+          "delay": "0.8",
           "duration": "0.8 / 1.2 / 1.6 / 2",
-          "damage": "30 / 70 / 110 / 150",
-          "damage_pers": "100"
+          "damage": "60 / 120 / 180 / 240",
+          "damage_pers": "12 / 24 / 36 / 48"
         }
       }
     },
@@ -927,7 +939,7 @@
       "speed_boost": "%SPEED BOOST:",
       "values": {
         "radius": "1200",
-        "duration": "5 5.5 6",
+        "duration": "4.5 5 5.5",
         "slow": "35",
         "stone_duration": "2 2.2 2.4",
         "face_duration": "2",
@@ -953,7 +965,7 @@
         },
         "values": {
           "radius": "1200",
-          "duration": "5 / 5.5 / 6",
+          "duration": "4.5 / 5 / 5.5",
           "slow": "35",
           "stone_duration": "2 / 2.2 / 2.4",
           "bonus_physical_damage": "35 / 45 / 55",
@@ -963,39 +975,75 @@
     }
   },
   "talent_abilities": {
-    "medusa_stone_ability": {
-      "name": "Stone",
-      "description": "Instantly turns the hero into stone, completely blocking any damage received. Can be used while stunned.",
-      "duration": "DURATION:",
+    "medusa_snake_shots": {
+      "name": "Snake Shots",
+      "description": "Instantly fires all extra Split Shot arrows in the target direction, each arrow can hit only the first enemy in its path.",
+      "range_pct": "%RANGE OF ATTACK RANGE:",
       "values": {
-        "duration": "2",
-        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_ignore_pseudo_queue dota_ability_behavior_immediate dota_ability_behavior_hidden",
-        "abilitycooldown": "20"
+        "range_pct": "100 130",
+        "cone_angle": "15",
+        "arrow_width": "40",
+        "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_ignore_backswing dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunittargettype": "dota_unit_target_hero | dota_unit_target_basic",
+        "abilityunitdamagetype": "damage_type_physical",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "abilitycooldown": "15",
+        "abilitymanacost": "50"
       },
       "valuesInfo": {
         "descriptions": {
-          "duration": "DURATION:"
+          "range_pct": "%RANGE OF ATTACK RANGE:"
         },
         "values": {
-          "duration": "2"
+          "range_pct": "100 / 130"
+        }
+      },
+      "talentIcon": "medusa/1"
+    },
+    "medusa_stone_ability": {
+      "name": "Stone",
+      "description": "Instantly turns the hero into stone, completely blocking any damage received. Can be used while stunned. Launches Mystic Snake at the %snake_count% nearest enemies.",
+      "duration": "DURATION:",
+      "snake_range_pct": "%TARGET SEARCH RADIUS OF MYSTIC SNAKE CAST RANGE:",
+      "values": {
+        "duration": "2",
+        "snake_count": "2",
+        "snake_range_pct": "100",
+        "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_ignore_pseudo_queue dota_ability_behavior_immediate dota_ability_behavior_hidden",
+        "abilitycooldown": "25"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "DURATION:",
+          "snake_range_pct": "%TARGET SEARCH RADIUS OF MYSTIC SNAKE CAST RANGE:"
+        },
+        "values": {
+          "duration": "2",
+          "snake_range_pct": "100"
         }
       },
       "talentIcon": "medusa/12"
     }
   },
   "talent_affects": {
+    "medusa_mana_shield": {
+      "abilitymanacost": [
+        20
+      ],
+      "attack_buff_cooldown": [
+        20
+      ],
+      "abilitycooldown": [
+        20
+      ]
+    },
     "medusa_mystic_snake": {
       "snake_damage": [
         9
       ]
     },
     "medusa_split_shot": {
-      "damage_modifier_tooltip": [
-        1
-      ],
-      "damage_modifier_custom": [
-        1
-      ],
       "arrow_count_custom": [
         4
       ]

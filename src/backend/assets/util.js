@@ -339,6 +339,7 @@ function BuildArenaDifficultyInfoText(info)
         .replace("{reduction_ignore}", String(Number(info.reduction_ignore) || 0))
         .replace("{status_resistance}", String(Number(info.status_resistance) || 0))
         .replace("{slow_resistance}", String(Number(info.slow_resistance) || 0))
+        .replace("{pure_resistance}", String(Number(info.pure_resistance) || 0))
         .replace("{debuff_amplify}", String(Number(info.debuff_amplify) || 0))
         .replace("{accuracy}", String(Number(info.accuracy) || 0))
 }
@@ -495,9 +496,32 @@ var WODA_AD_FREE_STEAM_IDS =
     "76561198082679478": true,
 }
 
+var WODA_AD_BANNERS =
+{
+    russian: { url: "https://playerok.com/p/WOD" },
+    english: { movie: "file://{resources}/videos/custom_game/cglauncher_728x90_en.webm", url: "https://cglauncher.com/" },
+    schinese: { movie: "file://{resources}/videos/custom_game/cglauncher_728x90_zh.webm", url: "https://cglauncher.com/" },
+}
+
 function WodaShowAdBanner(panel, attempt)
 {
-    if (!panel || $.Language() != "russian") { return }
+    if (!panel) { return }
+    var banner = WODA_AD_BANNERS[$.Language()]
+    if (!banner) { return }
+    if (!panel.BHasClass("WodaAdBannerReady"))
+    {
+        panel.AddClass("WodaAdBannerReady")
+        if (banner.movie)
+        {
+            panel.SetMovie(banner.movie)
+            panel.SetRepeat(true)
+            panel.Play()
+        }
+        panel.SetPanelEvent("onactivate", function()
+        {
+            $.DispatchEvent("ExternalBrowserGoToURL", banner.url)
+        })
+    }
     var info = Game.GetLocalPlayerInfo()
     if (!info || !info.player_steamid)
     {
@@ -536,4 +560,181 @@ function WodaTrackTextEntry(panel)
 function WodaIsTextEntryFocused()
 {
     return GameUI.CustomUIConfig().woda_text_entry_focus === true
+}
+
+function RegisterWodaWindow(name, panel, close)
+{
+    var config = GameUI.CustomUIConfig()
+    var old = config.woda_windows || []
+    var list = []
+    for (var i = 0; i < old.length; i++)
+    {
+        if (old[i].panel && old[i].panel.IsValid() && old[i].panel != panel)
+        {
+            list.push(old[i])
+        }
+    }
+    list.push({ name: name, panel: panel, close: close })
+    config.woda_windows = list
+}
+
+function CloseWodaWindow(name)
+{
+    var list = GameUI.CustomUIConfig().woda_windows || []
+    for (var i = 0; i < list.length; i++)
+    {
+        if (list[i].name == name && list[i].panel && list[i].panel.IsValid() && list[i].panel.BHasClass("setvisible"))
+        {
+            list[i].close()
+        }
+    }
+}
+
+var WODA_TALENT_LINK_WIDTH = 6
+
+function WodaMergeTalentIntervals(intervals)
+{
+    if (intervals.length <= 1) { return intervals }
+    intervals.sort(function(a, b) { return a[0] - b[0] })
+    var merged = [intervals[0]]
+    for (var i = 1; i < intervals.length; i++)
+    {
+        var prev = merged[merged.length - 1]
+        var cur = intervals[i]
+        if (cur[0] <= prev[1])
+        {
+            if (cur[1] > prev[1]) { prev[1] = cur[1] }
+        }
+        else
+        {
+            merged.push(cur)
+        }
+    }
+    return merged
+}
+
+function WodaCreateTalentLinks(parent, attribute_table, attribute_name)
+{
+    if (!parent || !attribute_table) { return }
+    var positions = {}
+    for (var line = 1; line <= 7; line++)
+    {
+        var line_table = attribute_table[line]
+        if (!line_table) { continue }
+        for (var col = 1; col <= 5; col++)
+        {
+            var info = line_table[col]
+            if (!info || !info[1]) { continue }
+            var name = String(info[1])
+            if (name.indexOf("empty") != -1) { continue }
+            positions[name] = { line: line - 1, col: col - 1 }
+        }
+    }
+
+    var vertical = {}
+    var horizontal = {}
+    var diagonal = []
+
+    for (var line = 1; line <= 7; line++)
+    {
+        var line_table = attribute_table[line]
+        if (!line_table) { continue }
+        for (var col = 1; col <= 5; col++)
+        {
+            var info = line_table[col]
+            if (!info || !info[1]) { continue }
+            var name = String(info[1])
+            if (name.indexOf("empty") != -1) { continue }
+            var req = info[5]
+            var req_name = req && req[1] ? String(req[1]) : ""
+            if (req_name == "" || !positions[req_name]) { continue }
+            var from = positions[req_name]
+            var to = positions[name]
+            if (from.col == to.col && from.line == to.line) { continue }
+            if (from.col == to.col)
+            {
+                var col_key = String(from.col)
+                if (!vertical[col_key]) { vertical[col_key] = [] }
+                vertical[col_key].push([Math.min(from.line, to.line), Math.max(from.line, to.line)])
+            }
+            else if (from.line == to.line)
+            {
+                var line_key = String(from.line)
+                if (!horizontal[line_key]) { horizontal[line_key] = [] }
+                horizontal[line_key].push([Math.min(from.col, to.col), Math.max(from.col, to.col)])
+            }
+            else
+            {
+                diagonal.push({ from: from, to: to })
+            }
+        }
+    }
+
+    var layer = $.CreatePanel("Panel", parent, "")
+    layer.AddClass("talent_links_layer")
+    layer.hittest = false
+    layer.hittestchildren = false
+
+    var half = Math.floor(WODA_TALENT_LINK_WIDTH / 2)
+    var color_class = "talent_link_" + attribute_name
+
+    for (var col_key in vertical)
+    {
+        var col_idx = Number(col_key)
+        var cx = 40 + col_idx * 78
+        var segs = WodaMergeTalentIntervals(vertical[col_key])
+        for (var i = 0; i < segs.length; i++)
+        {
+            var y1 = 41 + segs[i][0] * 83
+            var y2 = 41 + segs[i][1] * 83
+            var bar = $.CreatePanel("Panel", layer, "")
+            bar.AddClass("talent_link_line")
+            bar.AddClass(color_class)
+            bar.hittest = false
+            bar.style.position = (cx - half) + "px " + y1 + "px 0px"
+            bar.style.width = WODA_TALENT_LINK_WIDTH + "px"
+            bar.style.height = (y2 - y1) + "px"
+        }
+    }
+
+    for (var line_key in horizontal)
+    {
+        var line_idx = Number(line_key)
+        var cy = 41 + line_idx * 83
+        var segs = WodaMergeTalentIntervals(horizontal[line_key])
+        for (var i = 0; i < segs.length; i++)
+        {
+            var x1 = 40 + segs[i][0] * 78
+            var x2 = 40 + segs[i][1] * 78
+            var bar = $.CreatePanel("Panel", layer, "")
+            bar.AddClass("talent_link_line")
+            bar.AddClass(color_class)
+            bar.hittest = false
+            bar.style.position = x1 + "px " + (cy - half) + "px 0px"
+            bar.style.width = (x2 - x1) + "px"
+            bar.style.height = WODA_TALENT_LINK_WIDTH + "px"
+        }
+    }
+
+    for (var i = 0; i < diagonal.length; i++)
+    {
+        var x1 = 40 + diagonal[i].from.col * 78
+        var y1 = 41 + diagonal[i].from.line * 83
+        var x2 = 40 + diagonal[i].to.col * 78
+        var y2 = 41 + diagonal[i].to.line * 83
+        var dx = x2 - x1
+        var dy = y2 - y1
+        var len = Math.round(Math.sqrt(dx * dx + dy * dy))
+        var angle = Math.atan2(dy, dx) * 180 / Math.PI
+        var left = Math.round((x1 + x2 - len) / 2)
+        var top = Math.round((y1 + y2 - WODA_TALENT_LINK_WIDTH) / 2)
+        var bar = $.CreatePanel("Panel", layer, "")
+        bar.AddClass("talent_link_line")
+        bar.AddClass(color_class)
+        bar.hittest = false
+        bar.style.position = left + "px " + top + "px 0px"
+        bar.style.width = len + "px"
+        bar.style.height = WODA_TALENT_LINK_WIDTH + "px"
+        bar.style.transform = "rotateZ(" + angle.toFixed(2) + "deg)"
+    }
 }

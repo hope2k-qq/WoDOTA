@@ -2,6 +2,155 @@
   "hero": "sniper",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "sniper_shrapnel_custom",
+          "name": "Shrapnel",
+          "image": "sniper_shrapnel.webp",
+          "ability_notes": [
+            {
+              "parameter": "slow_movement_speed",
+              "note": "Уповільнення швидкості пересування зменшено з 12%/18%/24%/30% до 10%/15%/20%/25%"
+            }
+          ]
+        },
+        {
+          "ability_id": "sniper_take_aim_custom",
+          "name": "Take Aim",
+          "image": "sniper_take_aim.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку збільшено з 20/18/16/14 до 22/20/18/16 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "sniper_assassinate_custom",
+          "name": "Assassinate",
+          "image": "sniper_assassinate.webp",
+          "ability_notes": [
+            {
+              "parameter": "bonus_potency",
+              "note": "Тепер дає 20%/35%/50% до дієвості предметів"
+            }
+          ]
+        },
+        {
+          "ability_id": "sniper_concussive_grenade_custom",
+          "name": "Concussive Grenade",
+          "image": "spellicons_sniper_concussive_grenade.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage",
+              "note": "Шкоду збільшено з 50 до 100"
+            },
+            {
+              "note": "Тривалість збільшено з 2 до 3 секунд"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_sniper_16",
+            "text": "<b><font color='#ff0000'> Граната.\n\nЗабирає Take Aim. </font></b>\n\nНова Активна Здібність: Concussive Grenade\n\nГерой кидає гранату в зазначену область, відштовхуючись у протилежному напрямку. Завдає ворогам магічної шкоди, а також відштовхує їх від центру вибуху, накладає на них безсилля та уповільнення пересування.\n\nШкода: 100 + 50%/100%/150% від Шкоди Атаки\nРадіус: 375\nУповільнення Пересування: 50%\nТривалість: 3 сек.\nВідстань Відштовхування: 475\nВитрати Мани: 50\nПерезарядка: 20 сек."
+          }
+        },
+        {
+          "ability_id": "sniper_flashbang_grenade",
+          "name": "Flashbang Grenade",
+          "image": "spellicons_sniper_flashbang_grenade.webp",
+          "ability_notes": [
+            {
+              "parameter": "stun_duration",
+              "note": "Тривалість оглушення збільшено з 1,5 до 2 секунд"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_sniper_17",
+            "text": "<b><font color='#ff0000'> Граната.\n\nПрибирає Headshot. </font></b>\n\nНова Активна Здатність: Світлошумова Граната\n\nГерой кидає гранату в зазначену область, що зменшує огляд ворогів і оглушує їх.\n\nРадіус: 375\nЗменшення Огляду: 75%\nТривалість Оглушення: 2 сек.\nВитрати Мани: 50\nПерезарядка: 20 сек.\n\n\nЯкщо вивчити 4 гранати:\n\nВикористання Гранат зменшує Перезарядку інших Гранат на 2 сек.\n\nМагічна Шкода: 50%"
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_sniper_2",
+            "image": "sniper_2.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Збільшення шкоди Headshot ослаблено з 1,5 до 1,2 за кожну одиницю сили"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Максимальна швидкість атаки — 150. </font></b>\n\nДодатковий Урон від Headshot: 0/30/60 + 12 за кожні 10 Сили"
+          },
+          {
+            "talent_id": "modifier_sniper_4",
+            "image": "sniper_4.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Спротив до Ефектів зменшено з 10%/20% до 9%/18%"
+              }
+            ],
+            "talent_text": "Спротив до Ефектів: 9%/18%"
+          },
+          {
+            "talent_id": "modifier_sniper_6",
+            "image": "sniper_6.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Додаткова Дальність Заклять зменшено з 75/150 до 50/100"
+              }
+            ],
+            "talent_text": "Додаткова Дальність Заклять: 50/100\n\nЗменшення Часу Перезарядки: 3%/6%"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_sniper_11",
+            "image": "sniper_11.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Тепер також зменшує час підготовки Assassinate на 0,5/1 секунди"
+              }
+            ],
+            "talent_text": "Зменшення Часу Підготовки Assassinate: 0.5/1 сек.\n\nВбивства Героїв за допомогою Assassinate назавжди збільшують Спритність: 1/2\n\nВбивства Героїв за допомогою Assassinate назавжди збільшують Дальність Атаки: 5/10\n\nВбивства до вивчення таланту також враховуються."
+          },
+          {
+            "talent_id": "modifier_sniper_12",
+            "image": "sniper_12.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "«Нова Пасивна Здібність: Survive. Бойовий досвід героя покращує відновлення здоров’я та мани, якщо ви не отримували шкоди протягом останніх 3 секунд. Відновлення Здоров’я та Мани: 1%/2%» замінено на «Якщо ви не отримували шкоди протягом останніх 3 секунд:. Відновлення Здоров’я та Мани: 1,5%/3%»"
+              }
+            ],
+            "talent_text": "Якщо ви не отримували шкоди протягом останніх 3 секунд:\n\nВідновлення Здоров’я та Мани: 1.5%/3%"
+          },
+          {
+            "talent_id": "modifier_sniper_13",
+            "image": "sniper_13.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Більше не зменшує час підготовки Assassinate на 0,5/1/1,5 секунди"
+              }
+            ],
+            "talent_text": "Assassinate оглушує противників: 0.5/1/1.5 сек."
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01a",
       "patch_number": "2.01a",
       "patch_name": "2.01a",

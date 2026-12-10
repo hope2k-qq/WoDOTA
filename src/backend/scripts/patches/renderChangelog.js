@@ -1,4 +1,4 @@
-const { replacementsHeroes, replacementsBosses, reversedHeroes } = require('../../config/replacements_heroes2');
+const { replacementsHeroes, bossNameUnits, reversedHeroes } = require('../../config/replacements_heroes2');
 const { formatParameterNote, DROP_NOTE, stripAbilityTypePrefix } = require('./parameterFormatters');
 const { deepDiff } = require('./diffSnapshots');
 
@@ -1946,6 +1946,7 @@ function abilityImageCandidates(id, texture, altId) {
     return cands;
 }
 const heroImagePath = (heroId) => `images/heroes/heroesPreview/${heroId}.webp`;
+const bossImagePath = (bossId) => `images/bosses/${bossId}.webp`;
 const talentImagePath = (heroId, num) => `images/heroes/talents/${heroId}/${num}.webp`;
 const runeImagePath = (runeId) => `runes/${runeId}.webp`;
 
@@ -1969,6 +1970,8 @@ function dedupeAbilities(abilities) {
     }
     return [...byCanon.values()];
 }
+
+const abilityCanon = (abilityId) => String(abilityId).replace(/_custom$/, '');
 
 function orderAbilities(list, slotOrder) {
     const rank = (ab) => (ab.innate ? 0 : ab.is_removed ? 1 : ab.is_new ? 2 : 3);
@@ -2393,9 +2396,10 @@ function buildChangelogData(diff, options = {}) {
         if (!bosses.has(bossId)) {
             // префикс boss_ в исходных ScriptFile проставлен непоследовательно
             // (neutrals/boss_sand_king vs neutrals/shadow_fiend) — приводим имя
-            // босса к единому виду c приставкой boss_ (добавляем, если её нет)
-            const bossKey = replaceHeroKey(bossId);
-            bosses.set(bossId, { boss_id: bossKey.startsWith('boss_') ? bossKey : `boss_${bossKey}`, abilities: new Map() });
+            // босса к единому виду c приставкой boss_ (добавляем, если её нет).
+            // Замену имён героев к боссам не применяем: это переименования
+            // кастомки (chen -> creep), от них boss_chen становился boss_creep
+            bosses.set(bossId, { boss_id: bossId.startsWith('boss_') ? bossId : `boss_${bossId}`, abilities: new Map() });
         }
         return bosses.get(bossId);
     };
@@ -2403,18 +2407,51 @@ function buildChangelogData(diff, options = {}) {
         const boss = bossBlock(bossId);
         if (!boss.abilities.has(abilityId)) {
             const bossAbilityName = abilityDisplayName(abilityId);
-            boss.abilities.set(abilityId, { ability_id: replaceHeroKey(abilityId), ...(bossAbilityName && { name: bossAbilityName }), ability_notes: [] });
+            boss.abilities.set(abilityId, { ability_id: abilityId, ...(bossAbilityName && { name: bossAbilityName }), ability_notes: [] });
         }
         return boss.abilities.get(abilityId);
     };
     const oldUnits = options.oldUnits || {};
     const newUnits = options.newUnits || {};
-    const creepName = (creepId) => Object.fromEntries(
+    const unitTokenName = (unitId) => Object.fromEntries(
         RAW_TALENT_LANGS.map((lang) => {
             const tokens = (newLocalization[lang] || oldLocalization[lang] || {});
-            return [lang, normText(tokens[creepId] || '') || null];
+            return [lang, normText(tokens[unitId] || '') || null];
         })
     );
+    const creepName = unitTokenName;
+
+    // Босс — это юнит из npc_units_custom.txt, а не имя файла скрипта:
+    // способности из neutrals/morphling_boss принадлежат юниту boss_5_pve
+    // («Глубинный Монстр»). Юнит даёт и локализованное имя, и картинку.
+    const unitByAbility = {};
+    for (const units of [oldUnits, newUnits]) {
+        for (const [unitId, unit] of Object.entries(units)) {
+            if (!unit || typeof unit !== 'object') continue;
+            for (const [field, value] of Object.entries(unit)) {
+                if (!/^Ability\d+$/.test(field) || typeof value !== 'string' || !value) continue;
+                const known = unitByAbility[value];
+                if (!known || (!known.endsWith('_pve') && unitId.endsWith('_pve'))) unitByAbility[value] = unitId;
+            }
+        }
+    }
+    // Способность может висеть и на призванном юните (пауки Арахнии, духи
+    // Брюмастера) — боссом считаем только юнит с именем boss_*, а призыв
+    // относим к боссу по его же ScriptFile
+    const bossUnitOf = (unitId) => (unitId && /^boss_/.test(unitId) ? unitId : null);
+    const bossUnitByScript = {};
+    for (const abilities of [oldAbilities, newAbilities]) {
+        for (const [abilityId, kv] of Object.entries(abilities)) {
+            if (!isBossAbility(kv)) continue;
+            const unit = bossUnitOf(unitByAbility[abilityId]);
+            const script = bossIdFromAbility(abilityId, kv);
+            if (unit && !bossUnitByScript[script]) bossUnitByScript[script] = unit;
+        }
+    }
+    const bossKeyOf = (abilityId, abilityKV) => {
+        const script = bossIdFromAbility(abilityId, abilityKV);
+        return bossUnitOf(unitByAbility[abilityId]) || bossUnitByScript[script] || script;
+    };
     const creeps = new Map();
     const creepBlock = (creepId) => {
         if (!creeps.has(creepId)) {
@@ -2680,7 +2717,6 @@ function buildChangelogData(diff, options = {}) {
         if (sameRawValue(oldValue, newValue)) { abilityDiffEntries.splice(i, 1); continue; }
         if (oldValue !== e.old || newValue !== e.new) abilityDiffEntries[i] = { ...e, old: oldValue, new: newValue };
     }
-    const abilityCanon = (abilityId) => abilityId.replace(/_custom$/, '');
     const structuralAbilityChanges = new Set(
         abilityDiffEntries
             .filter((entry) => entry.path.length === 1 && (entry.type === 'added' || entry.type === 'removed'))
@@ -2900,7 +2936,7 @@ function buildChangelogData(diff, options = {}) {
         if (/^woda_/.test(abilityId)) continue;
         
         if (isBossAbility(abilityKV)) {
-            const bblock = bossAbilityBlock(bossIdFromAbility(abilityId, abilityKV), abilityId);
+            const bblock = bossAbilityBlock(bossKeyOf(abilityId, abilityKV), abilityId);
             bblock.image = resolveImage(assetKeys, abilityImageCandidates(abilityId, texture, replaceHeroKey(abilityId)), STD_IMAGE.ability);
             bblock.ability_notes.push(isWholeAdd
                 ? { ...readyNote('added', entry.old, entry.new, abilityNatureNote('new', newAbilities[abilityId], false, false, abilityNoteContext)) }
@@ -3062,7 +3098,7 @@ function buildChangelogData(diff, options = {}) {
                 continue;
             }
             if (isBossAbility(kv)) {
-                const block = bossAbilityBlock(bossIdFromAbility(abilityId, kv), abilityId);
+                const block = bossAbilityBlock(bossKeyOf(abilityId, kv), abilityId);
                 block.image = image();
                 block.ability_notes.push(note);
                 continue;
@@ -3291,22 +3327,24 @@ function buildChangelogData(diff, options = {}) {
         .filter((hero) => activeHeroIds.size === 0 || activeHeroIds.has(hero.hero_id))
         .sort((a, b) => Number(!!b.is_new) - Number(!!a.is_new) || a.hero_id.localeCompare(b.hero_id));
 
-    const bossPortraitHero = (bossId) =>
-        replacementsBosses[bossId] || bossId.replace(/^boss_/, '').replace(/_boss.*$/, '');
-
     const oldBossIds = new Set(
         Object.entries(oldAbilities)
             .filter(([, kv]) => isBossAbility(kv))
-            .map(([abilityId, kv]) => bossIdFromAbility(abilityId, kv))
+            .map(([abilityId, kv]) => bossKeyOf(abilityId, kv))
     );
 
     const bossResult = [...bosses.entries()]
         .map(([bossId, boss]) => {
-            const bossName = readableEntityName(boss.boss_id);
+            // имя берём из локализации кастомки по имени юнита: boss_5_pve —
+            // «Глубинный Монстр», а не «boss morphling boss» из имени скрипта
+            const localized = unitTokenName(bossNameUnits[boss.boss_id] || boss.boss_id);
+            const fallback = readableEntityName(boss.boss_id);
+            const named = RAW_TALENT_LANGS.some((lang) => localized[lang]);
+            const bossName = localized.en || localized.ru || fallback;
             return {
                 boss_id: boss.boss_id,
-                name: bossName,
-                image: resolveImage(assetKeys, heroImagePath(bossPortraitHero(boss.boss_id)), STD_IMAGE.hero),
+                name: named ? localized : fallback,
+                image: resolveImage(assetKeys, bossImagePath(boss.boss_id), STD_IMAGE.hero),
                 ...(oldBossIds.has(bossId) ? {} : { is_new: true }),
                 abilities: dedupeAbilities([...boss.abilities.values()]).map((ab) => orderAbilityFields(ab, bossName)),
             };

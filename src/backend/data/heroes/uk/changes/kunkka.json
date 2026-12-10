@@ -2,6 +2,150 @@
   "hero": "kunkka",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "kunkka_x_marks_the_spot_custom",
+          "name": "X Marks the Spot",
+          "image": "kunkka_x_marks_the_spot.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCastRange",
+              "note": "Дальність застосування збільшено з 550/700/850/1000 до 675/750/875/1000"
+            }
+          ]
+        },
+        {
+          "ability_id": "kunkka_ghostship_custom",
+          "name": "Ghostship",
+          "image": "kunkka_ghostship.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage",
+              "note": "Шкода зменшено з 350/475/600 до 350/450/550"
+            }
+          ]
+        },
+        {
+          "ability_id": "kunkka_attacker",
+          "name": "Attacker",
+          "image": "spellicons_kunkka_10.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityUnitDamageType",
+              "note": "Тип шкоди змінено з магічної на фізичну"
+            },
+            {
+              "parameter": "SpellImmunityType",
+              "note": "Тепер пробиває імунітет до негативних ефектів"
+            },
+            {
+              "parameter": "width",
+              "note": "Ширина збільшено з 450 до 900"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_kunkka_10",
+            "text": "<b><font color='#ff0000'>Прибирає X Marks the Spot.</font></b>\n\nНова Активна Здатність: Attacker\n\nВстановлює ціль у вибраній точці. Герой вистрілить двічі по мішені за допомогою Tidebringer через 2 секунди. Постріл вражає всіх супротивників на своєму шляху.\n\nШирина Удару: 900\nДальність Застосування: 1100\nЧас Перезарядки: 12 сек."
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_kunkka_3",
+            "image": "kunkka_3.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Тепер також дає 4/8 до відновлення здоров'я"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Прибирає X Marks the Spot. </font></b>\n\nЗменшення Затримки Torrent: 0.7/1.4 сек.\n\nВідновлення здоров'я: 4/8"
+          },
+          {
+            "talent_id": "modifier_kunkka_4",
+            "image": "kunkka_4.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Збільшення шкоди Tidebringer посилено з 120%/180%/240% до 150%/225%/300% від відновлення здоров'я"
+              }
+            ],
+            "talent_text": "Збільшення Урону Tidebringer: 150%/225%/300% від Відновлення Здоров'я"
+          },
+          {
+            "talent_id": "modifier_kunkka_2",
+            "image": "kunkka_2.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Збільшення шкоди Torrent посилено з 80%/120%/160% до 100%/150%/200% від відновлення здоров'я"
+              }
+            ],
+            "talent_text": "Збільшення шкоди Torrent: 100%/150%/200% від Відновлення Здоров'я"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_kunkka_11",
+            "image": "kunkka_11.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Тепер потребує прокачування «Талант 3»"
+              },
+              {
+                "note": "«Tidebringer при попаданні по противнику Збільшує Усю шкоду, Що Завдається, за кожну зачеплену мету: 3%. Тривалість Ефекту: 10/15 сек» замінено на «Attacker прострілює мішень наскрізь, завдаючи шкоди всім супротивникам позаду. Дальність Прострілу: 30%/60% від Дальності Прорубання Tidebringer. Якщо постріл Attacker влучає у ворожого героя, перезарядка Attacker одразу зменшується в 2 рази»"
+              }
+            ],
+            "talent_text": "Attacker прострілює мішень наскрізь, завдаючи шкоди всім супротивникам позаду.\n\nДальність Прострілу: 30%/60% від Дальності Прорубання Tidebringer\n\nЯкщо постріл Attacker влучає у ворожого героя, Час Перезарядки Attacker одразу зменшується в 2 рази."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_kunkka_15",
+            "image": "kunkka_15.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Тепер X Marks the Spot не повертає цілі назад"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> X Marks the Spot не повертає ціль. </font></b>\n\nX Marks the Spot застосовується миттєво.\n\nX Marks the Spot кожну секунду Зцілює союзників або завдає Магічної шкоди противникам: 30%/45%/60% від Подоланої Відстані."
+          },
+          {
+            "talent_id": "modifier_kunkka_20",
+            "image": "kunkka_20.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Тепер додатково стріляють 2 гармати спереду"
+              }
+            ],
+            "talent_text": "Ghostship здійснює по 3 гарматні залпи з кожного борту і 2 спереду, завдаючи 80% шкоди здібності ворогам, крізь яких пролетіли ядра."
+          },
+          {
+            "talent_id": "modifier_kunkka_21",
+            "image": "kunkka_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Тепер також зменшує перезарядку Ghostship на 10 секунд"
+              }
+            ],
+            "talent_text": "Admiral's Rum збільшує шкоду від заклять на 30%\n\nЗменшення Часу Перезарядки Ghostship: 10 сек."
+          }
+        ]
+      }
+    },
+    {
       "version": "2.00",
       "patch_number": "2.00",
       "patch_name": "2.00",

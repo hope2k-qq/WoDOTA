@@ -86,7 +86,11 @@
         "AbilityCooldown"               "9"
         "AbilityValues"
         {
-            "active_mres_reduction"     "15"
+            "active_mres_reduction"
+            {
+                "value"                   "15"
+                "apply_effectiveness"     "1"
+            }
             "int_damage_multiplier"     "0.75"
         }
     }
@@ -303,8 +307,17 @@
         {
             "bonus_agility"                         "35"
             "bonus_intellect"                       "10"
-            "feedback_mana_burn"                    "40"
+            "feedback_mana_burn"
+            {
+                "value"                   "40"
+                "apply_effectiveness"     "1"
+            }
             "feedback_mana_burn_illusion"           "8"
+            "feedback_mana_burn_with_diffusal"
+            {
+                "value"                   "8"
+                "apply_effectiveness"     "1"
+            }
             "purge_rate"                            "5"
             "purge_root_duration"                   "3.0"
             "purge_slow_duration"                   "4.0"
@@ -849,7 +862,7 @@
         {
             "armor"         "0"
             "magic_resistance"          "0"
-            "damage"            "45"
+            "damage"            "50"
             "radius"            "375"
             "damage_illusions"  "25"
         }
@@ -1171,7 +1184,7 @@
         //-------------------------------------------------------------------------------------------------------------
         "AbilityValues"
         {
-                "bonus_cooldown"            "6"
+                "bonus_cooldown"            "8"
                 "bonus_all_stats"           ""
                 "mana_regen"                ""
         }
@@ -1370,6 +1383,7 @@
 
     "item_enhancement_mystical"
     {
+        "MaxLevel"                      "4"
         "AbilityValues"
         {
             "bonus_cast_range"      "0 0 0 0"
@@ -1387,26 +1401,31 @@
     }
     "item_enhancement_brawny"
     {
+        "MaxLevel"                      "4"
         "AbilityValues"
         {   
+            "lifesteal"             "4 8 12 16"
             "slow_resist"           "4 8 12 16"
-            "health_regen"          "3 6 9 12"
-            "health_bonus"          "125 250 375 500"
+            "health_regen"          "2 4 6 8"
+            "health_bonus"          "75 150 225 300"
         }
     }
 
     "item_enhancement_alert"
     {
+        "MaxLevel"                      "4"
         "AbilityValues"
         {   
-            "bonus_attack_range"          "25 50 75 100"
-            "bonus_night_vision"          "75 150 225 300"
+            "bonus_attack_range_melee"      "10 20 30 40"
+            "bonus_attack_range"          "20 40 60 80"
+            "bonus_night_vision"          "50 100 150 200"
             "bonus_attack_speed"          "10 20 30 40"
         }
     }
 
     "item_enhancement_tough"
     {
+        "MaxLevel"                      "4"
         "AbilityValues"
         {
             "knockback_resist"  "10 20 30 40"
@@ -1417,16 +1436,18 @@
 
     "item_enhancement_quickened"
     {
+        "MaxLevel"                      "4"
         "AbilityValues"
         {   
             "evasion"           "4 8 12 16"
-            "max_mana"          "125 250 375 500"
+            "max_mana"          "100 200 300 400"
             "movement_speed"    "10 20 30 40"
         }
     }
 
     "item_enhancement_keen_eyed"
     {
+        "MaxLevel"                      "3"
         "AbilityValues"
         {
             "mana_reduction_pct"          "10"
@@ -1446,6 +1467,7 @@
 
     "item_enhancement_greedy"
     {
+        "MaxLevel"                      "2"
         "AbilityValues"
         {
             "bonus_gpm"                "100"
@@ -1492,6 +1514,7 @@
     }
     "item_enhancement_titanic"
     {
+        "MaxLevel"                      "3"
         "AbilityValues"
         {
             "base_attack_damage"        "8 12 16"
@@ -1519,6 +1542,7 @@
     }
     "item_enhancement_crude"
     {
+        "MaxLevel"                      "3"
         "AbilityValues"
         {   
             "health_restoration"        "8 12 16"
@@ -1528,6 +1552,7 @@
     }
     "item_enhancement_nimble"
     {
+        "MaxLevel"                      "3"
         "AbilityValues"
         {   
             "movespeed_pct"             "5 7.5 10"
@@ -1549,6 +1574,7 @@
     {
         "AbilityValues"
         {
+            "bonus_potency"                 "0"
             "primary_stat"                "40 50"
             "primary_stat_universal"      "24 30"
         }
@@ -2044,7 +2070,11 @@
     {
         "AbilityValues"
         {
-            "restoration_reduction"               "40"
+            "restoration_reduction"
+            {
+                "value"                   "40"
+                "apply_effectiveness"     "1"
+            }
         }
     }
 
@@ -2131,32 +2161,9 @@
         "AbilityCastRange"              "250"
     }
 
-    "item_flicker_custom"
+    "item_flicker"
     {
-        "BaseClass"                     "item_lua"
-        "ScriptFile"                    "items/item_flicker_custom"
-        "AbilityTextureName"            "item_flicker"
-        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_POINT | DOTA_ABILITY_BEHAVIOR_ROOT_DISABLES"
-        
-        // Stats        
-        //-------------------------------------------------------------------------------------------------------------
         "AbilityCooldown"               "15.0"
-            
-        // Item Info
-        //-------------------------------------------------------------------------------------------------------------
-        "ItemCost"                          "0"
-        "ItemIsNeutralActiveDrop"				"1"
-        "ItemPurchasable"                   "0"
-
-        "Model"                             "models/props_gameplay/neutral_box.vmdl"
-        
-        "AbilityValues"
-        {
-            "max_range"                     "600"
-            "min_range"                     "1"
-            "bonus_movement_speed"          "40"
-            "cooldown_attack"               "3"               
-        }
     }
 
     "item_greater_faerie_fire_custom"
@@ -2899,7 +2906,11 @@
             "windwalk_movement_speed"   "25"
             "windwalk_fade_time"    "0.3"
             "windwalk_bonus_damage" "175"
-            "backstab_duration"     "6"
+            "backstab_duration"
+            {
+                "value"                   "6"
+                "apply_effectiveness"     "1"
+            }
             "crit_chance"           "30"
             "crit_multiplier"       "160"
             "tooltip_crit_damage"   "60"
@@ -2964,6 +2975,16 @@
             "active_magical_armor"  "50"
             "duration"  "5"
             "building_duration_limit"           "180"
+        }
+    }
+
+    "item_skypiercer"
+    {
+
+        "AbilityCooldown"               "15"
+        "AbilityValues"
+        {
+                "buff_cooldown_acceleration_pct"    "25"
         }
     }
 
@@ -3120,7 +3141,11 @@
     {
         "AbilityValues"
         {
-            "spell_amp_debuff"      "20"
+            "spell_amp_debuff"
+            {
+                "value"                   "20"
+                "apply_effectiveness"     "1"
+            }
         }
     }
 
@@ -4104,7 +4129,7 @@
 
         // Stats        
         //-------------------------------------------------------------------------------------------------------------
-        "AbilityCooldown"               "23.0"
+        "AbilityCooldown"               "25.0"
         "AbilitySharedCooldown"         "shadow_blade"
         "AbilityTextureName"            "item_invis_sword"
         "AbilitySharedCooldown"            "shadow_blade"
@@ -4161,7 +4186,7 @@
 
         // Stats        
         //-------------------------------------------------------------------------------------------------------------
-        "AbilityCooldown"               "14.0"
+        "AbilityCooldown"               "23.0"
         "AbilitySharedCooldown"         "shadow_blade"
         "AbilityTextureName"            "item_silver_edge"
         "AbilitySharedCooldown"            "shadow_blade"
@@ -4169,7 +4194,7 @@
 
         // Item Info
         //-------------------------------------------------------------------------------------------------------------
-        "AbilityManaCost"               "0"
+        "AbilityManaCost"               "75"
         "ItemCost"                      "4450"
         "ItemShopTags"                  "damage;attack_speed;movespeed;hard_to_tag"
         "ItemQuality"                   "epic"
@@ -4186,7 +4211,12 @@
             "duration"              "14"
             "movement_speed"        "20"
             "windwalk_bonus_damage" "300"
-            "backstab_duration"     "5"
+            "backstab_duration"
+            {
+                "value"                   "5"
+                "apply_effectiveness"     "1"
+            }
+            "max_movement_speed"    "200"
             "tooltip_crit_damage"   "60"
         }
     }
@@ -4438,8 +4468,16 @@
         {
                 "bonus_damage"          "25"
                 "bonus_strength"        "10"
-                "bash_chance_melee"     "25"
-                "bash_chance_ranged"        "10"
+                "bash_chance_melee"
+                {
+                    "value"                   "25"
+                    "apply_effectiveness"     "1"
+                }
+                "bash_chance_ranged"
+                {
+                    "value"                   "10"
+                    "apply_effectiveness"     "1"
+                }
                 "bash_duration"         "1"
                 "bash_cooldown"         "2.3"
                 "bonus_chance_damage"   "100"
@@ -4468,7 +4506,11 @@
         "AbilityValues"
         {
             "bonus_damage"              "55"
-            "corruption_armor"          "-6"
+            "corruption_armor"
+            {
+                "value"                   "-6"
+                "apply_effectiveness"     "1"
+            }
             "corruption_duration"       "7.0"
             "bonus_damage_per_kill"     "2"
             "bonus_damage_per_assist"   "0"
@@ -5082,9 +5124,10 @@
         
         "AbilityValues"
         {           
-            "bonus_damage"                  "35"
+            "bonus_damage"                  "30"
+            "bonus_attackspeed"             "10"
             "bonus_armor"                   "7"
-            "bonus_lifesteal"               "24"
+            "bonus_lifesteal"               "22"
 
             "damage_return_passive"         "10"
             "damage_return_passive_perc"    "15"
@@ -5121,16 +5164,16 @@
     
         // Item Info
         //-------------------------------------------------------------------------------------------------------------
-        "ItemCost"                      "300"   
+        "ItemCost"                      "250"
         "ItemShopTags"                  ""
-        
+
         // Recipe
         //-------------------------------------------------------------------------------------------------------------
         "ItemRecipe"                    "1"
         "ItemResult"                    "item_glimmer_shield"
         "ItemRequirements"
         {
-            "01"                        "item_phase_boots;item_glimmer_cape_custom;item_gem_custom"
+            "01"                        "item_glimmer_cape_custom;item_aether_lens"
         }
     }
 
@@ -5143,38 +5186,37 @@
     {
         "BaseClass"                     "item_lua"      
         "ScriptFile"                    "items/item_glimmer_shield"
-        "AbilityTextureName"            "item_glimmer_shield"
+        "AbilityTextureName"            "item_meteor_lens"
         "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_MOVEMENT"
         "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_FRIENDLY"
         "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
         "FightRecapLevel"               "1"
         "SpellDispellableType"          "SPELL_DISPELLABLE_YES"
-        "AbilityCooldown"               "8"
-        "AbilityManaCost"               "0"
+        "AbilityCooldown"               "15"
+        "AbilityManaCost"               "125"
         "ItemDisassembleRule"           "DOTA_ITEM_DISASSEMBLE_ALWAYS"
-        "AbilitySharedCooldown"         "phase_boots"
-        
+        "AbilitySharedCooldown"         "shadow_blade"
+
         // Item Info
         //-------------------------------------------------------------------------------------------------------------
-        "ItemCost"                      "1950"
+        "ItemCost"                      "4500"
         "ItemShopTags"                  ""
         "ItemQuality"                   "rare"
-        "ItemAliases"                   "glimmer shield"
+        "ItemAliases"                   "glimmer lens"
         "ShouldBeSuggested"             "1"
-        
-        // Special  
+
+        // Special
         //-------------------------------------------------------------------------------------------------------------
         "AbilityValues"
-        {           
-            "active_movespeed"              "20"
-            "bonus_movespeed"               "50"
-            "duration"                      "3"
-            "vision_radius"                 "600"
-            "active_magical_armor"          "150"
-            "bonus_damage"                  "18"
-            "bonus_armor"                   "4"
+        {
+            "bonus_mana"                    "300"
+            "bonus_mana_regen"              "2.5"
+            "cast_range_bonus"              "200"
             "bonus_magical_armor"           "20"
-            "cooldown_reduce"               "5"
+            "cooldown_reduce"               "7"
+            "bonus_movespeed"               "20"
+            "active_magical_armor"          "375"
+            "duration"                      "5"
         }
     }
 
@@ -5234,7 +5276,11 @@
             "bonus_mana_regen"              "5"
             "bonus_intellect"               "12"
 
-            "spell_amp_debuff"              "20"
+            "spell_amp_debuff"
+            {
+                "value"                   "20"
+                "apply_effectiveness"     "1"
+            }
             "silence_damage_percent"        "30"
             "silence_duration"              "5"
             "mage_slayer_duration"          "3"
@@ -5269,10 +5315,10 @@
         "SpellDispellableType"          "SPELL_DISPELLABLE_YES"
         "AbilityCastRange"              "900"
         "AbilityCastPoint"              "0.0"
-        "AbilityCooldown"               "20.0"
+        "AbilityCooldown"               "18.0"
         "AbilitySharedCooldown"         "orchid"
-        "AbilityManaCost"               "100"
-        "ItemCost"                      "3175"
+        "AbilityManaCost"               "125"
+        "ItemCost"                      "3275"
         "ItemShopTags"                  "attack_speed;damage;regen_mana;hard_to_tag"
         "ItemQuality"                   "rare"
         "ItemAliases"                   "orchid malevolence;silence"
@@ -5281,10 +5327,9 @@
 
         "AbilityValues"
         {
-            "bonus_attack_speed"    "40"
+            "bonus_attack_speed"    "35"
             "bonus_damage"          "20"
             "bonus_mana_regen"      "2.5"
-            "bonus_health_regen"    "0"
             "bonus_intellect"       "12"
             "silence_damage_percent"    "30"
             "silence_duration"      "5"
@@ -5299,16 +5344,16 @@
     
         // Item Info
         //-------------------------------------------------------------------------------------------------------------
-        "ItemCost"                      "600"   
+        "ItemCost"                      "1350"
         "ItemShopTags"                  ""
-        
+
         // Recipe
         //-------------------------------------------------------------------------------------------------------------
         "ItemRecipe"                    "1"
         "ItemResult"                    "item_bloodthorn_custom"
         "ItemRequirements"
         {
-            "01"                        "item_orchid_custom;item_javelin;item_oblivion_staff"
+            "01"                        "item_orchid_custom;item_oblivion_staff"
         }
     }
 
@@ -5322,14 +5367,14 @@
         "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC"
         "FightRecapLevel"               "1"
         "SpellDispellableType"          "SPELL_DISPELLABLE_YES"
-        "AbilityCooldown"               "18"
+        "AbilityCooldown"               "15"
         "AbilityManaCost"               "150"
-        "AbilitySharedCooldown"         "orchid" 
-        "AbilityCastRange"              "900"   
-        
+        "AbilitySharedCooldown"         "orchid"
+        "AbilityCastRange"              "900"
+
         // Item Info
         //-------------------------------------------------------------------------------------------------------------
-        "ItemCost"                      "1950"
+        "ItemCost"                      "6250"
         "ItemShopTags"                  ""
         "ItemQuality"                   "rare"
         "ItemAliases"                   "mage destroyer"
@@ -5342,15 +5387,12 @@
             "bonus_intellect"               "25"
             "bonus_attack_speed"            "70"
             "bonus_mana_regen"              "4"
-            "bonus_health_regen"            "0"
             "bonus_damage"				    "20"
-            
+
             "silence_duration"              "5"
             "silence_damage_percent"        "60"
-            "proc_damage"				    "50"
-
-            "passive_proc_damage"		    "60"
-            "proc_chance"				    "40"
+            "proc_damage_heroes"            "50"
+            "proc_damage_creeps"            "20"
         }
     }		
 
@@ -5645,10 +5687,18 @@
             "bonus_intellect"       "2"
             "attack_speed"          "10"
 
-            "movespeed_reduce"      "-16"
+            "movespeed_reduce"
+            {
+                "value"                   "-16"
+                "apply_effectiveness"     "1"
+            }
             "damage_phys"           "10"
             "base_damage"           "40"
-            "minus_regen"           "-16"
+            "minus_regen"
+            {
+                "value"                   "-16"
+                "apply_effectiveness"     "1"
+            }
             "duration"              "3"
 
             "aura_radius"           "1200"
@@ -5921,6 +5971,8 @@
         //-------------------------------------------------------------------------------------------------------------
         "ItemRecipe"                    "1"
         "ItemResult"                    "item_spear_of_mordiggian"
+        "ItemPurchasable"               "0"
+        "IsObsolete"                    "1"
         "ItemRequirements"
         {
             "01"                        "item_armlet;item_javelin"
@@ -5941,6 +5993,8 @@
         "ItemQuality"                   "rare"
         "ItemAliases"                   "spear of mordiggian"
         "ShouldBeSuggested"             "1"
+        "ItemPurchasable"               "0"
+        "IsObsolete"                    "1"
         
         // Special  
         //-------------------------------------------------------------------------------------------------------------
@@ -5957,7 +6011,11 @@
             "unholy_bonus_damage"   "30"
             "unholy_bonus_strength" "30"
             "unholy_bonus_armor"    "4"
-            "unholy_chance"         "70"
+            "unholy_chance"
+            {
+                "value"                   "70"
+                "apply_effectiveness"     "1"
+            }
             "unholy_bonus_damage_active"   "70"
             "unholy_bonus_slow_resistance"	"35"
         }
@@ -5997,7 +6055,15 @@
             "unholy_bonus_armor"    "4"
             "unholy_health_drain_per_second"    "45"
             "toggle_cooldown"       "0.036"
-            "unholy_bonus_slow_resistance"	"35"
+            "unholy_bonus_slow_resistance"	"10"
+        }
+    }
+
+    "item_berserkers_sabatons"
+    {
+        "AbilityValues"
+        {
+            "unholy_bonus_slow_resistance"  "10"
         }
     }
 
@@ -6062,9 +6128,13 @@
         {
             "bonus_agility"         "15"
             "bonus_intellect"       "10"
-            "feedback_mana_burn"    "30"
-            "feedback_mana_burn_illusion_melee" "8"
-            "feedback_mana_burn_illusion_ranged"    "8"
+            "feedback_mana_burn"
+            {
+                "value"                   "30"
+                "apply_effectiveness"     "1"
+            }
+            "feedback_mana_burn_illusion_melee" "6"
+            "feedback_mana_burn_illusion_ranged"    "6"
             "purge_rate"            "5"
             "purge_root_duration"   "3.0"
             "purge_slow_duration"   "4.0"
@@ -6178,10 +6248,22 @@
             "bonus_damage"              "25"
             "bonus_all_stats"           "15"
             "cooldown_bash"             "2.3"
-            "chance_melee"              "25"
-            "chance_range"              "10"
+            "chance_melee"
+            {
+                "value"                   "25"
+                "apply_effectiveness"     "1"
+            }
+            "chance_range"
+            {
+                "value"                   "10"
+                "apply_effectiveness"     "1"
+            }
             "stun_duration"             "1"
-            "feedback_mana_burn"        "300"
+            "feedback_mana_burn"
+            {
+                "value"                   "300"
+                "apply_effectiveness"     "1"
+            }
             "damage_per_burn"           "1"
             "purge_slow_duration"       "4.0"
         }
@@ -6195,7 +6277,11 @@
             "bonus_intellect"       "12"
             "bonus_armor"           "6"
             "int_damage_multiplier" "0.5"
-            "slow"  "25"
+            "slow"
+            {
+                "value"                   "25"
+                "apply_effectiveness"     "1"
+            }
             "slow_duration" "4"
             "projectile_speed"  "300"
         }
@@ -6215,6 +6301,8 @@
         // Recipe
         //-------------------------------------------------------------------------------------------------------------
         "ItemRecipe"                    "1"
+        "ItemPurchasable"               "0"
+        "IsObsolete"                    "1"
         "ItemResult"                    "item_heaven_shield"
         "ItemRequirements"
         {
@@ -6238,6 +6326,8 @@
         "ItemQuality"                   "rare"
         "ItemAliases"                   "heaven shield"
         "ShouldBeSuggested"             "1"
+        "ItemPurchasable"               "0"
+        "IsObsolete"                    "1"
         "AbilityCooldown"               "20"
         "AbilityCastRange"              "750"
         "AbilityCastPoint"              "0.0"
@@ -6604,6 +6694,8 @@
         //-------------------------------------------------------------------------------------------------------------
         "ItemRecipe"                    "1"
         "ItemResult"                    "item_meteor_lens"
+        "ItemPurchasable"               "0"
+        "IsObsolete"                    "1"
         "ItemRequirements"
         {
             "01"                        "item_meteor_hammer;item_aether_lens"
@@ -6622,7 +6714,8 @@
         "AbilityCooldown"               "24"
         "ItemDisassembleRule"           "DOTA_ITEM_DISASSEMBLE_ALWAYS"
         "AbilityManaCost"               "100"
-        
+        "ItemPurchasable"               "0"
+        "IsObsolete"                    "1"
         "AbilityValues"
         {      
             "bonus_agi"             "6"
@@ -7080,7 +7173,11 @@
             "bonus_damage"          "25"
             "bonus_attack_speed"          "25"
 
-            "chain_chance"          "30"
+            "chain_chance"
+            {
+                "value"                   "30"
+                "apply_effectiveness"     "1"
+            }
             "chain_damage"          "120"
             "chain_strikes"         "4"
             "chain_radius"          "650"
@@ -7221,6 +7318,8 @@
         //-------------------------------------------------------------------------------------------------------------
         "ItemCost"                      "1000"   
         "ItemShopTags"                  ""
+        "ItemPurchasable"               "0"
+        "IsObsolete"                    "1"
         
         // Recipe
         //-------------------------------------------------------------------------------------------------------------
@@ -7246,6 +7345,8 @@
         "AbilitySharedCooldown"            "force"
         "AbilityManaCost"                "100"
         "ItemCost"                        "2200"
+        "ItemPurchasable"               "0"
+        "IsObsolete"                    "1"
 
         "AbilityValues"
         {
@@ -7369,7 +7470,7 @@
         {      
             "bonus_int"                 "32"
             "spell_amplify"             "15"
-            "mana_regen_amplify"       "50"
+            "mana_regen_amplify"       "40"
             "spell_lifesteal_amplify"   ""
         }
     }
@@ -7505,45 +7606,6 @@
         }
     }
 
-    "item_recipe_revenants_brooch_custom"
-	{
-        "BaseClass"                     "item_datadriven"
-        "AbilityTextureName"            "item_recipe_revenants_brooch"
-		"Model"							"models/props_gameplay/recipe.vmdl"
-		"ItemCost"						"700"	
-		"ItemShopTags"					""
-		"ItemRecipe"					"1"
-		"ItemResult"					"item_revenants_brooch_custom"
-        "ItemPurchasable"               "1"
-		"ItemRequirements"
-		{
-			"01"						"item_revenants_brooch;item_demon_edge"
-		}
-	}
-	
-	"item_revenants_brooch_custom"
-	{
-        "BaseClass"                     "item_lua"      
-        "ScriptFile"                    "items/item_revenants_brooch_custom"
-        "AbilityTextureName"            "item_revenants_brooch_custom"
-		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_TOGGLE | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
-		"SpellImmunityType"				"SPELL_IMMUNITY_ENEMIES_NO"
-		"ItemCost"						"4900"
-		"ItemShopTags"					"int;hard_to_tag"
-		"ItemQuality"					"rare"
-		"ItemAliases"					"staff;misery;sm"
-		"ItemDeclarations"				"DECLARE_PURCHASES_TO_TEAMMATES | DECLARE_PURCHASES_IN_SPEECH | DECLARE_PURCHASES_TO_SPECTATORS"
-		"ShouldBeSuggested"				"1"
-        "ItemPurchasable"               "1"
-		"AbilityValues"
-		{				
-			"bonus_damage"			"75"				
-			"spell_lifesteal"		"20"	
-			"manacost_per_hit"		"120"
-            "damage_percentage"     "80"
-		}
-	}
-
     "item_ironwood_staff"
     {
         "BaseClass"                     "item_lua"      
@@ -7641,9 +7703,21 @@
 
     "item_recipe_harpoon"
     {
+        "IsObsolete"                    "1"
+        "ItemPurchasable"               "0"
+    }
+
+    "item_harpoon"
+    {
+        "IsObsolete"                    "1"
+        "ItemPurchasable"               "0"
+    }
+
+    "item_recipe_caduceus"
+    {
         "ItemRequirements"
         {
-            "01"                        "item_echo_sabre_custom;item_diadem"
+            "01"                            "item_force_staff;item_phylactery_custom"
         }
     }
 
@@ -7729,6 +7803,59 @@
             "bonus_mana_regen"      "1.75"
             "movement_slow"         "100"
             "slow_duration"         "0.8"
+        }
+    }
+
+    "item_recipe_harpoon_custom"
+    {
+        "BaseClass"                         "item_datadriven"
+        "Model"                             "models/props_gameplay/recipe.vmdl"
+        "AbilityTextureName"                "item_recipe"
+        "ItemCost"                          "0"
+        "ItemShopTags"                      ""
+        "ItemRecipe"                        "1"
+        "ItemResult"                        "item_harpoon_custom"
+        "ItemRequirements"
+        {
+            "01"                            "item_echo_sabre_custom;item_dragon_lance"
+        }
+    }
+
+    "item_harpoon_custom"
+    {
+        "BaseClass"                     "item_lua"
+        "ScriptFile"                    "items/item_harpoon_custom"
+        "AbilityTextureName"            "item_harpoon"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_UNIT_TARGET | DOTA_ABILITY_BEHAVIOR_DONT_RESUME_ATTACK"
+        "AbilityUnitTargetTeam"         "DOTA_UNIT_TARGET_TEAM_ENEMY"
+        "AbilityUnitTargetType"         "DOTA_UNIT_TARGET_HERO | DOTA_UNIT_TARGET_BASIC | DOTA_UNIT_TARGET_TREE"
+        "FightRecapLevel"               "1"
+        "AbilityCastRange"              "700"
+        "AbilityCastPoint"              "0.0"
+        "AbilityCooldown"               "19.0"
+        "AbilityManaCost"               "50"
+        "ItemPurchasable"               "1"
+        "ItemCost"                      "4700"
+        "ItemAliases"                   "harpoon"
+        "Model"                         "models/props_gameplay/neutral_box.vmdl"
+        "SuggestLategame"               "1"
+        "AbilityValues"
+        {
+            "bonus_damage"              "25"
+            "bonus_strength"            "30"
+            "bonus_agility"             "15"
+            "base_attack_range_melee"   "25"
+            "bonus_mana_regen"          "2.5"
+            "passive_cooldown"          "5"
+            "movement_slow"             "100"
+            "slow_duration"             "1.0"
+            "pull_duration"             "0.3"
+            "pull_distance_pct"         "35"
+            "min_distance"              "100"
+            "max_distance"              "1000"
+            "cast_range_enemy"          "700"
+            "push_length"               "600"
+            "projectile_speed"          "2000"
         }
     }
 
@@ -7881,9 +8008,9 @@
 		"Model"						 "models/props_gameplay/recipe.vmdl"
 		"ItemCost"						"0"	
 		"ItemShopTags"					""
-		"ItemPurchasable"				"1"
+		"ItemPurchasable"               "0"
+        "IsObsolete"                    "1"
 		"ItemSellable"					"1"
-		"IsObsolete"					"0"
 		"ItemRecipe"					"1"
 		"ItemResult"					"item_khanda_custom"
 		"ItemRequirements"
@@ -7906,7 +8033,8 @@
 		"ItemAliases"					"angel;demise"
 		"SuggestLategame"				"1"
         "ShouldBeSuggested"             "1"
-		"ItemPurchasable"				"1"
+		"ItemPurchasable"               "0"
+        "IsObsolete"                    "1"
 		"ItemSellable"					"1"
 		"AbilityValues"
 		{
@@ -7930,7 +8058,7 @@
 		"ScriptFile"					"items/item_partisans_brand_custom"
 		"AbilityTextureName"			"item_partisans_brand"
         "ItemSellable"                  "1"
-        "ItemCost"                      "1050"
+        "ItemCost"                      "1400"
 		"AbilityBehavior"				"DOTA_ABILITY_BEHAVIOR_PASSIVE"
 		"ItemIsNeutralActiveDrop"	    "1"
         "ItemPurchasable"				"0"
@@ -7984,30 +8112,12 @@
         "ItemSellable"                  "1"
         "ItemCost"                      "350"
     }            
-
-    "item_safety_bubble"  
-    {
-        "ItemSellable"                  "1"
-        "ItemCost"                      "350"
-    }           
-             
+      
     "item_lance_of_pursuit"    
     {
         "ItemSellable"                  "1"
         "ItemCost"                      "350"
-    }           
-    "item_occult_bracelet"  
-    {
-        "ItemSellable"                  "1"
-        "ItemCost"                      "350"
-        "AbilityValues"
-        {
-            "bonus_all_stats"           "0"
-            "mana_regen"                "2"
-            "stack_limit"               "5"
-            "stack_duration"            "5"
-        }
-    }           
+    }                    
     "item_mana_draught"
     {   
         "AbilityValues"
@@ -8019,7 +8129,7 @@
         }
 
         "ItemSellable"                  "1"
-        "ItemCost"                      "700"
+        "ItemCost"                      "350"
     }
 
     "item_polliwog_charm"
@@ -8036,15 +8146,6 @@
         "ItemCost"                      "350"
     }
 
-    "item_duelist_gloves" 
-    {
-        "ItemSellable"                  "1"
-        "ItemCost"                      "350"
-        "AbilityValues"
-        {
-            "bonus_attack_speed"        "30"
-        }
-    }
     "item_ash_legion_shield"
     {
         "AbilityCooldown"               "30"
@@ -8089,15 +8190,6 @@
             "lifesteal"         "15"       
         }
     }
-    "item_dagger_of_ristul"
-    {
-        "ItemSellable"                  "1"
-        "ItemCost"                      "350"
-        "AbilityValues"
-        {
-            "bonus_damage"               "30"
-        }
-    }
     "item_foragers_kit"
     {
         "ItemSellable"                  "1"
@@ -8121,20 +8213,6 @@
         }
         "ItemSellable"                  "1"
         "ItemCost"                      "350"
-    }
-
-    "item_essence_ring"
-    {
-        "AbilityManaCost"               "0"
-        "AbilityValues"
-        {
-            "bonus_int"          "0"
-            "mp_regen"           "0"
-            "health_gain"       "500"
-            "health_gain_duration"  "10"
-        }
-        "ItemSellable"                  "1"
-        "ItemCost"                      "700"
     }
 
     "item_dragon_scale"               
@@ -8193,11 +8271,6 @@
         "ItemSellable"                  "1"
         "ItemCost"                      "700"
     }     
-    "item_searing_signet"
-    {
-        "ItemSellable"                  "1"
-        "ItemCost"                      "700"
-    }
     "item_light_collector"            
     {
         "ItemSellable"                  "1"
@@ -8206,7 +8279,7 @@
     "item_necronomicon_melee_custom" 
     {
         "ItemSellable"                  "1"
-        "ItemCost"                      "700"
+        "ItemCost"                      "1400"
     }
     "item_iron_talon"
     {
@@ -8217,7 +8290,11 @@
     {   
         "AbilityValues"
         {
-            "bonus_damage"          "5"
+            "bonus_damage"
+            {
+                "value"                   "5"
+                "apply_effectiveness"     "1"
+            }
             "missing_hp"            "7"
         }
         "ItemSellable"                  "1"
@@ -8226,8 +8303,26 @@
     "item_pogo_stick"
     {
         "ItemSellable"                  "1"
+        "ItemCost"                      "350"
+    }
+
+    "item_brick"
+    {
+        "ItemSellable"                  "1"
         "ItemCost"                      "700"
     }
+
+    "item_imp_claw"
+    {
+        "ItemSellable"                  "1"
+        "ItemCost"                      "700"
+    }
+    "item_safety_bubble"
+    {
+        "ItemSellable"                  "1"
+        "ItemCost"                      "700"
+    }
+    
     "item_medallion_of_courage"
     {
         "ItemSellable"                  "1"
@@ -8237,16 +8332,21 @@
     {
         "AbilityCooldown"               "30"
         "ItemSellable"                  "1"
-        "ItemCost"                      "700"
+        "ItemCost"                      "350"
     }  
 
+    "item_balmhook"
+    {
+        "ItemSellable"                  "1"
+        "ItemCost"                      "1050"
+    }
 
 
     "item_gunpowder_gauntlets"
     {
         "AbilityCooldown"               "8"
         "ItemSellable"                  "1"
-        "ItemCost"                      "1050"
+        "ItemCost"                      "700"
     }
     "item_gale_guard"
     {
@@ -8290,17 +8390,17 @@
     "item_jidi_pollen_bag"      
     {
         "ItemSellable"                  "1"
-        "ItemCost"                      "1050"
+        "ItemCost"                      "700"
     }             
     "item_dandelion_amulet"     
     {
         "ItemSellable"                  "1"
-        "ItemCost"                      "1400"
+        "ItemCost"                      "1050"
     }
     "item_prophets_pendulum"     
     {
         "ItemSellable"                  "1"
-        "ItemCost"                      "1400"
+        "ItemCost"                      "1050"
         "AbilityValues"
         {
             "delay_pct"             "20"
@@ -8309,7 +8409,7 @@
     "item_conjurers_catalyst"     
     {
         "ItemSellable"                  "1"
-        "ItemCost"                      "1400"
+        "ItemCost"                      "1750"
         "AbilityValues"
         {
             "damage"             "30"
@@ -8343,17 +8443,31 @@
     "item_cloak_of_flames"      
     {
         "ItemSellable"                  "1"
-        "ItemCost"                      "1050"
+        "ItemCost"                      "1400"
     }
-    "item_spellslinger"      
+
+    
+    "item_vile_phial"      
     {
         "ItemSellable"                  "1"
         "ItemCost"                      "1050"
+    } 
+
+    "item_revenants_brooch"      
+    {
+        "ItemSellable"                  "1"
+        "ItemCost"                      "1050"
+    }  
+
+    "item_spellslinger"      
+    {
+        "ItemSellable"                  "1"
+        "ItemCost"                      "700"
     }        
     "item_ceremonial_robe"      
     {
         "ItemSellable"                  "1"
-        "ItemCost"                      "1400"
+        "ItemCost"                      "1050"
         "AbilityValues"
         {
             "status_resistance"        "10"
@@ -8363,13 +8477,7 @@
     "item_psychic_headband"
     {
         "ItemSellable"                  "1"
-        "ItemCost"                      "1050"
-    } 
-    "item_giant_maul"
-    {
-        "AbilityCooldown"               "8"
-        "ItemSellable"                  "1"
-        "ItemCost"                      "1400"
+        "ItemCost"                      "700"
     } 
     "item_ogre_seal_totem"      
     {   
@@ -8387,13 +8495,13 @@
     "item_metamorphic_mandible"
     {
         "ItemSellable"                  "1"
-        "ItemCost"                      "1400"
+        "ItemCost"                      "700"
     }
     "item_idol_of_screeauk"
     {   
         "AbilityCooldown"               "25"
         "ItemSellable"                  "1"
-        "ItemCost"                      "1400"
+        "ItemCost"                      "1050"
     }
     "item_doubloon"             
     {
@@ -8403,7 +8511,7 @@
     "item_necronomicon_custom"  
     {
         "ItemSellable"                  "1"
-        "ItemCost"                      "1050"
+        "ItemCost"                      "1400"
     }
 
     "item_timeless_relic_custom"           
@@ -8478,12 +8586,6 @@
         "ItemSellable"                  "1"
         "ItemCost"                      "2100"
     }
-    "item_flayers_bota"
-    {
-        "AbilityCooldown"               "30"
-        "ItemSellable"                  "1"
-        "ItemCost"                      "1400"
-    }
     "item_martyrs_plate_custom"     
     {
         "ItemSellable"                  "1"
@@ -8494,6 +8596,13 @@
         "ItemSellable"                  "1"
         "ItemCost"                      "1400"
     }
+    "item_flicker"               
+    {
+        "ItemSellable"                  "1"
+        "ItemCost"                      "1750"
+    }
+
+    
 
     "item_illusionsts_cape"         
     {   
@@ -8534,7 +8643,7 @@
     "item_harmonizer"
     {
         "ItemSellable"                  "1"
-        "ItemCost"                      "1750"
+        "ItemCost"                      "1050"
         "AbilityValues"
         {
             "spell_amp"             "5"
@@ -8550,22 +8659,13 @@
             "status_res_pct_increase_per_hero"  "10"
         }
         "ItemSellable"                  "1"
-        "ItemCost"                      "1050"
+        "ItemCost"                      "1400"
     }
     "item_force_boots_custom"       
     {
         "ItemSellable"                  "1"
         "ItemCost"                      "2100"
     }        
-    "item_desolator_2"              
-    {
-        "ItemSellable"                  "1"
-        "ItemCost"                      "1750"
-        "AbilityValues"
-        {
-            "corruption_armor"              "-10"
-        }
-    }
     "item_seer_stone"        
     {
         "ItemSellable"                  "1"
@@ -8635,7 +8735,41 @@
     {
         "ItemSellable"                  "1"
         "ItemCost"                      "2100"
+        "AbilityValues"
+        {
+            "pct_str_damage_per_second"
+            {
+                "value"                 "90"
+                "apply_curio_bonus"     "1"
+            }
+        }
     }
+    "item_stygian_desolator"
+    {
+        "ItemSellable"                  "1"
+        "ItemCost"                      "1750"
+        "AbilityValues"
+        {
+            "corruption_armor"
+            {
+                "value"                 "-10"
+                "apply_curio_bonus"     "1"
+                "apply_effectiveness"   "1"
+            }
+        }
+    }
+    "item_helm_of_the_hivemind"       
+    {
+        "ItemSellable"                  "1"
+        "ItemCost"                      "1400"
+    }
+    "item_mind_breaker"       
+    {
+        "ItemSellable"                  "1"
+        "ItemCost"                      "1400"
+    }
+
+    
     "item_unwavering_condition"     
     {
         "ItemSellable"                  "1"
@@ -8663,12 +8797,6 @@
         "ItemSellable"                  "1"
         "ItemCost"                      "350"
     }
-    "item_poor_mans_shield"         
-    {
-        "ItemSellable"                  "1"
-        "ItemCost"                      "700"
-    }
-
 
     "item_woodland_striders_custom"     
     {
@@ -8705,17 +8833,7 @@
     "item_spell_prism"                  
     {
         "ItemSellable"                  "1"
-        "ItemCost"                      "700"
-    }
-    "item_spider_legs"           
-    {
-        "AbilityCooldown"               "30"
-        "AbilityValues"
-        {
-            "duration"                      "5"
-        }
-        "ItemSellable"                  "1"
-        "ItemCost"                      "1750"
+        "ItemCost"                      "1400"
     }
     "item_princes_knife"                
     {
@@ -8810,5 +8928,31 @@
     "item_relic"
     {
         "SecretShop"                   "0"
+    }
+
+    "item_mirana_selemenes_lotus_custom"
+    {
+        "BaseClass"                     "item_lua"
+        "ScriptFile"                    "items/item_mirana_selemenes_lotus_custom"
+        "AbilityTextureName"            "item_great_famango"
+        "AbilityBehavior"               "DOTA_ABILITY_BEHAVIOR_NO_TARGET | DOTA_ABILITY_BEHAVIOR_IMMEDIATE | DOTA_ABILITY_BEHAVIOR_IGNORE_CHANNEL"
+        "AbilityCastPoint"              "0.0"
+        "AbilityCooldown"               "45"
+        "AbilityManaCost"               "0"
+        "ItemCost"                      "0"
+        "ItemPurchasable"               "0"
+        "ItemSellable"                  "0"
+        "ItemDroppable"                 "0"
+        "ItemKillable"                  "0"
+        "ItemShareability"              "ITEM_NOT_SHAREABLE"
+        "ItemIsNeutralActiveDrop"       "0"
+        "SpeciallyAllowedInNeutralSlot" "0"
+        "ItemCanBeUsedWithoutInventory" "1"
+        "AbilityValues"
+        {
+            "heal"                      "100"
+            "barrier"                   "100"
+            "bonus_per_use"             "5"
+        }
     }
 }

@@ -2,10 +2,140 @@
   "hero": "night_stalker",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "night_stalker_midnight_feast_custom",
+          "name": "Midnight Feast",
+          "image": "night_stalker_midnight_feast.webp",
+          "ability_notes": [
+            {
+              "parameter": "hp_restore",
+              "note": "Restoration from maximum health changed from 10%/15%/20%/25% to 12%/16%/20%/24%"
+            }
+          ]
+        },
+        {
+          "ability_id": "night_stalker_revelation",
+          "name": "Revelation",
+          "image": "spellicons_night_stalker_revelation.webp",
+          "ability_notes": [
+            {
+              "parameter": "heal",
+              "note": "Heal decreased from 400 to 320"
+            },
+            {
+              "parameter": "duration_night",
+              "note": "Night duration decreased from 2s to 1/1.5s"
+            },
+            {
+              "parameter": "duration_day",
+              "note": "Day duration decreased from 3s to 2/3s"
+            },
+            {
+              "parameter": "movement_speed",
+              "note": "Movement speed increased from 20% to 25%"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_night_stalker_9",
+            "text": "<b><font color='#ff0000'>Removes Void.</font></b>\n\nNew Active Ability: Revelation\n\nCreates a radiant light that heals the Hero and increases Movement Speed. During the day, it also removes all slows, and the ability lasts longer.\n\nHealing: 320\nNight Duration: 1/1.5 sec.\nDay Duration: 2/3 sec.\nMovement Speed: 25%\nAttack Speed: 50\nCooldown: 12/8 sec.\nMana Cost: 55"
+          }
+        },
+        {
+          "ability_id": "night_stalker_hunter_in_the_day",
+          "name": "Hunter In The Day",
+          "image": "spellicons_night_stalker_hunter_in_the_day.webp",
+          "ability_notes": [
+            {
+              "parameter": "attack_speed",
+              "note": "Now also grants 20/30/40 attack speed"
+            },
+            {
+              "parameter": "movement_speed",
+              "note": "Bonus movement speed changed from a flat 40/80/120 to 10%/15%/20%"
+            },
+            {
+              "parameter": "cleave_damage",
+              "note": "No longer grants 30%/40%/50% cleave damage"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_night_stalker_8",
+            "text": "<b><font color='#ff0000'>Remove Hunter In The Night.</font></b>\n\nNew Passive Ability: Hunter In The Day\n\nDuring the day, the hero finds himself in his element: he attacks and moves at increased speed.\n\nMovement Speed: 10%/15%/20%\nAttack Speed: 20/30/40"
+          }
+        }
+      ],
+      "talents": {
+        "agility": [
+          {
+            "talent_id": "modifier_night_stalker_10",
+            "image": "night_stalker_10.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "The Revelation zone now deals magical damage to enemies and heals allies for 10%/20%/30% of Agility every second"
+              },
+              {
+                "note": "The Revelation zone no longer reduces enemy spell damage by 10%/20%/30% and no longer grants lifesteal"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Removes Midnight Feast. </font></b>\n\nRevelation creates a light zone around the hero, where all abilities of the caster function as during daytime, allies are healed and enemies take magical damage every second.\n\nDamage to Enemies in Revelation area: 10%/20%/30% of Agility\nHealing to Allies in Revelation area: 10%/20%/30% of Agility\nRadius: 450\nDuration: 5 sec."
+          },
+          {
+            "talent_id": "modifier_night_stalker_14",
+            "image": "night_stalker_14.webp",
+            "title": "Talent 7",
+            "talent_notes": [
+              {
+                "parameter": "talent",
+                "note": "Agility bonus changed from 20 to 10 per day ability"
+              },
+              {
+                "parameter": "talent",
+                "note": "No longer increases healing spells by 50%"
+              }
+            ],
+            "talent_text": "The Hero always receives Daytime bonuses.\n\nAgility increased by 10 for each 1 Day Ability."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_night_stalker_15",
+            "image": "night_stalker_15.webp",
+            "title": "Talent 1",
+            "talent_notes": [
+              {
+                "note": "Crippling Fear and Crippling Smile damage increase changed from 15/30/45 to 20/30/40"
+              }
+            ],
+            "talent_text": "Increased Crippling Fear and Crippling Smile Damage: 20/30/40\n\nCrippling Fear Cooldown Reduction: 2/4/6 sec."
+          },
+          {
+            "talent_id": "modifier_night_stalker_17",
+            "image": "night_stalker_17.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Maximum Shield Durability decreased from 600 to 500"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Dark Ascension does not increase Damage.\nDay Walker does not burn Mana. </font></b>\n\nDark Ascension and Day Walker impose a shield on the hero that absorbs any damage.\n\nShield Recovery Rate per Second: 50\nMaximum Shield Durability: 500"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.02",
       "patch_number": "2.02",
       "patch_name": "2.02",
-      "patch_timestamp": 1791672602,
+      "patch_timestamp": 1796161468,
       "hero_notes": [],
       "abilities": [],
       "talents": {

@@ -1,9 +1,12 @@
 {
   "patch_number": "2.00a",
   "patch_name": "2.00a",
-  "patch_timestamp": 1782993600,
+  "patch_timestamp": 1796162900,
   "general": {
     "global_changes": []
+  },
+  "arena": {
+    "runes": []
   },
   "neutral_creeps": [
     {
@@ -34,7 +37,7 @@
     "upgrade": [
       {
         "item_id": "item_blade_mail",
-        "name": "blade mail",
+        "name": "Blade Mail",
         "image": "images/items/blade_mail.webp",
         "is_new": false,
         "is_upgrade": true,
@@ -53,7 +56,7 @@
       },
       {
         "item_id": "item_madness_blade_mail",
-        "name": "madness blade mail",
+        "name": "Madness Blade Mail",
         "image": "images/items/madness_blade_mail.webp",
         "is_new": false,
         "is_upgrade": true,
@@ -78,13 +81,17 @@
   },
   "bosses": [
     {
-      "boss_id": "boss_tiny_boss",
-      "name": "boss tiny boss",
+      "boss_id": "boss_3_pve",
+      "name": {
+        "ru": "Каменный Гигант",
+        "en": "Stone Giant",
+        "uk": "Кам'яний Гігант"
+      },
       "image": "images/heroes/heroesPreview/tiny.webp",
       "abilities": [
         {
           "ability_id": "tiny_boss_toss",
-          "name": "tiny boss toss",
+          "name": "Tiny Airlines",
           "image": "abilities/woda_tiny_boss_2.webp",
           "ability_notes": [
             {
@@ -178,9 +185,9 @@
                   "uk": "Герой отримує ауру, яка зменшує броню ворогів на 2/3/4 Радіус: 900"
                 },
                 "note": {
-                  "ru": "{change_label} с {old_raw_value} до {new_raw_value}",
-                  "en": "{change_label} from {old_raw_value} to {new_raw_value}",
-                  "uk": "{change_label} з {old_raw_value} до {new_raw_value}"
+                  "ru": "«Здоровье: 50/100/150 Базовый Урон: 5/10/15» заменено на «Герой получает Ауру которая уменьшает Броню противников: 2/3/4 Радиус: 900»",
+                  "en": "«Health: 50/100/150 Base Damage: 5/10/15» replaced with «The hero gains an Aura that reduces enemy Armor by 2/3/4 Radius: 900»",
+                  "uk": "«Здоров'я: 50/100/150 Базова Втрата: 5/10/15» замінено на «Герой отримує ауру, яка зменшує броню ворогів на 2/3/4 Радіус: 900»"
                 }
               }
             ]
@@ -416,12 +423,12 @@
       "hero_notes": [
         {
           "parameter": "StatusManaRegen",
-          "old_raw_value": null,
+          "old_raw_value": "0",
           "new_raw_value": "0.25",
           "note": {
-            "ru": "Status Mana Regen: {change_label}: {new_raw_value}",
-            "en": "Status Mana Regen: {change_label}: {new_raw_value}",
-            "uk": "Status Mana Regen: {change_label}: {new_raw_value}"
+            "ru": "Status Mana Regen: {change_label} с {old_raw_value} до {new_raw_value}",
+            "en": "Status Mana Regen: {change_label} from {old_raw_value} to {new_raw_value}",
+            "uk": "Status Mana Regen: {change_label} з {old_raw_value} до {new_raw_value}"
           },
           "icon": "/mana_regen.png"
         }
@@ -554,7 +561,7 @@
       "abilities": [
         {
           "ability_id": "marci_special_delivery_custom",
-          "name": "special delivery",
+          "name": "Special Delivery",
           "image": "abilities/marci_special_delivery.webp",
           "innate": true,
           "ability_notes": [
@@ -772,7 +779,7 @@
       "abilities": [
         {
           "ability_id": "medusa_mana_shield",
-          "name": "mana shield",
+          "name": "Mana Shield",
           "image": "abilities/medusa_mana_shield.webp",
           "innate": true,
           "ability_notes": [
@@ -833,7 +840,7 @@
       "abilities": [
         {
           "ability_id": "muerta_supernatural",
-          "name": "supernatural",
+          "name": "Supernatural",
           "image": "abilities/muerta_supernatural.webp",
           "innate": true,
           "ability_notes": [
@@ -875,8 +882,8 @@
       "abilities": [
         {
           "ability_id": "nyx_assassin_mana_burn_custom",
-          "name": "mana burn",
-          "image": "abilities/nyx_assassin_neuro_sting.webp",
+          "name": "Mana Burn",
+          "image": "images/heroes/talents/spellicons/nyx_assassin_neuro_sting.webp",
           "innate": true,
           "ability_notes": [
             {
@@ -936,7 +943,7 @@
       "abilities": [
         {
           "ability_id": "omniknight_martyr_custom",
-          "name": "martyr",
+          "name": "Repel",
           "image": "abilities/omniknight_martyr.webp",
           "ability_notes": [
             {
@@ -979,7 +986,7 @@
       "abilities": [
         {
           "ability_id": "pangolier_lucky_shot_custom",
-          "name": "lucky shot",
+          "name": "Lucky Shot",
           "image": "abilities/pangolier_lucky_shot.webp",
           "ability_notes": [
             {
@@ -1498,20 +1505,9 @@
           "old_raw_value": "38",
           "new_raw_value": "40",
           "note": {
-            "ru": "Attack Damage Min: {change_label} с {old_raw_value} до {new_raw_value}",
-            "en": "Attack Damage Min: {change_label} from {old_raw_value} to {new_raw_value}",
-            "uk": "Attack Damage Min: {change_label} з {old_raw_value} до {new_raw_value}"
-          },
-          "icon": "/icon_damage.png"
-        },
-        {
-          "parameter": "AttackDamageMax",
-          "old_raw_value": "40",
-          "new_raw_value": "42",
-          "note": {
-            "ru": "Attack Damage Max: {change_label} с {old_raw_value} до {new_raw_value}",
-            "en": "Attack Damage Max: {change_label} from {old_raw_value} to {new_raw_value}",
-            "uk": "Attack Damage Max: {change_label} з {old_raw_value} до {new_raw_value}"
+            "ru": "Базовый урон увеличен на 2",
+            "en": "Base damage increased by 2",
+            "uk": "Базову шкоду збільшено на 2"
           },
           "icon": "/icon_damage.png"
         }

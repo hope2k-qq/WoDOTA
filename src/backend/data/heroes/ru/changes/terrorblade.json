@@ -2,6 +2,312 @@
   "hero": "terrorblade",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "terrorblade_reflection_custom",
+          "name": "Reflection",
+          "image": "terrorblade_reflection.webp",
+          "ability_notes": [
+            {
+              "parameter": "illusion_effectiveness",
+              "note": "Теперь действенность предметов у двойников составляет 25%"
+            }
+          ]
+        },
+        {
+          "ability_id": "terrorblade_otherworldly_dimension_custom",
+          "name": "Otherworldly Dimension",
+          "image": "pages/patches/standard_ability.webp",
+          "description": [
+            "Придаёт владельцу бесплотный облик, который полностью защищает от физического урона, но не позволяет атаковать. Длительность: 3. Перезарядка: 24."
+          ],
+          "ability_notes": [
+            {
+              "parameter": "Innate",
+              "note": "Новая способность от таланта, Активная."
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_terrorblade_18",
+            "text": "<b><font color='#ff0000'> Убирает Reflection. </font></b>\n\nНовая Активная Способность: Otherworldly Dimension\n\nПридаёт владельцу бесплотный облик, который полностью защищает от физического урона, но не позволяет атаковать.\n\nДлительность: 3 сек.\nВремя Перезарядки: 24 сек."
+          }
+        },
+        {
+          "ability_id": "terrorblade_demon_zeal_custom",
+          "name": "Demon Zeal",
+          "image": "spellicons_terrorblade_demon_zeal.webp",
+          "ability_notes": [
+            {
+              "parameter": "berserk_bonus_movement_speed",
+              "note": "Теперь также даёт 30 к скорости передвижения в ярости"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка увеличена с 16 до 45 секунд"
+            },
+            {
+              "parameter": "berserk_bonus_attack_speed",
+              "note": "Бонус к скорости атаки в ярости уменьшен с 50 до 45"
+            },
+            {
+              "parameter": "duration",
+              "note": "Длительность увеличена с 11 до 25 секунд"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_terrorblade_2",
+            "text": "Новая Активная Способность: Demon Zeal\n\nГерой расходует часть своего текущего здоровья, чтобы получить бонус к скорости и восстановлению здоровья.\n\nПотеря Здоровья: 20%\nСкорость Атаки: 45\nСкорость Передвижения: 30\nВосстановление Здоровья: 10\nВремя Перезарядки: 45 сек.\nДлительность: 25 сек."
+          }
+        },
+        {
+          "ability_id": "terrorblade_terror_wave_custom",
+          "name": "Terror Wave",
+          "image": "spellicons_terrorblade_terror_wave.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка увеличена с 75 до 85 секунд"
+            },
+            {
+              "parameter": "damage",
+              "note": "Урон увеличен с 200 до 250"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_terrorblade_13",
+            "text": "Новая Активная Способность: Terror Wave\n\nВыпускает круговую волну, заставляющую задетых вражеских героев бежать в страхе. Наносит магический урон и применяет Metamorphosis или Demon Hunter на 15 секунд.\n\nРадиус: 1600\nУрон: 250\nДлительность Страха: 2 сек.\nЗатраты Маны: 75\nВремя Перезарядки: 85 сек."
+          }
+        },
+        {
+          "ability_id": "terrorblade_demon_hunter",
+          "name": "Demon Hunter",
+          "image": "spellicons_terrorblade_16.webp",
+          "ability_notes": [
+            {
+              "parameter": "bonus_intellect",
+              "note": "Теперь даёт 30 к интеллекту"
+            },
+            {
+              "parameter": "int_steal",
+              "note": "Теперь каждая атака по вражескому герою крадёт 1 интеллект на 10 секунд"
+            },
+            {
+              "parameter": "talent_moved",
+              "note": "Украденный интеллект сохраняется и после окончания трансформации"
+            },
+            {
+              "parameter": "mana_cost_pct",
+              "note": "Теперь расходует 80% от текущей маны"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядка изменена с 60 на 60/45/30 секунд"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Больше не расходует 100 маны"
+            },
+            {
+              "parameter": "manacost_reduce",
+              "note": "Больше не уменьшает расход и потерю маны на 30%"
+            },
+            {
+              "parameter": "bonus_damage",
+              "note": "Больше не даёт 30 к урону"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_terrorblade_21",
+            "text": "<b><font color='#ff0000'> Убирает Metamorphosis и Conjure Image.\n\nУменьшение Здоровья на 20 за каждые 1 Силы.\n\nУменьшение Скорости Атаки на 1 за каждые 1 Ловкости. </font></b>\n\nУвеличение Здоровья на 20 за каждые 1 Интеллекта.\n\nУвеличение Скорости Атаки на 1 за каждые 1 Интеллекта."
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_terrorblade_3",
+            "image": "terrorblade_3.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "«Здоровье: 150/300» заменено на «Убирает Conjure Image. Уменьшение перезарядки Metamorphosis: 45/90 сек»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Убирает Conjure Image. </font></b>\n\nУменьшение Времени Перезарядки Metamorphosis: 45/90 сек."
+          },
+          {
+            "talent_id": "modifier_terrorblade_2",
+            "image": "terrorblade_2.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Теперь требует прокачки «Талант 1»"
+              }
+            ],
+            "talent_text": "Новая Активная Способность: Demon Zeal\n\nГерой расходует часть своего текущего здоровья, чтобы получить бонус к скорости и восстановлению здоровья.\n\nПотеря Здоровья: 20%\nСкорость Атаки: 45\nСкорость Передвижения: 30\nВосстановление Здоровья: 10\nВремя Перезарядки: 45 сек.\nДлительность: 25 сек."
+          },
+          {
+            "talent_id": "modifier_terrorblade_1",
+            "image": "terrorblade_1.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "«Убирает Conjure Image. Уменьшение перезарядки Metamorphosis: 30/60/90 сек» заменено на «Здоровье: 200/400»"
+              }
+            ],
+            "talent_text": "Здоровье: 200/400"
+          },
+          {
+            "talent_id": "modifier_terrorblade_4",
+            "image": "terrorblade_4.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Увеличение скорости атаки Demon Zeal ослаблено с 25/50 до 15/30/45"
+              },
+              {
+                "note": "Увеличение восстановления здоровья Demon Zeal изменено с 5/10 на 5/10/15"
+              }
+            ],
+            "talent_text": "Увеличение Скорости Атаки Demon Zeal: 15/30/45\n\nУвеличение Восстановления Здоровья Demon Zeal: 5/10/15"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_terrorblade_10",
+            "image": "terrorblade_10.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить вместе с «Талант 4» из ветки Интеллекта"
+              }
+            ],
+            "talent_text": "Reflection дополнительно сработает на 1 случайного крипа в радиусе.\n\nУвеличение Длительности Reflection: 1/2/3 сек."
+          },
+          {
+            "talent_id": "modifier_terrorblade_11",
+            "image": "terrorblade_11.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить вместе с «Талант 4» из ветки Интеллекта"
+              },
+              {
+                "note": "Уменьшение перезарядки Reflection ослаблено с 2/4/6 до 1/2/3 секунд"
+              }
+            ],
+            "talent_text": "Reflection применяется моментально.\n\nУменьшение Времени Перезарядки Reflection: 1/2/3 сек."
+          },
+          {
+            "talent_id": "modifier_terrorblade_12",
+            "image": "terrorblade_12.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Увеличение урона Conjure Image ослаблено с 7,5%/15% до 5%/10%"
+              }
+            ],
+            "talent_text": "Увеличение Урона Conjure Image: 5%/10%"
+          },
+          {
+            "talent_id": "modifier_terrorblade_14",
+            "image": "terrorblade_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить вместе с «Талант 4» из ветки Интеллекта"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Reflection не создаёт двойников противников.</font></b>\n\nReflection создаёт ваших двойников."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_terrorblade_15",
+            "image": "terrorblade_15.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Вместо 10/20/30 к скорости передвижения теперь даёт 4/8/12 к интеллекту"
+              }
+            ],
+            "talent_text": "Скорость Атаки: 10/20/30\n\nИнтеллект: 4/8/12"
+          },
+          {
+            "talent_id": "modifier_terrorblade_21",
+            "image": "terrorblade_21.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "«Убирает Metamorphosis и Conjure Image. Сила не даёт Здоровье. Ловкость не даёт Скорость Атаки. Здоровье: 16 за 1 Интеллект. Скорость Атаки: 1 за 1 Интеллект» заменено на «Убирает Metamorphosis и Conjure Image. Уменьшение Здоровья на 20 за каждые 1 Силы. Уменьшение Скорости Атаки на 1 за каждые 1 Ловкости. Увеличение Здоровья на 20 за каждые 1 Интеллекта. Увеличение Скорости Атаки на 1 за каждые 1 Интеллекта»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Убирает Metamorphosis и Conjure Image.\n\nУменьшение Здоровья на 20 за каждые 1 Силы.\n\nУменьшение Скорости Атаки на 1 за каждые 1 Ловкости. </font></b>\n\nУвеличение Здоровья на 20 за каждые 1 Интеллекта.\n\nУвеличение Скорости Атаки на 1 за каждые 1 Интеллекта."
+          },
+          {
+            "talent_id": "modifier_terrorblade_18",
+            "image": "terrorblade_18.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Теперь требует прокачки «Талант 3»",
+                "tooltip": "Раньше требовался для прокачки «Талант 4»"
+              },
+              {
+                "parameter": "LockedTalents",
+                "note": "Теперь нельзя изучить вместе с «Талант 3», «Талант 4» и «Талант 7» из ветки Ловкости"
+              },
+              {
+                "note": "«Во время Demon Hunter Атаки Героя отнимают 33%/66%/100% Маны от Урона Атаки и наносят противникам Магический Урон равный Потраченой Мане» заменено на «Убирает Reflection. Новая Активная Способность: Otherworldly Dimension. Придаёт владельцу бесплотный облик, который полностью защищает от физического урона, но не позволяет атаковать. Длительность: 3 сек. перезарядка: 24 сек»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Убирает Reflection. </font></b>\n\nНовая Активная Способность: Otherworldly Dimension\n\nПридаёт владельцу бесплотный облик, который полностью защищает от физического урона, но не позволяет атаковать.\n\nДлительность: 3 сек.\nВремя Перезарядки: 24 сек."
+          },
+          {
+            "talent_id": "modifier_terrorblade_17",
+            "image": "terrorblade_17.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Теперь требует прокачки «Талант 4»",
+                "tooltip": "Раньше требовался для прокачки «Талант 3»"
+              },
+              {
+                "note": "«Уменьшение перезарядки Demon Hunter: 10/20/30 сек» заменено на «Demon Hunter позволяет герою совершать атаки в бесплотной форме и атаковать бесплотных существ. Если герой или его цель бесплотны, весь урон от его атак становится магическим, а физический вампиризм считается вампиризмом заклинаниями. Урон от Заклинаний: 0%/10%/20%»"
+              }
+            ],
+            "talent_text": "Demon Hunter позволяет герою совершать атаки в бесплотной форме и атаковать бесплотных существ. Если герой или его цель бесплотны, весь урон от его атак становится магическим, а физический вампиризм считается вампиризмом заклинаниями.\n\nУрон от Заклинаний: 0%/10%/20%"
+          },
+          {
+            "talent_id": "modifier_terrorblade_19",
+            "image": "terrorblade_19.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "«Sunder также меняет местами показатели Маны. Увеличение Дальности Применения Sunder: 525» заменено на «Sunder переносит героя и выбранную цель в точку между ними. Увеличение Дальности Применения Sunder: 525»"
+              }
+            ],
+            "talent_text": "Sunder переносит героя и выбранную цель в точку между ними.\n\nУвеличение Дальности Применения Sunder: 525"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01",
       "patch_number": "2.01",
       "patch_name": "2.01",

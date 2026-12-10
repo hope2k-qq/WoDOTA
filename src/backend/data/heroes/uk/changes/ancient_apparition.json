@@ -2,6 +2,210 @@
   "hero": "ancient_apparition",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "ancient_apparition_bone_chill",
+          "name": "Bone Chill",
+          "image": "ancient_apparition_bone_chill.webp",
+          "ability_notes": [
+            {
+              "parameter": "movement_slow_pct",
+              "note": "Більше не уповільнює пересування на 2%"
+            }
+          ],
+          "innate": true
+        },
+        {
+          "ability_id": "ancient_apparition_cold_feet_custom",
+          "name": "Cold Feet",
+          "image": "ancient_apparition_cold_feet.webp",
+          "ability_notes": [
+            {
+              "parameter": "movement_slow",
+              "note": "Тепер також уповільнює пересування на 4%/6%/8%/10%"
+            }
+          ]
+        },
+        {
+          "ability_id": "ancient_apparition_ice_vortex_custom",
+          "name": "Ice Vortex",
+          "image": "ancient_apparition_ice_vortex.webp",
+          "ability_notes": [
+            {
+              "parameter": "movement_speed_pct",
+              "note": "Сповільнення пересування посилено з 8% до 10%/15%/20%/25%"
+            },
+            {
+              "parameter": "spell_resist_pct",
+              "note": "Додаткову магічну шкоду збільшено з 8%/9,5%/11%/12,5% до 14%/16%/18%/20%"
+            }
+          ]
+        },
+        {
+          "ability_id": "ancient_apparition_chilling_touch_custom",
+          "name": "Chilling Touch",
+          "image": "ancient_apparition_chilling_touch.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage",
+              "note": "Шкоду збільшено з 30/60/90/120 до 40/80/120/160"
+            },
+            {
+              "parameter": "AbilityManaCost",
+              "note": "Витрати мани зменшено з 35 до 30"
+            }
+          ]
+        },
+        {
+          "ability_id": "ancient_apparition_ice_blast_custom",
+          "name": "Ice Blast",
+          "image": "ancient_apparition_ice_blast.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityDamage",
+              "note": "Шкоду від влучання зменшено з 250/325/400 до 200/300/400"
+            }
+          ]
+        },
+        {
+          "ability_id": "ancient_apparition_ice_blast_release_custom",
+          "name": "Release",
+          "image": "spellicons_ancient_apparition_ice_blast_release.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityBehavior",
+              "note": "Тепер можна застосувати навіть під дією знемовлення"
+            },
+            {
+              "parameter": "AbilityBehavior",
+              "note": "Тепер спрацьовує миттєво і не перериває застосування переривних заклинань"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_ancient_apparition_3",
+            "image": "ancient_apparition_3.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Збільшення шкоди Ice Vortex посилено з 60% до 70% від броні"
+              }
+            ],
+            "talent_text": "Збільшення збитків Ice Vortex: 70% від Броні"
+          },
+          {
+            "talent_id": "modifier_ancient_apparition_6",
+            "image": "ancient_apparition_6.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Шкоду за секунду за ефект заморожування збільшено з 5 до 8"
+              }
+            ],
+            "talent_text": "Вороги в області Ice Vortex кожну секунду отримують ефект заморожування, який завдає магічної шкоди та уповільнює їх.\n\nУповільнення Швидкості Пересування за Ефект: 1%\nВтрата в Секунду за Ефект: 8\nМаксимум Ефектів: 16\nТривалість Ефекту: 3 сек."
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_ancient_apparition_9",
+            "image": "ancient_apparition_9.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Збільшення втрати Chilling Touch посилено з 30/60/90 до 40/80/120"
+              }
+            ],
+            "talent_text": "Збільшення втрати Chilling Touch: 40/80/120"
+          },
+          {
+            "talent_id": "modifier_ancient_apparition_10",
+            "image": "ancient_apparition_10.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Бонуси більше не потребують перебування в області Ice Vortex"
+              },
+              {
+                "note": "Швидкість атаки зменшено з 30/60 до 20/40"
+              },
+              {
+                "note": "Вампіризм заклинаннями збільшено з 8%/16% до 10%/20%"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'>Прибирає Cold Feet.</font></b>\n\nШвидкість Атаки: 20/40\n\nВампіризм Заклинаннями: 10%/20%"
+          },
+          {
+            "talent_id": "modifier_ancient_apparition_12",
+            "image": "ancient_apparition_12.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "note": "Додаткова Дальність Атаки збільшено з 60/120 до 75/150"
+              }
+            ],
+            "talent_text": "Додаткова Дальність Атаки: 75/150"
+          },
+          {
+            "talent_id": "modifier_ancient_apparition_13",
+            "image": "ancient_apparition_13.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "note": "Опір магії більше не потребує перебування в області Ice Vortex"
+              },
+              {
+                "note": "Опір магії зменшено з 10%/20%/30% до 8%/16%/24%"
+              }
+            ],
+            "talent_text": "Опір Магії: 8%/16%/24%"
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_ancient_apparition_15",
+            "image": "ancient_apparition_15.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Більше не дає 10/20 до швидкості пересування"
+              }
+            ],
+            "talent_text": "Збільшення втрат Cold Feet: 15/30\n\nCold Feet спрацьовує на всіх супротивників у Радіусі: 200/400"
+          },
+          {
+            "talent_id": "modifier_ancient_apparition_19",
+            "image": "ancient_apparition_19.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Збільшення тривалості обмороження Ice Blast ослаблено з 2/4/6 до 2/3/4 секунд"
+              }
+            ],
+            "talent_text": "Збільшення Тривалості Обмороження Ice Blast: 2/3/4 сек."
+          },
+          {
+            "talent_id": "modifier_ancient_apparition_21",
+            "image": "ancient_apparition_21.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Витрати мани за заряд збільшено з 10% до 11% від максимальної мани"
+              }
+            ],
+            "talent_text": "Ice Blast не летить до точки застосування, натомість здатність можна заряджати. Заряд споживатиме ману кожні пів секунди. Чим довше ви заряджаєте Ice Blast, тим вище буде Втрата від Обмороження та Радіус дії.\n\nЗбільшення Втрата від Обмороження за Заряд: 32\n\nВитрати Мани за Заряд: 11% від Максимальної Мани"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.00",
       "patch_number": "2.00",
       "patch_name": "2.00",

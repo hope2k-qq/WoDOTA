@@ -17,17 +17,17 @@
           "relatedTalent": {}
         },
         {
-          "id": "modifier_woda_talent_attack1",
-          "talentInfo": "#woda_talent_attack1",
-          "level": "3",
-          "imagePath": "attack1",
-          "relatedTalent": {}
-        },
-        {
           "id": "modifier_void_spirit_1",
           "talentInfo": "#modifier_void_spirit_1",
           "level": "1",
           "imagePath": "void_spirit/1",
+          "relatedTalent": {}
+        },
+        {
+          "id": "modifier_woda_talent_attack1",
+          "talentInfo": "#woda_talent_attack1",
+          "level": "3",
+          "imagePath": "attack1",
           "relatedTalent": {}
         },
         {
@@ -50,7 +50,10 @@
           "talentInfo": "#modifier_void_spirit_2",
           "level": "3",
           "imagePath": "void_spirit/2",
-          "relatedTalent": {}
+          "relatedTalent": {
+            "relatedTalentName": "modifier_void_spirit_1",
+            "requiredTalentLevel": "1"
+          }
         },
         {
           "id": "modifier_woda_talent_cloak",
@@ -82,14 +85,14 @@
           "relatedTalent": {}
         },
         {
+          "id": "empty_8"
+        },
+        {
           "id": "modifier_void_spirit_3",
           "talentInfo": "#modifier_void_spirit_3",
           "level": "3",
           "imagePath": "void_spirit/3",
           "relatedTalent": {}
-        },
-        {
-          "id": "empty_8"
         },
         {
           "id": "modifier_woda_talent_sasha",
@@ -117,11 +120,14 @@
           "id": "empty_9"
         },
         {
-          "id": "modifier_void_spirit_4",
-          "talentInfo": "#modifier_void_spirit_4",
-          "level": "1",
-          "imagePath": "void_spirit/4",
-          "relatedTalent": {}
+          "id": "modifier_void_spirit_5",
+          "talentInfo": "#modifier_void_spirit_5",
+          "level": "3",
+          "imagePath": "void_spirit/5",
+          "relatedTalent": {
+            "relatedTalentName": "modifier_void_spirit_2",
+            "requiredTalentLevel": "3"
+          }
         },
         {
           "id": "modifier_woda_talent_octar",
@@ -153,14 +159,17 @@
           "id": "empty_11"
         },
         {
-          "id": "empty_12"
+          "id": "modifier_void_spirit_4",
+          "talentInfo": "#modifier_void_spirit_4",
+          "level": "1",
+          "imagePath": "void_spirit/4",
+          "relatedTalent": {
+            "relatedTalentName": "modifier_void_spirit_5",
+            "requiredTalentLevel": "3"
+          }
         },
         {
-          "id": "modifier_void_spirit_5",
-          "talentInfo": "#modifier_void_spirit_5",
-          "level": "3",
-          "imagePath": "void_spirit/5",
-          "relatedTalent": {}
+          "id": "empty_12"
         },
         {
           "id": "modifier_woda_talent_str5",
@@ -193,7 +202,10 @@
           "talentInfo": "#modifier_void_spirit_6",
           "level": "2",
           "imagePath": "void_spirit/6",
-          "relatedTalent": {}
+          "relatedTalent": {
+            "relatedTalentName": "modifier_void_spirit_4",
+            "requiredTalentLevel": "1"
+          }
         },
         {
           "id": "empty_15"
@@ -252,7 +264,10 @@
           "talentInfo": "#modifier_void_spirit_8",
           "level": "2",
           "imagePath": "void_spirit/8",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_void_spirit_5"
+          ]
         },
         {
           "id": "modifier_woda_talent_agi3",
@@ -332,7 +347,10 @@
           "talentInfo": "#modifier_void_spirit_11",
           "level": "2",
           "imagePath": "void_spirit/11",
-          "relatedTalent": {}
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_void_spirit_5"
+          ]
         },
         {
           "id": "modifier_woda_talent_speed2",
@@ -380,11 +398,14 @@
           "id": "empty_12"
         },
         {
-          "id": "modifier_void_spirit_12",
-          "talentInfo": "#modifier_void_spirit_12",
+          "id": "modifier_void_spirit_19",
+          "talentInfo": "#modifier_void_spirit_19",
           "level": "3",
-          "imagePath": "void_spirit/12",
-          "relatedTalent": {}
+          "imagePath": "void_spirit/19",
+          "relatedTalent": {},
+          "conflict": [
+            "modifier_void_spirit_5"
+          ]
         },
         {
           "id": "modifier_woda_talent_agi5",
@@ -606,7 +627,7 @@
         {
           "id": "modifier_void_spirit_20",
           "talentInfo": "#modifier_void_spirit_20",
-          "level": "3",
+          "level": "2",
           "imagePath": "void_spirit/20",
           "relatedTalent": {}
         },
@@ -637,10 +658,10 @@
           "relatedTalent": {}
         },
         {
-          "id": "modifier_void_spirit_19",
-          "talentInfo": "#modifier_void_spirit_19",
-          "level": "1",
-          "imagePath": "void_spirit/19",
+          "id": "modifier_void_spirit_12",
+          "talentInfo": "#modifier_void_spirit_12",
+          "level": "2",
+          "imagePath": "void_spirit/12",
           "relatedTalent": {}
         },
         {
@@ -674,8 +695,8 @@
     }
   },
   "talents_description": {
-    "modifier_void_spirit_1_0": "Aether Remnant стає переключуваною здатністю. \n\n Коли ця здатність активована, створюються копії, які не притягують, а завдають своїм поглядом 30% шкоди за секунду. Тривалість життя такої копії в 2 рази менша.",
-    "modifier_void_spirit_1_1": "Aether Remnant стає <b><font color='#eabe10'>переключуваною</font></b> здатністю. \n\n Коли ця здатність активована, створюються копії, які не притягують, а завдають своїм поглядом <b><font color='#eabe10'>30%</font></b> шкоди за секунду. Тривалість життя такої копії в <b><font color='#eabe10'>2</font></b> рази менша.",
+    "modifier_void_spirit_1_0": "Aether Remnant створює копії, які не притягують, а завдають своїм поглядом 40% шкоди за секунду.",
+    "modifier_void_spirit_1_1": "Aether Remnant створює копії, які не притягують, а завдають своїм поглядом <b><font color='#eabe10'>40%</font></b> шкоди за секунду.",
     "modifier_void_spirit_2_0": "Збільшення Шкоди Aether Remnant: 50%/100%/150% від Сили",
     "modifier_void_spirit_2_1": "Збільшення Шкоди Aether Remnant: <b><font color='#eabe10'>50%</font></b>/100%/150% від Сили",
     "modifier_void_spirit_2_2": "Збільшення Шкоди Aether Remnant: 50%/<b><font color='#eabe10'>100%</font></b>/150% від Сили",
@@ -684,20 +705,20 @@
     "modifier_void_spirit_3_1": "<b><font color='#ff0000'> Вогонь. </font></b> \n\n Застосування Aether Remnant збільшує Весь Наносимий Шкоду: <b><font color='#eabe10'>5%</font></b>/10%/15% \n\n Тривалість: 5 сек.",
     "modifier_void_spirit_3_2": "<b><font color='#ff0000'> Вогонь. </font></b> \n\n Застосування Aether Remnant збільшує Весь Наносимий Шкоду: 5%/<b><font color='#eabe10'>10%</font></b>/15% \n\n Тривалість: 5 сек.",
     "modifier_void_spirit_3_3": "<b><font color='#ff0000'> Вогонь. </font></b> \n\n Застосування Aether Remnant збільшує Весь Наносимий Шкоду: 5%/10%/<b><font color='#eabe10'>15%</font></b> \n\n Тривалість: 5 сек.",
-    "modifier_void_spirit_4_0": "<b><font color='#ff0000'> Прибирає Resonant Pulse. </font></b> \n\n Збільшення Зарядів Aether Remnant: 1",
-    "modifier_void_spirit_4_1": "<b><font color='#ff0000'> Прибирає Resonant Pulse. </font></b> \n\n Збільшення Зарядів Aether Remnant: <b><font color='#eabe10'>1</font></b>",
-    "modifier_void_spirit_5_0": "Aether Remnant створює додаткову лінію огляду, яка обертається навколо копії. \n\n Сила: 0/10/20",
-    "modifier_void_spirit_5_1": "Aether Remnant створює <b><font color='#eabe10'>додаткову</font></b> лінію огляду, яка обертається навколо копії. \n\n Сила: <b><font color='#eabe10'>0</font></b>/10/20",
-    "modifier_void_spirit_5_2": "Aether Remnant створює <b><font color='#eabe10'>додаткову</font></b> лінію огляду, яка обертається навколо копії. \n\n Сила: 0/<b><font color='#eabe10'>10</font></b>/20",
-    "modifier_void_spirit_5_3": "Aether Remnant створює <b><font color='#eabe10'>додаткову</font></b> лінію огляду, яка обертається навколо копії. \n\n Сила: 0/10/<b><font color='#eabe10'>20</font></b>",
-    "modifier_void_spirit_6_0": "Коли герой виходить із будь-якого порталу Dissimilate, окрім центрального, у 1/3 найдальших від нього порталів створюються його копії від Aether Remnant. \n\n Тривалість: 4 с.",
-    "modifier_void_spirit_6_1": "Коли герой виходить із будь-якого порталу Dissimilate, окрім центрального, у <b><font color='#eabe10'>1</font></b>/3 найдальших від нього порталів створюються його копії від Aether Remnant. \n\n Тривалість: 4 с.",
-    "modifier_void_spirit_6_2": "Коли герой виходить із будь-якого порталу Dissimilate, окрім центрального, у 1/<b><font color='#eabe10'>3</font></b> найдальших від нього порталів створюються його копії від Aether Remnant. \n\n Тривалість: 4 с.",
-    "modifier_void_spirit_7_0": "Astral Step створює Aether Remnant у напрямку застосування. \n\n Тривалість: 4 с.",
-    "modifier_void_spirit_7_1": "Astral Step створює <b><font color='#eabe10'>Aether Remnant</font></b> у напрямку застосування. \n\n Тривалість: 4 с.",
-    "modifier_void_spirit_8_0": "Бар'єр Resonant Pulse не можна розвіяти, і він поглинає будь-яку шкоду. \n\n Збільшення Бар'єру Resonant Pulse: 75%/150% від Спритності",
-    "modifier_void_spirit_8_1": "Бар'єр Resonant Pulse не можна <b><font color='#eabe10'>розвіяти</font></b> і він поглинає <b><font color='#eabe10'>будь-яку шкоду</font></b>. \n\n Збільшення Бар'єру Resonant Pulse: <b><font color='#eabe10'>75%</font></b>/150% від Спритності",
-    "modifier_void_spirit_8_2": "Бар'єр Resonant Pulse не можна <b><font color='#eabe10'>розвіяти</font></b> і він поглинає <b><font color='#eabe10'>будь-яку шкоду</font></b>. \n\n Збільшення Бар'єру Resonant Pulse: 75%/<b><font color='#eabe10'>150%</font></b> від Спритності",
+    "modifier_void_spirit_4_0": "Збільшення Зарядів Aether Remnant: 1",
+    "modifier_void_spirit_4_1": "Збільшення Зарядів Aether Remnant: <b><font color='#eabe10'>1</font></b>",
+    "modifier_void_spirit_5_0": "<b><font color='#ff0000'> Прибирає Resonant Pulse. </font></b> \n\n Aether Remnant створює додаткову лінію огляду, яка обертається навколо копії. \n\n Aether Remnant зменшує Швидкість Пересування ворогів крізь імунітет до ефектів: 10%/20%/30%",
+    "modifier_void_spirit_5_1": "<b><font color='#ff0000'> Прибирає Resonant Pulse. </font></b> \n\n Aether Remnant створює <b><font color='#eabe10'>додаткову</font></b> лінію огляду, яка обертається навколо копії. \n\n Aether Remnant зменшує Швидкість Пересування ворогів крізь імунітет до ефектів: <b><font color='#eabe10'>10%</font></b>/20%/30%",
+    "modifier_void_spirit_5_2": "<b><font color='#ff0000'> Прибирає Resonant Pulse. </font></b> \n\n Aether Remnant створює <b><font color='#eabe10'>додаткову</font></b> лінію огляду, яка обертається навколо копії. \n\n Aether Remnant зменшує Швидкість Пересування ворогів крізь імунітет до ефектів: 10%/<b><font color='#eabe10'>20%</font></b>/30%",
+    "modifier_void_spirit_5_3": "<b><font color='#ff0000'> Прибирає Resonant Pulse. </font></b> \n\n Aether Remnant створює <b><font color='#eabe10'>додаткову</font></b> лінію огляду, яка обертається навколо копії. \n\n Aether Remnant зменшує Швидкість Пересування ворогів крізь імунітет до ефектів: 10%/20%/<b><font color='#eabe10'>30%</font></b>",
+    "modifier_void_spirit_6_0": "Коли герой виходить із будь-якого порталу Dissimilate, окрім центрального, у 1/3 найдальших від нього порталів створюються його копії від Aether Remnant. \n\n Тривалість: 6 с.",
+    "modifier_void_spirit_6_1": "Коли герой виходить із будь-якого порталу Dissimilate, окрім центрального, у <b><font color='#eabe10'>1</font></b>/3 найдальших від нього порталів створюються його копії від Aether Remnant. \n\n Тривалість: 6 с.",
+    "modifier_void_spirit_6_2": "Коли герой виходить із будь-якого порталу Dissimilate, окрім центрального, у 1/<b><font color='#eabe10'>3</font></b> найдальших від нього порталів створюються його копії від Aether Remnant. \n\n Тривалість: 6 с.",
+    "modifier_void_spirit_7_0": "Astral Step створює Aether Remnant у напрямку застосування. \n\n Тривалість: 6 с.",
+    "modifier_void_spirit_7_1": "Astral Step створює <b><font color='#eabe10'>Aether Remnant</font></b> у напрямку застосування. \n\n Тривалість: 6 с.",
+    "modifier_void_spirit_8_0": "Бар'єр Resonant Pulse не можна розвіяти і він поглинає будь-яку шкоду. \n\n Збільшення Бар'єру Resonant Pulse: 60%/120% від Спритності",
+    "modifier_void_spirit_8_1": "Бар'єр Resonant Pulse не можна <b><font color='#eabe10'>розвіяти</font></b> і він поглинає <b><font color='#eabe10'>будь-яку шкоду</font></b>. \n\n Збільшення Бар'єру Resonant Pulse: <b><font color='#eabe10'>60%</font></b>/120% від Спритності",
+    "modifier_void_spirit_8_2": "Бар'єр Resonant Pulse не можна <b><font color='#eabe10'>розвіяти</font></b> і він поглинає <b><font color='#eabe10'>будь-яку шкоду</font></b>. \n\n Збільшення Бар'єру Resonant Pulse: 60%/<b><font color='#eabe10'>120%</font></b> від Спритності",
     "modifier_void_spirit_9_0": "Кожна Атака може створити Позначку Пустоти Astral Step на противнику. \n\n Ймовірність Позначки: 8%/12% \n\n Якщо Astral Step не вивчений, тоді: \n Шкода: 65 \n Сповільнення Переміщення: 20%",
     "modifier_void_spirit_9_1": "Кожна Атака може створити Позначку Пустоти Astral Step на противнику. \n\n Ймовірність Позначки: <b><font color='#eabe10'>8%</font></b>/12% \n\n Якщо Astral Step не вивчений, тоді: \n Шкода: <b><font color='#eabe10'>65</font></b> \n Сповільнення Переміщення: <b><font color='#eabe10'>20%</font></b>",
     "modifier_void_spirit_9_2": "Кожна Атака може створити Позначку Пустоти Astral Step на противнику. \n\n Ймовірність Позначки: 8%/<b><font color='#eabe10'>12%</font></b> \n\n Якщо Astral Step не вивчений, тоді: \n Шкода: <b><font color='#eabe10'>65</font></b> \n Сповільнення Переміщення: <b><font color='#eabe10'>20%</font></b>",
@@ -706,10 +727,9 @@
     "modifier_void_spirit_11_0": "Resonant Pulse накладає на противників Безмовність: 1/1.5 сек.",
     "modifier_void_spirit_11_1": "Resonant Pulse накладає на противників Безмовність: <b><font color='#eabe10'>1</font></b>/1.5 сек.",
     "modifier_void_spirit_11_2": "Resonant Pulse накладає на противників Безмовність: 1/<b><font color='#eabe10'>1.5</font></b> сек.",
-    "modifier_void_spirit_12_0": "Astral Step залишає Розлом, який наносить Магічну Шкоду за секунду: 25%/50%/75% від Ловкості \n\n Ширина Розлому: 250 \n Тривалість Розлому: 3 сек.",
-    "modifier_void_spirit_12_1": "Astral Step залишає Розлом, який наносить Магічну Шкоду за секунду: <b><font color='#eabe10'>25%</font></b>/50%/75% від Ловкості \n\n Ширина Розлому: 250 \n Тривалість Розлому: 3 сек.",
-    "modifier_void_spirit_12_2": "Astral Step залишає Розлом, який наносить Магічну Шкоду за секунду: 25%/<b><font color='#eabe10'>50%</font></b>/75% від Ловкості \n\n Ширина Розлому: 250 \n Тривалість Розлому: 3 сек.",
-    "modifier_void_spirit_12_3": "Astral Step залишає Розлом, який наносить Магічну Шкоду за секунду: 25%/50%/<b><font color='#eabe10'>75%</font></b> від Ловкості \n\n Ширина Розлому: 250 \n Тривалість Розлому: 3 сек.",
+    "modifier_void_spirit_12_0": "Astral Step залишає Розлом, який наносить Магічну Шкоду за секунду: 25%/50% від Інтелекту \n\n Ширина Розлому: 250 \n Тривалість Розлому: 3 сек.",
+    "modifier_void_spirit_12_1": "Astral Step залишає Розлом, який наносить Магічну Шкоду за секунду: <b><font color='#eabe10'>25%</font></b>/50% від Інтелекту \n\n Ширина Розлому: 250 \n Тривалість Розлому: 3 сек.",
+    "modifier_void_spirit_12_2": "Astral Step залишає Розлом, який наносить Магічну Шкоду за секунду: 25%/<b><font color='#eabe10'>50%</font></b> від Інтелекту \n\n Ширина Розлому: 250 \n Тривалість Розлому: 3 сек.",
     "modifier_void_spirit_13_0": "<b><font color='#ff0000'> Прибирає Dissimilate. </font></b> \n\n Astral Step може не мати Перезарядки з шансом: 8%/16%/24% \n\n Відновлення Мани: 5/10/15",
     "modifier_void_spirit_13_1": "<b><font color='#ff0000'> Прибирає Dissimilate. </font></b> \n\n Astral Step може не мати Перезарядки з шансом: <b><font color='#eabe10'>8%</font></b>/16%/24% \n\n Відновлення Мани: <b><font color='#eabe10'>5</font></b>/10/15",
     "modifier_void_spirit_13_2": "<b><font color='#ff0000'> Прибирає Dissimilate. </font></b> \n\n Astral Step може не мати Перезарядки з шансом: 8%/<b><font color='#eabe10'>16%</font></b>/24% \n\n Відновлення Мани: 5/<b><font color='#eabe10'>10</font></b>/15",
@@ -723,18 +743,19 @@
     "modifier_void_spirit_16_0": "Сила, Ловкість: 5/10",
     "modifier_void_spirit_16_1": "Сила, Ловкість: <b><font color='#eabe10'>5</font></b>/10",
     "modifier_void_spirit_16_2": "Сила, Ловкість: 5/<b><font color='#eabe10'>10</font></b>",
-    "modifier_void_spirit_17_0": "<b><font color='#ff0000'> Земля. </font></b> \n\n Dissimilate застосовує Звичайне Розсіювання і відновлює Здоров’я: 100",
-    "modifier_void_spirit_17_1": "<b><font color='#ff0000'> Земля. </font></b> \n\n Dissimilate застосовує <b><font color='#eabe10'>Звичайне Розсіювання</font></b> і відновлює Здоров’я: <b><font color='#eabe10'>100</font></b>",
-    "modifier_void_spirit_18_0": "Збільшення шкоди Dissimilate: 4%/6%/8% від Поточної Мани",
-    "modifier_void_spirit_18_1": "Збільшення шкоди Dissimilate: <b><font color='#eabe10'>4%</font></b>/6%/8% від Поточної Мани",
-    "modifier_void_spirit_18_2": "Збільшення шкоди Dissimilate: 4%/<b><font color='#eabe10'>6%</font></b>/8% від Поточної Мани",
-    "modifier_void_spirit_18_3": "Збільшення шкоди Dissimilate: 4%/6%/<b><font color='#eabe10'>8%</font></b> від Поточної Мани",
-    "modifier_void_spirit_19_0": "Збільшення Зарядів Resonant Pulse: 1",
-    "modifier_void_spirit_19_1": "Збільшення Зарядів Resonant Pulse: <b><font color='#eabe10'>1</font></b>",
-    "modifier_void_spirit_20_0": "Dissimilate створює додаткове зовнішнє коло. \n\n Dissimilate накладає оглушення на ворогів: 0/0.5/1 сек.",
-    "modifier_void_spirit_20_1": "Dissimilate створює <b><font color='#eabe10'>додаткове</font></b> зовнішнє коло. \n\n Dissimilate накладає оглушення на ворогів: <b><font color='#eabe10'>0</font></b>/0.5/1 сек.",
-    "modifier_void_spirit_20_2": "Dissimilate створює <b><font color='#eabe10'>додаткове</font></b> зовнішнє коло. \n\n Dissimilate накладає оглушення на ворогів: 0/<b><font color='#eabe10'>0.5</font></b>/1 сек.",
-    "modifier_void_spirit_20_3": "Dissimilate створює <b><font color='#eabe10'>додаткове</font></b> зовнішнє коло. \n\n Dissimilate накладає оглушення на ворогів: 0/0.5/<b><font color='#eabe10'>1</font></b> сек.",
+    "modifier_void_spirit_17_0": "<b><font color='#ff0000'> Земля. </font></b> \n\n Dissimilate застосовує Звичайне Розсіювання і відновлює Здоров’я: 200",
+    "modifier_void_spirit_17_1": "<b><font color='#ff0000'> Земля. </font></b> \n\n Dissimilate застосовує <b><font color='#eabe10'>Звичайне Розсіювання</font></b> і відновлює Здоров’я: <b><font color='#eabe10'>200</font></b>",
+    "modifier_void_spirit_18_0": "Збільшення шкоди Dissimilate: 30%/45%/60% від Інтелекту",
+    "modifier_void_spirit_18_1": "Збільшення шкоди Dissimilate: <b><font color='#eabe10'>30%</font></b>/45%/60% від Інтелекту",
+    "modifier_void_spirit_18_2": "Збільшення шкоди Dissimilate: 30%/<b><font color='#eabe10'>45%</font></b>/60% від Інтелекту",
+    "modifier_void_spirit_18_3": "Збільшення шкоди Dissimilate: 30%/45%/<b><font color='#eabe10'>60%</font></b> від Інтелекту",
+    "modifier_void_spirit_19_0": "Збільшення Зарядів Resonant Pulse: 1 \n\n <b><font color='#ff0000'> Збільшує час перезарядки Resonant Pulse: 4/0/-4 сек. </font></b>",
+    "modifier_void_spirit_19_1": "Збільшення Зарядів Resonant Pulse: <b><font color='#eabe10'>1</font></b> \n\n <b><font color='#ff0000'> Збільшує час перезарядки Resonant Pulse: <b><font color='#eabe10'>4</font></b>/0/-4 сек. </font></b>",
+    "modifier_void_spirit_19_2": "Збільшення Зарядів Resonant Pulse: <b><font color='#eabe10'>1</font></b> \n\n <b><font color='#ff0000'> Збільшує час перезарядки Resonant Pulse: 4/<b><font color='#eabe10'>0</font></b>/-4 сек. </font></b>",
+    "modifier_void_spirit_19_3": "Збільшення Зарядів Resonant Pulse: <b><font color='#eabe10'>1</font></b> \n\n <b><font color='#ff0000'> Збільшує час перезарядки Resonant Pulse: 4/0/<b><font color='#eabe10'>-4</font></b> сек. </font></b>",
+    "modifier_void_spirit_20_0": "Dissimilate створює додаткове зовнішнє коло. \n\n Dissimilate накладає укорінення на ворогів: 0.5/1 сек.",
+    "modifier_void_spirit_20_1": "Dissimilate створює <b><font color='#eabe10'>додаткове</font></b> зовнішнє коло. \n\n Dissimilate накладає укорінення на ворогів: <b><font color='#eabe10'>0.5</font></b>/1 сек.",
+    "modifier_void_spirit_20_2": "Dissimilate створює <b><font color='#eabe10'>додаткове</font></b> зовнішнє коло. \n\n Dissimilate накладає укорінення на ворогів: 0.5/<b><font color='#eabe10'>1</font></b> сек.",
     "modifier_void_spirit_21_0": "Нова Активна Здібність: Dissimilate Burst \n\n Після невеликої затримки завдає вибух від здібності Dissimilate у вказаній точці. \n\n Шкода: 150% від Шкоди Dissimilate \n Час Перезарядки: 30 сек. \n Дальність Використання: 700 \n Витрати Мани: 120",
     "modifier_void_spirit_21_1": "Нова Активна Здібність: <b><font color='#eabe10'>Dissimilate Burst</font></b> \n\n Після невеликої затримки завдає вибух від здібності Dissimilate у вказаній точці. \n\n Шкода: <b><font color='#eabe10'>150%</font></b> від Шкоди Dissimilate \n Час Перезарядки: 30 сек. \n Дальність Використання: 700 \n Витрати Мани: 120"
   },
@@ -749,8 +770,9 @@
       "values": {
         "secondary_stat_bonus_pct": "30",
         "damage_stat_bonus_pct": "15",
-        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_show_in_guides dota_ability_behavior_skip_for_keybinds",
-        "abilityunitdamagetype": "damage_type_none"
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_show_in_guides dota_ability_behavior_skip_for_keybinds dota_ability_behavior_hidden dota_ability_behavior_force_no_innate_ui",
+        "abilityunitdamagetype": "damage_type_none",
+        "isbreakable": "1"
       },
       "valuesInfo": {
         "descriptions": {
@@ -865,7 +887,7 @@
         "spellimmunitytype": "spell_immunity_enemies_no",
         "abilitycooldown": "20 17 14 11",
         "abilitydamage": "105 185 265 345",
-        "abilitymanacost": "120"
+        "abilitymanacost": "110"
       },
       "valuesInfo": {
         "descriptions": {
@@ -898,7 +920,7 @@
         "speed": "1200",
         "damage": "60 110 160 210",
         "buff_duration": "10",
-        "base_absorb_amount": "25 50 75 100",
+        "base_absorb_amount": "40 60 80 100",
         "absorb_per_hero_hit": "50 70 90 110",
         "is_all_barrier": "0",
         "return_projectile_speed": "900",
@@ -932,7 +954,7 @@
           "radius": "500",
           "damage": "60 / 110 / 160 / 210",
           "buff_duration": "10",
-          "base_absorb_amount": "25 / 50 / 75 / 100",
+          "base_absorb_amount": "40 / 60 / 80 / 100",
           "absorb_per_hero_hit": "50 / 70 / 90 / 110",
           "charge_restore_time": "18",
           "silence_duration_scepter": "2"
@@ -941,12 +963,13 @@
     },
     "void_spirit_astral_step": {
       "name": "Астральний крок",
-      "description": "Англійською: <b><font color='#F2A93E'>Astral Step</font></b>\\nПорожнечий Дух проривається крізь астральний вимір, щоби з’явитися в цільовому місці, атакуючи всіх ворогів на шляху. Ця атака ставить знак порожнечі, який сповільнює на %pop_damage_delay% с, а потім вибухає.",
+      "description": "Англійською: <b><font color='#F2A93E'>Astral Step</font></b>\\nПорожнечий Дух проривається крізь астральний вимір, щоби з’явитися в цільовому місці, атакуючи всіх ворогів на шляху з додатковою ефективністю предметів. Ця атака ставить знак порожнечі, який сповільнює на %pop_damage_delay% с, а потім вибухає.",
       "note0": "Атаки від цієї здібності не завдають прорізаючої шкоди.",
       "lore": "Один крок Іная призводить до жахливих руйнувань у світі смертних.",
       "max_travel_distance": "ДАЛЬНІСТЬ:",
       "pop_damage": "ШКОДА ВІД МІТКИ ПОРОЖНЕЧІ:",
       "movement_slow_pct": "%СПОВІЛЬНЕННЯ РУХУ:",
+      "bonus_potency": "%ДОДАТКОВА ЕФЕКТИВНІСТЬ ПРЕДМЕТІВ:",
       "values": {
         "radius": "170",
         "abilitychargerestoretime": "25 20 15",
@@ -958,6 +981,7 @@
         "movement_slow_pct": "40 60 80",
         "ability_chance_pct": "0",
         "attack_chance_pct": "0",
+        "bonus_potency": "25",
         "abilitybehavior": "dota_ability_behavior_point | dota_ability_behavior_ignore_backswing dota_ability_behavior_root_disables",
         "spellimmunitytype": "spell_immunity_enemies_yes",
         "abilityunittargetteam": "dota_unit_target_team_enemy",
@@ -973,14 +997,16 @@
           "abilitychargerestoretime": "БАЗОВИЙ ЧАС ВІДНОВЛЕННЯ ЗАРЯДУ:",
           "max_travel_distance": "ДАЛЬНІСТЬ:",
           "pop_damage": "ШКОДА ВІД МІТКИ ПОРОЖНЕЧІ:",
-          "movement_slow_pct": "%СПОВІЛЬНЕННЯ РУХУ:"
+          "movement_slow_pct": "%СПОВІЛЬНЕННЯ РУХУ:",
+          "bonus_potency": "%ДОДАТКОВА ЕФЕКТИВНІСТЬ ПРЕДМЕТІВ:"
         },
         "values": {
           "abilitycharges": "2",
           "abilitychargerestoretime": "25 / 20 / 15",
           "max_travel_distance": "800 / 900 / 1000",
           "pop_damage": "130 / 230 / 330",
-          "movement_slow_pct": "40 / 60 / 80"
+          "movement_slow_pct": "40 / 60 / 80",
+          "bonus_potency": "25"
         }
       }
     }
@@ -1027,7 +1053,19 @@
   "talent_affects": {
     "void_spirit_aether_remnant": {
       "impact_damage": [
-        2
+        2,
+        3
+      ],
+      "duration": [
+        5
+      ]
+    },
+    "void_spirit_astral_step": {
+      "pop_damage": [
+        12
+      ],
+      "radius": [
+        10
       ]
     },
     "void_spirit_dissimilate_burst": {
@@ -1036,6 +1074,9 @@
       ]
     },
     "void_spirit_dissimilate": {
+      "phase_duration": [
+        6
+      ],
       "portals_per_ring": [
         20
       ],

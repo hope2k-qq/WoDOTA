@@ -2,6 +2,223 @@
   "hero": "riki",
   "patches": [
     {
+      "version": "2.03",
+      "patch_number": "2.03",
+      "patch_name": "2.03",
+      "patch_timestamp": 1796838824,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "riki_backstab_custom",
+          "name": "Backstab",
+          "image": "riki_backstab.webp",
+          "ability_notes": [
+            {
+              "parameter": "bonus_potency",
+              "note": "Тепер дає 10% + 10% кожні 15 рівнів до ефективності предметів"
+            }
+          ],
+          "innate": true
+        },
+        {
+          "ability_id": "riki_smoke_screen_custom",
+          "name": "Smoke Screen",
+          "image": "riki_smoke_screen.webp",
+          "ability_notes": [
+            {
+              "parameter": "duration",
+              "note": "Тривалість збільшено з 4,5 до 4,5/5/5,5/6 секунд"
+            },
+            {
+              "parameter": "radius",
+              "note": "Радіус зменшено з 425 до 400"
+            },
+            {
+              "parameter": "miss_rate",
+              "note": "Шанс промаху збільшено з 40%/50%/60%/70% до 55%/60%/65%/70%"
+            },
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Перезарядку змінено з 17/15/13/11 на 16/15/14/13 секунд"
+            }
+          ]
+        },
+        {
+          "ability_id": "riki_permanent_invisibility_custom",
+          "name": "Cloak and Dagger",
+          "image": "riki_permanent_invisibility.webp",
+          "ability_notes": [
+            {
+              "parameter": "bonus_xp_kill",
+              "note": "Бонусний досвід за вбивство збільшено з 65/130/195 до 100/200/300"
+            }
+          ]
+        },
+        {
+          "ability_id": "riki_frontstab_custom",
+          "name": "Frontstab",
+          "image": "spellicons_riki_frontstab_custom.webp",
+          "ability_notes": [
+            {
+              "parameter": "damage_multiplier",
+              "note": "Шкоду за одиницю сили збільшено з 0,7/1 до 1/1,3"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_riki_3",
+            "text": "<b><font color='#ff0000'> Прибирає Backstab. </font></b>\n\nНова Пасивна Здібність: Frontstab\n\nАтакуючи в обличчя, герой завдає додаткової фізичної шкоди, що залежить від сили.\n\nШкода за Одиницю Сили: 1/1.3"
+          }
+        }
+      ],
+      "talents": {
+        "strength": [
+          {
+            "talent_id": "modifier_riki_3",
+            "image": "riki_3.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "«Blink Strike завдає шкоди всім ворогам у радіусі 300 навколо цілі. Blink Strike завжди виконує Атаку» замінено на «Прибирає Backstab. Нова Пасивна Здібність: Frontstab. Атакуючи в обличчя, герой завдає додаткової фізичної шкоди, що залежить від сили. Шкода за Одиницю Сили: 1/1,3»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Прибирає Backstab. </font></b>\n\nНова Пасивна Здібність: Frontstab\n\nАтакуючи в обличчя, герой завдає додаткової фізичної шкоди, що залежить від сили.\n\nШкода за Одиницю Сили: 1/1.3"
+          },
+          {
+            "talent_id": "modifier_riki_1",
+            "image": "riki_1.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "«Прибирає Tricks of the Trade. Нова Пасивна Здібність: Frontstab. Атакуючи в обличчя, герой завдає додаткової фізичної шкоди, що залежить від сили. Шкода за Одиницю Сили: 0,7/1» замінено на «Blink Strike завдає шкоди та виконує атаку по всіх ворогах у радіусі 300 навколо цілі. Сила: 5/10»"
+              }
+            ],
+            "talent_text": "Blink Strike завдає шкоди та виконує атаку по всіх ворогах у радіусі 300 навколо цілі.\n\nСила: 5/10"
+          },
+          {
+            "talent_id": "modifier_riki_4",
+            "image": "riki_4.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Тепер потребує прокачування «Талант 1»"
+              },
+              {
+                "note": "Тепер прибирає Tricks of the Trade замість Backstab"
+              },
+              {
+                "note": "Зменшення перезарядки Blink Strike ослаблено з 2/3/4 до 1/2/3 секунд"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Прибирає Tricks of the Trade. </font></b>\n\nBlink Strike переміщує героя до передньої частини цілі.\n\nЗменшення часу перезарядки Blink Strike: 1/2/3 сек."
+          },
+          {
+            "talent_id": "modifier_riki_7",
+            "image": "riki_7.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Тепер потребує прокачування «Талант 3»"
+              },
+              {
+                "note": "«Збільшення Урону від Blink Strike: 150% від Сили. Збільшення Урону від Blink Strike: 75% від Спритності. Збільшення Урону від Blink Strike: 75% від Інтелекту» замінено на «Smoke Screen краде Силу ворожих героїв у хмарі: 4%/8%. Smoke Screen провокує супротивників. Тривалість Провокації: 1/2 сек»"
+              }
+            ],
+            "talent_text": "Smoke Screen краде Силу ворожих героїв у хмарі: 4%/8%\n\nSmoke Screen провокує супротивників.\n\nТривалість Провокації: 1/2 сек."
+          },
+          {
+            "talent_id": "modifier_riki_5",
+            "image": "riki_5.webp",
+            "title": "Талант 5",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Більше не потребує прокачування інших талантів"
+              }
+            ],
+            "talent_text": "Зменшує затримку перед застосуванням здібностей: 30%/60%\n\nЗменшує витрати мани на Blink Strike: 30%/60%"
+          },
+          {
+            "talent_id": "modifier_riki_6",
+            "image": "riki_6.webp",
+            "title": "Талант 6",
+            "talent_notes": [
+              {
+                "parameter": "talent_requires",
+                "note": "Тепер потребує прокачування «Талант 4»",
+                "tooltip": "Раніше потребував прокачування «Талант 5»"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Зменшує дальність застосування Blink Strike: 200 </font></b>\n\nBlink Strike можна застосовувати по області.\n\nЗбільшує заряди Blink Strike: 1/2"
+          },
+          {
+            "talent_id": "modifier_riki_2",
+            "image": "riki_2.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "«Розкриття Cloak and Dagger тимчасово надає безперешкодний огляд і Силу. Радіус: 1200. Додаткова Сила: 50. Тривалість: 5 с. Перезарядка: 5 с» замінено на «Збільшення Урону від Blink Strike: 150% від Сили. Застосування Blink Strike тимчасово надає безперешкодний огляд. Радіус: 1000. Тривалість: 5 с»"
+              }
+            ],
+            "talent_text": "Збільшення Урону від Blink Strike: 150% від Сили\n\nЗастосування Blink Strike тимчасово надає безперешкодний огляд.\n\nРадіус: 1000\nТривалість: 5 с"
+          }
+        ],
+        "agility": [
+          {
+            "talent_id": "modifier_riki_13",
+            "image": "riki_13.webp",
+            "title": "Талант 2",
+            "talent_notes": [
+              {
+                "note": "Спритність збільшено з 4/8/12 до 5/10/15"
+              }
+            ],
+            "talent_text": "Збільшує шкоду Backstab за одиницю спритності: 0.1/0.2/0.3\n\nСпритність: 5/10/15"
+          },
+          {
+            "talent_id": "modifier_riki_12",
+            "image": "riki_12.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Спритність, потрібну за кожну додаткову атаку Tricks of the Trade, зменшено з 300/200 до 200/150"
+              }
+            ],
+            "talent_text": "Збільшення Кількості Атак Tricks of the Trade: 1 + 1 за кожні 200/150 Спритності"
+          },
+          {
+            "talent_id": "modifier_riki_14",
+            "image": "riki_14.webp",
+            "title": "Талант 7",
+            "talent_notes": [
+              {
+                "note": "Тривалість зменшено з 25 до 15 секунд"
+              },
+              {
+                "note": "Перезарядку зменшено з 25 до 15 секунд"
+              }
+            ],
+            "talent_text": "Cloak and Dagger стає активною здібністю.\n\nСтворює Ілюзію поруч із Героєм. Поки ця Ілюзія жива, Cloak and Dagger не зникає. Ілюзія зникне, якщо віддалиться від героя на 666 одиниць.\n\nЗдоров’я Ілюзії: 666\nШкода Ілюзії: 100%\nОтримувана Шкода Ілюзії: 100%\nТривалість: 15 сек.\nПерезарядка: 15 сек."
+          }
+        ],
+        "intelligence": [
+          {
+            "talent_id": "modifier_riki_15",
+            "image": "riki_15.webp",
+            "title": "Талант 1",
+            "talent_notes": [
+              {
+                "note": "Магічну шкоду Smoke Screen за секунду збільшено з 40 до 50"
+              }
+            ],
+            "talent_text": "Smoke Screen завдає Магічної Шкоди за Секунду: 50\n\nЗменшення Витрат Мани Smoke Screen: 20%"
+          }
+        ]
+      }
+    },
+    {
       "version": "2.01",
       "patch_number": "2.01",
       "patch_name": "2.01",

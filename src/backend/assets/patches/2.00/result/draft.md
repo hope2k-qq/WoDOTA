@@ -1,8 +1,9 @@
 # Patch 2.00
 
-Timestamp: 1789227908
+Timestamp: 1796163031
 
 - Global changes: 18
+- Arena runes: 0
 - Neutral items: 57
 - Items: 81
 - Heroes: 76

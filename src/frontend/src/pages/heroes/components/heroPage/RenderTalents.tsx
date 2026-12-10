@@ -74,7 +74,15 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
     const [isUpgradeMode, setIsUpgradeMode] = useState(false);
     const [currentTalentLevels, setCurrentTalentLevels] = useState<{ [key: string]: { [key: string]: number } }>({});
     const [upgradeOrder, setUpgradeOrder] = useState<string[]>([]);
-    const { user, showNumbers: ctxShowNumbers, showText: ctxShowText, maxTalents: ctxMaxTalents } = useUser();
+    const {
+        user,
+        showNumbers: ctxShowNumbers,
+        showText: ctxShowText,
+        maxTalents: ctxMaxTalents,
+        setShowNumbers: setCtxShowNumbers,
+        setShowText: setCtxShowText,
+        setMaxTalents: setCtxMaxTalents
+    } = useUser();
     const [showNumbers, setShowNumbers] = useState(true);
     const [showText, setShowText] = useState(true);
     const [maxTalents, setMaxTalents] = useState(DEFAULT_MAX_TALENTS);
@@ -136,16 +144,10 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
         };
     }, []);
     useEffect(() => {
-        if (user) {
-            setShowNumbers(ctxShowNumbers);
-            setShowText(ctxShowText);
-            setMaxTalents(ctxMaxTalents);
-        } else {
-            setShowNumbers(true);
-            setShowText(true);
-            setMaxTalents(DEFAULT_MAX_TALENTS);
-        }
-    }, [user, ctxShowNumbers, ctxShowText, ctxMaxTalents]);
+        setShowNumbers(ctxShowNumbers);
+        setShowText(ctxShowText);
+        setMaxTalents(ctxMaxTalents);
+    }, [ctxShowNumbers, ctxShowText, ctxMaxTalents]);
 
     const saveGridAsImage = async () => {
         setIsLoading(true);
@@ -1316,6 +1318,9 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
                                                 </div>
                                             </div>
                                             <button onClick={() => {
+                                                setCtxShowNumbers(showNumbers);
+                                                setCtxShowText(showText);
+                                                setCtxMaxTalents(maxTalents);
                                                 updateSettingsOnServer({ showText, showNumbers, maxTalents });
                                                 trimUpgradesToLimit(maxTalents);
                                                 setIsSettingsOpen(false);

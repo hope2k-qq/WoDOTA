@@ -28,6 +28,33 @@ const collectTalentGrants = () => {
     );
 };
 
+const collectTextGrants = () => {
+    const text = readAsset('addon_english.txt') || '';
+    const names = new Map();
+    const valve = new Map();
+    const grants = new Map();
+    const collect = (source, target) => {
+        for (const m of source.matchAll(/"DOTA_Tooltip_ability_([a-z0-9_]+)"\s+"([^"]+)"/g)) {
+            const name = m[2].trim().toLowerCase();
+            if (!name || name.endsWith(':') || name.length > 40) continue;
+            if (/^(woda_neutral_|item_)/.test(m[1])) continue;
+            if (!target.has(name)) target.set(name, []);
+            if (!target.get(name).includes(m[1])) target.get(name).push(m[1]);
+        }
+    };
+    collect(text, names);
+    collect(readAsset('abilities_english.txt') || '', valve);
+    for (const m of text.matchAll(/"modifier_([a-z_]+?)_(\d+)_0"\s+"([^"]*)"/g)) {
+        for (const found of m[3].matchAll(/New (?:Active |Passive )?Ability:\s*(?:<[^>]+>\s*)*([^<.]+)/gi)) {
+            const title = found[1].trim().toLowerCase();
+            const ids = [...(names.get(title) || []), `${m[1]}_${title.replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '')}`, ...(valve.get(title) || [])];
+            if (!grants.has(m[1])) grants.set(m[1], []);
+            grants.get(m[1]).push({ talent: Number(m[2]), ids });
+        }
+    }
+    return grants;
+};
+
 const readAsset = (name) => {
     const filePath = path.join(ASSETS, name);
     return fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf-8') : null;
@@ -118,6 +145,7 @@ const buildHeroesAbilities = () => {
     }
 
     const talentGrants = collectTalentGrants();
+    const textGrants = collectTextGrants();
 
     const heroes = {};
     const warnings = [];
@@ -200,12 +228,24 @@ const buildHeroesAbilities = () => {
         const replaced = new Map();
 
         for (const [ability, grant] of talentGrants.get(internalName) || []) {
+            if (ability === 'generic_hidden') continue;
             const name = normalize(ability);
             if (Object.values(abilities).includes(name)) continue;
             if (name === innate) continue;
 
             talentAbilities[name] = `${heroName}/${grant.talent}`;
             if (grant.replaces) replaced.set(name, normalize(grant.replaces));
+        }
+
+        for (const { talent, ids } of textGrants.get(internalName) || []) {
+            const known = ids.filter((id) => !id.endsWith('_custom') || !ids.includes(id.replace(/_custom$/, '')));
+            const own = known.filter((id) => id.startsWith(`${internalName}_`));
+            const inMod = (candidate) => extractBlock(abilitiesFile, candidate) || extractBlock(abilitiesFile, `${candidate}_custom`);
+            const id = [...own, ...known].find(inMod);
+            if (!id) continue;
+            const name = normalize(id);
+            if (Object.values(abilities).includes(name) || name === innate || talentAbilities[name]) continue;
+            talentAbilities[name] = `${heroName}/${talent}`;
         }
 
         if (!innate) warnings.push(`${heroName}: врождённая способность не найдена`);
