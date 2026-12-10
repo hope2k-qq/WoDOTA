@@ -2,6 +2,74 @@
   "hero": "abaddon",
   "patches": [
     {
+      "version": "2.03a",
+      "patch_number": "2.03a",
+      "patch_name": "2.03a",
+      "patch_timestamp": 1796926618,
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "abaddon_portal_time",
+          "name": "Portal Time",
+          "image": "spellicons_abaddon_portal_time.webp",
+          "ability_notes": [
+            {
+              "parameter": "AbilityCooldown",
+              "note": "Cooldown increased from 12s to 15s"
+            }
+          ],
+          "from_talent": true,
+          "talent_source": {
+            "talent_id": "modifier_abaddon_13",
+            "text": "New Active Ability: Portal Time\n\nA vector ability that can only be activated during Jousting: without interrupting the raid, the hero moves to the portal. Extends the raid distance.\n\nTeleport Delay: 0.5 sec.\nRaid Distance Increase: 600\nCast Range: 900\nCooldown: 15 sec."
+          }
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [
+          {
+            "talent_id": "modifier_abaddon_9",
+            "image": "abaddon_9.webp",
+            "title": "Talent 2",
+            "talent_notes": [
+              {
+                "note": "Jousting damage increase decreased from 100%/200%/300% to 80%/120%/140% of Agility"
+              }
+            ],
+            "talent_text": "While Jousting, your movement speed cannot be slowed.\n\nJousting Damage Increase: 80%/120%/140% of Agility"
+          },
+          {
+            "talent_id": "modifier_abaddon_10",
+            "image": "abaddon_10.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "Jousting cooldown is now reduced by 2s per 30 Agility instead of 25"
+              },
+              {
+                "parameter": "talent",
+                "note": "Agility bonus decreased from 6/12/18 to 0/6/12"
+              }
+            ],
+            "talent_text": "Reduces Jousting Cooldown by 2 sec. for every 30 Agility.\n\nAgility: 0/6/12\n\nJousting Cooldown cannot be less than 3 seconds."
+          },
+          {
+            "talent_id": "modifier_abaddon_11",
+            "image": "abaddon_11.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Healing from Jousting damage dealt decreased from 15%/30%/45% to 14%/21%/28%"
+              }
+            ],
+            "talent_text": "You heal for a portion of the damage dealt by Jousting: 14%/21%/28%"
+          }
+        ],
+        "intelligence": []
+      }
+    },
+    {
       "version": "2.03",
       "patch_number": "2.03",
       "patch_name": "2.03",
@@ -84,7 +152,7 @@
         {
           "ability_id": "abaddon_portal_time",
           "name": "Portal Time",
-          "image": "pages/patches/standard_ability.webp",
+          "image": "spellicons_abaddon_portal_time.webp",
           "description": [
             "A vector ability that can only be activated during Jousting: without interrupting the raid, the hero moves to the portal. Extends the raid distance. Teleport delay: 0.5. Raid distance increase: 600. Cooldown: 12. Cast range: 900."
           ],

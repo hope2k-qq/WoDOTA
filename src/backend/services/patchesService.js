@@ -17,7 +17,6 @@ const {
     previousVersion,
 } = require('../scripts/patches/versions');
 
-// языки патчлога (чешский отдельно не генерируется — при публикации берётся копия en)
 const LANG_KEYS = new Set(['ru', 'en', 'uk', 'cs']);
 const isLangMap = (node) => {
     if (!node || typeof node !== 'object' || Array.isArray(node)) return false;
@@ -25,7 +24,6 @@ const isLangMap = (node) => {
     return keys.length > 0 && keys.every((k) => LANG_KEYS.has(k));
 };
 
-// убрать чешский из уже собранных данных (генерируем только ru/en/uk)
 function stripCs(node) {
     if (Array.isArray(node)) {
         node.forEach(stripCs);
@@ -36,8 +34,6 @@ function stripCs(node) {
     return node;
 }
 
-// поднимаем icon из note на уровень заметки (старые данные клали его внутрь note,
-// из-за чего note переставал быть чистой лок-картой и не сворачивался в строку)
 function hoistNoteIcons(node) {
     if (Array.isArray(node)) {
         node.forEach(hoistNoteIcons);
@@ -52,8 +48,6 @@ function hoistNoteIcons(node) {
     return node;
 }
 
-// проекция патчлога на один язык: каждую лок-карту заменяем ПРОСТО СТРОКОЙ
-// нужного языка (никаких других языков в файле не остаётся)
 function projectLang(node, sourceLang) {
     if (Array.isArray(node)) return node.map((x) => projectLang(x, sourceLang));
     if (node && typeof node === 'object') {
@@ -67,7 +61,6 @@ function projectLang(node, sourceLang) {
     return node;
 }
 
-// пары «файл языка -> откуда берём текст» (cs = копия en)
 const PUBLISH_LANGS = [['ru', 'ru'], ['uk', 'uk'], ['en', 'en'], ['cs', 'en']];
 
 const snapshotCache = new Map();
@@ -117,6 +110,7 @@ function buildChangelogBetween(from, to, assetKeys = null) {
         newLockedTalents: newSnap.lockedTalents,
         oldBasicTalents: oldSnap.basicTalents,
         newBasicTalents: newSnap.basicTalents,
+        outsideAbilities: new Set([...(oldSnap.outsideAbilities || []), ...(newSnap.outsideAbilities || [])]),
         oldActivelist: oldSnap.activelist,
         newActivelist: newSnap.activelist,
         oldHeroAbilityMap: oldSnap.heroAbilityMap,
@@ -131,8 +125,8 @@ function buildChangelogBetween(from, to, assetKeys = null) {
         newPresent: newSnap.present,
     });
     
-    stripCs(data); // чешский в changelog не генерируем — только ru/en/uk
-    hoistNoteIcons(data); // icon — на уровень заметки, а не внутри note
+    stripCs(data);
+    hoistNoteIcons(data);
     const { skipped, ...mainData } = data;
     writeJson(skippedFile(to), skipped || {});
 
@@ -153,7 +147,6 @@ function buildChangelogFor(version, from, assetKeys = null) {
     return buildChangelogBetween(prev, version, assetKeys);
 }
 
-// Список ключей бакета грузим только здесь (на время генерации) и не храним после.
 async function createPatch(version, from) {
     const assetKeys = await assetIndex.loadAssetKeys();
     try {
@@ -185,7 +178,6 @@ function readPatch(version) {
 }
 
 function readPublished(version, lang) {
-    // если запрошен конкретный язык и есть его файл — отдаём его, иначе общий published.json
     const candidate = lang ? publishedLangFile(version, lang) : null;
     const file = candidate && fs.existsSync(candidate) ? candidate : publishedFile(version);
     if (!fs.existsSync(file)) return null;
@@ -251,9 +243,6 @@ function stripRawValues(node) {
     return node;
 }
 
-// Собирает картинки, которые надо перенести в папку патча: все image-поля, кроме
-// стандартных (pages/patches/…), превью героев (heroesPreview) и уже обрезанных (без «/»).
-// Поля icon (public фронта, напр. /health_regen.png) не трогаем — это не картинки бакета.
 function collectPatchImages(node, out = new Set()) {
     if (Array.isArray(node)) {
         node.forEach((v) => collectPatchImages(v, out));
@@ -261,12 +250,12 @@ function collectPatchImages(node, out = new Set()) {
         for (const [k, v] of Object.entries(node)) {
             if (k === 'image' && typeof v === 'string') {
                 if (
-                    v.includes('/')                    // есть путь (не уже обрезанное имя)
-                    && !v.startsWith('/')              // не фронтовая public-иконка (/str.png, /health_regen.png)
-                    && !v.startsWith('pages/patches/') // не стандартная картинка
-                    && !v.includes('heroesPreview')    // не превью героя
-                    && !v.startsWith('images/bosses/') // не картинка босса (общая для всех патчей)
-                    && !v.includes('innate_icon')      // не общий innate-иконка
+                    v.includes('/')
+                    && !v.startsWith('/')
+                    && !v.startsWith('pages/patches/')
+                    && !v.includes('heroesPreview')
+                    && !v.startsWith('images/bosses/')
+                    && !v.includes('innate_icon')
                 ) {
                     out.add(v);
                 }
@@ -278,19 +267,15 @@ function collectPatchImages(node, out = new Set()) {
     return out;
 }
 
-// Имя файла в папке патча. Для талантов (…/talents/<hero>/<n>.webp) всегда добавляем имя
-// героя в начало (warlock_8.webp), чтобы ключ был уникален (у талантов имена — просто номера).
-// Способности уже названы по ability_id (начинается с имени героя), их имя оставляем как есть.
 function patchImageName(src) {
     const parts = String(src).split('/');
     const file = parts.pop();
     if (parts[parts.length - 2] === 'talents') {
-        return `${parts[parts.length - 1]}_${file}`; // <hero>_<n>.webp
+        return `${parts[parts.length - 1]}_${file}`;
     }
     return file;
 }
 
-// Строит карту исходный_ключ → имя файла для папки патча (с защитой от остаточных коллизий).
 function buildPatchImageNames(sources) {
     const prelim = sources.map((s) => [s, patchImageName(s)]);
     const counts = {};
@@ -309,7 +294,6 @@ function buildPatchImageNames(sources) {
     return map;
 }
 
-// Обрезает скопированные картинки до имени файла из карты (фронт достроит путь папки патча).
 function trimCopiedImages(node, destMap, copied) {
     if (Array.isArray(node)) {
         node.forEach((v) => trimCopiedImages(v, destMap, copied));
@@ -496,14 +480,12 @@ async function publishPatch(version, name) {
     }
     markTalentAbilities(data, version, snapshot);
     markInnateAbilities(data, version, snapshot);
-    stripCs(data); // на всякий случай: в публичной копии чешского быть не должно
-    hoistNoteIcons(data); // icon из старых данных поднимаем на уровень заметки
+    stripCs(data);
+    hoistNoteIcons(data);
     if (name) {
         data.patch_name = name;
     }
 
-    // Переносим используемые картинки в бакете в pages/patches/<version>/ и обрезаем
-    // их путь в published до имени файла (фронт грузит из папки патча).
     const sources = [...collectPatchImages(data)];
     const destMap = buildPatchImageNames(sources);
     const copied = await assetIndex.copyPatchImages(version, destMap);
@@ -512,8 +494,6 @@ async function publishPatch(version, name) {
     const file = publishedFile(version);
     writeJson(file, data);
 
-    // дополнительно — по файлу на язык (cs = копия en), где note уже готовая строка;
-    // фронт грузит только нужный и берёт текст напрямую
     for (const [target, source] of PUBLISH_LANGS) {
         writeJson(publishedLangFile(version, target), projectLang(data, source));
     }

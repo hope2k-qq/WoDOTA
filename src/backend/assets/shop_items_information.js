@@ -1072,6 +1072,7 @@ var HERO_VOTES_TABLE =
     "npc_dota_hero_bane",
     "npc_dota_hero_batrider",
     "npc_dota_hero_beastmaster",
+    "npc_dota_hero_bex",
     "npc_dota_hero_bloodseeker",
     "npc_dota_hero_brewmaster",
     "npc_dota_hero_broodmother",

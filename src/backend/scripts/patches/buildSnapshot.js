@@ -76,7 +76,7 @@ function parseTokens(dir, file) {
 
 const stripCustom = (id) => String(id).replace(/_custom$/, '');
 
-function buildAbilities(patchDir) {
+function buildAbilities(patchDir, activelist = {}, outside = new Set()) {
     const abilities = { ...parseKVSection(patchDir, 'npc_abilities_custom.txt', 'DOTAAbilities') };
     const known = new Set(Object.keys(abilities).map(stripCustom));
     let heroFiles = [];
@@ -95,7 +95,10 @@ function buildAbilities(patchDir) {
             known.add(stripCustom(id));
         }
     };
+    const inMod = (file) => !Object.keys(activelist).length
+        || String(activelist[file.replace(/.txt$/, '')] || '') === '1';
     for (const file of heroFiles) {
+        const before = new Set(Object.keys(abilities));
         take(parseKVSection(patchDir, file, 'DOTAAbilities'));
         for (const heroKv of Object.values(parseKVSection(patchDir, file, 'DOTAHeroes'))) {
             if (!heroKv || typeof heroKv !== 'object') continue;
@@ -106,6 +109,9 @@ function buildAbilities(patchDir) {
                 unwrapped[id] = unwrapValueBlocks(mergeDuplicateBlocks(kv));
             }
             take(unwrapped);
+        }
+        if (!inMod(file)) {
+            for (const id of Object.keys(abilities)) if (!before.has(id)) outside.add(id);
         }
     }
     return abilities;
@@ -268,7 +274,6 @@ function buildUnits(patchDir) {
     for (const [unitId, kv] of Object.entries(all)) {
         if (!kv || typeof kv !== 'object' || Array.isArray(kv)) continue;
         const isCreep = /^npc_woda_creep\d+$/.test(unitId);
-        // юниты боссов нужны, чтобы связать способность с боссом и взять его имя
         const isBoss = /^boss_/.test(unitId) || /_pve$/.test(unitId);
         if (!isCreep && !isBoss) continue;
         units[unitId] = kv;
@@ -395,7 +400,8 @@ function parseRunes(raw) {
 
 function buildSnapshot(patchDir, version) {
     const activelist = parseKVSection(patchDir, 'activelist.txt', 'Whitelist');
-    const abilities = buildAbilities(patchDir);
+    const outsideAbilities = new Set();
+    const abilities = buildAbilities(patchDir, activelist, outsideAbilities);
     const shops = buildShops(patchDir);
 
     const items = buildItems(patchDir);
@@ -473,6 +479,7 @@ function buildSnapshot(patchDir, version) {
         abilities,
         heroes,
         activelist,
+        outsideAbilities,
         shops,
         neutrals,
         units,

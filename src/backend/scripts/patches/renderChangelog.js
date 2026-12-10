@@ -13,7 +13,6 @@ const HERO_LEVELUP_LABEL = {
     uk: 'збільшення за рівень',
     cs: 'nárůst za úroveň',
 };
-// краткий суффикс для инлайна «12% + 0.5% за уровень»
 const PER_LEVEL_SUFFIX = {
     ru: 'за уровень',
     en: 'per level',
@@ -36,16 +35,11 @@ const isIgnoredHeroField = (field) =>
         field.startsWith('AbilityDraft') ||
         /^Ability\d+$/.test(field)
     );
-// Значения по умолчанию из шаблона DOTAHeroBase (npc_heroes.txt): если у героя
-// параметр раньше не был задан (diff = added, old отсутствует), он наследовал
-// этот дефолт. Тогда это не «добавлено», а переход с дефолта на новое значение.
 const HERO_BASE_DEFAULTS = {
     BaseAttackSpeed: '100',
     StatusHealthRegen: '0.25',
     StatusManaRegen: '0',
 };
-// Приводит added-параметр с известным дефолтом к changed (old = дефолт),
-// чтобы в патчлоге вышло «… с <дефолт> до <new>», а не «добавлено».
 function applyHeroBaseDefault(entry) {
     if (entry.type !== 'added') return;
     if (entry.old !== null && entry.old !== undefined) return;
@@ -54,8 +48,6 @@ function applyHeroBaseDefault(entry) {
     entry.type = 'changed';
     entry.old = HERO_BASE_DEFAULTS[field];
 }
-// Иконки статов героя (лежат в public фронта) — как на странице героя.
-// Путь кладётся в heroNote.icon (рядом с note), фронт рисует картинку вместо точки-маркера.
 const STAT_ICONS = {
     BaseAttackSpeed: '/icon_base_attack_speed.png',
     AttackRange: '/icon_attack_range.png',
@@ -476,12 +468,6 @@ const WHOLE_ENTITY_LABELS = {
     },
 };
 
-// Автоопределение процентных значений. Конвенция Valve: если ярлык тултипа значения
-// (DOTA_Tooltip_ability_<entity>_<param>) начинается с «%», значение отображается в процентах
-// (напр. soul_reaver bonus_health = "%+$health" → 8% от макс. здоровья, а soul_nullifier
-// bonus_health = "+$health" → плоское). Проверяем отдельно старое и новое значение, т.к. тип
-// параметра мог смениться между версиями (flat ↔ %). Работает для всех секций (предметы,
-// способности, нейтралки), а не только талантов.
 let PERCENT_CTX = null;
 function tooltipStartsPercent(loc, entity, param) {
     if (!loc || !entity || !param) return false;
@@ -498,7 +484,6 @@ function applyPercent(result, entry) {
         return result;
     }
     const entity = entry.path[0];
-    // имя параметра для ключа тултипа: плоское, без суффиксов роста за уровень
     const param = String(result.parameter)
         .replace(/ · /g, '_')
         .replace(/_hero_levelup$/, '')
@@ -706,8 +691,6 @@ function abilityNatureNote(kind, kv, innate, innateKnown, context) {
     return Object.fromEntries(NATURE_LANGS.map((lang) => [lang, `${head[lang]}${sep}${kindLabel[lang]}.`]));
 }
 
-// «Природная» заметка способности: стала врождённой/базовой либо новая
-// врождённая/базовая/способность («Теперь является врождённой способностью…» и аналоги).
 const NATURE_HEAD_RU = [
     INNATE_HEAD.became_innate.ru,
     INNATE_HEAD.became_innate_hidden.ru,
@@ -878,9 +861,6 @@ function recipeIndex(items, localizationSources = []) {
     return recipes;
 }
 
-// Стиль патчлога Valve для изменения рецепта: стоимость рецепта + общая стоимость
-// + добавленные/убранные/заменённые компоненты. Возвращает {ru,en,uk,cs} со строками
-// через \n (splitNoteLines разложит их в отдельные заметки) или null, если сравнить нечем.
 function recipeChangeLines(oldR, newR) {
     if (!oldR || !newR) return null;
     const comps = (r) => (r.components && r.components.length ? r.components : (r.variants?.[0]?.components || []));
@@ -905,7 +885,6 @@ function recipeChangeLines(oldR, newR) {
     const removed = extraCopies(oldC, newCount);
     const lines = { ru: [], en: [], uk: [], cs: [] };
 
-    // --- состав ---
     const ORDINAL = {
         2: { ru: 'второй', en: 'a second', uk: 'другий', cs: 'druhý' },
         3: { ru: 'третий', en: 'a third', uk: 'третій', cs: 'třetí' },
@@ -961,7 +940,6 @@ function recipeChangeLines(oldR, newR) {
         }
     }
 
-    // --- стоимость рецепта / общая стоимость ---
     const RC = {
         inc: { ru: 'увеличена', en: 'increased', uk: 'збільшено', cs: 'zvýšena' },
         dec: { ru: 'уменьшена', en: 'decreased', uk: 'зменшено', cs: 'snížena' },
@@ -1118,10 +1096,8 @@ function recipeText(recipe, changed = false, oldRecipe = null) {
         cs: `Skládá se z ${join(componentParts.cs, 'a')}. Celková cena: ${totalCost} zlata.`,
     };
     if (!changed) return body;
-    // Стиль Valve: стоимость рецепта + общая стоимость + изменения состава.
     const diff = recipeChangeLines(oldRecipe, recipe);
     if (diff) return diff;
-    // fallback (нет oldRecipe для сравнения) — описываем сборку целиком
     return {
         ru: `Рецепт изменён\nТеперь ${body.ru.charAt(0).toLowerCase()}${body.ru.slice(1)}`,
         en: `Recipe changed\nNow ${body.en.charAt(0).toLowerCase()}${body.en.slice(1)}`,
@@ -1146,12 +1122,8 @@ function splitNoteLines(note) {
     return notes;
 }
 
-// Порядок заметок предмета: рецепт наверх (подряд), стоимость вниз, остальное — как есть.
 function orderItemNotes(notes, costShownInIntro = false) {
     const list = [...(notes || [])];
-    // если стоимость уже показана (заметка рецепта «Собирается…/Рецепт изменён» в
-    // списке ИЛИ вводная стоимость/сборка нового предмета), отдельная «Item Cost» не нужна —
-    // общая стоимость уже указана
     const hasRecipe = costShownInIntro || list.some((note) => note.parameter === 'recipe');
     const filtered = hasRecipe ? list.filter((note) => note.parameter !== 'ItemCost') : list;
     const rank = (note) => (note.parameter === 'neutral_tier' ? 0
@@ -1166,7 +1138,6 @@ function recipeSignature(recipe) {
     return JSON.stringify({
         variants: (recipe.variants || []).map((variant) => ({
             key: variant.key,
-            // порядок компонентов не важен — сортируем, чтобы перестановка не считалась изменением рецепта
             components: variant.components
                 .map(({ id, cost }) => ({ id: stripCustom(id), cost }))
                 .sort((a, b) => a.id.localeCompare(b.id) || a.cost - b.cost),
@@ -1428,8 +1399,6 @@ function itemValueMap(itemKV) {
     };
     flatten(itemKV);
     flatten(itemKV && itemKV.AbilityValues);
-    // Псевдонимы ванильных переменных тултипа на спец-поля предмета
-    // (напр. интервал получения заряда = AbilityChargeRestoreTime).
     const TOOLTIP_VALUE_ALIASES = { stack_gain_time: 'abilitychargerestoretime' };
     for (const [alias, source] of Object.entries(TOOLTIP_VALUE_ALIASES)) {
         if (!(alias in values) && source in values) values[alias] = values[source];
@@ -1489,13 +1458,10 @@ function buildItemDescription(itemId, itemKV, localizationSources, fallbackKV) {
         const template = templateFor(lang) || templateFor('en') || templateFor('ru');
         if (!template) return null;
         const spaced = substituteItemVars(template, values)
-            // разделитель секций «nn» перед следующим заголовком -> «. »
             .replace(/\s*n{2}\s*(?=<\s*h1\s*>)/gi, '. ')
-            // заголовок «<h1>Пассивное: Salvo</h1>» -> «Пассивное: Salvo. »
             .replace(/<\s*h1\s*>(.*?)<\s*\/\s*h1\s*>/gi, (_, head) =>
                 `${normText(String(head).replace(/<[^>]+>/g, ' ')).replace(/[.\s]+$/, '')}. `)
             .replace(/<[^>]+>|\\n|<br\s*\/?>/gi, ' ');
-        // убрать пробел перед пунктуацией и точку в конце
         const cleaned = normalizeDescriptionText(
             stripUnresolvedVars(normText(spaced).replace(/\s+([.,;:!?])/g, '$1')),
             lang
@@ -1606,8 +1572,6 @@ function normalizedAbilityValue(raw, percent = false, options = {}) {
     return unique.length ? unique.join(' / ') : null;
 }
 
-// прирост значения за уровень героя (hero_levelup): знак выносим в коннектор,
-// чтобы отрицательный прирост давал «50 - 0.5 за уровень», а не «50 + -0.5»
 function perLevelIncrement(raw, percent) {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw) || !('hero_levelup' in raw)) return null;
     const num = Number(String(raw.hero_levelup).replace(/^\+/, ''));
@@ -1673,8 +1637,6 @@ function buildAbilityValues(abilityId, abilityKV, localizationSources, options =
     return result;
 }
 
-// Склеивает описание способности и её параметры в одну локализованную строку:
-// «<описание>. Label: value. Label: value.»
 function mergeAbilityDescription(descNote, values) {
     const result = {};
     for (const lang of NATURE_LANGS) {
@@ -1684,7 +1646,6 @@ function mergeAbilityDescription(descNote, values) {
         for (const entry of values || []) {
             const label = entry.label && (entry.label[lang] || entry.label.en || entry.label.ru);
             if (!label || entry.value == null || entry.value === '') continue;
-            // только первая буква заглавная, остальные строчные
             const t = String(label).trim();
             const nice = t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : t;
             const valueText = entry.perLevel
@@ -1699,7 +1660,6 @@ function mergeAbilityDescription(descNote, values) {
     return result;
 }
 
-// Note-строки предмета из локализации: DOTA_Tooltip_ability_item_<id>_Note0/Note1/...
 function itemSourceNotes(itemId, itemKV, localizationSources) {
     const values = itemValueMap(itemKV);
     const canonicalId = String(itemId).replace(/_custom$/, '');
@@ -1739,7 +1699,6 @@ function itemSourceNotes(itemId, itemKV, localizationSources) {
     return notes;
 }
 
-// Ноты для новых предметов: цена и список бонусов одной строкой.
 const ITEM_GIVES_HEAD = { ru: 'Дает', en: 'Gives', uk: 'Дає', cs: 'Dává' };
 const ITEM_GIVES_JOIN = { ru: 'и', en: 'and', uk: 'і', cs: 'a' };
 const ITEM_COST_TEXT = {
@@ -1753,7 +1712,6 @@ function itemCostNote(cost) {
     return Object.fromEntries(NATURE_LANGS.map((lang) => [lang, ITEM_COST_TEXT[lang](cost)]));
 }
 
-// «Дает 250 к мане, 6 к броне и 100 к здоровью.» — лейблы уже в нужном падеже (из item_values)
 function itemGivesNote(values) {
     if (!values || !values.length) return null;
     const note = {};
@@ -1774,13 +1732,11 @@ function itemGivesNote(values) {
     return any ? note : null;
 }
 
-// Убрать точку в конце строки (во всех языках).
 function stripTrailingDot(note) {
     return Object.fromEntries(Object.entries(note || {}).map(([lang, text]) =>
         [lang, text == null ? text : String(text).replace(/\s*\.\s*$/, '').trim() || null]));
 }
 
-// Секция описания предмета в ноту: «Активное: Name. текст» (точка в конце убирается).
 function itemSectionNote(section) {
     const note = {};
     for (const lang of NATURE_LANGS) {
@@ -1850,7 +1806,6 @@ function buildItemCharacteristics(itemId, itemKV, localizationSources, options =
         } else if (options.signPositive && prefix.includes('+')) {
             value = value.split(' / ').map((part) => /^[+-]/.test(part) ? part : `+${part}`).join(' / ');
         }
-        // красный маркер (дебафф) — по наличию <font color='#e03e2e'> в токене source
         const highlighted = /color\s*=\s*['"]?#e03e2e/i.test(
             [markerToken, labels.ru, labels.en, labels.uk].filter(Boolean).join(' ')
         );
@@ -1887,14 +1842,12 @@ const SHOP_CATEGORY_NAMES = {
 const NEW_ITEM_IN_CATEGORY = { ru: 'Новый предмет в категории', en: 'New item in category', uk: 'Новий предмет у категорії', cs: 'Nový předmět v kategorii' };
 const NEW_ITEM_HEAD = { ru: 'Новый предмет', en: 'New item', uk: 'Новий предмет', cs: 'Nový předmět' };
 
-// Стандартные (запасные) картинки по типам — ключи в бакете
 const STD_IMAGE = {
     ability: 'pages/patches/standard_ability.webp',
     hero: 'pages/patches/standard_hero.webp',
     item: 'pages/patches/standard_item.webp',
     creep: 'pages/patches/standard_creep.webp',
 };
-// у врождённых способностей запасная — иконка врождённости, а не стандартная
 const INNATE_ICON = 'abilities/innate_icon.png';
 
 function itemImageCandidates(id, texture) {
@@ -1956,11 +1909,7 @@ function talentNumberFromId(heroId, talentId) {
     return stripped === talentId ? String(talentId).replace(/^modifier_/, '') : stripped;
 }
 
-// Убирает дубликаты способностей base+custom (напр. anti-mage_persectur и
-// anti-mage_persectur_custom) — оставляет более содержательную (обычно _custom),
-// чтобы одна и та же врождёнка не задваивалась.
 function dedupeAbilities(abilities) {
-    // предпочитаем реально используемую: врождённую (innate), затем _custom-версию
     const score = (ab) => (ab.innate ? 2 : 0) + (/_custom$/.test(ab.ability_id) ? 1 : 0);
     const byCanon = new Map();
     for (const ab of abilities) {
@@ -1986,24 +1935,14 @@ function orderAbilities(list, slotOrder) {
         .map(({ ab }) => ab);
 }
 
-// «Природная» заметка («Теперь является врождённой способностью…» и аналоги) — всегда первой.
-// Если их несколько (напр. «стала врождённой» из diff полей + синтетическая «новая …»
-// после переноса способности к герою) — оставляем одну: приоритет у более точной
-// «стала врождённой/базовой» (parameter: 'Innate'), иначе — первую по порядку.
-// плейсхолдеры вида {change_label}/{new_raw_value} есть только у сырых числовых
-// заметок; смысловые («Теперь наносит магический урон» и т.п.) — без них
 function abilityNoteHasPlaceholder(note) {
     const text = (note && note.note && (note.note.ru || note.note.en || note.note.uk || note.note.cs)) || '';
     return /\{[a-z_]+\}/i.test(text);
 }
 
-// заметка о приросте значения за уровень героя («увеличение за уровень: …»)
 const isLevelupNote = (note) =>
     typeof note.parameter === 'string' && /(_hero_levelup|_per_level)$/.test(note.parameter);
 
-// Порядок заметок способности: врождёнка/природа (одна) → смысловые изменения
-// (тип урона, иммунитет к магии, «Больше не улучшается со способностью» и пр.) →
-// прирост за уровень → обычные числовые параметры.
 const isArenaModeNote = (note) => /Arena/i.test((note && note.note && (note.note.ru || note.note.en)) || '');
 const isMechanicNote = (note) => note && note.parameter === 'Description' && !isArenaModeNote(note);
 
@@ -2024,8 +1963,6 @@ function orderAbilityNotes(notes) {
     return [...head, ...mechanic, ...others, ...levelup, ...ordinary, ...arena];
 }
 
-// Порядок полей способности: image/innate/описание выше, ability_notes — последним.
-// Служебные флаги is_new/is_removed (нужны только для сортировки) в вывод не попадают.
 function stripOwnerPrefix(name, ownerName) {
     if (!ownerName || typeof name !== 'string') return name;
     const low = name.toLowerCase();
@@ -2037,7 +1974,6 @@ function orderAbilityFields(ab, ownerName) {
     const { ability_id, name, image, innate, is_new, is_removed, description, ability_values, ability_notes, ...rest } = ab;
     return {
         ability_id,
-        // имя способности без имени героя в начале (ogre magi fireblast → fireblast)
         name: stripOwnerPrefix(name ?? readableAbilityName(ability_id), ownerName),
         ...(image !== undefined && { image }),
         ...(innate !== undefined && { innate }),
@@ -2048,9 +1984,6 @@ function orderAbilityFields(ab, ownerName) {
     };
 }
 
-// Готовый путь картинки из списка кандидатов. Если есть индекс — берём первый
-// существующий (учитывая вариант с/без _custom); нет индекса — первый кандидат;
-// ничего не найдено -> стандартная.
 function resolveImage(assetKeys, candidates, fallbackKey) {
     const list = (Array.isArray(candidates) ? candidates : [candidates]).filter(Boolean);
     if (!list.length) return fallbackKey;
@@ -2065,7 +1998,6 @@ function resolveImage(assetKeys, candidates, fallbackKey) {
     return fallbackKey;
 }
 
-// item_blade_mail_custom -> «blade mail»; item_enhancement_hulking -> «hulking»
 function readableItemName(id) {
     return String(id)
         .replace(/^item_/, '')
@@ -2076,17 +2008,14 @@ function readableItemName(id) {
         .join(' ');
 }
 
-// читаемое имя сущности из id: antimage -> «antimage», phantom_assassin -> «phantom assassin»
 function readableEntityName(id) {
     return String(id).replace(/_/g, ' ');
 }
 
-// читаемое имя способности из id (фолбэк, когда нет локализации)
 function readableAbilityName(id) {
     return String(id).replace(/_custom$/, '').replace(/_/g, ' ');
 }
 
-// Подпись под названием предмета: «Новый предмет в категории «Магия»»
 function itemCaption(categoryKey) {
     const cat = SHOP_CATEGORY_NAMES[categoryKey];
     if (!cat) return { ...NEW_ITEM_HEAD };
@@ -2101,7 +2030,6 @@ function joinTierValue(value) {
         .join('/');
 }
 
-// Подпись новой нейтралки: «Новые чары N разряда» / «Новый артефакт N разряда»
 function neutralCaption(kind, value) {
     if (value == null) return null;
     const readable = Array.isArray(value) ? value.join('/') : String(value);
@@ -2275,7 +2203,7 @@ function buildRunes(runeDiff, { assetKeys, localizationSources, present, oldPres
 
     for (const entry of entries) {
         const [runeId, parameter] = entry.path;
-        if (!runeId || runeId.startsWith('_')) continue; // _error от парсера — не руна
+        if (!runeId || runeId.startsWith('_')) continue;
 
         if (!parameter) {
             const block = blockFor(runeId);
@@ -2283,7 +2211,7 @@ function buildRunes(runeDiff, { assetKeys, localizationSources, present, oldPres
             block.rune_notes.push(noteFor(entry.type, 'values', entry.old?.values, entry.new?.values));
             continue;
         }
-        if (!RUNE_PARAM_LABEL[parameter]) continue; // поле, которого мы не описываем
+        if (!RUNE_PARAM_LABEL[parameter]) continue;
         blockFor(runeId).rune_notes.push(noteFor(entry.type, parameter, entry.old, entry.new));
     }
 
@@ -2293,14 +2221,13 @@ function buildRunes(runeDiff, { assetKeys, localizationSources, present, oldPres
 }
 
 function buildChangelogData(diff, options = {}) {
-    const assetKeys = options.assetKeys || null; // Set ключей бакета или null (тогда мягкий откат)
+    const assetKeys = options.assetKeys || null;
     const heroList = options.heroList || [];
     const matchHero = makeHeroMatcher(heroList);
     const oldAbilities = options.oldAbilities || {};
     const newAbilities = options.newAbilities || {};
     const oldLocalization = options.oldLocalization || {};
     const newLocalization = options.newLocalization || {};
-    // контекст для авто-определения процентных значений (см. applyPercent)
     PERCENT_CTX = { oldLoc: oldLocalization, newLoc: newLocalization };
     const oldItems = options.oldItems || {};
     const newItems = options.newItems || {};
@@ -2319,7 +2246,6 @@ function buildChangelogData(diff, options = {}) {
     const describeNew = (id, kv) => buildItemDescription(id, kv, localizationSources, siblingKV(id));
     const describeNewSections = (id, kv) => buildItemDescriptionSections(id, kv, localizationSources);
     const describeNewValues = (id, kv) => buildItemCharacteristics(id, kv, itemStatLocalizationSources);
-    // Новая способность: описание + параметры единой строкой (параметры больше не выносятся отдельно)
     const describeNewAbility = (id, kv) =>
         mergeAbilityDescription(describeNew(id, kv), buildAbilityValues(id, kv, localizationSources));
     const newShopCategory = shopCategoryMap(options.newShops);
@@ -2394,11 +2320,6 @@ function buildChangelogData(diff, options = {}) {
     const bosses = new Map();
     const bossBlock = (bossId) => {
         if (!bosses.has(bossId)) {
-            // префикс boss_ в исходных ScriptFile проставлен непоследовательно
-            // (neutrals/boss_sand_king vs neutrals/shadow_fiend) — приводим имя
-            // босса к единому виду c приставкой boss_ (добавляем, если её нет).
-            // Замену имён героев к боссам не применяем: это переименования
-            // кастомки (chen -> creep), от них boss_chen становился boss_creep
             bosses.set(bossId, { boss_id: bossId.startsWith('boss_') ? bossId : `boss_${bossId}`, abilities: new Map() });
         }
         return bosses.get(bossId);
@@ -2421,9 +2342,6 @@ function buildChangelogData(diff, options = {}) {
     );
     const creepName = unitTokenName;
 
-    // Босс — это юнит из npc_units_custom.txt, а не имя файла скрипта:
-    // способности из neutrals/morphling_boss принадлежат юниту boss_5_pve
-    // («Глубинный Монстр»). Юнит даёт и локализованное имя, и картинку.
     const unitByAbility = {};
     for (const units of [oldUnits, newUnits]) {
         for (const [unitId, unit] of Object.entries(units)) {
@@ -2435,9 +2353,6 @@ function buildChangelogData(diff, options = {}) {
             }
         }
     }
-    // Способность может висеть и на призванном юните (пауки Арахнии, духи
-    // Брюмастера) — боссом считаем только юнит с именем boss_*, а призыв
-    // относим к боссу по его же ScriptFile
     const bossUnitOf = (unitId) => (unitId && /^boss_/.test(unitId) ? unitId : null);
     const bossUnitByScript = {};
     for (const abilities of [oldAbilities, newAbilities]) {
@@ -2655,8 +2570,6 @@ function buildChangelogData(diff, options = {}) {
         const heroNote = noteFromDiff(entry, true);
         if (heroNote) {
             const icon = STAT_ICONS[heroNote.parameter];
-            // иконку кладём рядом с note (на уровень заметки), а не внутрь note —
-            // иначе note перестаёт быть чистой лок-картой и ломается проекция на язык
             if (icon) heroNote.icon = icon;
             heroBlock(heroId).hero_notes.push(heroNote);
         }
@@ -2722,8 +2635,6 @@ function buildChangelogData(diff, options = {}) {
             .filter((entry) => entry.path.length === 1 && (entry.type === 'added' || entry.type === 'removed'))
             .map((entry) => `${entry.type}:${abilityCanon(entry.path[0])}`)
     );
-    // способности с изменениями полей (существовали и изменились) — их нельзя
-    // считать «новыми» при переносе в карту способностей героя
     const changedAbilityCanons = new Set(
         abilityDiffEntries
             .filter((entry) => entry.path.length >= 2)
@@ -2813,9 +2724,6 @@ function buildChangelogData(diff, options = {}) {
         abilityDiffEntries.push(...kept);
     }
 
-    // поле могло переехать между верхним уровнем и AbilityValues (напр. AbilityCooldown):
-    // это даёт пару removed(верхний)+added(в AbilityValues) с одним именем поля.
-    // Схлопываем: значение то же — убираем обе заметки, изменилось — оставляем одну «изменено».
     {
         const scalar = (v) => (v && typeof v === 'object' && !Array.isArray(v) && 'value' in v) ? v.value : v;
         const sameNum = (a, b) => {
@@ -2985,7 +2893,6 @@ function buildChangelogData(diff, options = {}) {
                 }
             } else if (innateParam) {
                 const nowInnate = String(entry.new ?? '') === '1';
-                // была ли способность скрытой раньше и перестала быть скрытой сейчас
                 const behaviorText = (kv) => {
                     const b = kv?.AbilityBehavior;
                     return Array.isArray(b) ? b.join(' | ') : (typeof b === 'string' ? b : '');
@@ -3003,7 +2910,7 @@ function buildChangelogData(diff, options = {}) {
             } else {
                 block.ability_notes.push(noteFromDiff(entry, true, 'ability', abilityNoteContext));
             }
-        } else if (!heroesAbilitiesPresent) {
+        } else if (!heroesAbilitiesPresent && !(options.outsideAbilities && options.outsideAbilities.has(abilityId))) {
             generalBlock('ability', abilityId).general_notes.push(noteFromDiff(entry, true, 'ability', abilityNoteContext));
         }
     }
@@ -3335,8 +3242,6 @@ function buildChangelogData(diff, options = {}) {
 
     const bossResult = [...bosses.entries()]
         .map(([bossId, boss]) => {
-            // имя берём из локализации кастомки по имени юнита: boss_5_pve —
-            // «Глубинный Монстр», а не «boss morphling boss» из имени скрипта
             const localized = unitTokenName(bossNameUnits[boss.boss_id] || boss.boss_id);
             const fallback = readableEntityName(boss.boss_id);
             const named = RAW_TALENT_LANGS.some((lang) => localized[lang]);
@@ -3432,12 +3337,9 @@ function buildChangelogData(diff, options = {}) {
         } else if (kind === 'regular') {
             const isUpgrade = (item.item_id in newRecipes) || (item.item_id in oldRecipes);
             const introNotes = [];
-            // показали ли стоимость во вводных заметках (сборка/цена) — тогда
-            // отдельная заметка «Item Cost» ниже не нужна
             let costShownInIntro = false;
             if (item.is_new) {
                 const kv = newItems[item.item_id];
-                // 1) собирается (улучшение) или цена (основной) — всегда первым
                 if (isUpgrade && item.recipe) {
                     introNotes.push({ note: stripTrailingDot(item.recipe) });
                     costShownInIntro = true;
@@ -3448,10 +3350,8 @@ function buildChangelogData(diff, options = {}) {
                         costShownInIntro = true;
                     }
                 }
-                // 2) даёт бонусы
                 const gives = itemGivesNote(describeNewValues(item.item_id, kv));
                 if (gives) introNotes.push({ note: gives });
-                // 3-4) активное/пассивное (и прочие секции описания)
                 const sections = describeNewSections(item.item_id, kv);
                 if (sections && sections.length) {
                     for (const sec of sections) {
@@ -3462,7 +3362,6 @@ function buildChangelogData(diff, options = {}) {
                     const desc = stripTrailingDot(describeNew(item.item_id, kv) || {});
                     if (NATURE_LANGS.some((l) => desc[l])) introNotes.push({ note: desc });
                 }
-                // 5) Note-строки предмета из source — последними, каждая отдельной нотой
                 for (const srcNote of itemSourceNotes(item.item_id, kv, localizationSources)) {
                     introNotes.push({ note: srcNote });
                 }
@@ -3472,14 +3371,8 @@ function buildChangelogData(diff, options = {}) {
                 name: localizedItemName(item.item_id, item.is_removed && !item.is_new ? [oldLocalization, ...localizationSources] : localizationSources),
                 image: resolveImage(assetKeys, itemImageCandidates(item.item_id, texture), STD_IMAGE.item),
                 is_new: item.is_new,
-                // улучшение = собирается из других предметов (есть свой рецепт), иначе основной
                 is_upgrade: isUpgrade,
-                // готовая подпись «Новый предмет в категории «…»»
                 ...(item.is_new && { caption: itemCaption(newShopCategory[item.item_id]) }),
-                // 5) остальные заметки предмета из source — последними.
-                // У нового предмета показываем только вводное описание (что даёт,
-                // пассивка, цена/сборка), а диффы полей относительно старого
-                // непокупаемого определения — не выводим (игрок их не видел).
                 item_notes: item.is_new
                     ? introNotes
                     : orderItemNotes(item.item_notes, costShownInIntro),
@@ -3487,8 +3380,6 @@ function buildChangelogData(diff, options = {}) {
         } else {
             const neutralMeta = newNeutrals[item.item_id] || oldNeutrals[item.item_id] || null;
             const kind = neutralKind(item.item_id, neutralMeta);
-            // если предмет уже существовал в прошлом патче как обычный (тот же id
-            // или базовый без _custom), не считаем нейтралку новой
             const existedBefore = (item.item_id in oldItems) || (stripCustom(item.item_id) in oldItems);
             const enteredPool = !(item.item_id in oldNeutrals) && (item.item_id in newNeutrals);
             const isNew = enteredPool || (item.is_new && !existedBefore);
@@ -3504,9 +3395,6 @@ function buildChangelogData(diff, options = {}) {
             const newRankValue = kind === 'enhancement' && newRanks.length > 0
                 ? (newRanks.length > 1 ? newRanks.map((entry) => entry.tier) : newRanks[0].tier)
                 : null;
-            // предмет был обычным в прошлом патче и как нейтралку показать нечего
-            // (нет заметок и изменений разряда) — пропускаем, чтобы не выводить его
-            // как «Новый артефакт» и не плодить пустые карточки
             if (existedBefore && !(item.item_notes || []).length && newRankValue == null && selectedLevel == null) {
                 continue;
             }
@@ -3523,7 +3411,6 @@ function buildChangelogData(diff, options = {}) {
                 neutral_item_notes: orderItemNotes((item.item_notes || [])
                     .filter((note) => note.parameter !== 'ItemCost' && note.parameter !== 'MaxLevel')),
             };
-            // готовая подпись «Новые чары N разряда» / «Новый артефакт N разряда»
             if (isNew) {
                 const captionValue = kind === 'enhancement' ? (newRankValue ?? rankValue) : tierValue;
                 const caption = neutralCaption(kind, captionValue);
@@ -3533,7 +3420,6 @@ function buildChangelogData(diff, options = {}) {
                 neutral.description = describeNew(item.item_id, newItems[item.item_id]);
                 neutral.description_sections = describeNewSections(item.item_id, newItems[item.item_id]);
                 if (kind === 'enhancement') {
-                    // чары: параметры готовыми нотами (+4%/5% к здоровью, красный флаг)
                     const values = buildItemCharacteristics(item.item_id, newItems[item.item_id], itemStatLocalizationSources, {
                         includeReadableTokens: true,
                         signPositive: true,
@@ -3571,7 +3457,6 @@ function buildChangelogData(diff, options = {}) {
             runes: runeResult,
         },
         neutral_creeps: creepResult,
-        // разбиение по категориям вложенно (без дублей плоского списка)
         items: {
             base: regularResult.filter((i) => !i.is_upgrade),
             upgrade: regularResult.filter((i) => i.is_upgrade),

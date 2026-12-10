@@ -15,4 +15,4 @@ export const getLang = (language: string): NoteLang => {
     return short in copy ? short : 'en';
 };
 
-export const noteText = (note: Localized | null | undefined): string => (note ?? '').trim();
+export const noteText = (note: Localized | null | undefined): string => (typeof note === 'string' ? note.trim() : '');

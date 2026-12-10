@@ -13419,7 +13419,7 @@ _G.herotalents =
 				{"modifier_woda_talent_yasha", "#woda_talent_yasha", 1, "yasha", {"modifier_woda_talent_agi6",1}}
 			},
 			[4] = {
-				{"modifier_templar_assassin_11","#modifier_templar_assassin_11", 3, "templar_assassin/11", {}},
+				{"modifier_templar_assassin_11","#modifier_templar_assassin_11", 2, "templar_assassin/11", {}},
 				{"modifier_woda_talent_speed2", "#woda_talent_speed2", 3, "speed2", {"modifier_woda_talent_speed1",2}},
 				{"empty_10"},
 				{"modifier_woda_talent_grovebow", "#woda_talent_grovebow", 2, "grovebow", {}},			
@@ -13428,15 +13428,15 @@ _G.herotalents =
 			[5] = {
 				{"modifier_woda_talent_attack2", "#woda_talent_attack2", 3, "attack2", {}},
 				{"empty_11"},
-				{"modifier_templar_assassin_12","#modifier_templar_assassin_12", 1, "templar_assassin/12", {"modifier_templar_assassin_10",3}},
+				{"modifier_templar_assassin_12","#modifier_templar_assassin_12", 2, "templar_assassin/12", {"modifier_templar_assassin_10",3}},
 				{"empty_13"},
 				{"modifier_woda_talent_agi5", "#woda_talent_agi5", 3, "agi5", {"modifier_woda_talent_agi4",1}}
 			},
 			[6] = {
 				{"modifier_woda_talent_miss2", "#woda_talent_miss2", 2, "miss2", {}},
 				{"empty_14"},
-				{"modifier_templar_assassin_13","#modifier_templar_assassin_13", 3, "templar_assassin/13", {"modifier_templar_assassin_12",1}},
-				{"empty_15"},
+				{"modifier_templar_assassin_13","#modifier_templar_assassin_13", 3, "templar_assassin/13", {"modifier_templar_assassin_12",2}},
+				{"modifier_woda_talent_attackspeed2", "#woda_talent_attackspeed2", 3, "attackspeed2", {}},
 				{"empty_13"}
 			},
 			[7] = {

@@ -129,7 +129,6 @@ const loadHeroTalentByName = (heroName) => {
             throw new Error('No herotalents found in talents.lua');
         }
 
-        // Найти таланты только для указанного героя и вернуть без имени героя в ключах
         return processHeroTalentByName(herotalents, heroName);
     } catch (error) {
         console.error('Error parsing Lua:', error);
@@ -187,7 +186,7 @@ const processHeroTalentByName = (talents, heroName) => {
                         const subDetails = detail.value.fields.reduce((subAcc, subDetail, subIndex) => {
                             switch (subIndex) {
                                 case 0:
-                                    subAcc['relatedTalentName'] = (subDetail.value?.raw || subDetail.value?.value).replace(/\"/g, '');  // Clean up quotes
+                                    subAcc['relatedTalentName'] = (subDetail.value?.raw || subDetail.value?.value).replace(/\"/g, '');
                                     break;
                                 case 1:
                                     subAcc['requiredTalentLevel'] = subDetail.value?.raw || subDetail.value?.value;
@@ -201,9 +200,9 @@ const processHeroTalentByName = (talents, heroName) => {
                         acc[getFieldName(detail, index)] = subDetails;
                     } else if (detail.value) {
                         const rawValue = detail.value.raw || detail.value.value;
-                        acc[getFieldName(detail, index)] = rawValue.replace(/\"/g, '');  // Clean up quotes
+                        acc[getFieldName(detail, index)] = rawValue.replace(/\"/g, '');
                     } else if (detail.raw) {
-                        acc[getFieldName(detail, index)] = detail.raw.replace(/\"/g, '');  // Clean up quotes
+                        acc[getFieldName(detail, index)] = detail.raw.replace(/\"/g, '');
                     } else {
                         console.log(`Unhandled detail structure: ${JSON.stringify(detail)}`);
                     }

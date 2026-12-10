@@ -152,21 +152,17 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
     const saveGridAsImage = async () => {
         setIsLoading(true);
         if (!sectionsRef.current || sectionsRef.current.length === 0) {
-            //console.error("Секции талантов не найдены!");
             return;
         }
 
         try {
             const validSections = sectionsRef.current.filter(section => section !== null);
             if (validSections.length === 0) {
-                //console.error("Нет доступных секций для рендеринга!");
                 return;
             }
 
-            // 📌 1️⃣ Отключаем класс с обводкой перед созданием скриншота
-            setBorderClass(false); // Temporarily remove border class
+            setBorderClass(false);
 
-            // 📌 2️⃣ Найти все картинки с классом 'grayscale' и применить фильтр
             const imagesToRestore: { img: HTMLImageElement; originalSrc: string }[] = [];
             const tempUrls: string[] = [];
             const imagePromises: Promise<void>[] = [];
@@ -187,7 +183,6 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
 
             await Promise.all(imagePromises);
 
-            // 📌 3️⃣ Делаем снимки секций с изменёнными изображениями
             const canvases = await Promise.all(
                 validSections.map(section =>
                     html2canvas(section as HTMLDivElement, {
@@ -198,49 +193,40 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
                 )
             );
 
-            // 📌 4️⃣ Восстанавливаем оригинальные картинки после рендера
             imagesToRestore.forEach(({ img, originalSrc }) => {
                 img.src = originalSrc;
             });
 
-            // 📌 5️⃣ Восстанавливаем класс с обводкой после скриншота
-            setBorderClass(true); // Restore the border class
+            setBorderClass(true);
 
-            // 📌 6️⃣ Вычисляем размеры финального изображения
             const totalWidth = canvases.reduce((sum, canvas) => sum + (canvas?.width || 0), 0);
             const maxHeight = Math.max(...canvases.map(canvas => canvas?.height || 0));
 
             if (totalWidth === 0 || maxHeight === 0) {
-                //console.error("Ошибка: получены пустые изображения!");
                 return;
             }
 
-            // 📌 7️⃣ Создаём итоговый холст
             const finalCanvas = document.createElement("canvas");
             finalCanvas.width = totalWidth;
             finalCanvas.height = maxHeight;
             const ctx = finalCanvas.getContext("2d");
 
             if (!ctx) {
-                //console.error("Ошибка при создании контекста канваса");
                 return;
             }
 
-            // 📌 8️⃣ Объединяем все секции в один холст
             let offsetX = 0;
             canvases.forEach((canvas) => {
                 ctx.drawImage(canvas, offsetX, 0);
                 offsetX += canvas.width;
             });
 
-            // 📌 9️⃣ Сохраняем итоговое изображение
             const imageUrl = finalCanvas.toDataURL("image/png");
             const link = document.createElement("a");
             link.href = imageUrl;
             link.download = `${hero_name}_talents.png`;
             link.click();
 
-            // 📌 🔟 Очистка временных объектов и канвасов
             const cleanup = () => {
                 tempUrls.forEach((url) => {
                     URL.revokeObjectURL(url);
@@ -265,13 +251,11 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
                 finalCanvas.height = 0;
                 finalCanvas.remove();
 
-                //console.log("Очистка завершена.");
             };
 
             cleanup();
 
         } catch (error) {
-            //console.error("Ошибка при создании изображения:", error);
         } finally {
             setIsLoading(false);
         }
@@ -303,14 +287,12 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
 
                     resolve(canvas.toDataURL("image/png"));
                 } catch (e) {
-                    //console.error("Error converting image:", img.src, e);
-                    resolve(imgElement.src); // If conversion fails, keep the original src
+                    resolve(imgElement.src);
                 }
             };
 
             img.onerror = () => {
-                //console.error("Error loading image:", img.src);
-                resolve(imgElement.src); // If an error occurs, return the original src
+                resolve(imgElement.src);
             };
         });
     };
@@ -411,7 +393,6 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
             });
 
             if (!response.ok) {
-                //console.error('Error:', response.statusText);
                 return;
             }
 
@@ -427,7 +408,6 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
             localStorage.setItem('lastHeroBuildSubmit', now.toString());
             handleCloseModal();
         } catch (error) {
-            //console.error('Error:', error);
         }
     };
 
@@ -506,153 +486,6 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
     }, [generalTalents, languageReady]);
 
 
-    // const getBackgroundForHero = useCallback(async (part: string, hero_name: string): Promise<string | null> => {
-    //     let backgroundFileName;
-    //     switch (part) {
-    //         case '1':
-    //             backgroundFileName = 'background_str';
-    //             break;
-    //         case '2':
-    //             backgroundFileName = 'background_agi';
-    //             break;
-    //         case '3':
-    //             backgroundFileName = 'background_int';
-    //             break;
-    //         default:
-    //             backgroundFileName = 'background_str';
-    //     }
-    //
-    //     const objectKey = `images/heroes/talents/talents_backgrounds/${hero_name}_${backgroundFileName}.webp`;
-    //
-    //     const cachedBackground = await getCachedImage(objectKey);
-    //     if (cachedBackground) {
-    //         //console.log("Loaded background from cache:", objectKey);
-    //         return cachedBackground;
-    //     }
-    //
-    //     const imageUrl = await getImageUrl(objectKey);
-    //     if (imageUrl) {
-    //         try {
-    //             const response = await fetch(imageUrl);
-    //             const imageBlob = await response.blob();
-    //
-    //             await cacheImage(objectKey, imageBlob);
-    //
-    //             return URL.createObjectURL(imageBlob);
-    //         } catch (error) {
-    //             //console.error(`Error fetching background for ${objectKey}`, error);
-    //             return null;
-    //         }
-    //     } else {
-    //         return null;
-    //     }
-    // }, []);
-    //
-    // useEffect(() => {
-    //     const fetchBackgroundImages = async () => {
-    //         if (!talents_information || !hero_name) return;
-    //
-    //         const imageFetchPromises = Object.keys(talents_information).map(async (part) => {
-    //             const imageSrc = await getBackgroundForHero(part, hero_name);
-    //             setBackgroundImages((prev) => ({
-    //                 ...prev,
-    //                 [part]: imageSrc || null,
-    //             }));
-    //         });
-    //
-    //         await Promise.all(imageFetchPromises);
-    //     };
-    //
-    //     fetchBackgroundImages();
-    // }, [talents_information, hero_name, getBackgroundForHero]);
-    //
-    // const getImageForHero = useCallback(async (talent: Talent): Promise<string | null> => {
-    //     if (!talent || talent.id.includes("empty")) return null;
-    //
-    //     const imagePath = talent.imagePath;
-    //     const objectKey = imagePath.includes("/")
-    //         ? `images/heroes/talents/${imagePath.replace("/", "/")}.webp`
-    //         : `images/heroes/talents/other/${imagePath}.webp`;
-    //
-    //     const cachedVersion = await getCacheVersion();
-    //     if (cachedVersion !== CACHE_VERSION) {
-    //         await clearCache();
-    //         await setCacheVersion();
-    //     }
-    //
-    //     const cachedImage = await getCachedImage(objectKey);
-    //     if (cachedImage) {
-    //         //console.log("Loaded from cache:", objectKey);
-    //         return cachedImage;
-    //     }
-    //
-    //     const loadingImage = "path/to/loading-placeholder.jpg";
-    //     setImageSrcs(prev => ({ ...prev, [objectKey]: loadingImage }));
-    //
-    //     try {
-    //         const imageUrl = await getImageUrl(objectKey);
-    //         if (!imageUrl) throw new Error(`Image not found for ${imagePath}`);
-    //
-    //         const response = await fetch(imageUrl);
-    //         const blob = await response.blob();
-    //
-    //         // Сохраняем изображение в кеш
-    //         await cacheImage(objectKey, blob);
-    //         const imageUrlObject = URL.createObjectURL(blob);
-    //
-    //         // Обновляем картинку в состоянии
-    //         setImageSrcs(prev => ({ ...prev, [objectKey]: imageUrlObject }));
-    //
-    //         return imageUrlObject;
-    //     } catch (error) {
-    //         //console.error(error);
-    //         return null;
-    //     }
-    // }, []);
-    //
-    // useEffect(() => {
-    //     if (!talents_information) return;
-    //
-    //     const fetchImages = async () => {
-    //         const imagePromises: Promise<{ key: string; src: string | null }>[] = [];
-    //         const chunkSize = 7;
-    //
-    //         Object.entries(talents_information).forEach(([part, talentsByLevel]) => {
-    //             let levelIndex = 0;
-    //             Object.keys(talentsByLevel).forEach((level) => {
-    //                 const talents = talentsByLevel[level];
-    //                 talents.forEach((talent, i) => {
-    //                     const key = `${part}-${levelIndex}-${i}`;
-    //                     imagePromises.push(
-    //                         getImageForHero(talent).then((src) => ({ key, src }))
-    //                     );
-    //                 });
-    //                 levelIndex++;
-    //             });
-    //         });
-    //
-    //         const processChunks = async (chunks: Promise<{ key: string; src: string | null }>[][]) => {
-    //             for (const chunk of chunks) {
-    //                 const results = await Promise.all(chunk);
-    //                 const newImageSrcs: Record<string, string | null> = {};
-    //                 results.forEach(({ key, src }) => {
-    //                     newImageSrcs[key] = src;
-    //                 });
-    //                 setImageSrcs((prev) => ({ ...prev, ...newImageSrcs }));
-    //             }
-    //         };
-    //
-    //         // Создаем массив чанкованных обещаний
-    //         const chunks: Promise<{ key: string; src: string | null }>[][] = [];
-    //         for (let i = 0; i < imagePromises.length; i += chunkSize) {
-    //             chunks.push(imagePromises.slice(i, i + chunkSize));
-    //         }
-    //
-    //         // Обрабатываем каждый чанк обещаний
-    //         await processChunks(chunks);
-    //     };
-    //     fetchImages();
-    // }, [talents_information, getImageForHero]);
 
 
     const getBackgroundForHero = (part: string, hero_name: string): string | null => {
@@ -702,7 +535,6 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
             return talents_description[key] || null;
         }
 
-        // 🔹 Стандартные таланты (woda_talent_)
         if (talent.includes('woda_talent_') && localGeneralTalents) {
             const baseKey = talent.substring(1);
             const currentLevel = currentTalentLevels?.[part]?.[baseKey] ?? -1;
@@ -713,7 +545,6 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
     };
 
     const isTalentUpgradeable = (talent: Talent, rowIndex: number, part: string) => {
-        // Убедитесь, что находитесь в режиме прокачки и талант не пустой
         if (!isUpgradeMode || !talent) return false;
 
         const totalUpgradedCount = getTotalUpgradedTalentCount();
@@ -737,7 +568,6 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
 
         if (rowIndex > maxUnlockedRow) return false;
 
-        // Если талант пустой, не прокачиваем
         if (talent.id.includes('empty_')) return false;
 
         const baseKey = talent.talentInfo.substring(1);
@@ -745,23 +575,18 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
         if (talent.relatedTalent && Object.keys(talent.relatedTalent).length > 0) {
             let { relatedTalentName, requiredTalentLevel } = talent.relatedTalent;
 
-            // Ensure relatedTalentName and requiredTalentLevel are defined
             if (relatedTalentName && requiredTalentLevel) {
-                // Attempt to find the current level of the related talent
                 let relatedTalentCurrentLevel = currentTalentLevels?.[part]?.[relatedTalentName];
 
-                // If not found, try removing the 'modifier_' prefix and search again
                 if (relatedTalentCurrentLevel === undefined && relatedTalentName.startsWith('modifier_')) {
                     relatedTalentName = relatedTalentName.replace(/^modifier_/, '');
                     relatedTalentCurrentLevel = currentTalentLevels?.[part]?.[relatedTalentName];
                 }
 
-                // Default to level 0 if still not found
                 relatedTalentCurrentLevel = relatedTalentCurrentLevel ?? 0;
 
                 const requiredLevel = parseInt(requiredTalentLevel, 10);
 
-                // If the related talent hasn't reached the required level, cannot upgrade
                 if (relatedTalentCurrentLevel < requiredLevel) return false;
             }
         }
@@ -820,7 +645,6 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
 
     const getTotalUpgradedTalentCount = () => {
         let total = 0;
-        // Перебираем все части и считаем количество прокачанных талантов
         Object.keys(currentTalentLevels).forEach((part) => {
             const talents = currentTalentLevels[part] || {};
             total += Object.values(talents).reduce((sum, level) => sum + level, 0);
@@ -900,18 +724,16 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
 
 
     const getUpgradedTalentCount = (part: string) => {
-        let totalLevel = 0;  // Сумма уровней талантов
+        let totalLevel = 0;
 
         const talentsInPart = currentTalentLevels?.[part];
 
         if (!talentsInPart || typeof talentsInPart !== 'object') return totalLevel;
 
         Object.entries(talentsInPart).forEach(([key, level]) => {
-            // Проверяем, что уровень таланта больше 0
             if (level >= 1) {
-                // Проверяем, что ключ соответствует определенным критериям
                 if (key.includes("modifier_") || key.includes("woda_talent_")) {
-                    totalLevel += level;  // Прибавляем уровень таланта к общей сумме
+                    totalLevel += level;
                 }
             }
         });
@@ -952,14 +774,11 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
     const getMaxTalentLevel = (talentInfo: string) => {
         if (!talents_information) return 0;
 
-        // Добавляем "modifier_" в начало, если его там нет
         const formattedTalentInfo = talentInfo.startsWith("modifier_") ? talentInfo : `modifier_${talentInfo}`;
 
         let maxLevel = 0;
 
-        // Перебираем все части (1, 2, 3)
         Object.values(talents_information).forEach((part: any) => {
-            // Перебираем уровни внутри части
             Object.values(part).forEach((talents: any) => {
                 talents.forEach((talent: any) => {
                     if (talent.id === formattedTalentInfo && talent.level) {
@@ -990,38 +809,11 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
         3: { text: t('intelligence'), image: "/int.png" },
     };
 
-    // const getImageForHero = async (talent: Talent) => {
-    //
-    //     const imagePath = talent.imagePath;
-    //
-    //     let objectKey;
-    //     if (imagePath.includes('/')) {
-    //         const [heroName, imageNumber] = imagePath.split('/');
-    //         objectKey = `images/heroes/talents/${heroName}/${imageNumber}.webp`;
-    //     } else {
-    //         objectKey = `images/heroes/talents/other/${imagePath}.webp`;
-    //     }
-    //
-    //     const imageUrl = await getImageUrl(objectKey);
-    //     if (imageUrl) {
-    //         return imageUrl;
-    //     } else {
-    //         console.error(`Image not found for ${imagePath}`);
-    //     }
-    //
-    //     return null;
-    // };
 
 
 
 
-    // if (loading) {
-    //     return <div>Loading...</div>;
-    // }
 
-    // if (error) {
-    //     return <div>{error}</div>;
-    // }
 
     if (!talents_information || !talents_description) {
         return <div>No data available for this hero.</div>;
@@ -1068,7 +860,6 @@ const RenderTalents: React.FC<RenderTalentsProps> = ({ hero_name, talents_inform
                             >
                                 {gridData.map((row, rowIndex) => (
                                     row.map((item, colIndex) => {
-                                        // const imageSrc = imageSrcs[`${part}-${rowIndex}-${colIndex}`] || null;
                                         const src = getImageForHero(item);
                                         const key = `${part}-${rowIndex}-${colIndex}`;
                                         const isLoaded = loadedImages[key];
