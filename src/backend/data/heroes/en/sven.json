@@ -720,8 +720,8 @@
     "modifier_sven_6_1": "Great Cleave Cooldown Reduction during God's Strength: <b><font color='#eabe10'>2</font></b>/4/6 sec.",
     "modifier_sven_6_2": "Great Cleave Cooldown Reduction during God's Strength: 2/<b><font color='#eabe10'>4</font></b>/6 sec.",
     "modifier_sven_6_3": "Great Cleave Cooldown Reduction during God's Strength: 2/4/<b><font color='#eabe10'>6</font></b> sec.",
-    "modifier_sven_7_0": "Great Cleave Cleave Damage Increase during God's Strength: 40%",
-    "modifier_sven_7_1": "Great Cleave Cleave Damage Increase during God's Strength: <b><font color='#eabe10'>40%</font></b>",
+    "modifier_sven_7_0": "Great Cleave Cleave Damage Increase during God's Strength: 60%",
+    "modifier_sven_7_1": "Great Cleave Cleave Damage Increase during God's Strength: <b><font color='#eabe10'>60%</font></b>",
     "modifier_sven_8_0": "<b><font color='#ff0000'> Removes Great Cleave. </font></b> \n\n Casting Warcry deals Physical Damage to all enemies within the ability radius: 100 + 100%/200% of Agility",
     "modifier_sven_8_1": "<b><font color='#ff0000'> Removes Great Cleave. </font></b> \n\n Casting Warcry deals Physical Damage to all enemies within the ability radius: <b><font color='#eabe10'>100</font></b> + <b><font color='#eabe10'>100%</font></b>/200% of Agility",
     "modifier_sven_8_2": "<b><font color='#ff0000'> Removes Great Cleave. </font></b> \n\n Casting Warcry deals Physical Damage to all enemies within the ability radius: <b><font color='#eabe10'>100</font></b> + 100%/<b><font color='#eabe10'>200%</font></b> of Agility",
@@ -741,8 +741,8 @@
     "modifier_sven_12_3": "Warcry increases Agility: 5/10/<b><font color='#eabe10'>15</font></b>",
     "modifier_sven_13_0": "Wrath of God scales with Agility instead of Strength.",
     "modifier_sven_13_1": "Wrath of God scales with <b><font color='#eabe10'>Agility</font></b> instead of Strength.",
-    "modifier_sven_14_0": "<b><font color='#ff0000'> Removes God's Strength. </font></b> \n\n New Active Ability: God's Agility \n\n The hero removes the maximum attack speed limit and gains slow resistance. \n\n Slow Resistance: 40% \n Duration: 30 sec. \n Cooldown: 100 sec. \n Mana Cost: 150",
-    "modifier_sven_14_1": "<b><font color='#ff0000'> Removes God's Strength. </font></b> \n\n New Active Ability: <b><font color='#eabe10'>God's Agility</font></b> \n\n The hero removes the maximum attack speed limit and gains slow resistance. \n\n Slow Resistance: <b><font color='#eabe10'>40%</font></b> \n Duration: 30 sec. \n Cooldown: 100 sec. \n Mana Cost: 150",
+    "modifier_sven_14_0": "<b><font color='#ff0000'> Removes God's Strength. </font></b> \n\n New Active Ability: God's Agility \n\n The hero removes the maximum attack speed limit and gains slow resistance. \n\n Attack Speed: 10% \n Slow Resistance: 40% \n Duration: 30 sec. \n Cooldown: 100 sec. \n Mana Cost: 150",
+    "modifier_sven_14_1": "<b><font color='#ff0000'> Removes God's Strength. </font></b> \n\n New Active Ability: <b><font color='#eabe10'>God's Agility</font></b> \n\n The hero removes the maximum attack speed limit and gains slow resistance. \n\n Attack Speed: <b><font color='#eabe10'>10%</font></b> \n Slow Resistance: <b><font color='#eabe10'>40%</font></b> \n Duration: 30 sec. \n Cooldown: 100 sec. \n Mana Cost: 150",
     "modifier_sven_15_0": "Storm Hammer and Great Hammer Damage Increase: 100%/150% of Intelligence",
     "modifier_sven_15_1": "Storm Hammer and Great Hammer Damage Increase: <b><font color='#eabe10'>100%</font></b>/150% of Intelligence",
     "modifier_sven_15_2": "Storm Hammer and Great Hammer Damage Increase: 100%/<b><font color='#eabe10'>150%</font></b> of Intelligence",
@@ -902,7 +902,7 @@
       "bonus_slow_resistance": "%SLOW RESISTANCE:",
       "values": {
         "gods_strength_damage_damage_type": "damage_type_none",
-        "gods_strength_damage": "110 150 190",
+        "gods_strength_damage": "100 130 160",
         "bonus_slow_resistance": "30",
         "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_ignore_backswing",
         "spelldispellabletype": "spell_dispellable_no",
@@ -916,7 +916,7 @@
           "bonus_slow_resistance": "%SLOW RESISTANCE:"
         },
         "values": {
-          "gods_strength_damage": "110 / 150 / 190",
+          "gods_strength_damage": "100 / 130 / 160",
           "bonus_slow_resistance": "30"
         }
       }
@@ -927,7 +927,9 @@
       "name": "God's Agility",
       "description": "The hero removes the maximum attack speed limit and gains slow resistance for %abilityduration% seconds.",
       "slow_resistance": "%SLOW RESISTANCE:",
+      "attack_speed_pct": "%ATTACK SPEED:",
       "values": {
+        "attack_speed_pct": "10",
         "slow_resistance": "40",
         "abilitybehavior": "dota_ability_behavior_no_target | dota_ability_behavior_ignore_backswing dota_ability_behavior_hidden dota_ability_behavior_not_learnable",
         "spelldispellabletype": "spell_dispellable_no",
@@ -937,9 +939,11 @@
       },
       "valuesInfo": {
         "descriptions": {
+          "attack_speed_pct": "%ATTACK SPEED:",
           "slow_resistance": "%SLOW RESISTANCE:"
         },
         "values": {
+          "attack_speed_pct": "10",
           "slow_resistance": "40"
         }
       },
