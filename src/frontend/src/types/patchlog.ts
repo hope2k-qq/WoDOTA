@@ -151,7 +151,19 @@ export interface PatchLog {
     heroes: PatchHero[];
     bosses?: PatchBoss[];
     neutral_creeps?: PatchNeutralCreep[];
+    ability_cards?: PatchAbilityCards;
 }
+
+export interface PatchAbilityCard {
+    name: string;
+    description?: string;
+    lore?: string;
+    values: Record<string, string>;
+    valuesInfo: { descriptions: Record<string, string>; values: Record<string, string> };
+    [note: `note${number}`]: string;
+}
+
+export type PatchAbilityCards = Record<string, PatchAbilityCard>;
 
 export interface HeroPatchEntry {
     version: string;

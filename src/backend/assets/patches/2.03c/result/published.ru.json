@@ -1,0 +1,2773 @@
+{
+  "patch_number": "2.03c",
+  "patch_name": "2.03c",
+  "patch_timestamp": 1797543018,
+  "general": {
+    "global_changes": [
+      {
+        "title": "Механики заклинаний"
+      },
+      {
+        "note": "Пассивные способности и ауры нейтральных крипов теперь отключаются истощением"
+      },
+      {
+        "note": "Подробности вы найдёте в списке изменений каждой затронутой способности",
+        "indent": 2
+      },
+      {
+        "note": "Обновлены правила, по которым некоторые способности нейтральных крипов взаимодействуют с невосприимчивостью к эффектам"
+      },
+      {
+        "note": "Подробности вы найдёте в списке изменений каждой затронутой способности",
+        "indent": 2
+      },
+      {
+        "title": "Общие изменения"
+      },
+      {
+        "note": "Кроме того, исправлены следующие ошибки:"
+      },
+      {
+        "note": "Исправлена ошибка, из-за которой крипы, крипы-чемпионы, а также существа, призываемые боссами, могли появляться с неполным запасом здоровья.",
+        "indent": 2
+      },
+      {
+        "note": "Исправлена ошибка, из-за которой радиус способности Counter Helix у Axe не менялся от бонусов к радиусу способностей, полученных после её изучения.",
+        "indent": 2
+      },
+      {
+        "note": "Исправлена ошибка, из-за которой радиус способности Electromagnetic Repulsion у Disruptor не менялся от бонусов к радиусу способностей, полученных после её изучения.",
+        "indent": 2
+      },
+      {
+        "note": "Исправлена ошибка, из-за которой складывающиеся от таланта эффекты яда способности Elder Dragon Form у Dragon Knight могли считаться неправильно.",
+        "indent": 2
+      },
+      {
+        "note": "Исправлена ошибка, из-за которой радиус способности Eelskin у Naga Siren не менялся от бонусов к радиусу способностей, полученных после её изучения.",
+        "indent": 2
+      },
+      {
+        "note": "Исправлена ошибка, из-за которой радиус способности Heartstopper Aura у Necrophos не менялся от бонусов к радиусу способностей, полученных после её изучения.",
+        "indent": 2
+      },
+      {
+        "note": "Исправлена ошибка, из-за которой уменьшение интервала ударов способности Eye of the Storm у Razor от таланта пропадало после первого удара.",
+        "indent": 2
+      },
+      {
+        "note": "Исправлена ошибка, из-за которой радиус способности Storm Surge у Razor не менялся от бонусов к радиусу способностей, полученных после её изучения.",
+        "indent": 2
+      },
+      {
+        "note": "Исправлена ошибка, из-за которой радиус способности Dispersion у Spectre не менялся от бонусов к радиусу способностей, полученных после её изучения.",
+        "indent": 2
+      }
+    ]
+  },
+  "arena": {
+    "runes": []
+  },
+  "neutral_creeps": [
+    {
+      "neutral_creep_id": "npc_woda_creep100",
+      "name": "Чморжик",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_envenomed_weapon",
+          "name": "Envenomed Weapon",
+          "image": "gnoll_assassin_envenomed_weapon.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep104",
+      "name": "Крокодил Воин",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_critical_strike",
+          "name": "Critical Strike",
+          "image": "alpha_wolf_critical_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep105",
+      "name": "Крокодил Наёмник",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_critical_strike",
+          "name": "Critical Strike",
+          "image": "alpha_wolf_critical_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep106",
+      "name": "Крокодил Жрец",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_critical_strike",
+          "name": "Critical Strike",
+          "image": "alpha_wolf_critical_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep107",
+      "name": "Гамакен",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_speed_aura",
+          "name": "Speed Aura",
+          "image": "kobold_taskmaster_speed_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep108",
+      "name": "Гамахиро",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_unholy_aura",
+          "name": "Unholy Aura",
+          "image": "satyr_hellcaller_unholy_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep109",
+      "name": "Гэри",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_splash_attack",
+          "name": "Splash Attack",
+          "image": "black_dragon_splash_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep11",
+      "name": "Головастик",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_evasion",
+          "name": "Evasion",
+          "image": "woda_neutral_evasion.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep110",
+      "name": "Хамелеон Охотник",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_weakening_aura",
+          "name": "Weakening Aura",
+          "image": "ancient_rock_golem_weakening_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep111",
+      "name": "Хамелеон Воин",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_toughness_aura",
+          "name": "Inspiration Aura",
+          "image": "flagbearer_creep_aura_effect.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep112",
+      "name": "Хамелеон Маг",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_unholy_aura",
+          "name": "Unholy Aura",
+          "image": "satyr_hellcaller_unholy_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep113",
+      "name": "Джокер",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_weakening_aura",
+          "name": "Weakening Aura",
+          "image": "ancient_rock_golem_weakening_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep114",
+      "name": "Безумец",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_prowler_aura_custom",
+          "name": "Prowler Aura",
+          "image": "spawnlord_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep117",
+      "name": "Адский Берсерк",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_prowler_aura_custom",
+          "name": "Prowler Aura",
+          "image": "spawnlord_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_critical_strike",
+          "name": "Critical Strike",
+          "image": "alpha_wolf_critical_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_intimidate",
+          "name": "Intimidate",
+          "image": "giant_wolf_intimidate.webp",
+          "ability_notes": [
+            {
+              "parameter": "",
+              "note": "Больше не проходит сквозь невосприимчивость к эффектам"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep119",
+      "name": "Маленькая Смерть",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_vex",
+          "name": "Vex",
+          "image": "fel_beast_haunt.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep121",
+      "name": "Блоблет",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_envenomed_weapon",
+          "name": "Envenomed Weapon",
+          "image": "gnoll_assassin_envenomed_weapon.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep13",
+      "name": "Призрак",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_frost_attack",
+          "name": "Frost Attack",
+          "image": "ghost_frost_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep14",
+      "name": "Вожак Волков",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_packleader_aura",
+          "name": "Packleader's Aura",
+          "image": "alpha_wolf_command_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_intimidate",
+          "name": "Intimidate",
+          "image": "giant_wolf_intimidate.webp",
+          "ability_notes": [
+            {
+              "parameter": "",
+              "note": "Больше не проходит сквозь невосприимчивость к эффектам"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep15",
+      "name": "Волк",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_critical_strike",
+          "name": "Critical Strike",
+          "image": "alpha_wolf_critical_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep19",
+      "name": "Кентавр Следопыт",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_cloak_aura",
+          "name": "Cloak Aura",
+          "image": "mudgolem_cloak_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep2",
+      "name": "Холмовой Тролль",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_rally",
+          "name": "Rally",
+          "image": "hill_troll_rally.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep20",
+      "name": "Сатир Душекрад",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_unholy_aura",
+          "name": "Unholy Aura",
+          "image": "satyr_hellcaller_unholy_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep22",
+      "name": "Крип Даер",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_weakening_aura",
+          "name": "Weakening Aura",
+          "image": "ancient_rock_golem_weakening_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep23",
+      "name": "Крип Маг Даер",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_critical_strike",
+          "name": "Critical Strike",
+          "image": "alpha_wolf_critical_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep24",
+      "name": "Малый Голем",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_cloak_aura",
+          "name": "Cloak Aura",
+          "image": "mudgolem_cloak_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep26",
+      "name": "Морозный Воин",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_frost_attack",
+          "name": "Frost Attack",
+          "image": "ghost_frost_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep27",
+      "name": "Медведодемон Крушитель",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_swiftness_aura",
+          "name": "Swiftness Aura",
+          "image": "spellicons_centaur_khan_endurance_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep28",
+      "name": "Медведодемон",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_cloak_aura",
+          "name": "Cloak Aura",
+          "image": "mudgolem_cloak_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep29",
+      "name": "Волк Убийца",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_envenomed_weapon",
+          "name": "Envenomed Weapon",
+          "image": "gnoll_assassin_envenomed_weapon.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep3",
+      "name": "Тролль Жрец",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_heal_amplification_aura",
+          "name": "Heal Amplification Aura",
+          "image": "forest_troll_high_priest_heal_amp_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep30",
+      "name": "Кобан",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_envenomed_weapon",
+          "name": "Envenomed Weapon",
+          "image": "gnoll_assassin_envenomed_weapon.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_packleader_aura",
+          "name": "Packleader's Aura",
+          "image": "alpha_wolf_command_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep31",
+      "name": "Глиняной Голем",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_cloak_aura",
+          "name": "Cloak Aura",
+          "image": "mudgolem_cloak_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep33",
+      "name": "Энт",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_rally",
+          "name": "Rally",
+          "image": "hill_troll_rally.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep39",
+      "name": "Каменный Голем",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_cloak_aura",
+          "name": "Cloak Aura",
+          "image": "mudgolem_cloak_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_granite_aura",
+          "name": "Granite Aura",
+          "image": "granite_golem_hp_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep4",
+      "name": "Кобольд Бригадир",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_speed_aura",
+          "name": "Speed Aura",
+          "image": "kobold_taskmaster_speed_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep40",
+      "name": "Эйдолон Тоби",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_swiftness_aura",
+          "name": "Swiftness Aura",
+          "image": "spellicons_centaur_khan_endurance_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_frenzy",
+          "name": "Frenzy",
+          "image": "big_thunder_lizard_frenzy.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep41",
+      "name": "Эйдолон Смотритель",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_mana_break_custom",
+          "name": "Mana Break",
+          "image": "necronomicon_warrior_mana_burn.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_war_drums_aura",
+          "name": "War Drums",
+          "image": "big_thunder_lizard_wardrums_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep42",
+      "name": "Эйдолон Космоса",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_vex",
+          "name": "Vex",
+          "image": "fel_beast_haunt.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep43",
+      "name": "Кокос Охотник",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_break",
+          "name": "Break",
+          "image": "berserker_troll_break.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep45",
+      "name": "Огр Чародей",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_ice_armor",
+          "name": "Ice Armor",
+          "image": "spellicons_ogre_magi_frost_armor.webp",
+          "ability_notes": [
+            {
+              "parameter": "",
+              "note": "Замедление атакующих больше не проходит сквозь невосприимчивость к эффектам"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep47",
+      "name": "Медведь Громила",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_toughness_aura",
+          "name": "Inspiration Aura",
+          "image": "flagbearer_creep_aura_effect.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep48",
+      "name": "Боевой Медведь",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_swiftness_aura",
+          "name": "Swiftness Aura",
+          "image": "spellicons_centaur_khan_endurance_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep49",
+      "name": "Боевая Горилла",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_splash_attack",
+          "name": "Splash Attack",
+          "image": "black_dragon_splash_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep5",
+      "name": "Кобольд Солдат",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_steal_weapon",
+          "name": "Steal Weapon",
+          "image": "kobold_disarm.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep52",
+      "name": "Кристальный Крип Радиант",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_heal_amplification_aura",
+          "name": "Heal Amplification Aura",
+          "image": "forest_troll_high_priest_heal_amp_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_unholy_aura",
+          "name": "Unholy Aura",
+          "image": "satyr_hellcaller_unholy_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep53",
+      "name": "Мегакрип Радиант",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_petrify_custom",
+          "name": "Petrify",
+          "image": "spawnlord_master_freeze.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            },
+            {
+              "parameter": "",
+              "note": "Больше не проходит сквозь невосприимчивость к эффектам"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_self_purge",
+          "name": "Self Purge",
+          "image": "woda_neutral_self_purge.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep54",
+      "name": "Громозавр",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_frenzy",
+          "name": "Frenzy",
+          "image": "big_thunder_lizard_frenzy.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep55",
+      "name": "Грохозавр",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_war_drums_aura",
+          "name": "War Drums",
+          "image": "big_thunder_lizard_wardrums_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep56",
+      "name": "Воин Земли",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_unholy_aura",
+          "name": "Unholy Aura",
+          "image": "satyr_hellcaller_unholy_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep59",
+      "name": "Голем Радиант",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_heal_amplification_aura",
+          "name": "Heal Amplification Aura",
+          "image": "forest_troll_high_priest_heal_amp_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_unholy_aura",
+          "name": "Unholy Aura",
+          "image": "satyr_hellcaller_unholy_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep60",
+      "name": "Древняя Гаргулья",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_rally",
+          "name": "Rally",
+          "image": "hill_troll_rally.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep61",
+      "name": "Голем Даер",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_toughness_aura",
+          "name": "Inspiration Aura",
+          "image": "flagbearer_creep_aura_effect.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_cloak_aura",
+          "name": "Cloak Aura",
+          "image": "mudgolem_cloak_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_packleader_aura",
+          "name": "Packleader's Aura",
+          "image": "alpha_wolf_command_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep62",
+      "name": "Мегакрип Даер",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_weakening_aura",
+          "name": "Weakening Aura",
+          "image": "ancient_rock_golem_weakening_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep63",
+      "name": "Лавовый Паук",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_cloak_aura",
+          "name": "Cloak Aura",
+          "image": "mudgolem_cloak_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep64",
+      "name": "Ледяной Паук",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_cloak_aura",
+          "name": "Cloak Aura",
+          "image": "mudgolem_cloak_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_ice_armor",
+          "name": "Ice Armor",
+          "image": "spellicons_ogre_magi_frost_armor.webp",
+          "ability_notes": [
+            {
+              "parameter": "",
+              "note": "Замедление атакующих больше не проходит сквозь невосприимчивость к эффектам"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep65",
+      "name": "Адский Скелет Воин",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_steal_weapon",
+          "name": "Steal Weapon",
+          "image": "kobold_disarm.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_frenzy",
+          "name": "Frenzy",
+          "image": "big_thunder_lizard_frenzy.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep66",
+      "name": "Воин Некрономикона",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_mana_break_custom",
+          "name": "Mana Break",
+          "image": "necronomicon_warrior_mana_burn.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_last_will_custom",
+          "name": "Last Will",
+          "image": "necronomicon_warrior_last_will.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep67",
+      "name": "Чёрный Дракон",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_splash_attack",
+          "name": "Splash Attack",
+          "image": "black_dragon_splash_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep68",
+      "name": "Дракончик",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_toughness_aura",
+          "name": "Inspiration Aura",
+          "image": "flagbearer_creep_aura_effect.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep69",
+      "name": "Шаман Льда",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_frost_attack",
+          "name": "Frost Attack",
+          "image": "ghost_frost_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep7",
+      "name": "Зомби",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_envenomed_weapon",
+          "name": "Envenomed Weapon",
+          "image": "gnoll_assassin_envenomed_weapon.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep70",
+      "name": "Морозный Голем",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_frost_attack",
+          "name": "Frost Attack",
+          "image": "ghost_frost_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep72",
+      "name": "Часовой Драккенов",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_granite_aura",
+          "name": "Granite Aura",
+          "image": "granite_golem_hp_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep73",
+      "name": "Оружейник Драккенов",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_rally",
+          "name": "Rally",
+          "image": "hill_troll_rally.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep74",
+      "name": "Древний Самурай",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_splash_attack",
+          "name": "Splash Attack",
+          "image": "black_dragon_splash_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_critical_strike",
+          "name": "Critical Strike",
+          "image": "alpha_wolf_critical_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_war_drums_aura",
+          "name": "War Drums",
+          "image": "big_thunder_lizard_wardrums_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep75",
+      "name": "Древний Воин",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_critical_strike",
+          "name": "Critical Strike",
+          "image": "alpha_wolf_critical_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_weakening_aura",
+          "name": "Weakening Aura",
+          "image": "ancient_rock_golem_weakening_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep76",
+      "name": "Ледяной Страж",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_speed_aura",
+          "name": "Speed Aura",
+          "image": "kobold_taskmaster_speed_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_frost_attack",
+          "name": "Frost Attack",
+          "image": "ghost_frost_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep79",
+      "name": "Скиталец Служитель",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_petrify_custom",
+          "name": "Petrify",
+          "image": "spawnlord_master_freeze.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            },
+            {
+              "parameter": "",
+              "note": "Больше не проходит сквозь невосприимчивость к эффектам"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep8",
+      "name": "Скелет Воин",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_intimidate",
+          "name": "Intimidate",
+          "image": "giant_wolf_intimidate.webp",
+          "ability_notes": [
+            {
+              "parameter": "",
+              "note": "Больше не проходит сквозь невосприимчивость к эффектам"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep81",
+      "name": "Ядовитый Паук",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_envenomed_weapon",
+          "name": "Envenomed Weapon",
+          "image": "gnoll_assassin_envenomed_weapon.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep83",
+      "name": "Железный Медведь",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_granite_aura",
+          "name": "Granite Aura",
+          "image": "granite_golem_hp_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_self_purge",
+          "name": "Self Purge",
+          "image": "woda_neutral_self_purge.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep86",
+      "name": "Страж",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_heal_amplification_aura",
+          "name": "Heal Amplification Aura",
+          "image": "forest_troll_high_priest_heal_amp_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_purification",
+          "name": "Unholy Purification",
+          "image": "spellicons_purificationred.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep87",
+      "name": "Трясинник",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_splash_attack",
+          "name": "Splash Attack",
+          "image": "black_dragon_splash_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep9",
+      "name": "Крип Радиант",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_toughness_aura",
+          "name": "Inspiration Aura",
+          "image": "flagbearer_creep_aura_effect.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep91",
+      "name": "Древний Квакун",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_splash_attack",
+          "name": "Splash Attack",
+          "image": "black_dragon_splash_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep93",
+      "name": "Голем Тёмного Рифа",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_toughness_aura",
+          "name": "Inspiration Aura",
+          "image": "flagbearer_creep_aura_effect.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_evasion",
+          "name": "Evasion",
+          "image": "woda_neutral_evasion.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_self_purge",
+          "name": "Self Purge",
+          "image": "woda_neutral_self_purge.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep96",
+      "name": "Телега Трюкача",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_splash_attack",
+          "name": "Splash Attack",
+          "image": "black_dragon_splash_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep97",
+      "name": "Трюкач с Битой",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_evasion",
+          "name": "Evasion",
+          "image": "woda_neutral_evasion.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep99",
+      "name": "Древний Механизм",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_swiftness_aura",
+          "name": "Swiftness Aura",
+          "image": "spellicons_centaur_khan_endurance_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_frenzy",
+          "name": "Frenzy",
+          "image": "big_thunder_lizard_frenzy.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "items": {
+    "base": [],
+    "upgrade": []
+  },
+  "neutral_items": {
+    "artifacts": [],
+    "enhancements": []
+  },
+  "bosses": [],
+  "heroes": [
+    {
+      "hero_id": "lifestealer",
+      "name": "lifestealer",
+      "image": "images/heroes/heroesPreview/lifestealer.webp",
+      "primary_attribute": "strength",
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "life_stealer_infest_custom",
+          "name": "Infest",
+          "image": "lifestealer_infest.webp",
+          "ability_notes": [
+            {
+              "parameter": "",
+              "note": "Больше нельзя применять на крипов-чемпионов"
+            },
+            {
+              "parameter": "",
+              "note": "Больше нельзя применять на духов Brewmaster, змеиных идолов, паучьи коконы, коконы с яйцами и медведя Lone Druid"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_life_stealer_17",
+            "image": "lifestealer_17.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Больше не действует у иллюзий"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Feast не добавляет к атакам дополнительный урон и вампиризм. </font></b>\n\nFeast наносит магический урон ближайшему противнику, получившему какой-либо урон от героя, но не чаще, чем раз в 2 сек.\n\nУрон: 2%/3%/4% от Максимального Здоровья Противника"
+          }
+        ]
+      }
+    },
+    {
+      "hero_id": "mirana",
+      "name": "mirana",
+      "image": "images/heroes/heroesPreview/mirana.webp",
+      "primary_attribute": "agility",
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "mirana_arrow_custom",
+          "name": "Sacred Arrow",
+          "image": "mirana_arrow.webp",
+          "ability_notes": [
+            {
+              "parameter": "",
+              "note": "Дополнительные стрелы больше не поражают цель, в которую уже попала стрела того же применения"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "hero_id": "templar_assassin",
+      "name": "templar assassin",
+      "image": "images/heroes/heroesPreview/templar_assassin.webp",
+      "primary_attribute": "agility",
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_templar_assassin_18",
+            "image": "templar_assassin_18.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Вампиризм больше не действует у иллюзий"
+              }
+            ],
+            "talent_text": "Увеличение Доп. Дальности Атаки Psi Blades: 75/150\n\nУвеличение Урона от Пробития Psi Blades: 5%/10%\n\nВампиризм: 5%/10%"
+          }
+        ]
+      }
+    },
+    {
+      "hero_id": "zeus",
+      "name": "zeus",
+      "image": "images/heroes/heroesPreview/zeus.webp",
+      "primary_attribute": "intelligence",
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "zuus_static_field_custom",
+          "name": "Static Field",
+          "image": "zeus_static_field.webp",
+          "ability_notes": [
+            {
+              "parameter": "",
+              "note": "Теперь эта способность полностью отключается истощением"
+            }
+          ],
+          "innate": true
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    }
+  ],
+  "ability_cards": {
+    "life_stealer_infest_custom": {
+      "name": "Infest",
+      "description": "Герой забирается в тело выбранного существа, становясь незаметным для противников и ежесекундно восстанавливая долю от своего максимального здоровья. После этого он может вырваться из носителя, нанеся урон окружающим врагам. Находясь внутри вражеского или нейтрального крипа, герой управляет его атаками и передвижением, а также наносит ему периодический урон, зависящий от его максимального здоровья. Не действует на вражеских героев.\n\nТИП РАЗВЕИВАНИЯ: нормальное",
+      "lore": "Проникнув в плоть носителя, Н'эйкс питается его кровью и восстанавливает свою нечистую силу.",
+      "note0": "Герой продолжает получать опыт, пока находится в теле другого существа.",
+      "note1": "Бонус к скорости передвижения даётся и крипам под управлением этой способности.",
+      "note2": "Эту способность можно применять на древних крипов.",
+      "note3": "Крип под контролем героя не применяет способности сам: их можно применять вручную.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_dont_resume_attack",
+        "abilityunittargetteam": "dota_unit_target_team_custom",
+        "abilityunittargettype": "dota_unit_target_custom",
+        "spellimmunitytype": "spell_immunity_allies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunitdamagetype": "damage_type_magical",
+        "abilitymanacost": "100 125 150",
+        "radius": "600",
+        "damage": "150 275 400",
+        "bonus_movement_speed": "15 20 25",
+        "bonus_health": "400 800 1200",
+        "self_regen": "2 3 4",
+        "infest_duration_enemy": "0",
+        "abilitycastrange": "150",
+        "attack_rate_enemy": "0",
+        "abilitycooldown": "80 65 50",
+        "creep_max_hp_drain_pct_per_second_damage_type": "damage_type_pure",
+        "creep_max_hp_drain_pct_per_second": "15 10 5",
+        "can_target_ancients": "1",
+        "dot_damage_as_pct_of_damage_dealt_damage_type": "damage_type_magical",
+        "dot_damage_as_pct_of_damage_dealt": "0",
+        "dot_duration": "0",
+        "dot_tick_interval": "0"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "РАДИУС УРОНА:",
+          "damage": "УРОН:",
+          "bonus_movement_speed": "%ДОП. СКОРОСТЬ ПЕРЕДВИЖЕНИЯ:",
+          "bonus_health": "ДОП. ЗДОРОВЬЕ:",
+          "self_regen": "%ЛЕЧЕНИЕ ОТ МАКС. ЗДОРОВЬЯ:",
+          "creep_max_hp_drain_pct_per_second": "%ПОТЕРЯ МАКС. ЗДОРОВЬЯ КРИПА В СЕК.:"
+        },
+        "values": {
+          "radius": "600",
+          "damage": "150 / 275 / 400",
+          "bonus_movement_speed": "15 / 20 / 25",
+          "bonus_health": "400 / 800 / 1200",
+          "self_regen": "2 / 3 / 4",
+          "creep_max_hp_drain_pct_per_second": "15 / 10 / 5"
+        }
+      }
+    },
+    "mirana_arrow_custom": {
+      "name": "Sacred Arrow",
+      "description": "Выпускает невероятно точную стрелу, оглушающую первое существо на своём пути на %arrow_min_stun% сек. и наносящую ему урон. Преодолённое стрелой расстояние увеличивает и урон, который может достичь %arrow_bonus_damage%, и длительность оглушения, которое составит до %arrow_max_stun% сек.",
+      "lore": "Лунная энергия делает стрелы принцессы Луны смертоноснее остальных.",
+      "note0": "Каждые 150 единиц, преодолённые стрелой, прибавляют 0,5 секунды к длительности оглушения и 14 урона к его базовому показателю.",
+      "note1": "Может попасть в невидимых врагов.",
+      "note2": "Аспект Starstruck не действует на удар способностью Starstorm от Aghanim's Scepter.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_directional | dota_ability_behavior_point | dota_ability_behavior_ignore_backswing",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
+        "abilitycastrange": "2000",
+        "abilityduration": "3.11",
+        "abilitydamage": "60 160 260 360",
+        "abilitycooldown": "19 18 17 16",
+        "abilitymanacost": "90",
+        "arrow_speed": "900",
+        "arrow_width": "115",
+        "arrow_range": "2000",
+        "arrow_max_stunrange": "1500",
+        "arrow_min_stun": "0.01",
+        "arrow_max_stun": "2.3 3.2 4.1 5",
+        "arrow_bonus_damage": "180",
+        "arrow_vision": "400"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "abilitydamage": "УРОН:",
+          "arrow_range": "ДАЛЬНОСТЬ:",
+          "arrow_min_stun": "МИН. ОГЛУШЕНИЕ:",
+          "arrow_max_stun": "МАКС. ОГЛУШЕНИЕ:",
+          "arrow_bonus_damage": "МАКС. ДОПОЛНИТЕЛЬНЫЙ УРОН:"
+        },
+        "values": {
+          "abilitydamage": "60 / 160 / 260 / 360",
+          "arrow_range": "2000",
+          "arrow_min_stun": "0.01",
+          "arrow_max_stun": "2.3 / 3.2 / 4.1 / 5",
+          "arrow_bonus_damage": "180"
+        }
+      }
+    },
+    "zuus_static_field_custom": {
+      "name": "Static Field",
+      "description": "Ток в атаках и способностях героя наносит дополнительный урон, зависящий от текущего здоровья жертв.",
+      "lore": "Когда владыка грома ступает по земле, даже воздух вокруг него искрится от напряжения.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden | dota_ability_behavior_show_in_guides | dota_ability_behavior_force_no_innate_ui",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "isbreakable": "1",
+        "damage_health_pct_hero_levelup": "0.05",
+        "damage_health_pct": "0.45"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage_health_pct": "%УРОН:"
+        },
+        "values": {
+          "damage_health_pct": "0.45",
+          "damage_health_pct_hero_levelup": "0.05"
+        }
+      }
+    },
+    "woda_neutral_envenomed_weapon": {
+      "name": "Envenomed Weapon",
+      "description": "Каждая атака отравляет цель болезнетворным ядом, из-за чего противник получает магический урон каждую секунду. Урон яда зависит от силы атаки владельца способности.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunitdamagetype": "damage_type_magical",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "damage_percent": "15",
+        "duration": "3"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage_percent": "%УРОНА В СЕКУНДУ:",
+          "duration": "ДЛИТЕЛЬНОСТЬ:"
+        },
+        "values": {
+          "damage_percent": "15",
+          "duration": "3"
+        }
+      }
+    },
+    "woda_neutral_critical_strike": {
+      "name": "Critical Strike",
+      "description": "Атаки могут нанести критический урон.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunitdamagetype": "damage_type_physical",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "critical_chance": "20",
+        "critical_damage": "200"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "critical_chance": "%ШАНС КРИТИЧЕСКОЙ АТАКИ:",
+          "critical_damage": "%КРИТИЧЕСКИЙ УРОН:"
+        },
+        "values": {
+          "critical_chance": "20",
+          "critical_damage": "200"
+        }
+      }
+    },
+    "woda_neutral_speed_aura": {
+      "name": "Speed Aura",
+      "description": "Увеличивает скорость передвижения всех ближайших союзников.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "radius": "600",
+        "movement_speed": "15"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "РАДИУС:",
+          "movement_speed": "%СКОРОСТЬ ПЕРЕДВИЖЕНИЯ:"
+        },
+        "values": {
+          "radius": "600",
+          "movement_speed": "15"
+        }
+      }
+    },
+    "woda_neutral_unholy_aura": {
+      "name": "Unholy Aura",
+      "description": "Единение с демонами позволяет владельцу способности излучать волны целительной энергии, увеличивающие восстановление здоровья для него и для союзников поблизости.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "health_regeneration": "1",
+        "radius": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "health_regeneration": "%ВОССТАНОВЛЕНИЕ ЗДОРОВЬЯ:",
+          "radius": "РАДИУС:"
+        },
+        "values": {
+          "health_regeneration": "1",
+          "radius": "600"
+        }
+      }
+    },
+    "woda_neutral_splash_attack": {
+      "name": "Splash Attack",
+      "description": "Это существо атакует по площади, нанося урон не только цели, но и всем соседним с ней врагам.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunitdamagetype": "damage_type_physical",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "splash": "100",
+        "radius": "200"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "splash": "%УРОН:",
+          "radius": "ДАЛЬНОСТЬ:"
+        },
+        "values": {
+          "splash": "100",
+          "radius": "200"
+        }
+      }
+    },
+    "woda_neutral_evasion": {
+      "name": "Evasion",
+      "description": "Позволяет существу уклоняться от атак.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "bonus_evasion": "30"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "bonus_evasion": "%УКЛОНЕНИЕ:"
+        },
+        "values": {
+          "bonus_evasion": "30"
+        }
+      }
+    },
+    "woda_neutral_weakening_aura": {
+      "name": "Weakening Aura",
+      "description": "Устрашающий размер этого существа делает врагов более уязвимыми к физическому урону.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilitycastrange": "600",
+        "armor_reduce": "-5",
+        "radius": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "armor_reduce": "СНИЖЕНИЕ БРОНИ:",
+          "radius": "РАДИУС:"
+        },
+        "values": {
+          "armor_reduce": "-5",
+          "radius": "600"
+        }
+      }
+    },
+    "woda_neutral_toughness_aura": {
+      "name": "Inspiration Aura",
+      "description": "Воодушевляет всех союзников вокруг, увеличивая их броню.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "radius": "600",
+        "armor": "5"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "РАДИУС:",
+          "armor": "ДОП. БРОНЯ:"
+        },
+        "values": {
+          "radius": "600",
+          "armor": "5"
+        }
+      }
+    },
+    "woda_neutral_prowler_aura_custom": {
+      "name": "Prowler Aura",
+      "description": "Дарует союзникам неподалеку вампиризм.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilitycastrange": "1200",
+        "lifesteal": "10",
+        "radius": "1200"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "lifesteal": "%ВАМПИРИЗМ:",
+          "radius": "РАДИУС:"
+        },
+        "values": {
+          "lifesteal": "10",
+          "radius": "1200"
+        }
+      }
+    },
+    "woda_neutral_intimidate": {
+      "name": "Intimidate",
+      "description": "Существо издаёт свирепый рык, который уменьшает урон от атак у врагов неподалёку.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilitycooldown": "30",
+        "abilitycastrange": "600",
+        "damage_reduce": "-50",
+        "duration": "3",
+        "radius": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage_reduce": "%УМЕНЬШЕНИЕ УРОНА ОТ АТАК:",
+          "duration": "ДЛИТЕЛЬНОСТЬ:",
+          "radius": "РАДИУС:"
+        },
+        "values": {
+          "damage_reduce": "-50",
+          "duration": "3",
+          "radius": "600"
+        }
+      }
+    },
+    "woda_neutral_vex": {
+      "name": "Vex",
+      "description": "Каждая атака накладывает на цель эффект безмолвия.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "duration": "1"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "ДЛИТЕЛЬНОСТЬ:"
+        },
+        "values": {
+          "duration": "1"
+        }
+      }
+    },
+    "woda_neutral_frost_attack": {
+      "name": "Frost Attack",
+      "description": "Наделяет атаки жутким холодом, пробирающим жертв до костей.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "movement_speed": "-15",
+        "attack_speed": "-30",
+        "duration": "1"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "movement_speed": "%ЗАМЕДЛЕНИЕ ПЕРЕДВИЖЕНИЯ:",
+          "attack_speed": "ЗАМЕДЛЕНИЕ АТАКИ:",
+          "duration": "ДЛИТЕЛЬНОСТЬ:"
+        },
+        "values": {
+          "movement_speed": "-15",
+          "attack_speed": "-30",
+          "duration": "1"
+        }
+      }
+    },
+    "woda_neutral_packleader_aura": {
+      "name": "Packleader's Aura",
+      "description": "Внушительный вид этого существа поднимает боевой дух союзников, увеличивая их урон от атак.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilitycastrange": "600",
+        "bonus_damage": "15",
+        "radius": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "bonus_damage": "%ДОПОЛНИТЕЛЬНЫЙ УРОН:",
+          "radius": "РАДИУС:"
+        },
+        "values": {
+          "bonus_damage": "15",
+          "radius": "600"
+        }
+      }
+    },
+    "woda_neutral_cloak_aura": {
+      "name": "Cloak Aura",
+      "description": "Это существо наделяет союзников сопротивлением магии.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "radius": "600",
+        "magical_resistance": "15"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "РАДИУС:",
+          "magical_resistance": "%СОПРОТИВЛЕНИЕ МАГИИ:"
+        },
+        "values": {
+          "radius": "600",
+          "magical_resistance": "15"
+        }
+      }
+    },
+    "woda_neutral_rally": {
+      "name": "Rally",
+      "description": "Ближайшие союзники получают бонус к урону от атак. Эффект от нескольких таких аур складывается.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "bonus_damage": "5",
+        "radius": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "bonus_damage": "%ДОП. УРОН:",
+          "radius": "РАДИУС:"
+        },
+        "values": {
+          "bonus_damage": "5",
+          "radius": "600"
+        }
+      }
+    },
+    "woda_neutral_swiftness_aura": {
+      "name": "Swiftness Aura",
+      "description": "Это существо вселяет такой ужас, что не только само атакует быстрее, но и подгоняет союзников.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "radius": "600",
+        "attack_speed": "30"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "РАДИУС:",
+          "attack_speed": "СКОРОСТЬ АТАКИ:"
+        },
+        "values": {
+          "radius": "600",
+          "attack_speed": "30"
+        }
+      }
+    },
+    "woda_neutral_heal_amplification_aura": {
+      "name": "Heal Amplification Aura",
+      "description": "Увеличивает пополнение здоровья всех союзников вокруг.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "radius": "600",
+        "health_regeneration_bonus": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "РАДИУС:",
+          "health_regeneration_bonus": "%УСИЛЕНИЕ ПОПОЛНЕНИЯ:"
+        },
+        "values": {
+          "radius": "600",
+          "health_regeneration_bonus": "50"
+        }
+      }
+    },
+    "woda_neutral_granite_aura": {
+      "name": "Granite Aura",
+      "description": "Увеличивает запас здоровья существ поблизости.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "health": "15",
+        "radius": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "health": "%ДОП. ЗДОРОВЬЯ:",
+          "radius": "РАДИУС:"
+        },
+        "values": {
+          "health": "15",
+          "radius": "600"
+        }
+      }
+    },
+    "woda_neutral_frenzy": {
+      "name": "Frenzy",
+      "description": "Приводит союзников в ярость, увеличивая их скорость атаки.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "attack_speed": "60",
+        "radius": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "attack_speed": "СКОРОСТЬ АТАКИ:",
+          "radius": "РАДИУС:"
+        },
+        "values": {
+          "attack_speed": "60",
+          "radius": "600"
+        }
+      }
+    },
+    "woda_neutral_mana_break_custom": {
+      "name": "Mana Break",
+      "description": "Каждая атака сжигает ману цели и наносит ей урон, равный доле от сожжённой маны.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunitdamagetype": "damage_type_physical",
+        "mana_per_hit": "0.5",
+        "percent_damage_per_burn": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "mana_per_hit": "%СЖИГАНИЕ МАНЫ ЗА АТАКУ:",
+          "percent_damage_per_burn": "%УРОН ОТ СЖИГАЕМОЙ МАНЫ:"
+        },
+        "values": {
+          "mana_per_hit": "0.5",
+          "percent_damage_per_burn": "50"
+        }
+      }
+    },
+    "woda_neutral_war_drums_aura": {
+      "name": "War Drums",
+      "description": "Атаки этого существа игнорируют уклонение цели.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "chance": "100"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "chance": "%УВЕЛИЧЕНИЕ ТОЧНОСТИ:"
+        },
+        "values": {
+          "chance": "100"
+        }
+      }
+    },
+    "woda_neutral_break": {
+      "name": "Break",
+      "description": "Каждая атака накладывает на цель эффект истощения.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "duration": "1"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "ДЛИТЕЛЬНОСТЬ:"
+        },
+        "values": {
+          "duration": "1"
+        }
+      }
+    },
+    "woda_neutral_ice_armor": {
+      "name": "Ice Armor",
+      "description": "Покрывает выбранного союзника незримым ледяным панцирем, который повышает броню и замедляет любого атакующего.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycooldown": "30",
+        "abilitycastrange": "600",
+        "bonus_armor": "5",
+        "movement_speed": "-15",
+        "attack_speed": "-30",
+        "duration": "30",
+        "duration_debuff": "3"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "bonus_armor": "ДОП. БРОНЯ:",
+          "movement_speed": "%ЗАМЕДЛЕНИЕ ПЕРЕДВИЖЕНИЯ:",
+          "attack_speed": "ЗАМЕДЛЕНИЕ АТАКИ:",
+          "duration": "ДЛИТЕЛЬНОСТЬ:",
+          "duration_debuff": "ДЛИТЕЛЬНОСТЬ ЗАМЕДЛЕНИЯ:"
+        },
+        "values": {
+          "bonus_armor": "5",
+          "movement_speed": "-15",
+          "attack_speed": "-30",
+          "duration": "30",
+          "duration_debuff": "3"
+        }
+      }
+    },
+    "woda_neutral_steal_weapon": {
+      "name": "Steal Weapon",
+      "description": "Каждая третья атака накладывает на жертву временное бессилие.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "attack_count": "3",
+        "duration": "1"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "attack_count": "АТТАК ДЛЯ ЭФФЕКТА:",
+          "duration": "ДЛИТЕЛЬНОСТЬ:"
+        },
+        "values": {
+          "attack_count": "3",
+          "duration": "1"
+        }
+      }
+    },
+    "woda_neutral_petrify_custom": {
+      "name": "Petrify",
+      "description": "Следующая атака наложит на врага оцепенение, которое наносит урон от максимального здоровья жертвы.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunitdamagetype": "damage_type_magical",
+        "abilitycooldown": "15",
+        "duration": "1.5",
+        "damage": "1.5",
+        "damage_tooltip": "4.5",
+        "tick_interval": "0.5"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "ДЛИТЕЛЬНОСТЬ ДЕЙСТВИЯ:",
+          "damage_tooltip": "%УРОН:"
+        },
+        "values": {
+          "duration": "1.5",
+          "damage_tooltip": "4.5"
+        }
+      }
+    },
+    "woda_neutral_self_purge": {
+      "name": "Self Purge",
+      "description": "Применяет сильное развеивание раз в %cooldown% сек.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "cooldown": "10"
+      },
+      "valuesInfo": {
+        "descriptions": {},
+        "values": {}
+      }
+    },
+    "woda_neutral_last_will_custom": {
+      "name": "Last Will",
+      "description": "Наносит урон всем противникам вокруг при смерти.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunitdamagetype": "damage_type_magical",
+        "abilitycastrange": "300",
+        "damage": "25",
+        "radius": "300"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage": "%УРОН ОТ МАКСИМАЛЬНОГО ЗДОРОВЬЯ:",
+          "radius": "РАДИУС:"
+        },
+        "values": {
+          "damage": "25",
+          "radius": "300"
+        }
+      }
+    },
+    "woda_neutral_purification": {
+      "name": "Unholy Purification",
+      "description": "Мгновенно исцеляет существо и наносит урон врагам вокруг него. Лечение и Урон зависят от максимального здоровья существа.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "abilityunitdamagetype": "damage_type_pure",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycooldown": "30",
+        "heal_persentage": "5",
+        "radius": "260"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "heal_persentage": "%ЛЕЧЕНИЕ/УРОН:",
+          "radius": "РАДИУС:"
+        },
+        "values": {
+          "heal_persentage": "5",
+          "radius": "260"
+        }
+      }
+    }
+  }
+}

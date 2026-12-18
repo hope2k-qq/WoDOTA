@@ -12,6 +12,7 @@ import { Notes } from './components/notes/Notes';
 import { EntityBlock } from './components/entityBlock/EntityBlock';
 import { RuneList } from './components/runes/Runes';
 import { RegularItems, NeutralItems } from './components/items/Items';
+import { AbilityCardsContext } from './abilityCardsContext';
 import { ReactComponent as ArrowDescIcon } from '../../assets/icons/ArrowDescIcon.svg';
 import styles from './patches.module.scss';
 
@@ -127,6 +128,7 @@ export const PatchesPage = () => {
     const hasArena = runes.length > 0;
 
     return (
+        <AbilityCardsContext.Provider value={data?.ability_cards || {}}>
         <div className={styles.div}>
             <Helmet>
                 <title>{versionLabel ? `${t.pageTitle} — ${versionLabel}` : t.pageTitle}</title>
@@ -295,5 +297,6 @@ export const PatchesPage = () => {
                 </div>
             )}
         </div>
+        </AbilityCardsContext.Provider>
     );
 };

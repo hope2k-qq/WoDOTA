@@ -1,0 +1,2773 @@
+{
+  "patch_number": "2.03c",
+  "patch_name": "2.03c",
+  "patch_timestamp": 1797543018,
+  "general": {
+    "global_changes": [
+      {
+        "title": "Механіки чарів"
+      },
+      {
+        "note": "Пасивні здібності та аури нейтральних кріпів тепер скасовуються перериванням"
+      },
+      {
+        "note": "Подробиці цих змін можна знайти у відповідних примітках до здібностей",
+        "indent": 2
+      },
+      {
+        "note": "Оновлено правила взаємодії деяких здібностей нейтральних кріпів з імунітетом до негативних ефектів"
+      },
+      {
+        "note": "Подробиці цих змін можна знайти у відповідних примітках до здібностей",
+        "indent": 2
+      },
+      {
+        "title": "Загальні зміни"
+      },
+      {
+        "note": "Крім того, виправлено такі помилки:"
+      },
+      {
+        "note": "Виправлено помилку, через яку кріпи, кріпи-чемпіони, а також істоти, яких призивають боси, могли з'являтися з неповним запасом здоров'я.",
+        "indent": 2
+      },
+      {
+        "note": "Виправлено помилку, через яку радіус здібності Counter Helix у Axe не змінювався від бонусів до радіуса здібностей, отриманих після її вивчення.",
+        "indent": 2
+      },
+      {
+        "note": "Виправлено помилку, через яку радіус здібності Electromagnetic Repulsion у Disruptor не змінювався від бонусів до радіуса здібностей, отриманих після її вивчення.",
+        "indent": 2
+      },
+      {
+        "note": "Виправлено помилку, через яку ефекти отрути здібності Elder Dragon Form у Dragon Knight, що складаються завдяки таланту, могли рахуватися неправильно.",
+        "indent": 2
+      },
+      {
+        "note": "Виправлено помилку, через яку радіус здібності Eelskin у Naga Siren не змінювався від бонусів до радіуса здібностей, отриманих після її вивчення.",
+        "indent": 2
+      },
+      {
+        "note": "Виправлено помилку, через яку радіус здібності Heartstopper Aura у Necrophos не змінювався від бонусів до радіуса здібностей, отриманих після її вивчення.",
+        "indent": 2
+      },
+      {
+        "note": "Виправлено помилку, через яку зменшення інтервалу ударів здібності Eye of the Storm у Razor від таланту зникало після першого удару.",
+        "indent": 2
+      },
+      {
+        "note": "Виправлено помилку, через яку радіус здібності Storm Surge у Razor не змінювався від бонусів до радіуса здібностей, отриманих після її вивчення.",
+        "indent": 2
+      },
+      {
+        "note": "Виправлено помилку, через яку радіус здібності Dispersion у Spectre не змінювався від бонусів до радіуса здібностей, отриманих після її вивчення.",
+        "indent": 2
+      }
+    ]
+  },
+  "arena": {
+    "runes": []
+  },
+  "neutral_creeps": [
+    {
+      "neutral_creep_id": "npc_woda_creep100",
+      "name": "Малий Морж",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_envenomed_weapon",
+          "name": "Envenomed Weapon",
+          "image": "gnoll_assassin_envenomed_weapon.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep104",
+      "name": "Крокодил-Воїн",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_critical_strike",
+          "name": "Critical Strike",
+          "image": "alpha_wolf_critical_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep105",
+      "name": "Крокодил-Найманець",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_critical_strike",
+          "name": "Critical Strike",
+          "image": "alpha_wolf_critical_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep106",
+      "name": "Крокодил-Жрець",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_critical_strike",
+          "name": "Critical Strike",
+          "image": "alpha_wolf_critical_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep107",
+      "name": "Гамакен",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_speed_aura",
+          "name": "Speed Aura",
+          "image": "kobold_taskmaster_speed_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep108",
+      "name": "Гамахіро",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_unholy_aura",
+          "name": "Unholy Aura",
+          "image": "satyr_hellcaller_unholy_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep109",
+      "name": "Ґері",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_splash_attack",
+          "name": "Splash Attack",
+          "image": "black_dragon_splash_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep11",
+      "name": "Пуголовок",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_evasion",
+          "name": "Evasion",
+          "image": "woda_neutral_evasion.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep110",
+      "name": "Хамелеон-Мисливець",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_weakening_aura",
+          "name": "Weakening Aura",
+          "image": "ancient_rock_golem_weakening_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep111",
+      "name": "Хамелеон-Воїн",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_toughness_aura",
+          "name": "Inspiration Aura",
+          "image": "flagbearer_creep_aura_effect.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep112",
+      "name": "Хамелеон-Маг",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_unholy_aura",
+          "name": "Unholy Aura",
+          "image": "satyr_hellcaller_unholy_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep113",
+      "name": "Джокер",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_weakening_aura",
+          "name": "Weakening Aura",
+          "image": "ancient_rock_golem_weakening_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep114",
+      "name": "Божевільний",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_prowler_aura_custom",
+          "name": "Аура Хижака",
+          "image": "spawnlord_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep117",
+      "name": "Пекельний Берсерк",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_prowler_aura_custom",
+          "name": "Аура Хижака",
+          "image": "spawnlord_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_critical_strike",
+          "name": "Critical Strike",
+          "image": "alpha_wolf_critical_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_intimidate",
+          "name": "Intimidate",
+          "image": "giant_wolf_intimidate.webp",
+          "ability_notes": [
+            {
+              "parameter": "",
+              "note": "Більше не пробиває імунітет до негативних ефектів"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep119",
+      "name": "Маленька Смерть",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_vex",
+          "name": "Vex",
+          "image": "fel_beast_haunt.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep121",
+      "name": "Блоблет",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_envenomed_weapon",
+          "name": "Envenomed Weapon",
+          "image": "gnoll_assassin_envenomed_weapon.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep13",
+      "name": "Привид",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_frost_attack",
+          "name": "Frost Attack",
+          "image": "ghost_frost_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep14",
+      "name": "Вожак Волков",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_packleader_aura",
+          "name": "Packleader's Aura",
+          "image": "alpha_wolf_command_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_intimidate",
+          "name": "Intimidate",
+          "image": "giant_wolf_intimidate.webp",
+          "ability_notes": [
+            {
+              "parameter": "",
+              "note": "Більше не пробиває імунітет до негативних ефектів"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep15",
+      "name": "Вовк",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_critical_strike",
+          "name": "Critical Strike",
+          "image": "alpha_wolf_critical_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep19",
+      "name": "Кентавр Слідопит",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_cloak_aura",
+          "name": "Cloak Aura",
+          "image": "mudgolem_cloak_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep2",
+      "name": "Холмовий Троль",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_rally",
+          "name": "Rally",
+          "image": "hill_troll_rally.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep20",
+      "name": "Сатір Душекрад",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_unholy_aura",
+          "name": "Unholy Aura",
+          "image": "satyr_hellcaller_unholy_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep22",
+      "name": "Кріп Даєр",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_weakening_aura",
+          "name": "Weakening Aura",
+          "image": "ancient_rock_golem_weakening_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep23",
+      "name": "Кріп Маг Даєр",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_critical_strike",
+          "name": "Critical Strike",
+          "image": "alpha_wolf_critical_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep24",
+      "name": "Малий Голем",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_cloak_aura",
+          "name": "Cloak Aura",
+          "image": "mudgolem_cloak_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep26",
+      "name": "Морозний Воїн",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_frost_attack",
+          "name": "Frost Attack",
+          "image": "ghost_frost_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep27",
+      "name": "Ведмедодемон Крушитель",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_swiftness_aura",
+          "name": "Swiftness Aura",
+          "image": "spellicons_centaur_khan_endurance_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep28",
+      "name": "Ведмедодемон",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_cloak_aura",
+          "name": "Cloak Aura",
+          "image": "mudgolem_cloak_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep29",
+      "name": "Вовк Вбивця",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_envenomed_weapon",
+          "name": "Envenomed Weapon",
+          "image": "gnoll_assassin_envenomed_weapon.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep3",
+      "name": "Тролль Жрець",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_heal_amplification_aura",
+          "name": "Аура Посилення Лікування",
+          "image": "forest_troll_high_priest_heal_amp_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep30",
+      "name": "Кобан",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_envenomed_weapon",
+          "name": "Envenomed Weapon",
+          "image": "gnoll_assassin_envenomed_weapon.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_packleader_aura",
+          "name": "Packleader's Aura",
+          "image": "alpha_wolf_command_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep31",
+      "name": "Глиняний Голем",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_cloak_aura",
+          "name": "Cloak Aura",
+          "image": "mudgolem_cloak_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep33",
+      "name": "Ент",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_rally",
+          "name": "Rally",
+          "image": "hill_troll_rally.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep39",
+      "name": "Кам'яний Голем",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_cloak_aura",
+          "name": "Cloak Aura",
+          "image": "mudgolem_cloak_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_granite_aura",
+          "name": "Granite Aura",
+          "image": "granite_golem_hp_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep4",
+      "name": "Кобольд Бригадир",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_speed_aura",
+          "name": "Speed Aura",
+          "image": "kobold_taskmaster_speed_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep40",
+      "name": "Ейдолон Тобі",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_swiftness_aura",
+          "name": "Swiftness Aura",
+          "image": "spellicons_centaur_khan_endurance_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_frenzy",
+          "name": "Frenzy",
+          "image": "big_thunder_lizard_frenzy.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep41",
+      "name": "Ейдолон Спостерігач",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_mana_break_custom",
+          "name": "Спалення Мани",
+          "image": "necronomicon_warrior_mana_burn.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_war_drums_aura",
+          "name": "War Drums",
+          "image": "big_thunder_lizard_wardrums_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep42",
+      "name": "Ейдолон Космосу",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_vex",
+          "name": "Vex",
+          "image": "fel_beast_haunt.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep43",
+      "name": "Кокос Мисливець",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_break",
+          "name": "Break",
+          "image": "berserker_troll_break.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep45",
+      "name": "Огр Чарівник",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_ice_armor",
+          "name": "Ice Armor",
+          "image": "spellicons_ogre_magi_frost_armor.webp",
+          "ability_notes": [
+            {
+              "parameter": "",
+              "note": "Сповільнення атакуючих більше не пробиває імунітет до негативних ефектів"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep47",
+      "name": "Ведмідь Громила",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_toughness_aura",
+          "name": "Inspiration Aura",
+          "image": "flagbearer_creep_aura_effect.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep48",
+      "name": "Бойовий Ведмідь",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_swiftness_aura",
+          "name": "Swiftness Aura",
+          "image": "spellicons_centaur_khan_endurance_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep49",
+      "name": "Бойова Горила",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_splash_attack",
+          "name": "Splash Attack",
+          "image": "black_dragon_splash_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep5",
+      "name": "Кобольд Солдат",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_steal_weapon",
+          "name": "Steal Weapon",
+          "image": "kobold_disarm.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep52",
+      "name": "Кристальний Крип Радіант",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_heal_amplification_aura",
+          "name": "Аура Посилення Лікування",
+          "image": "forest_troll_high_priest_heal_amp_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_unholy_aura",
+          "name": "Unholy Aura",
+          "image": "satyr_hellcaller_unholy_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep53",
+      "name": "Мегакрип Радіант",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_petrify_custom",
+          "name": "Скам'яніння",
+          "image": "spawnlord_master_freeze.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            },
+            {
+              "parameter": "",
+              "note": "Більше не пробиває імунітет до негативних ефектів"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_self_purge",
+          "name": "Self Purge",
+          "image": "woda_neutral_self_purge.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep54",
+      "name": "Громозавр",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_frenzy",
+          "name": "Frenzy",
+          "image": "big_thunder_lizard_frenzy.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep55",
+      "name": "Грохозавр",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_war_drums_aura",
+          "name": "War Drums",
+          "image": "big_thunder_lizard_wardrums_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep56",
+      "name": "Воїн Землі",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_unholy_aura",
+          "name": "Unholy Aura",
+          "image": "satyr_hellcaller_unholy_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep59",
+      "name": "Голем Радіант",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_heal_amplification_aura",
+          "name": "Аура Посилення Лікування",
+          "image": "forest_troll_high_priest_heal_amp_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_unholy_aura",
+          "name": "Unholy Aura",
+          "image": "satyr_hellcaller_unholy_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep60",
+      "name": "Давня Гаргулья",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_rally",
+          "name": "Rally",
+          "image": "hill_troll_rally.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep61",
+      "name": "Голем Даєр",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_toughness_aura",
+          "name": "Inspiration Aura",
+          "image": "flagbearer_creep_aura_effect.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_cloak_aura",
+          "name": "Cloak Aura",
+          "image": "mudgolem_cloak_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_packleader_aura",
+          "name": "Packleader's Aura",
+          "image": "alpha_wolf_command_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep62",
+      "name": "Мегакрип Даєр",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_weakening_aura",
+          "name": "Weakening Aura",
+          "image": "ancient_rock_golem_weakening_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep63",
+      "name": "Лавовий Павук",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_cloak_aura",
+          "name": "Cloak Aura",
+          "image": "mudgolem_cloak_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep64",
+      "name": "Крижаний Павук",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_cloak_aura",
+          "name": "Cloak Aura",
+          "image": "mudgolem_cloak_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_ice_armor",
+          "name": "Ice Armor",
+          "image": "spellicons_ogre_magi_frost_armor.webp",
+          "ability_notes": [
+            {
+              "parameter": "",
+              "note": "Сповільнення атакуючих більше не пробиває імунітет до негативних ефектів"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep65",
+      "name": "Пекельний Скелет Воїн",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_steal_weapon",
+          "name": "Steal Weapon",
+          "image": "kobold_disarm.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_frenzy",
+          "name": "Frenzy",
+          "image": "big_thunder_lizard_frenzy.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep66",
+      "name": "Воїн Некрономікону",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_mana_break_custom",
+          "name": "Спалення Мани",
+          "image": "necronomicon_warrior_mana_burn.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_last_will_custom",
+          "name": "Остання Воля",
+          "image": "necronomicon_warrior_last_will.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep67",
+      "name": "Чорний дракон",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_splash_attack",
+          "name": "Splash Attack",
+          "image": "black_dragon_splash_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep68",
+      "name": "Дракончик",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_toughness_aura",
+          "name": "Inspiration Aura",
+          "image": "flagbearer_creep_aura_effect.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep69",
+      "name": "Шаман Льоду",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_frost_attack",
+          "name": "Frost Attack",
+          "image": "ghost_frost_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep7",
+      "name": "Зомбі",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_envenomed_weapon",
+          "name": "Envenomed Weapon",
+          "image": "gnoll_assassin_envenomed_weapon.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep70",
+      "name": "Морозний Голем",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_frost_attack",
+          "name": "Frost Attack",
+          "image": "ghost_frost_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep72",
+      "name": "Годинний Драккенов",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_granite_aura",
+          "name": "Granite Aura",
+          "image": "granite_golem_hp_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep73",
+      "name": "Зброяр Драккенов",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_rally",
+          "name": "Rally",
+          "image": "hill_troll_rally.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep74",
+      "name": "Давній Самурай",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_splash_attack",
+          "name": "Splash Attack",
+          "image": "black_dragon_splash_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_critical_strike",
+          "name": "Critical Strike",
+          "image": "alpha_wolf_critical_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_war_drums_aura",
+          "name": "War Drums",
+          "image": "big_thunder_lizard_wardrums_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep75",
+      "name": "Давній Воїн",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_critical_strike",
+          "name": "Critical Strike",
+          "image": "alpha_wolf_critical_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_weakening_aura",
+          "name": "Weakening Aura",
+          "image": "ancient_rock_golem_weakening_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep76",
+      "name": "Крижаний Страж",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_speed_aura",
+          "name": "Speed Aura",
+          "image": "kobold_taskmaster_speed_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_frost_attack",
+          "name": "Frost Attack",
+          "image": "ghost_frost_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep79",
+      "name": "Блукач Служитель",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_petrify_custom",
+          "name": "Скам'яніння",
+          "image": "spawnlord_master_freeze.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            },
+            {
+              "parameter": "",
+              "note": "Більше не пробиває імунітет до негативних ефектів"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep8",
+      "name": "Скелет Воїн",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_intimidate",
+          "name": "Intimidate",
+          "image": "giant_wolf_intimidate.webp",
+          "ability_notes": [
+            {
+              "parameter": "",
+              "note": "Більше не пробиває імунітет до негативних ефектів"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep81",
+      "name": "Отрутий Павук",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_envenomed_weapon",
+          "name": "Envenomed Weapon",
+          "image": "gnoll_assassin_envenomed_weapon.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep83",
+      "name": "Залізний Ведмідь",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_granite_aura",
+          "name": "Granite Aura",
+          "image": "granite_golem_hp_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_self_purge",
+          "name": "Self Purge",
+          "image": "woda_neutral_self_purge.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep86",
+      "name": "Вартовий",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_heal_amplification_aura",
+          "name": "Аура Посилення Лікування",
+          "image": "forest_troll_high_priest_heal_amp_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_purification",
+          "name": "Unholy Purification",
+          "image": "spellicons_purificationred.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep87",
+      "name": "Жабун",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_splash_attack",
+          "name": "Splash Attack",
+          "image": "black_dragon_splash_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep9",
+      "name": "Крип Радіант",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_toughness_aura",
+          "name": "Inspiration Aura",
+          "image": "flagbearer_creep_aura_effect.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep91",
+      "name": "Древній квакач",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_splash_attack",
+          "name": "Splash Attack",
+          "image": "black_dragon_splash_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep93",
+      "name": "Голем Темного Рифа",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_toughness_aura",
+          "name": "Inspiration Aura",
+          "image": "flagbearer_creep_aura_effect.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_evasion",
+          "name": "Evasion",
+          "image": "woda_neutral_evasion.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_self_purge",
+          "name": "Self Purge",
+          "image": "woda_neutral_self_purge.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep96",
+      "name": "Віз Трюкача",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_splash_attack",
+          "name": "Splash Attack",
+          "image": "black_dragon_splash_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep97",
+      "name": "Трюкач із Битою",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_evasion",
+          "name": "Evasion",
+          "image": "woda_neutral_evasion.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep99",
+      "name": "Стародавній Механізм",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_swiftness_aura",
+          "name": "Swiftness Aura",
+          "image": "spellicons_centaur_khan_endurance_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_frenzy",
+          "name": "Frenzy",
+          "image": "big_thunder_lizard_frenzy.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "items": {
+    "base": [],
+    "upgrade": []
+  },
+  "neutral_items": {
+    "artifacts": [],
+    "enhancements": []
+  },
+  "bosses": [],
+  "heroes": [
+    {
+      "hero_id": "lifestealer",
+      "name": "lifestealer",
+      "image": "images/heroes/heroesPreview/lifestealer.webp",
+      "primary_attribute": "strength",
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "life_stealer_infest_custom",
+          "name": "Infest",
+          "image": "lifestealer_infest.webp",
+          "ability_notes": [
+            {
+              "parameter": "",
+              "note": "Більше не можна застосовувати на кріпів-чемпіонів"
+            },
+            {
+              "parameter": "",
+              "note": "Більше не можна застосовувати на духів Brewmaster, зміїних ідолів, павучі кокони, кокони з яйцями та ведмедя Lone Druid"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_life_stealer_17",
+            "image": "lifestealer_17.webp",
+            "title": "Талант 3",
+            "talent_notes": [
+              {
+                "note": "Більше не діє в ілюзій"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Feast не додає до атак додаткову шкоду та вампіризм. </font></b>\n\nFeast завдає магічної шкоди найближчому супротивнику, який отримав будь-яку шкоду від героя, але не частіше, ніж раз на 2 сек.\n\nШкода: 2%/3%/4% від Максимального Здоров'я Супротивника"
+          }
+        ]
+      }
+    },
+    {
+      "hero_id": "mirana",
+      "name": "mirana",
+      "image": "images/heroes/heroesPreview/mirana.webp",
+      "primary_attribute": "agility",
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "mirana_arrow_custom",
+          "name": "Sacred Arrow",
+          "image": "mirana_arrow.webp",
+          "ability_notes": [
+            {
+              "parameter": "",
+              "note": "Додаткові стріли більше не уражають ціль, у яку вже влучила стріла того самого застосування"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "hero_id": "templar_assassin",
+      "name": "templar assassin",
+      "image": "images/heroes/heroesPreview/templar_assassin.webp",
+      "primary_attribute": "agility",
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_templar_assassin_18",
+            "image": "templar_assassin_18.webp",
+            "title": "Талант 4",
+            "talent_notes": [
+              {
+                "note": "Вампіризм більше не діє в ілюзій"
+              }
+            ],
+            "talent_text": "Збільшення Дод. Дальності Атаки Psi Blades: 75/150\n\nЗбільшення Шкоди від Пробиття Psi Blades: 5%/10%\n\nВампіризм: 5%/10%"
+          }
+        ]
+      }
+    },
+    {
+      "hero_id": "zeus",
+      "name": "zeus",
+      "image": "images/heroes/heroesPreview/zeus.webp",
+      "primary_attribute": "intelligence",
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "zuus_static_field_custom",
+          "name": "Static Field",
+          "image": "zeus_static_field.webp",
+          "ability_notes": [
+            {
+              "parameter": "",
+              "note": "Тепер ця здібність повністю скасовується перериванням"
+            }
+          ],
+          "innate": true
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    }
+  ],
+  "ability_cards": {
+    "life_stealer_infest_custom": {
+      "name": "Паразитування",
+      "description": "Англійською: <b><font color='#F2A93E'>Infest</font></b>\nЖиттєкрад проникає в тіло вибраної істоти, де стає невидимим для ворога й щосекунди лікується на частку від свого максимального здоров’я. Вириваючись назовні, він завдає шкоди ворожим істотам неподалік. Паразитуючи у ворожому або нейтральному кріпі, Найкс може керувати рухом та атакою істоти, і кріп із часом втрачає частку свого максимального здоров’я. Найкс не може паразитувати у ворожих героях.\n\nТИП РОЗВІЮВАННЯ: базове",
+      "lore": "За потреби Найкс здатен паразитувати в інших істотах, що дозволяє йому повертатися в бій з відновленими силами.",
+      "note0": "Під час Паразитування Найкс отримує досвід.",
+      "note1": "Кріпи, яких контролює Найкс, рухаються з додатковою швидкістю.",
+      "note2": "Можна застосовувати на древніх кріпів.",
+      "note3": "Кріп під контролем героя не застосовує здібності сам: їх можна застосовувати вручну.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_dont_resume_attack",
+        "abilityunittargetteam": "dota_unit_target_team_custom",
+        "abilityunittargettype": "dota_unit_target_custom",
+        "spellimmunitytype": "spell_immunity_allies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunitdamagetype": "damage_type_magical",
+        "abilitymanacost": "100 125 150",
+        "radius": "600",
+        "damage": "150 275 400",
+        "bonus_movement_speed": "15 20 25",
+        "bonus_health": "400 800 1200",
+        "self_regen": "2 3 4",
+        "infest_duration_enemy": "0",
+        "abilitycastrange": "150",
+        "attack_rate_enemy": "0",
+        "abilitycooldown": "80 65 50",
+        "creep_max_hp_drain_pct_per_second_damage_type": "damage_type_pure",
+        "creep_max_hp_drain_pct_per_second": "15 10 5",
+        "can_target_ancients": "1",
+        "dot_damage_as_pct_of_damage_dealt_damage_type": "damage_type_magical",
+        "dot_damage_as_pct_of_damage_dealt": "0",
+        "dot_duration": "0",
+        "dot_tick_interval": "0"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "РАДІУС ШКОДИ:",
+          "damage": "ШКОДА:",
+          "bonus_movement_speed": "%ШВИДКІСТЬ РУХУ:",
+          "bonus_health": "БОНУС ЗДОРОВ’Я:",
+          "self_regen": "%МАКС. РЕГЕНЕРАЦІЇ ЗДОРОВ’Я НА СЕБЕ:",
+          "creep_max_hp_drain_pct_per_second": "%ВТРАТА МАКС. ЗДОРОВ’Я КРІПА ЗА С:"
+        },
+        "values": {
+          "radius": "600",
+          "damage": "150 / 275 / 400",
+          "bonus_movement_speed": "15 / 20 / 25",
+          "bonus_health": "400 / 800 / 1200",
+          "self_regen": "2 / 3 / 4",
+          "creep_max_hp_drain_pct_per_second": "15 / 10 / 5"
+        }
+      }
+    },
+    "mirana_arrow_custom": {
+      "name": "Священна стріла",
+      "description": "Англійською: <b><font color='#F2A93E'>Sacred Arrow</font></b>\nВипускає стрілу зі смертельною точністю, що завдає шкоди і приголомшує першу ворожу істоту, в яку влучає. Час приголомшення становить від %arrow_min_stun% до %arrow_max_stun% с із додатковою шкодою до %arrow_bonus_damage% од. залежно від пройденої стрілою дистанції.",
+      "lore": "Місячна сила робить стріли принцеси Місяця майже найсмертоноснішими з усіх.",
+      "note0": "Через кожні 150 одиниць, які проходить стріла, час приголомшення цілі збільшується на 0,5 секунди, а додаткова шкода збільшується на 14.",
+      "note1": "Священна стріла завдає шкоди невидимим істотам.",
+      "note2": "Зіркова хвороба не застосовується до другого Зорепаду від Скіпетра Аґаніма.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_directional | dota_ability_behavior_point | dota_ability_behavior_ignore_backswing",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
+        "abilitycastrange": "2000",
+        "abilityduration": "3.11",
+        "abilitydamage": "60 160 260 360",
+        "abilitycooldown": "19 18 17 16",
+        "abilitymanacost": "90",
+        "arrow_speed": "900",
+        "arrow_width": "115",
+        "arrow_range": "2000",
+        "arrow_max_stunrange": "1500",
+        "arrow_min_stun": "0.01",
+        "arrow_max_stun": "2.3 3.2 4.1 5",
+        "arrow_bonus_damage": "180",
+        "arrow_vision": "400"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "abilitydamage": "ШКОДА:",
+          "arrow_range": "ДАЛЬНІСТЬ:",
+          "arrow_min_stun": "МІН. ПРИГОЛОМШЕННЯ:",
+          "arrow_max_stun": "МАКС. ПРИГОЛОМШЕННЯ:",
+          "arrow_bonus_damage": "МАКС. ДОД. ШКОДА:"
+        },
+        "values": {
+          "abilitydamage": "60 / 160 / 260 / 360",
+          "arrow_range": "2000",
+          "arrow_min_stun": "0.01",
+          "arrow_max_stun": "2.3 / 3.2 / 4.1 / 5",
+          "arrow_bonus_damage": "180"
+        }
+      }
+    },
+    "zuus_static_field_custom": {
+      "name": "Статичне поле",
+      "description": "Англійською: <b><font color='#F2A93E'>Static Field</font></b>\nЗевс шокує всіх ворогів, уражених його атакою чи здібностями, завдаючи їм шкоди, що дорівнює відсотку від їхнього поточного здоров’я.",
+      "lore": "Повітря тріщить від напруги, коли Громовержець крокує світом.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden | dota_ability_behavior_show_in_guides | dota_ability_behavior_force_no_innate_ui",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "isbreakable": "1",
+        "damage_health_pct_hero_levelup": "0.05",
+        "damage_health_pct": "0.45"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage_health_pct": "%ШКОДА:"
+        },
+        "values": {
+          "damage_health_pct": "0.45",
+          "damage_health_pct_hero_levelup": "0.05"
+        }
+      }
+    },
+    "woda_neutral_envenomed_weapon": {
+      "name": "Envenomed Weapon",
+      "description": "Кожна атака отруює мету хвороботворною отрутою, через що противник отримує магічну шкоду кожну секунду. Втрата отрути залежить від сили атаки власника здібності.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunitdamagetype": "damage_type_magical",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "damage_percent": "15",
+        "duration": "3"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage_percent": "%УРОНА В СЕКУНДУ:",
+          "duration": "ТРИВАЛЬНІСТЬ:"
+        },
+        "values": {
+          "damage_percent": "15",
+          "duration": "3"
+        }
+      }
+    },
+    "woda_neutral_critical_strike": {
+      "name": "Critical Strike",
+      "description": "Атаки можуть завдати критичної шкоди.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunitdamagetype": "damage_type_physical",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "critical_chance": "20",
+        "critical_damage": "200"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "critical_chance": "%ШАНС КРИТИЧНОЇ АТАКИ:",
+          "critical_damage": "%КРИТИЧНИЙ УРОН:"
+        },
+        "values": {
+          "critical_chance": "20",
+          "critical_damage": "200"
+        }
+      }
+    },
+    "woda_neutral_speed_aura": {
+      "name": "Speed Aura",
+      "description": "Збільшує швидкість пересування всіх найближчих союзників.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "radius": "600",
+        "movement_speed": "15"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "РАДІУС:",
+          "movement_speed": "%ШВИДКІСТЬ ПЕРЕДВИЖЕННЯ:"
+        },
+        "values": {
+          "radius": "600",
+          "movement_speed": "15"
+        }
+      }
+    },
+    "woda_neutral_unholy_aura": {
+      "name": "Unholy Aura",
+      "description": "Єднання з демонами дозволяє власнику здатності випромінювати хвилі цілющої енергії, що збільшують відновлення здоров'я для нього та для союзників поблизу.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "health_regeneration": "1",
+        "radius": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "health_regeneration": "%ВІДНОВЛЕННЯ ЗДОРОВ'Я:",
+          "radius": "РАДІУС:"
+        },
+        "values": {
+          "health_regeneration": "1",
+          "radius": "600"
+        }
+      }
+    },
+    "woda_neutral_splash_attack": {
+      "name": "Splash Attack",
+      "description": "Ця істота атакує по площі, завдаючи шкоди не тільки меті, але і всім сусіднім з нею ворогам.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunitdamagetype": "damage_type_physical",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "splash": "100",
+        "radius": "200"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "splash": "%УРОН:",
+          "radius": "ДАЛЬНІСТЬ:"
+        },
+        "values": {
+          "splash": "100",
+          "radius": "200"
+        }
+      }
+    },
+    "woda_neutral_evasion": {
+      "name": "Evasion",
+      "description": "Дозволяє суті уникати атак.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "bonus_evasion": "30"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "bonus_evasion": "%УКЛОНЕННЯ:"
+        },
+        "values": {
+          "bonus_evasion": "30"
+        }
+      }
+    },
+    "woda_neutral_weakening_aura": {
+      "name": "Weakening Aura",
+      "description": "Страхливий розмір цієї істоти робить ворогів більш уразливими до фізичної шкоди.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilitycastrange": "600",
+        "armor_reduce": "-5",
+        "radius": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "armor_reduce": "ЗНИЖЕННЯ БРОНІ:",
+          "radius": "РАДІУС:"
+        },
+        "values": {
+          "armor_reduce": "-5",
+          "radius": "600"
+        }
+      }
+    },
+    "woda_neutral_toughness_aura": {
+      "name": "Inspiration Aura",
+      "description": "Надихає всіх союзників навколо, збільшуючи їхню броню.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "radius": "600",
+        "armor": "5"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "РАДІУС:",
+          "armor": "ДОП. БРОНЯ:"
+        },
+        "values": {
+          "radius": "600",
+          "armor": "5"
+        }
+      }
+    },
+    "woda_neutral_prowler_aura_custom": {
+      "name": "Аура Хижака",
+      "description": "Надає союзникам поруч вампіризм.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilitycastrange": "1200",
+        "lifesteal": "10",
+        "radius": "1200"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "lifesteal": "%ВАМПІРИЗМ:",
+          "radius": "РАДІУС:"
+        },
+        "values": {
+          "lifesteal": "10",
+          "radius": "1200"
+        }
+      }
+    },
+    "woda_neutral_intimidate": {
+      "name": "Intimidate",
+      "description": "Істота видає лютий рик, який зменшує шкоду від атак у ворогів неподалік.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilitycooldown": "30",
+        "abilitycastrange": "600",
+        "damage_reduce": "-50",
+        "duration": "3",
+        "radius": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage_reduce": "Зменшення рівня від атаки:",
+          "duration": "ТРИВАЛЬНІСТЬ:",
+          "radius": "РАДІУС:"
+        },
+        "values": {
+          "damage_reduce": "-50",
+          "duration": "3",
+          "radius": "600"
+        }
+      }
+    },
+    "woda_neutral_vex": {
+      "name": "Vex",
+      "description": "Кожна атака накладає на ціль ефект безмовності.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "duration": "1"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "ТРИВАЛЬНІСТЬ:"
+        },
+        "values": {
+          "duration": "1"
+        }
+      }
+    },
+    "woda_neutral_frost_attack": {
+      "name": "Frost Attack",
+      "description": "Наділяє атаки моторошним холодом, що пробирає жертв до кісток.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "movement_speed": "-15",
+        "attack_speed": "-30",
+        "duration": "1"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "movement_speed": "%ЗАУВАЖЕННЯ ПЕРЕДВИЖЕННЯ:",
+          "attack_speed": "ЗАУВАГА АТАКИ:",
+          "duration": "ТРИВАЛЬНІСТЬ:"
+        },
+        "values": {
+          "movement_speed": "-15",
+          "attack_speed": "-30",
+          "duration": "1"
+        }
+      }
+    },
+    "woda_neutral_packleader_aura": {
+      "name": "Packleader's Aura",
+      "description": "Звичайний вигляд цієї істоти піднімає бойовий дух союзників, збільшуючи їх збитки від атак.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilitycastrange": "600",
+        "bonus_damage": "15",
+        "radius": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "bonus_damage": "%ДОДАТКОВИЙ УРОН:",
+          "radius": "РАДІУС:"
+        },
+        "values": {
+          "bonus_damage": "15",
+          "radius": "600"
+        }
+      }
+    },
+    "woda_neutral_cloak_aura": {
+      "name": "Cloak Aura",
+      "description": "Ця істота наділяє союзників опором магії.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "radius": "600",
+        "magical_resistance": "15"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "РАДІУС:",
+          "magical_resistance": "%ОПРОТИ МАГІЇ:"
+        },
+        "values": {
+          "radius": "600",
+          "magical_resistance": "15"
+        }
+      }
+    },
+    "woda_neutral_rally": {
+      "name": "Rally",
+      "description": "Найближчі союзники отримують бонус до втрати від атак. Ефект від кількох таких аур складається.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "bonus_damage": "5",
+        "radius": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "bonus_damage": "%ДОП. УРОН:",
+          "radius": "РАДІУС:"
+        },
+        "values": {
+          "bonus_damage": "5",
+          "radius": "600"
+        }
+      }
+    },
+    "woda_neutral_swiftness_aura": {
+      "name": "Swiftness Aura",
+      "description": "Ця істота вселяє такий жах, що не тільки сама атакує швидше, але й підганяє союзників.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "radius": "600",
+        "attack_speed": "30"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "РАДІУС:",
+          "attack_speed": "ШВИДКІСТЬ АТАКИ:"
+        },
+        "values": {
+          "radius": "600",
+          "attack_speed": "30"
+        }
+      }
+    },
+    "woda_neutral_heal_amplification_aura": {
+      "name": "Аура Посилення Лікування",
+      "description": "Збільшує відновлення здоров'я всіх союзників поруч.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "radius": "600",
+        "health_regeneration_bonus": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "РАДІУС:",
+          "health_regeneration_bonus": "%ПОСИЛЕННЯ ВІДНОВЛЕННЯ ЗДОРОВ'Я:"
+        },
+        "values": {
+          "radius": "600",
+          "health_regeneration_bonus": "50"
+        }
+      }
+    },
+    "woda_neutral_granite_aura": {
+      "name": "Granite Aura",
+      "description": "Збільшує запас здоров'я істот поблизу.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "health": "15",
+        "radius": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "health": "%ДОП. ЗДОРОВ'Я:",
+          "radius": "РАДІУС:"
+        },
+        "values": {
+          "health": "15",
+          "radius": "600"
+        }
+      }
+    },
+    "woda_neutral_frenzy": {
+      "name": "Frenzy",
+      "description": "Обурює союзників, збільшуючи швидкість атаки.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "attack_speed": "60",
+        "radius": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "attack_speed": "ШВИДКІСТЬ АТАКИ:",
+          "radius": "РАДІУС:"
+        },
+        "values": {
+          "attack_speed": "60",
+          "radius": "600"
+        }
+      }
+    },
+    "woda_neutral_mana_break_custom": {
+      "name": "Спалення Мани",
+      "description": "Кожна атака спалює ману цілі та завдає шкоди, що дорівнює частці від спаленої мани.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunitdamagetype": "damage_type_physical",
+        "mana_per_hit": "0.5",
+        "percent_damage_per_burn": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "mana_per_hit": "%СПАЛЕННЯ МАНИ ЗА АТАКУ:",
+          "percent_damage_per_burn": "%ШКОДА ВІД СПАЛЕНОЇ МАНИ:"
+        },
+        "values": {
+          "mana_per_hit": "0.5",
+          "percent_damage_per_burn": "50"
+        }
+      }
+    },
+    "woda_neutral_war_drums_aura": {
+      "name": "War Drums",
+      "description": "Атаки цієї істоти ігнорують ухилення мети.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "chance": "100"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "chance": "%ЗБІЛЬШЕННЯ ТОЧНОСТІ:"
+        },
+        "values": {
+          "chance": "100"
+        }
+      }
+    },
+    "woda_neutral_break": {
+      "name": "Break",
+      "description": "Кожна атака накладає на ціль ефект виснаження.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "duration": "1"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "ТРИВАЛЬНІСТЬ:"
+        },
+        "values": {
+          "duration": "1"
+        }
+      }
+    },
+    "woda_neutral_ice_armor": {
+      "name": "Ice Armor",
+      "description": "Покриває обраного союзника незримим крижаним панцирем, який підвищує броню і уповільнює будь-якого атакуючого.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycooldown": "30",
+        "abilitycastrange": "600",
+        "bonus_armor": "5",
+        "movement_speed": "-15",
+        "attack_speed": "-30",
+        "duration": "30",
+        "duration_debuff": "3"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "bonus_armor": "ДОП. БРОНЯ:",
+          "movement_speed": "%ЗАУВАЖЕННЯ ПЕРЕДВИЖЕННЯ:",
+          "attack_speed": "ЗАУВАГА АТАКИ:",
+          "duration": "ТРИВАЛЬНІСТЬ:",
+          "duration_debuff": "ТРИМІСТЬ ЗАУВАЖЕННЯ:"
+        },
+        "values": {
+          "bonus_armor": "5",
+          "movement_speed": "-15",
+          "attack_speed": "-30",
+          "duration": "30",
+          "duration_debuff": "3"
+        }
+      }
+    },
+    "woda_neutral_steal_weapon": {
+      "name": "Steal Weapon",
+      "description": "Кожна третя атака накладає на жертву тимчасове безсилля.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "attack_count": "3",
+        "duration": "1"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "attack_count": "АТТАК ДЛЯ ЕФЕКТУ:",
+          "duration": "ТРИВАЛЬНІСТЬ:"
+        },
+        "values": {
+          "attack_count": "3",
+          "duration": "1"
+        }
+      }
+    },
+    "woda_neutral_petrify_custom": {
+      "name": "Скам'яніння",
+      "description": "Наступна атака накладає на ворога скам'яніння, що завдає шкоди залежно від максимального здоров'я цілі.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunitdamagetype": "damage_type_magical",
+        "abilitycooldown": "15",
+        "duration": "1.5",
+        "damage": "1.5",
+        "damage_tooltip": "4.5",
+        "tick_interval": "0.5"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "ТРИВАЛІСТЬ:",
+          "damage_tooltip": "%ШКОДА:"
+        },
+        "values": {
+          "duration": "1.5",
+          "damage_tooltip": "4.5"
+        }
+      }
+    },
+    "woda_neutral_self_purge": {
+      "name": "Self Purge",
+      "description": "Застосовує сильне розвіювання разів у %cooldown% сек.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "cooldown": "10"
+      },
+      "valuesInfo": {
+        "descriptions": {},
+        "values": {}
+      }
+    },
+    "woda_neutral_last_will_custom": {
+      "name": "Остання Воля",
+      "description": "Після смерті завдає шкоди всім ворогам навколо.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunitdamagetype": "damage_type_magical",
+        "abilitycastrange": "300",
+        "damage": "25",
+        "radius": "300"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage": "%ШКОДА ВІД МАКСИМАЛЬНОГО ЗДОРОВ'Я:",
+          "radius": "РАДІУС:"
+        },
+        "values": {
+          "damage": "25",
+          "radius": "300"
+        }
+      }
+    },
+    "woda_neutral_purification": {
+      "name": "Unholy Purification",
+      "description": "Миттєво зцілює істоту і завдає шкоди ворогам навколо неї. Лікування та Втрата залежать від максимального здоров'я істоти.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "abilityunitdamagetype": "damage_type_pure",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycooldown": "30",
+        "heal_persentage": "5",
+        "radius": "260"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "heal_persentage": "%ЛІКУВАННЯ/УРОН:",
+          "radius": "РАДІУС:"
+        },
+        "values": {
+          "heal_persentage": "5",
+          "radius": "260"
+        }
+      }
+    }
+  }
+}

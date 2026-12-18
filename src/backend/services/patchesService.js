@@ -4,6 +4,7 @@ const { buildSnapshot } = require('../scripts/patches/buildSnapshot');
 const { diffSnapshots } = require('../scripts/patches/diffSnapshots');
 const { buildChangelogData, talentTooltipText } = require('../scripts/patches/renderChangelog');
 const assetIndex = require('../scripts/patches/assetIndex');
+const { buildAbilityCards } = require('../scripts/patches/abilityCards');
 const replacementsHeroes = require('../config/replacements_heroes');
 const {
     sourceDir,
@@ -480,6 +481,7 @@ async function publishPatch(version, name) {
     }
     markTalentAbilities(data, version, snapshot);
     markInnateAbilities(data, version, snapshot);
+    data.ability_cards = buildAbilityCards(data, sourceDir(version));
     stripCs(data);
     hoistNoteIcons(data);
     if (name) {

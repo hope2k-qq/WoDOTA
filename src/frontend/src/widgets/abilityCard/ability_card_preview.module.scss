@@ -1,0 +1,25 @@
+.anchor {
+  display: inline-flex;
+  flex-shrink: 0;
+  cursor: help;
+}
+
+.card {
+  position: fixed;
+  z-index: 5000;
+  width: 380px;
+  max-width: calc(100vw - 24px);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+@media (max-width: 500px) {
+  .card {
+    width: 315px;
+  }
+}
+
+.card_touch {
+  overflow-y: auto;
+  pointer-events: auto;
+}

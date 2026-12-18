@@ -1,0 +1,2773 @@
+{
+  "patch_number": "2.03c",
+  "patch_name": "2.03c",
+  "patch_timestamp": 1797543018,
+  "general": {
+    "global_changes": [
+      {
+        "title": "Spell Mechanics"
+      },
+      {
+        "note": "Neutral creep passive abilities and auras are now disabled by Break"
+      },
+      {
+        "note": "Specifics for these changes can be found in the corresponding ability notes",
+        "indent": 2
+      },
+      {
+        "note": "Debuff immunity rules of some neutral creep abilities updated"
+      },
+      {
+        "note": "Specifics for these changes can be found in the corresponding ability notes",
+        "indent": 2
+      },
+      {
+        "title": "General Changes"
+      },
+      {
+        "note": "Additionally, the following bugs have been fixed:"
+      },
+      {
+        "note": "Fixed a bug where creeps, champion creeps, and units summoned by bosses could spawn with less than full health.",
+        "indent": 2
+      },
+      {
+        "note": "Fixed a bug where Axe's Counter Helix radius was not affected by AoE bonuses acquired after the ability was learned.",
+        "indent": 2
+      },
+      {
+        "note": "Fixed a bug where Disruptor's Electromagnetic Repulsion radius was not affected by AoE bonuses acquired after the ability was learned.",
+        "indent": 2
+      },
+      {
+        "note": "Fixed a bug where talent-stacked poison effects of Dragon Knight's Elder Dragon Form could be counted incorrectly.",
+        "indent": 2
+      },
+      {
+        "note": "Fixed a bug where Naga Siren's Eelskin radius was not affected by AoE bonuses acquired after the ability was learned.",
+        "indent": 2
+      },
+      {
+        "note": "Fixed a bug where Necrophos's Heartstopper Aura radius was not affected by AoE bonuses acquired after the ability was learned.",
+        "indent": 2
+      },
+      {
+        "note": "Fixed a bug where the talent strike interval reduction of Razor's Eye of the Storm was lost after the first strike.",
+        "indent": 2
+      },
+      {
+        "note": "Fixed a bug where Razor's Storm Surge radius was not affected by AoE bonuses acquired after the ability was learned.",
+        "indent": 2
+      },
+      {
+        "note": "Fixed a bug where Spectre's Dispersion radius was not affected by AoE bonuses acquired after the ability was learned.",
+        "indent": 2
+      }
+    ]
+  },
+  "arena": {
+    "runes": []
+  },
+  "neutral_creeps": [
+    {
+      "neutral_creep_id": "npc_woda_creep100",
+      "name": "Walrus Whelp",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_envenomed_weapon",
+          "name": "Envenomed Weapon",
+          "image": "gnoll_assassin_envenomed_weapon.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep104",
+      "name": "Crocodile Warrior",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_critical_strike",
+          "name": "Critical Strike",
+          "image": "alpha_wolf_critical_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep105",
+      "name": "Crocodile Mercenary",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_critical_strike",
+          "name": "Critical Strike",
+          "image": "alpha_wolf_critical_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep106",
+      "name": "Crocodile Priest",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_critical_strike",
+          "name": "Critical Strike",
+          "image": "alpha_wolf_critical_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep107",
+      "name": "Gamaken",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_speed_aura",
+          "name": "Speed Aura",
+          "image": "kobold_taskmaster_speed_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep108",
+      "name": "Gammahiro",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_unholy_aura",
+          "name": "Unholy Aura",
+          "image": "satyr_hellcaller_unholy_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep109",
+      "name": "Gary",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_splash_attack",
+          "name": "Splash Attack",
+          "image": "black_dragon_splash_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep11",
+      "name": "Pollywog",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_evasion",
+          "name": "Evasion",
+          "image": "woda_neutral_evasion.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep110",
+      "name": "Chameleon Hunter",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_weakening_aura",
+          "name": "Weakening Aura",
+          "image": "ancient_rock_golem_weakening_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep111",
+      "name": "Chameleon Warrior",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_toughness_aura",
+          "name": "Inspiration Aura",
+          "image": "flagbearer_creep_aura_effect.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep112",
+      "name": "Chameleon Mage",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_unholy_aura",
+          "name": "Unholy Aura",
+          "image": "satyr_hellcaller_unholy_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep113",
+      "name": "Joker",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_weakening_aura",
+          "name": "Weakening Aura",
+          "image": "ancient_rock_golem_weakening_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep114",
+      "name": "Lunatic",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_prowler_aura_custom",
+          "name": "Prowler Aura",
+          "image": "spawnlord_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep117",
+      "name": "Hell Berserker",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_prowler_aura_custom",
+          "name": "Prowler Aura",
+          "image": "spawnlord_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_critical_strike",
+          "name": "Critical Strike",
+          "image": "alpha_wolf_critical_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_intimidate",
+          "name": "Intimidate",
+          "image": "giant_wolf_intimidate.webp",
+          "ability_notes": [
+            {
+              "parameter": "",
+              "note": "No longer pierces Debuff Immunity"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep119",
+      "name": "Little Death",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_vex",
+          "name": "Vex",
+          "image": "fel_beast_haunt.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep121",
+      "name": "Bloblet",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_envenomed_weapon",
+          "name": "Envenomed Weapon",
+          "image": "gnoll_assassin_envenomed_weapon.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep13",
+      "name": "Ghost",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_frost_attack",
+          "name": "Frost Attack",
+          "image": "ghost_frost_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep14",
+      "name": "Leader Wolf",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_packleader_aura",
+          "name": "Packleader's Aura",
+          "image": "alpha_wolf_command_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_intimidate",
+          "name": "Intimidate",
+          "image": "giant_wolf_intimidate.webp",
+          "ability_notes": [
+            {
+              "parameter": "",
+              "note": "No longer pierces Debuff Immunity"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep15",
+      "name": "Wolf",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_critical_strike",
+          "name": "Critical Strike",
+          "image": "alpha_wolf_critical_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep19",
+      "name": "Centaur Pathfinder",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_cloak_aura",
+          "name": "Cloak Aura",
+          "image": "mudgolem_cloak_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep2",
+      "name": "Hill Troll",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_rally",
+          "name": "Rally",
+          "image": "hill_troll_rally.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep20",
+      "name": "Satyr Soulstealer",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_unholy_aura",
+          "name": "Unholy Aura",
+          "image": "satyr_hellcaller_unholy_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep22",
+      "name": "Crip Dire",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_weakening_aura",
+          "name": "Weakening Aura",
+          "image": "ancient_rock_golem_weakening_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep23",
+      "name": "Creep Mage Dire",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_critical_strike",
+          "name": "Critical Strike",
+          "image": "alpha_wolf_critical_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep24",
+      "name": "Small Golem",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_cloak_aura",
+          "name": "Cloak Aura",
+          "image": "mudgolem_cloak_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep26",
+      "name": "Frost Warrior",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_frost_attack",
+          "name": "Frost Attack",
+          "image": "ghost_frost_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep27",
+      "name": "Beardemon Crusher",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_swiftness_aura",
+          "name": "Swiftness Aura",
+          "image": "spellicons_centaur_khan_endurance_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep28",
+      "name": "Beardemon",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_cloak_aura",
+          "name": "Cloak Aura",
+          "image": "mudgolem_cloak_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep29",
+      "name": "Wolf Killer",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_envenomed_weapon",
+          "name": "Envenomed Weapon",
+          "image": "gnoll_assassin_envenomed_weapon.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep3",
+      "name": "Troll Priest",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_heal_amplification_aura",
+          "name": "Heal Amplification Aura",
+          "image": "forest_troll_high_priest_heal_amp_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep30",
+      "name": "Coban",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_envenomed_weapon",
+          "name": "Envenomed Weapon",
+          "image": "gnoll_assassin_envenomed_weapon.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_packleader_aura",
+          "name": "Packleader's Aura",
+          "image": "alpha_wolf_command_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep31",
+      "name": "Clay Golem",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_cloak_aura",
+          "name": "Cloak Aura",
+          "image": "mudgolem_cloak_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep33",
+      "name": "Ent",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_rally",
+          "name": "Rally",
+          "image": "hill_troll_rally.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep39",
+      "name": "Stone Golem",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_cloak_aura",
+          "name": "Cloak Aura",
+          "image": "mudgolem_cloak_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_granite_aura",
+          "name": "Granite Aura",
+          "image": "granite_golem_hp_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep4",
+      "name": "Kobold Brigadier",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_speed_aura",
+          "name": "Speed Aura",
+          "image": "kobold_taskmaster_speed_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep40",
+      "name": "Eidolon Toby",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_swiftness_aura",
+          "name": "Swiftness Aura",
+          "image": "spellicons_centaur_khan_endurance_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_frenzy",
+          "name": "Frenzy",
+          "image": "big_thunder_lizard_frenzy.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep41",
+      "name": "Eidolon Watcher",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_mana_break_custom",
+          "name": "Mana Break",
+          "image": "necronomicon_warrior_mana_burn.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_war_drums_aura",
+          "name": "War Drums",
+          "image": "big_thunder_lizard_wardrums_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep42",
+      "name": "Eidolon of the Cosmos",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_vex",
+          "name": "Vex",
+          "image": "fel_beast_haunt.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep43",
+      "name": "Coconut Hunter",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_break",
+          "name": "Break",
+          "image": "berserker_troll_break.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep45",
+      "name": "Ogre Wizard",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_ice_armor",
+          "name": "Ice Armor",
+          "image": "spellicons_ogre_magi_frost_armor.webp",
+          "ability_notes": [
+            {
+              "parameter": "",
+              "note": "Attacker slow no longer pierces Debuff Immunity"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep47",
+      "name": "Thug Bear",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_toughness_aura",
+          "name": "Inspiration Aura",
+          "image": "flagbearer_creep_aura_effect.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep48",
+      "name": "War Bear",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_swiftness_aura",
+          "name": "Swiftness Aura",
+          "image": "spellicons_centaur_khan_endurance_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep49",
+      "name": "Fighting Gorilla",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_splash_attack",
+          "name": "Splash Attack",
+          "image": "black_dragon_splash_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep5",
+      "name": "Kobold Soldier",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_steal_weapon",
+          "name": "Steal Weapon",
+          "image": "kobold_disarm.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep52",
+      "name": "Crystal Creep Radiant",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_heal_amplification_aura",
+          "name": "Heal Amplification Aura",
+          "image": "forest_troll_high_priest_heal_amp_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_unholy_aura",
+          "name": "Unholy Aura",
+          "image": "satyr_hellcaller_unholy_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep53",
+      "name": "Megacrip Radiant",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_petrify_custom",
+          "name": "Petrify",
+          "image": "spawnlord_master_freeze.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            },
+            {
+              "parameter": "",
+              "note": "No longer pierces Debuff Immunity"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_self_purge",
+          "name": "Self Purge",
+          "image": "woda_neutral_self_purge.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep54",
+      "name": "Thundersaurus",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_frenzy",
+          "name": "Frenzy",
+          "image": "big_thunder_lizard_frenzy.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep55",
+      "name": "Grohosaurus",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_war_drums_aura",
+          "name": "War Drums",
+          "image": "big_thunder_lizard_wardrums_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep56",
+      "name": "Earth Warrior",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_unholy_aura",
+          "name": "Unholy Aura",
+          "image": "satyr_hellcaller_unholy_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep59",
+      "name": "Golem Radiant",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_heal_amplification_aura",
+          "name": "Heal Amplification Aura",
+          "image": "forest_troll_high_priest_heal_amp_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_unholy_aura",
+          "name": "Unholy Aura",
+          "image": "satyr_hellcaller_unholy_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep60",
+      "name": "Ancient Gargoyle",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_rally",
+          "name": "Rally",
+          "image": "hill_troll_rally.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep61",
+      "name": "Golem Dire",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_toughness_aura",
+          "name": "Inspiration Aura",
+          "image": "flagbearer_creep_aura_effect.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_cloak_aura",
+          "name": "Cloak Aura",
+          "image": "mudgolem_cloak_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_packleader_aura",
+          "name": "Packleader's Aura",
+          "image": "alpha_wolf_command_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep62",
+      "name": "Megacrip Dire",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_weakening_aura",
+          "name": "Weakening Aura",
+          "image": "ancient_rock_golem_weakening_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep63",
+      "name": "Lava Spider",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_cloak_aura",
+          "name": "Cloak Aura",
+          "image": "mudgolem_cloak_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep64",
+      "name": "Ice Spider",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_cloak_aura",
+          "name": "Cloak Aura",
+          "image": "mudgolem_cloak_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_ice_armor",
+          "name": "Ice Armor",
+          "image": "spellicons_ogre_magi_frost_armor.webp",
+          "ability_notes": [
+            {
+              "parameter": "",
+              "note": "Attacker slow no longer pierces Debuff Immunity"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep65",
+      "name": "Hell Skeleton Warrior",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_steal_weapon",
+          "name": "Steal Weapon",
+          "image": "kobold_disarm.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_frenzy",
+          "name": "Frenzy",
+          "image": "big_thunder_lizard_frenzy.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep66",
+      "name": "Necronomicon Warrior",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_mana_break_custom",
+          "name": "Mana Break",
+          "image": "necronomicon_warrior_mana_burn.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_last_will_custom",
+          "name": "Last Will",
+          "image": "necronomicon_warrior_last_will.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep67",
+      "name": "Black Dragon",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_splash_attack",
+          "name": "Splash Attack",
+          "image": "black_dragon_splash_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep68",
+      "name": "Baby Dragon",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_toughness_aura",
+          "name": "Inspiration Aura",
+          "image": "flagbearer_creep_aura_effect.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep69",
+      "name": "Ice Shaman",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_frost_attack",
+          "name": "Frost Attack",
+          "image": "ghost_frost_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep7",
+      "name": "Zombie",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_envenomed_weapon",
+          "name": "Envenomed Weapon",
+          "image": "gnoll_assassin_envenomed_weapon.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep70",
+      "name": "Frost Golem",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_frost_attack",
+          "name": "Frost Attack",
+          "image": "ghost_frost_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep72",
+      "name": "Drakken Sentinel",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_granite_aura",
+          "name": "Granite Aura",
+          "image": "granite_golem_hp_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep73",
+      "name": "Drakken Gunsmith",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_rally",
+          "name": "Rally",
+          "image": "hill_troll_rally.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep74",
+      "name": "Ancient Samurai",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_splash_attack",
+          "name": "Splash Attack",
+          "image": "black_dragon_splash_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_critical_strike",
+          "name": "Critical Strike",
+          "image": "alpha_wolf_critical_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_war_drums_aura",
+          "name": "War Drums",
+          "image": "big_thunder_lizard_wardrums_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep75",
+      "name": "Ancient Warrior",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_critical_strike",
+          "name": "Critical Strike",
+          "image": "alpha_wolf_critical_strike.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_weakening_aura",
+          "name": "Weakening Aura",
+          "image": "ancient_rock_golem_weakening_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep76",
+      "name": "Ice Guardian",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_speed_aura",
+          "name": "Speed Aura",
+          "image": "kobold_taskmaster_speed_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_frost_attack",
+          "name": "Frost Attack",
+          "image": "ghost_frost_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep79",
+      "name": "Drifter Attendant",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_petrify_custom",
+          "name": "Petrify",
+          "image": "spawnlord_master_freeze.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            },
+            {
+              "parameter": "",
+              "note": "No longer pierces Debuff Immunity"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep8",
+      "name": "Skeleton Warrior",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_intimidate",
+          "name": "Intimidate",
+          "image": "giant_wolf_intimidate.webp",
+          "ability_notes": [
+            {
+              "parameter": "",
+              "note": "No longer pierces Debuff Immunity"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep81",
+      "name": "Poison Spider",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_envenomed_weapon",
+          "name": "Envenomed Weapon",
+          "image": "gnoll_assassin_envenomed_weapon.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep83",
+      "name": "Iron Bear",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_granite_aura",
+          "name": "Granite Aura",
+          "image": "granite_golem_hp_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_self_purge",
+          "name": "Self Purge",
+          "image": "woda_neutral_self_purge.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep86",
+      "name": "Guardian",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_heal_amplification_aura",
+          "name": "Heal Amplification Aura",
+          "image": "forest_troll_high_priest_heal_amp_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_purification",
+          "name": "Unholy Purification",
+          "image": "spellicons_purificationred.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep87",
+      "name": "Boglet",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_splash_attack",
+          "name": "Splash Attack",
+          "image": "black_dragon_splash_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep9",
+      "name": "Creep Radiant",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_toughness_aura",
+          "name": "Inspiration Aura",
+          "image": "flagbearer_creep_aura_effect.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep91",
+      "name": "Ancient Croaker",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_splash_attack",
+          "name": "Splash Attack",
+          "image": "black_dragon_splash_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep93",
+      "name": "Darkreef Golem",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_toughness_aura",
+          "name": "Inspiration Aura",
+          "image": "flagbearer_creep_aura_effect.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_evasion",
+          "name": "Evasion",
+          "image": "woda_neutral_evasion.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_self_purge",
+          "name": "Self Purge",
+          "image": "woda_neutral_self_purge.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep96",
+      "name": "Trickster's Cart",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_splash_attack",
+          "name": "Splash Attack",
+          "image": "black_dragon_splash_attack.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep97",
+      "name": "Bat-Wielding Trickster",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_evasion",
+          "name": "Evasion",
+          "image": "woda_neutral_evasion.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "neutral_creep_id": "npc_woda_creep99",
+      "name": "Ancient Mechanism",
+      "image": "pages/patches/standard_creep.webp",
+      "neutral_creep_notes": [],
+      "abilities": [
+        {
+          "ability_id": "woda_neutral_swiftness_aura",
+          "name": "Swiftness Aura",
+          "image": "spellicons_centaur_khan_endurance_aura.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        },
+        {
+          "ability_id": "woda_neutral_frenzy",
+          "name": "Frenzy",
+          "image": "big_thunder_lizard_frenzy.webp",
+          "ability_notes": [
+            {
+              "parameter": "IsBreakable",
+              "note": "Now fully disabled by Break"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "items": {
+    "base": [],
+    "upgrade": []
+  },
+  "neutral_items": {
+    "artifacts": [],
+    "enhancements": []
+  },
+  "bosses": [],
+  "heroes": [
+    {
+      "hero_id": "lifestealer",
+      "name": "lifestealer",
+      "image": "images/heroes/heroesPreview/lifestealer.webp",
+      "primary_attribute": "strength",
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "life_stealer_infest_custom",
+          "name": "Infest",
+          "image": "lifestealer_infest.webp",
+          "ability_notes": [
+            {
+              "parameter": "",
+              "note": "Can no longer target champion creeps"
+            },
+            {
+              "parameter": "",
+              "note": "Can no longer target Brewmaster spirits, serpent wards, spider sacs, egg sacs and Lone Druid's bear"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_life_stealer_17",
+            "image": "lifestealer_17.webp",
+            "title": "Talent 3",
+            "talent_notes": [
+              {
+                "note": "No longer works for illusions"
+              }
+            ],
+            "talent_text": "<b><font color='#ff0000'> Feast no longer adds bonus damage and lifesteal to attacks. </font></b>\n\nFeast deals magical damage to the nearest enemy that took any damage from the hero, no more than once every 2 sec.\n\nDamage: 2%/3%/4% of the Enemy's Max Health"
+          }
+        ]
+      }
+    },
+    {
+      "hero_id": "mirana",
+      "name": "mirana",
+      "image": "images/heroes/heroesPreview/mirana.webp",
+      "primary_attribute": "agility",
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "mirana_arrow_custom",
+          "name": "Sacred Arrow",
+          "image": "mirana_arrow.webp",
+          "ability_notes": [
+            {
+              "parameter": "",
+              "note": "Additional arrows can no longer hit a target already hit by an arrow from the same cast"
+            }
+          ]
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
+      "hero_id": "templar_assassin",
+      "name": "templar assassin",
+      "image": "images/heroes/heroesPreview/templar_assassin.webp",
+      "primary_attribute": "agility",
+      "hero_notes": [],
+      "abilities": [],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": [
+          {
+            "talent_id": "modifier_templar_assassin_18",
+            "image": "templar_assassin_18.webp",
+            "title": "Talent 4",
+            "talent_notes": [
+              {
+                "note": "Lifesteal no longer works for illusions"
+              }
+            ],
+            "talent_text": "Psi Blades Bonus Attack Range Increase: 75/150\n\nPsi Blades Split Damage Increase: 5%/10%\n\nLifesteal: 5%/10%"
+          }
+        ]
+      }
+    },
+    {
+      "hero_id": "zeus",
+      "name": "zeus",
+      "image": "images/heroes/heroesPreview/zeus.webp",
+      "primary_attribute": "intelligence",
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "zuus_static_field_custom",
+          "name": "Static Field",
+          "image": "zeus_static_field.webp",
+          "ability_notes": [
+            {
+              "parameter": "",
+              "note": "Now fully disabled by Break"
+            }
+          ],
+          "innate": true
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    }
+  ],
+  "ability_cards": {
+    "life_stealer_infest_custom": {
+      "name": "Infest",
+      "description": "Lifestealer infests the body of a target unit, becoming undetectable, and healing for a portion of his max hitpoints every second while inside. He can then explode from the host body, dealing damage to nearby enemies. If the infested unit is an enemy creep or a neutral creep, he can take control of the unit's ability to move and attack, and the creep loses a portion of their max hitpoints over time. Does not work on enemy heroes.\n\nDISPEL TYPE: Basic Dispel",
+      "lore": "With this infestation, N'aix consumes the life blood of the host, restoring him back to full unholy power.",
+      "note0": "Lifestealer gains experience while under the effects of Infest.",
+      "note1": "Creeps that are controlled while Infested gain Infest's movement speed bonus.",
+      "note2": "Infest can be used on Ancient creeps.",
+      "note3": "A creep controlled by the hero no longer casts its abilities on its own: they can be cast manually.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_unit_target | dota_ability_behavior_dont_resume_attack",
+        "abilityunittargetteam": "dota_unit_target_team_custom",
+        "abilityunittargettype": "dota_unit_target_custom",
+        "spellimmunitytype": "spell_immunity_allies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunitdamagetype": "damage_type_magical",
+        "abilitymanacost": "100 125 150",
+        "radius": "600",
+        "damage": "150 275 400",
+        "bonus_movement_speed": "15 20 25",
+        "bonus_health": "400 800 1200",
+        "self_regen": "2 3 4",
+        "infest_duration_enemy": "0",
+        "abilitycastrange": "150",
+        "attack_rate_enemy": "0",
+        "abilitycooldown": "80 65 50",
+        "creep_max_hp_drain_pct_per_second_damage_type": "damage_type_pure",
+        "creep_max_hp_drain_pct_per_second": "15 10 5",
+        "can_target_ancients": "1",
+        "dot_damage_as_pct_of_damage_dealt_damage_type": "damage_type_magical",
+        "dot_damage_as_pct_of_damage_dealt": "0",
+        "dot_duration": "0",
+        "dot_tick_interval": "0"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "DAMAGE RADIUS:",
+          "damage": "DAMAGE:",
+          "bonus_movement_speed": "%MOVEMENT SPEED:",
+          "bonus_health": "HEALTH BONUS:",
+          "self_regen": "%SELF MAX HP REGEN:",
+          "creep_max_hp_drain_pct_per_second": "%CREEP MAX HP LOSS / SEC:"
+        },
+        "values": {
+          "radius": "600",
+          "damage": "150 / 275 / 400",
+          "bonus_movement_speed": "15 / 20 / 25",
+          "bonus_health": "400 / 800 / 1200",
+          "self_regen": "2 / 3 / 4",
+          "creep_max_hp_drain_pct_per_second": "15 / 10 / 5"
+        }
+      }
+    },
+    "mirana_arrow_custom": {
+      "name": "Sacred Arrow",
+      "description": "Fires a long-range arrow with deadly precision, which stuns and damages the first enemy unit it strikes. The stun duration ranges from %arrow_min_stun% to %arrow_max_stun% seconds, with bonus damage up to %arrow_bonus_damage% added, based on the distance the arrow travels to its target.",
+      "lore": "Lunar energies make the Princess of the Moon's arrows more deadly than most.",
+      "note0": "For every 150 distance the arrow travels, the stun duration upon impact increases by 0.5 seconds, and the bonus damage added increases by 14.",
+      "note1": "Sacred Arrow can hit invisible units.",
+      "note2": "Starstruck does not apply to the second Starstorm from Aghanim's Scepter.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_directional | dota_ability_behavior_point | dota_ability_behavior_ignore_backswing",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes_strong",
+        "abilitycastrange": "2000",
+        "abilityduration": "3.11",
+        "abilitydamage": "60 160 260 360",
+        "abilitycooldown": "19 18 17 16",
+        "abilitymanacost": "90",
+        "arrow_speed": "900",
+        "arrow_width": "115",
+        "arrow_range": "2000",
+        "arrow_max_stunrange": "1500",
+        "arrow_min_stun": "0.01",
+        "arrow_max_stun": "2.3 3.2 4.1 5",
+        "arrow_bonus_damage": "180",
+        "arrow_vision": "400"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "abilitydamage": "DAMAGE:",
+          "arrow_range": "RANGE:",
+          "arrow_min_stun": "MINIMUM STUN:",
+          "arrow_max_stun": "MAXIMUM STUN:",
+          "arrow_bonus_damage": "MAXIMUM BONUS DAMAGE:"
+        },
+        "values": {
+          "abilitydamage": "60 / 160 / 260 / 360",
+          "arrow_range": "2000",
+          "arrow_min_stun": "0.01",
+          "arrow_max_stun": "2.3 / 3.2 / 4.1 / 5",
+          "arrow_bonus_damage": "180"
+        }
+      }
+    },
+    "zuus_static_field_custom": {
+      "name": "Static Field",
+      "description": "Zeus shocks any enemy that he attacks or is hit by his abilities, causing damage equal to a percentage of their current health.",
+      "lore": "The air crackles with static when the Thundergod walks the world.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_hidden | dota_ability_behavior_show_in_guides | dota_ability_behavior_force_no_innate_ui",
+        "abilityunitdamagetype": "damage_type_magical",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "isbreakable": "1",
+        "damage_health_pct_hero_levelup": "0.05",
+        "damage_health_pct": "0.45"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage_health_pct": "%DAMAGE:"
+        },
+        "values": {
+          "damage_health_pct": "0.45",
+          "damage_health_pct_hero_levelup": "0.05"
+        }
+      }
+    },
+    "woda_neutral_envenomed_weapon": {
+      "name": "Envenomed Weapon",
+      "description": "Each attack inflicts a disease poison on the target, causing the enemy to take magic damage every second. Poison damage scales with attack damage from the owner of the ability.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunitdamagetype": "damage_type_magical",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "damage_percent": "15",
+        "duration": "3"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage_percent": "%DAMAGE PER SECOND:",
+          "duration": "DURATION:"
+        },
+        "values": {
+          "damage_percent": "15",
+          "duration": "3"
+        }
+      }
+    },
+    "woda_neutral_critical_strike": {
+      "name": "Critical Strike",
+      "description": "Attacks can deal critical damage.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunitdamagetype": "damage_type_physical",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "critical_chance": "20",
+        "critical_damage": "200"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "critical_chance": "%CRITICAL CHANCE:",
+          "critical_damage": "%CRITICAL DAMAGE:"
+        },
+        "values": {
+          "critical_chance": "20",
+          "critical_damage": "200"
+        }
+      }
+    },
+    "woda_neutral_speed_aura": {
+      "name": "Speed Aura",
+      "description": "Increases movement speed of all nearby allies.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "radius": "600",
+        "movement_speed": "15"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "RADIUS:",
+          "movement_speed": "%MOVE SPEED:"
+        },
+        "values": {
+          "radius": "600",
+          "movement_speed": "15"
+        }
+      }
+    },
+    "woda_neutral_unholy_aura": {
+      "name": "Unholy Aura",
+      "description": "Uniting with Demons allows the wearer to emit waves of healing energy that increase health regeneration for himself and nearby allies.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "health_regeneration": "1",
+        "radius": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "health_regeneration": "%HEALTH REGEN:",
+          "radius": "RADIUS:"
+        },
+        "values": {
+          "health_regeneration": "1",
+          "radius": "600"
+        }
+      }
+    },
+    "woda_neutral_splash_attack": {
+      "name": "Splash Attack",
+      "description": "This creature attacks in an area, dealing damage not only to the target, but also to all enemies adjacent to it.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunitdamagetype": "damage_type_physical",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "splash": "100",
+        "radius": "200"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "splash": "%DAMAGE:",
+          "radius": "RANGE:"
+        },
+        "values": {
+          "splash": "100",
+          "radius": "200"
+        }
+      }
+    },
+    "woda_neutral_evasion": {
+      "name": "Evasion",
+      "description": "Allows the creature to evade attacks.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "bonus_evasion": "30"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "bonus_evasion": "%EVASION:"
+        },
+        "values": {
+          "bonus_evasion": "30"
+        }
+      }
+    },
+    "woda_neutral_weakening_aura": {
+      "name": "Weakening Aura",
+      "description": "The intimidating size of this creature makes enemies more vulnerable to physical damage.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilitycastrange": "600",
+        "armor_reduce": "-5",
+        "radius": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "armor_reduce": "ARMOR REDUCTION:",
+          "radius": "RADIUS:"
+        },
+        "values": {
+          "armor_reduce": "-5",
+          "radius": "600"
+        }
+      }
+    },
+    "woda_neutral_toughness_aura": {
+      "name": "Inspiration Aura",
+      "description": "Inspires all allies around, increasing their armor.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "radius": "600",
+        "armor": "5"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "RADIUS:",
+          "armor": "BONUS ARMOR:"
+        },
+        "values": {
+          "radius": "600",
+          "armor": "5"
+        }
+      }
+    },
+    "woda_neutral_prowler_aura_custom": {
+      "name": "Prowler Aura",
+      "description": "Grants nearby allies lifesteal.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilitycastrange": "1200",
+        "lifesteal": "10",
+        "radius": "1200"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "lifesteal": "%LIFESTEAL:",
+          "radius": "RADIUS:"
+        },
+        "values": {
+          "lifesteal": "10",
+          "radius": "1200"
+        }
+      }
+    },
+    "woda_neutral_intimidate": {
+      "name": "Intimidate",
+      "description": "The creature lets out a ferocious roar that reduces attack damage from nearby enemies.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_no_target",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilitycooldown": "30",
+        "abilitycastrange": "600",
+        "damage_reduce": "-50",
+        "duration": "3",
+        "radius": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage_reduce": "%TOTAL ATTACK DAMAGE REDUCTION:",
+          "duration": "DURATION:",
+          "radius": "RADIUS:"
+        },
+        "values": {
+          "damage_reduce": "-50",
+          "duration": "3",
+          "radius": "600"
+        }
+      }
+    },
+    "woda_neutral_vex": {
+      "name": "Vex",
+      "description": "Each attack inflicts a silence effect on the target.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "duration": "1"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "DURATION:"
+        },
+        "values": {
+          "duration": "1"
+        }
+      }
+    },
+    "woda_neutral_frost_attack": {
+      "name": "Frost Attack",
+      "description": "Imbues attacks with a chill that chills victims to the bone.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "movement_speed": "-15",
+        "attack_speed": "-30",
+        "duration": "1"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "movement_speed": "%MOVE SLOW:",
+          "attack_speed": "ATTACK SLOW:",
+          "duration": "DURATION:"
+        },
+        "values": {
+          "movement_speed": "-15",
+          "attack_speed": "-30",
+          "duration": "1"
+        }
+      }
+    },
+    "woda_neutral_packleader_aura": {
+      "name": "Packleader's Aura",
+      "description": "The imposing appearance of this creature raises the morale of allies, increasing their damage from attacks.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilitycastrange": "600",
+        "bonus_damage": "15",
+        "radius": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "bonus_damage": "%BONUS DAMAGE:",
+          "radius": "RADIUS:"
+        },
+        "values": {
+          "bonus_damage": "15",
+          "radius": "600"
+        }
+      }
+    },
+    "woda_neutral_cloak_aura": {
+      "name": "Cloak Aura",
+      "description": "This creature protects its allies with a Magic resistance aura.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "radius": "600",
+        "magical_resistance": "15"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "RADIUS:",
+          "magical_resistance": "%MAGIC RESISTANCE:"
+        },
+        "values": {
+          "radius": "600",
+          "magical_resistance": "15"
+        }
+      }
+    },
+    "woda_neutral_rally": {
+      "name": "Rally",
+      "description": "Nearby allies gain a bonus to attack damage. The effect of several of these auras is cumulative.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "bonus_damage": "5",
+        "radius": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "bonus_damage": "%BONUS DAMAGE:",
+          "radius": "RADIUS:"
+        },
+        "values": {
+          "bonus_damage": "5",
+          "radius": "600"
+        }
+      }
+    },
+    "woda_neutral_swiftness_aura": {
+      "name": "Swiftness Aura",
+      "description": "This creature is so terrifying that it not only attacks faster itself, but also urges allies on.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "radius": "600",
+        "attack_speed": "30"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "RADIUS:",
+          "attack_speed": "ATTACK SPEED:"
+        },
+        "values": {
+          "radius": "600",
+          "attack_speed": "30"
+        }
+      }
+    },
+    "woda_neutral_heal_amplification_aura": {
+      "name": "Heal Amplification Aura",
+      "description": "Increases health restoration for all nearby allies.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "radius": "600",
+        "health_regeneration_bonus": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "RADIUS:",
+          "health_regeneration_bonus": "%HEALTH RESTORATION AMPLIFICATION:"
+        },
+        "values": {
+          "radius": "600",
+          "health_regeneration_bonus": "50"
+        }
+      }
+    },
+    "woda_neutral_granite_aura": {
+      "name": "Granite Aura",
+      "description": "Increases the health capacity of nearby units.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "health": "15",
+        "radius": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "health": "%BONUS HEALTH:",
+          "radius": "RADIUS:"
+        },
+        "values": {
+          "health": "15",
+          "radius": "600"
+        }
+      }
+    },
+    "woda_neutral_frenzy": {
+      "name": "Frenzy",
+      "description": "Enrages allies, increasing their attack speed.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycastrange": "600",
+        "attack_speed": "60",
+        "radius": "600"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "attack_speed": "ATTACK SPEED:",
+          "radius": "RADIUS:"
+        },
+        "values": {
+          "attack_speed": "60",
+          "radius": "600"
+        }
+      }
+    },
+    "woda_neutral_mana_break_custom": {
+      "name": "Mana Break",
+      "description": "Each attack burns the target's mana and deals damage based on a percentage of the mana burned.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunitdamagetype": "damage_type_physical",
+        "mana_per_hit": "0.5",
+        "percent_damage_per_burn": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "mana_per_hit": "%MANA BURN PER HIT:",
+          "percent_damage_per_burn": "%DAMAGE FROM MANA BURN:"
+        },
+        "values": {
+          "mana_per_hit": "0.5",
+          "percent_damage_per_burn": "50"
+        }
+      }
+    },
+    "woda_neutral_war_drums_aura": {
+      "name": "War Drums",
+      "description": "This creature's attacks ignore the target's evasion.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_yes",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "chance": "100"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "chance": "%ACCURACY INCREASE:"
+        },
+        "values": {
+          "chance": "100"
+        }
+      }
+    },
+    "woda_neutral_break": {
+      "name": "Break",
+      "description": "Each attack inflicts an break effect on the target.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "duration": "1"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "DURATION:"
+        },
+        "values": {
+          "duration": "1"
+        }
+      }
+    },
+    "woda_neutral_ice_armor": {
+      "name": "Ice Armor",
+      "description": "Covers a target ally in an invisible layer of icy air that increases armor and slows any attacker.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_unit_target",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycooldown": "30",
+        "abilitycastrange": "600",
+        "bonus_armor": "5",
+        "movement_speed": "-15",
+        "attack_speed": "-30",
+        "duration": "30",
+        "duration_debuff": "3"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "bonus_armor": "BONUS ARMOR:",
+          "movement_speed": "%MOVE SLOW:",
+          "attack_speed": "ATTACK SLOW:",
+          "duration": "DURATION:",
+          "duration_debuff": "SLOW DURATION:"
+        },
+        "values": {
+          "bonus_armor": "5",
+          "movement_speed": "-15",
+          "attack_speed": "-30",
+          "duration": "30",
+          "duration_debuff": "3"
+        }
+      }
+    },
+    "woda_neutral_steal_weapon": {
+      "name": "Steal Weapon",
+      "description": "Every third attack will disarm its target temporarily.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "attack_count": "3",
+        "duration": "1"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "attack_count": "ATTACK FOR EFFECT:",
+          "duration": "DURATION:"
+        },
+        "values": {
+          "attack_count": "3",
+          "duration": "1"
+        }
+      }
+    },
+    "woda_neutral_petrify_custom": {
+      "name": "Petrify",
+      "description": "The next attack petrifies the target, dealing damage based on its maximum health.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunitdamagetype": "damage_type_magical",
+        "abilitycooldown": "15",
+        "duration": "1.5",
+        "damage": "1.5",
+        "damage_tooltip": "4.5",
+        "tick_interval": "0.5"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "duration": "DURATION:",
+          "damage_tooltip": "%DAMAGE:"
+        },
+        "values": {
+          "duration": "1.5",
+          "damage_tooltip": "4.5"
+        }
+      }
+    },
+    "woda_neutral_self_purge": {
+      "name": "Self Purge",
+      "description": "Casts a strong dispel every %cooldown% sec.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "cooldown": "10"
+      },
+      "valuesInfo": {
+        "descriptions": {},
+        "values": {}
+      }
+    },
+    "woda_neutral_last_will_custom": {
+      "name": "Last Will",
+      "description": "Deals damage to all nearby enemies upon death.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_no",
+        "abilityunittargettype": "dota_unit_target_basic | dota_unit_target_hero",
+        "abilityunittargetteam": "dota_unit_target_team_enemy",
+        "abilityunitdamagetype": "damage_type_magical",
+        "abilitycastrange": "300",
+        "damage": "25",
+        "radius": "300"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "damage": "%MAX HEALTH DAMAGE:",
+          "radius": "RADIUS:"
+        },
+        "values": {
+          "damage": "25",
+          "radius": "300"
+        }
+      }
+    },
+    "woda_neutral_purification": {
+      "name": "Unholy Purification",
+      "description": "Instantly heals a creature and deals damage to enemies around it. Healing and damage are based on the creature's maximum health.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive",
+        "abilityunitdamagetype": "damage_type_pure",
+        "isbreakable": "1",
+        "spellimmunitytype": "spell_immunity_enemies_no",
+        "spelldispellabletype": "spell_dispellable_yes",
+        "abilityunittargettype": "dota_unit_target_basic",
+        "abilityunittargetteam": "dota_unit_target_team_friendly",
+        "abilitycooldown": "30",
+        "heal_persentage": "5",
+        "radius": "260"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "heal_persentage": "%HEAL/DAMAGE:",
+          "radius": "RADIUS:"
+        },
+        "values": {
+          "heal_persentage": "5",
+          "radius": "260"
+        }
+      }
+    }
+  }
+}
