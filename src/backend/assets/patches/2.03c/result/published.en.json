@@ -15,7 +15,7 @@
         "indent": 2
       },
       {
-        "note": "Debuff immunity rules of some neutral creep abilities updated"
+        "note": "Debuff immunity and invulnerability rules of some neutral creep abilities updated"
       },
       {
         "note": "Specifics for these changes can be found in the corresponding ability notes",
@@ -52,6 +52,10 @@
         "indent": 2
       },
       {
+        "note": "Fixed a bug where Pudge's Rot radius was not affected by AoE bonuses acquired after the ability was toggled on.",
+        "indent": 2
+      },
+      {
         "note": "Fixed a bug where the talent strike interval reduction of Razor's Eye of the Storm was lost after the first strike.",
         "indent": 2
       },
@@ -61,6 +65,10 @@
       },
       {
         "note": "Fixed a bug where Spectre's Dispersion radius was not affected by AoE bonuses acquired after the ability was learned.",
+        "indent": 2
+      },
+      {
+        "note": "Fixed a bug where Witch Doctor's Voodoo Restoration radius was not affected by AoE bonuses acquired after the ability was toggled on.",
         "indent": 2
       }
     ]
@@ -351,7 +359,7 @@
           "ability_notes": [
             {
               "parameter": "",
-              "note": "No longer pierces Debuff Immunity"
+              "note": "No longer pierces Debuff Immunity or affects invulnerable units"
             }
           ]
         }
@@ -438,7 +446,7 @@
           "ability_notes": [
             {
               "parameter": "",
-              "note": "No longer pierces Debuff Immunity"
+              "note": "No longer pierces Debuff Immunity or affects invulnerable units"
             }
           ]
         }
@@ -900,7 +908,7 @@
           "ability_notes": [
             {
               "parameter": "",
-              "note": "Attacker slow no longer pierces Debuff Immunity"
+              "note": "Attacker slow no longer pierces Debuff Immunity or affects invulnerable units"
             }
           ]
         }
@@ -1029,7 +1037,7 @@
             },
             {
               "parameter": "",
-              "note": "No longer pierces Debuff Immunity"
+              "note": "No longer pierces Debuff Immunity or affects invulnerable units"
             }
           ]
         },
@@ -1255,7 +1263,7 @@
           "ability_notes": [
             {
               "parameter": "",
-              "note": "Attacker slow no longer pierces Debuff Immunity"
+              "note": "Attacker slow no longer pierces Debuff Immunity or affects invulnerable units"
             }
           ]
         }
@@ -1572,7 +1580,7 @@
             },
             {
               "parameter": "",
-              "note": "No longer pierces Debuff Immunity"
+              "note": "No longer pierces Debuff Immunity or affects invulnerable units"
             }
           ]
         }
@@ -1591,7 +1599,7 @@
           "ability_notes": [
             {
               "parameter": "",
-              "note": "No longer pierces Debuff Immunity"
+              "note": "No longer pierces Debuff Immunity or affects invulnerable units"
             }
           ]
         }
@@ -1854,6 +1862,32 @@
   "bosses": [],
   "heroes": [
     {
+      "hero_id": "drow_ranger",
+      "name": "drow ranger",
+      "image": "images/heroes/heroesPreview/drow_ranger.webp",
+      "primary_attribute": "agility",
+      "hero_notes": [],
+      "abilities": [
+        {
+          "ability_id": "drow_ranger_trueshot_custom",
+          "name": "Precision Aura",
+          "image": "drow_ranger_trueshot.webp",
+          "ability_notes": [
+            {
+              "parameter": "",
+              "note": "Agility bonus is now calculated together with other percentage attribute bonuses instead of on top of them"
+            }
+          ],
+          "innate": true
+        }
+      ],
+      "talents": {
+        "strength": [],
+        "agility": [],
+        "intelligence": []
+      }
+    },
+    {
       "hero_id": "lifestealer",
       "name": "lifestealer",
       "image": "images/heroes/heroesPreview/lifestealer.webp",
@@ -1972,6 +2006,30 @@
     }
   ],
   "ability_cards": {
+    "drow_ranger_trueshot_custom": {
+      "name": "Precision Aura",
+      "description": "Grants the owner bonus Agility based on their level and current Agility. Nearby ranged heroes receive %trueshot_agi_bonus_allies_pct%%% of the bonus.",
+      "lore": "Through endless solitary training, Traxex learned to share a fraction of her mastery with any archer.",
+      "values": {
+        "abilitybehavior": "dota_ability_behavior_passive | dota_ability_behavior_force_no_innate_ui | dota_ability_behavior_hidden | dota_ability_behavior_not_learnable | dota_ability_behavior_skip_for_keybinds",
+        "isbreakable": "1",
+        "radius": "1200",
+        "trueshot_agi_bonus_hero_levelup": "0.4",
+        "trueshot_agi_bonus": "4",
+        "trueshot_agi_bonus_allies_pct": "50"
+      },
+      "valuesInfo": {
+        "descriptions": {
+          "radius": "RADIUS:",
+          "trueshot_agi_bonus": "%BONUS AGILITY:"
+        },
+        "values": {
+          "radius": "1200",
+          "trueshot_agi_bonus": "4",
+          "trueshot_agi_bonus_hero_levelup": "0.4"
+        }
+      }
+    },
     "life_stealer_infest_custom": {
       "name": "Infest",
       "description": "Lifestealer infests the body of a target unit, becoming undetectable, and healing for a portion of his max hitpoints every second while inside. He can then explode from the host body, dealing damage to nearby enemies. If the infested unit is an enemy creep or a neutral creep, he can take control of the unit's ability to move and attack, and the creep loses a portion of their max hitpoints over time. Does not work on enemy heroes.\n\nDISPEL TYPE: Basic Dispel",
